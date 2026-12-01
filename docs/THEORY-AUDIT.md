@@ -2,9 +2,9 @@
 
 > **Generated, not transcribed. Do not edit by hand.**
 >
-> Produced by `tests/frame/gen_theory_audit.py` at 2026-11-26 06:40 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
+> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-01 16:23 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
 
-**Status: ALL CHECKS PASS** — 139 assertions across 17 instruments.
+**Status: ALL CHECKS PASS** — 140 assertions across 17 instruments.
 
 ## What this document does not establish — read first
 
@@ -446,13 +446,14 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 | C17a  confirmatory of c16: it returns one tenth of the quadrupole, fbar_2 = 1/10 | **PASS** — 0.100000000000000 |
 | C17a  in-scattering carries the baryon velocity: fbar_1 = 1 | **PASS** — 6.1e-17 |
 | C17a  the E-mode moments at tight coupling return 1/4 of the quadrupole: 1 - fbar_2 = 3/4 (comparator) | **PASS** — 1/4 |
-| C17b  with Thomson's term the pair's multipoles are (-1)^(l+1) times (F.1)'s, v_B shared as the dipole is | **PASS** |
+| C17b  with Thomson's term the solver's rows are (F.1)'s times (-1)^(l+1), v_B shared as the dipole is | **PASS** |
 | C17b  (-1)^l fails at the Thomson dipole term too (negative control) | **PASS** |
 | C17b  the drag conserves momentum with R = 3 rho_b/(4 rho_gamma) | **PASS** |
-| C17b  at zeroth order the photon and baryon rows give the pair (152) | **PASS** |
-| C17c  the slip: v_b - sigma_1 = R (k sigma_0 - H sigma_1) / ((1+R) kappa') | **PASS** |
-| C17c  the quadrupole: sigma_2 = -k sigma_1 / ((1 - fbar_2) kappa') | **PASS** |
-| C17c  in the phase of (F.1), tau_2 = (10/9)(k/kappa') tau_1 on the released path | **PASS** — 10/9 |
+| C17b  at zeroth order the photon and baryon rows give the pair (152), with tau_0 = -delta T | **PASS** |
+| C17c  the slip: v_b - tau_1 = -R (k tau_0 + H tau_1) / ((1+R) kappa') | **PASS** |
+| C17c  in delta T the slip is R (k delta T - H tau_1) / ((1+R) kappa'), as the audit prose prints it | **PASS** |
+| C17c  the quadrupole: tau_2 = k tau_1 / ((1 - fbar_2) kappa') | **PASS** |
+| C17c  tau_2 = (10/9)(k/kappa') tau_1 on the released path | **PASS** — 10/9 |
 | C17d  the acoustic root at zeroth order is i k c_s, c_s^2 = 1/(3(1+R)) | **PASS** |
 | C17d  at first order it damps at Gamma = k^2 [R^2/(1+R) + (4/5)/(1-fbar_2)] / (6 (1+R) kappa'), with no shift of frequency | **PASS** |
 | C17d  4/5, 8/9 and 16/15 at fbar_2 = 0, 1/10 and 1/4: Annals II's (168) and (169) | **PASS** — 4/5, 8/9, 16/15 |
@@ -464,7 +465,7 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 | C17e  outside the horizon in the radiation era (Phi_A + Phi_H)/Phi_A = -(8/9) Omega_g / (eta kappa'), negative | **PASS** — -8*Omega_gamma/(9*eta*kappa_p) |
 | C17f  confirmatory (Rayleigh convention): a rank-two source projects with -(j'' + j/3) beside the rank-zero j | **PASS** — 2.5e-14 |
 | C17f  the matching rows give C_0 = r_2/3 and C_2 = r_2/k^2: the kernel K/3 + K''/k^2 | **PASS** |
-| C17f  confirmatory (Ma & Bertschinger, sigma_2 = (15/2) Theta_2): the slot is -(1/4) V Theta_2 (j + 3 j''), the standard form at the Sachs-Wolfe slot's sign | **PASS** |
+| C17f  confirmatory, through the dictionary (alpha_2 = 15/2, tau_2 = -(15/2) L_2): the slot is -(1/4) V L_2 (j + 3 j''), the standard form at the Sachs-Wolfe slot's sign | **PASS** |
 | C17f  confirmatory of GDE99 (37): a boost moves the dipole by beta and the quadrupole only at second order (beta^2, beta x anisotropy): the slot and the slip are frame-invariant | **PASS** |
 
 | measured | value |
@@ -477,13 +478,13 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 | `boost_quadrupole_kinematic` | 7.50e-10 |
 | `boost_quadrupole_bilinear` | 5.96e-10 |
 
-*Instrument: `tests/frame/c17_tight_coupling_transition.py`, sha256 `12a4af40299a…`*
+*Instrument: `tests/frame/c17_tight_coupling_transition.py`, sha256 `6b72deb7ba14…`*
 
 ## Provenance
 
 | | |
 |---|---|
-| generated | 2026-11-26 06:40 UTC |
+| generated | 2026-12-01 16:23 UTC |
 | python | 3.13.18 |
 | numpy | 2.5.3 |
 | scipy | 1.18.1 |

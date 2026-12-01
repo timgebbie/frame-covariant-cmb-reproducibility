@@ -31,7 +31,7 @@ All notable changes to this bundle are recorded here. The version policy is in
   $\ell_{\rm peak}$ reproduces, and only the ratio column moves, by 0.011%.
   D27 imports the value.
 
-### The supplement and the README (v1.5.0, v1.5.1)
+### The supplement and the README (v1.5.0 to v1.5.2)
 
 - **v1.5.0** (`2a8281f`): the v1.5.0-dev line's scope. v1.5.0 is A-5 alone,
   with T-21's $k_D$ and `LCDM_MODEL`'s radiation, and the second order in the
@@ -51,6 +51,20 @@ All notable changes to this bundle are recorded here. The version policy is in
   the heights recorded (the PI, 26 November). The polarised-coefficient
   paragraph called $4/5$ the released value, which it has not been since
   15 October, and is rewritten.
+- **v1.5.2**: notation, and no equation's content changes. A symbol borrowed
+  from a first-order gauge-invariant formalism brings an identification with
+  a $1+3$ variable that holds at first order only and fails at
+  $O(\varepsilon^2\ell)$, where v1.6.0 computes, so notation leakage is
+  recorded as a failure mode (the PI, 26 November) and gated: check G of
+  `tests/frame/conformity.py` reads the supplement, both READMEs and the
+  instruments' audit prose, and fails on v1.5.1 at 56 sites. The tight-coupling
+  construction is written in the covariant $\tau_\ell$, in the phase of (F.1)
+  with $\tau_0=-\delta T$, where v1.5.1 wrote it in the solver's phase under
+  the shear's letter; the fourth slot's standard form is read through the
+  supplement's dictionary; the README's key figure names the transfer
+  $T_\ell$, and its step 5 is written in $1+3$ form and cites no comparator's
+  notation. `c17` derives in $\tau_\ell$ and reproduces its numbers to the
+  last digit.
 
 ### Changed
 

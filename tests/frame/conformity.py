@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Conformity gate for the supplement's voice and the README's maths spans.
-Standard library only.
+"""Conformity gate for the supplement's voice, the README's maths spans and
+notation leakage.  Standard library only.
 
-It gates three things, each of which has already cost this bundle something:
+It gates four things, each of which has already cost this bundle something:
 
   D  no maths span in the README files is butted against a letter, a digit or
      a dash -- GitHub's renderer reads the pair as one token
   E  the D check's own regex cannot straddle two spans -- the control, which is
      T-44's requirement and the defect that produced a false 91 on 2026-10-28
   F  the supplement's own voice, on the sections listed below
+  G  no notation leaks in from a first-order gauge-invariant formalism -- the
+     PI's ruling of 26 November 2026, with a control on its own patterns
 
 NO PROJECT CODE IS IMPORTED.  Nothing here is a physics claim and this file is
 not a frame instrument: `run_all.py` globs `c<digit>*.py` and will not collect
@@ -16,6 +18,7 @@ it, which is deliberate -- the instrument count is a count of physics.
 
     python tests/frame/conformity.py            # gate; exit 1 on any failure
 """
+import ast
 import re
 import sys
 import pathlib
@@ -399,12 +402,174 @@ def check_voice():
     return report('F  the supplement keeps its own voice', not bad, detail)
 
 
+# ---------------------------------------------------------------------------
+# G  NOTATION LEAKAGE.  The PI's ruling of 26 November 2026: first-order
+#    notational alignment between the 1+3 covariant and the gauge-invariant
+#    formalisms is not covariance at higher order.
+#
+# A symbol from a gauge-invariant metric formalism brings with it an
+# identification with a 1+3 variable, and the supplement's
+# eq:theta-dictionary says what that identification is: a matching made at
+# FIRST order, which holds at l >= 2 in every frame only because eq:gde37
+# leaves those multipoles unmoved at that order.  At second order the 1+3
+# variables are still defined exactly and the comparator's are constructed
+# objects, so the identification fails at O(eps^2 l), where v1.6.0 computes.
+# A leaked symbol compiles, keeps the right limits and agrees with every
+# first-order comparator, so no first-order gate can see it.  The
+# supplement's `Notation leakage` paragraph states the failure mode and the
+# three rules this check stands behind.
+#
+# THE PATTERNS are the symbols that have leaked, or nearly leaked, each named
+# by what it carries:
+#   \Theta_l            the expansion's letter on a multipole: withdrawn on
+#                       2 November, and back in v1.5.1 as \Theta_2
+#   \sigma_l            the shear's letter on a photon multipole: v1.5.1's
+#                       solver phase (CLAUDE.md 3: sigma is the shear and
+#                       nothing else)
+#   \theta_g, \theta_b  a comparator's velocity divergence, defined on a
+#                       gauge's slicing
+#   F_l, G_l            a comparator's hierarchy coefficients
+# LaTeX and Unicode spellings are both read.
+#
+# A QUOTED SITE -- a comparator quoted where it is compared, attributed there,
+# or the withdrawal that names the symbol it withdraws -- is allowed, and is
+# listed in LEAK_QUOTED with its reason.  The quotation is blanked before the
+# patterns run, so it excuses itself and nothing near it, and an entry that no
+# longer matches anything FAILS: an allowance cannot outlive its site.
+#
+# THE SCOPE is the latest supplement, both READMEs and the instruments'
+# AUDIT_TITLE and AUDIT_PROSE, read from their source text with `ast` as
+# gen_theory_audit.py reads them; nothing is imported.  Code is not read: a
+# docstring in functions/ belongs to its module's writer, and a variable name
+# is not prose.
+#
+# WHAT IT CANNOT SEE.  An identification written in the 1+3 symbols
+# themselves -- tau_2 used at second order through a first-order dictionary --
+# passes, because the symbol is right and the order is wrong.  It sees symbols
+# and not identifications: the three rules are the guard, and this is a
+# tripwire.
+# ---------------------------------------------------------------------------
+LEAKS = (
+    ("the expansion's letter with a multipole index",
+     re.compile(r'(?:\\Theta|Θ)_\{?(?:\\ell|ℓ|l\b|[0-9])')),
+    ("the shear's letter on a photon multipole",
+     re.compile(r'(?:\\sigma|σ)_\{?(?:\\ell|ℓ|[0-9])')),
+    ("a comparator's velocity divergence",
+     re.compile(r'(?:\\theta|θ)_\{?(?:\\gamma|γ|b\b)')),
+    ("a comparator's hierarchy coefficient",
+     re.compile(r'(?<!\\mathcal )(?<![A-Za-z\\])[FG]_\{?(?:\\ell|ℓ)')),
+)
+
+#: Quoted sites, each allowed with its reason.  Matched exactly, blanked
+#: before the patterns run, and every entry must still match somewhere.
+LEAK_QUOTED = {
+    r'\paragraph{The symbol $\Theta_\ell$.}':
+        'the withdrawal of 2 November names the symbol it withdraws',
+    r'coefficients above were written $\Theta_\ell$, the symbol of the':
+        "the same withdrawal, quoting the symbol's history",
+    r'$F_\ell=j_\ell(kr)$. Their coefficients therefore sit at':
+        "Ma & Bertschinger's own definition, quoted where their phase is read",
+}
+
+#: The control, in both directions: the patterns must reproduce every verdict.
+LEAK_EXEMPLARS = (
+    (r'$\Theta_2$', True),
+    (r'$\Theta_{\ell}$', True),
+    (r'$\Theta_l$', True),
+    ('Θ_ℓ', True),
+    (r'$\sigma_\ell=(-1)^{\ell+1}\tau_\ell$', True),
+    (r'$\sigma_{2}$', True),
+    ('σ_2', True),
+    (r'$\theta_\gamma$', True),
+    (r'$\theta_b$', True),
+    (r'$F_\ell$', True),
+    (r'$G_{\ell}$', True),
+    (r'$\Theta$', False),
+    (r'$\mathrm D_a\Theta$', False),
+    (r'$\sigma_{ab}$', False),
+    (r'$\sigma_{\rm T}$', False),
+    (r'$\sigma_T n_e$', False),
+    (r'$\theta_{\rm s}$', False),
+    (r'$\mathcal F_\ell$', False),
+    (r'$\tau_\ell$', False),
+    (r'$\mathcal L^{\rm ext}_2$', False),
+    (r'$T_\ell(k;\eta)$', False),
+    (r'$C_\ell$', False),
+)
+
+
+def _audit_strings():
+    """Each instrument's AUDIT_TITLE and AUDIT_PROSE, from its SOURCE text."""
+    out = []
+    for p in sorted(HERE.glob('c*.py')):
+        if not p.name[1:2].isdigit():
+            continue
+        tree = ast.parse(p.read_text(encoding='utf-8'), filename=str(p))
+        for node in tree.body:
+            if not isinstance(node, ast.Assign):
+                continue
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in ('AUDIT_TITLE', 'AUDIT_PROSE'):
+                    out.append(('%s %s' % (p.relative_to(ROOT).as_posix(), t.id),
+                                ast.literal_eval(node.value)))
+    return out
+
+
+def leak_sites(text):
+    """Every leak in TEXT as (offset, what, symbol), with the quoted sites
+    blanked first; and the set of quoted sites that were found."""
+    used = set()
+    for q in LEAK_QUOTED:
+        if q in text:
+            used.add(q)
+            text = text.replace(q, ' ' * len(q))
+    found = [(m.start(), what, m.group(0))
+             for what, pat in LEAKS for m in pat.finditer(text)]
+    return sorted(found), used
+
+
+def check_leakage():
+    docs = [(p.relative_to(ROOT).as_posix(), strip_code(p.read_text(encoding='utf-8')))
+            for p in (README, HERE / 'README.md') if p.exists()]
+    if SUPPLEMENT:
+        docs.append((SUPPLEMENT[-1].name, SUPPLEMENT[-1].read_text(encoding='utf-8')))
+    audit = _audit_strings()
+    bad, used = [], set()
+    for name, text in docs + audit:
+        sites, found = leak_sites(text)
+        used |= found
+        for off, what, sym in sites:
+            bad.append('%s:%d  %s  -- %s' % (name, text.count('\n', 0, off) + 1, sym, what))
+    for q in LEAK_QUOTED:
+        if q not in used:
+            bad.append('quoted site no longer found, so its allowance is stale:\n         %s' % q)
+
+    # the controls: every stated verdict, and an allowance that excuses only itself
+    wrong = [s for s, fires in LEAK_EXEMPLARS if bool(leak_sites(s)[0]) != fires]
+    probe = r'\paragraph{The symbol $\Theta_\ell$.} Elsewhere $\Theta_2$ again.'
+    if len(leak_sites(probe)[0]) != 1:
+        wrong.append('the quoted-site allowance: %s' % probe)
+    if wrong:
+        bad.append('CONTROL FAILED -- the patterns no longer reproduce %d stated '
+                   'verdict(s) and must not be trusted:\n         %s'
+                   % (len(wrong), '\n         '.join(wrong)))
+
+    detail = ('%d documents and %d audit strings read; %d quoted sites allowed, '
+              'each found' % (len(docs), len(audit), len(LEAK_QUOTED)))
+    if bad:
+        detail = '\n'.join(bad[:30]) + ('\n... and %d more' % (len(bad) - 30)
+                                        if len(bad) > 30 else '')
+    return report('G  no notation leakage from first-order gauge-invariant formalisms',
+                  not bad, detail)
+
+
 def main():
     print('Conformity gate -- %s' % ROOT)
     print()
     check_rendering()
     check_control()
     check_voice()
+    check_leakage()
     print()
     print('  %d passed, %d failed' % (len(PASSED), len(FAILED)))
     return 1 if FAILED else 0

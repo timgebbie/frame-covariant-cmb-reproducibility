@@ -19,7 +19,7 @@ baryons and the photons; that potential drives the acoustic oscillator and
 both slots (A-3). On Planck the first maximum lies at 205.5, inside the
 registered $206\pm6$, and the heights are recorded and not gated.
 
-Supplement: **v1.5.1** — `SUPPLEMENTARY-MATERIAL-v1.5.1.tex`. The supplement
+Supplement: **v1.5.2** — `SUPPLEMENTARY-MATERIAL-v1.5.2.tex`. The supplement
 has its own version line. An edition records the state of the documentation
 and does not assert that the computational release above has advanced, so
 `scripts/_versions.py` reads the supplement's name from this line and never
@@ -39,9 +39,9 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.5.1.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.1.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.5.2.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.2.pdf)
 
-Its source, `SUPPLEMENTARY-MATERIAL-v1.5.1.tex`, is one file in the
+Its source, `SUPPLEMENTARY-MATERIAL-v1.5.2.tex`, is one file in the
 repository root, and `scripts/build_supplement.py` builds it with `pdflatex`
 alone: the prose carries no `\input`, the bibliography is inline, and the only
 external files are the generated assets in `tables/`, `tikz/` and `figures/`.
@@ -68,9 +68,10 @@ supplement's `eq:assembly-invariant` with Paper 1's source signs, each slot
 accumulated to each epoch. Written out, the curve at epoch $\eta$ is the three
 frame-invariant slots of step 8 integrated from the start up to $\eta$:
 
-$$C_\ell(\eta)\propto\int\mathrm dk\thinspace k^2P(k)\thinspace\Theta_\ell(k;\eta)^2,\qquad \Theta_\ell(k;\eta)=\int_{\eta_{\rm i}}^{\eta}\left[W(C_0-G')K-\mathcal V\thinspace G\thinspace K-\mathcal V(\hat v_B+C_2)K'\right]\mathrm d\eta'$$
+$$C_\ell(\eta)\propto\int\mathrm dk\thinspace k^2P(k)\thinspace T_\ell(k;\eta)^2,\qquad T_\ell(k;\eta)=\int_{\eta_{\rm i}}^{\eta}\left[W(C_0-G')K-\mathcal V\thinspace G\thinspace K-\mathcal V(\hat v_B+C_2)K'\right]\mathrm d\eta'$$
 
-with $K=j_\ell(k(\eta_0-\eta'))$. The visibility $\mathcal V$ confines
+with $K=j_\ell(k(\eta_0-\eta'))$ and $T_\ell(k;\eta)$ the transfer of step 9
+accumulated to the epoch $\eta$. The visibility $\mathcal V$ confines
 the Sachs–Wolfe and Doppler slots to last scattering. The integrated slot
 carries the optical-depth weight $W$, so it keeps adding power after the
 visibility closes, wherever the potentials still change. The $\eta_0$ column
@@ -330,28 +331,50 @@ $1/\kappa'$, and it stops describing the photons before they last scatter: at
 the visibility maximum on `PLANCK_MODEL`, $x=k/\kappa'$ is already 0.26 at
 the first acoustic maximum and 1.04 at $\ell=840$. v1.5.0 carries the photons
 through the end of tight coupling with Thomson scattering in step 1's
-hierarchy. Thomson's phase function returns the monopole and a tenth of the
-quadrupole and nothing else, so the quadrupole scatters out at
-$\tfrac9{10}\kappa'$, and the baryons drag the dipole. In the pair's phase,
-$\sigma_\ell=(-1)^{\ell+1}\tau_\ell$,
+hierarchy. Paper 1's collision term, its Eq. (38), is
 
-$$\sigma_1'=k\left[\tfrac4{15}\sigma_2-\sigma_0\right]-k\Phi_A+\kappa'(v_b-\sigma_1),\qquad \sigma_2'=k\left[\tfrac9{35}\sigma_3-\sigma_1\right]-\tfrac9{10}\kappa'\sigma_2,\qquad v_b'=-\mathcal Hv_b-k\Phi_A+\frac{\kappa'}R(\sigma_1-v_b)$$
+$$C[\tau]\simeq\sigma_T n_e\left(\bar f_1e^av^B_a+\bar f_2e^ae^b\tau_{ab}-\tau\right)$$
+
+with $v^B_a$ the baryons' velocity relative to $u^a$. Thomson's phase
+function returns the monopole and a tenth of the quadrupole and nothing else,
+so $\bar f_1=1$ and $\bar f_2=\tfrac1{10}$, derived in index algebra
+(`tests/frame/c16`): the quadrupole scatters out at $\tfrac9{10}\kappa'$, and
+the baryons drag the dipole. In mode coefficients, in the phase of (F.1),
+whose monopole is $\tau_0=-\delta T$,
+
+$$\tau_1'=k\left[\tau_0-\tfrac4{15}\tau_2\right]-k\Phi_A+\kappa'(v_b-\tau_1),\qquad \tau_2'=k\left[\tau_1-\tfrac9{35}\tau_3\right]-\tfrac9{10}\kappa'\tau_2,\qquad v_b'=-\mathcal Hv_b-k\Phi_A+\frac{\kappa'}R(\tau_1-v_b)$$
 
 To first order in $1/\kappa'$ the baryons slip,
-$v_b-\sigma_1=R(k\sigma_0-\mathcal H\sigma_1)/[(1+R)\kappa']$, and the
-quadrupole grows, $\tau_2=\tfrac{10}9(k/\kappa')\tau_1$. Together they damp
-the oscillator at the rate of Hu & Sugiyama's $8/9$, which is Kaiser's
-$f_2=9/10$ derived rather than quoted (`tests/frame/c16`), so the hierarchy
+$v_b-\tau_1=-R(k\tau_0+\mathcal H\tau_1)/[(1+R)\kappa']$, and the quadrupole
+grows, $\tau_2=\tfrac{10}9(k/\kappa')\tau_1$. In $1+3$ form the quadrupole is
+step 1's rank-two row with its time derivative and the divergence one rank up
+dropped at this order,
+
+$$\tau_{ab}\simeq-\frac{10}9\thinspace\Gamma_T^{-1}\left[\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}\right],\qquad \Gamma_T=n_e\sigma_T=\kappa'/a$$
+
+and the bracket is frame-invariant: a boost shifts the shear by
+$\mathrm D_{\langle a}v_{b\rangle}$ and the baryon velocity by $-v_b$. The
+shear reaches the photons here, through the quadrupole that tight coupling
+suppresses, and this is where v1.6.0's couplings act. The slip and the
+quadrupole together damp the oscillator at T-21's rate with the coefficient
+of *Annals II*'s (169), with Kaiser's $f_2=1-\bar f_2$ derived rather than
+quoted, which gives $8/9$ where its (168) prints $4/5$. So the hierarchy
 diffuses the photons itself and the factor $e^{-(k/k_D)^2}$ comes off the
 line of sight; $k_D$ stays as the envelope the hierarchy is scored against
 (`tests/frame/c17`). The released feedback is unpolarised, since Paper 1
 computes no polarisation, and the polarised $16/15$ is measured beside it.
-The line of sight reads the hierarchy wherever the visibility is live, so the
-hold goes; the Doppler slot reads the baryons' own velocity; and the
-quadrupole adds a fourth slot, $\mathcal V\thinspace\tfrac1{10}\tau_2(K/3+K''/k^2)$,
-which is frame-invariant. Supplement v1.5.1 registers the construction and
-its test before it is built, after helium enters the recombination and
-`LCDM_MODEL` gains its radiation.
+The solver carries the rows multiplied by $(-1)^{\ell+1}$, which continues
+step 4's $\delta T$ and $\tau_1$ to every rank; that is a stated map, checked
+in `tests/frame/c17`, and not a second set of multipoles. The line of sight
+reads the hierarchy wherever the visibility is live, so the hold goes; the
+Doppler slot reads the baryons' own velocity; and the quadrupole adds a
+fourth slot, $\mathcal V\thinspace\tfrac1{10}\tau_2(K/3+K''/k^2)$, which is
+frame-invariant. Supplement v1.5.1 registers the construction and its test
+before it is built, after helium enters the recombination and `LCDM_MODEL`
+gains its radiation. Supplement v1.5.2 writes it in the covariant $\tau_\ell$
+throughout, and records why a symbol borrowed from a first-order
+gauge-invariant formalism is a failure mode here: its identification with a
+$1+3$ variable holds at first order only, and v1.6.0 computes at second.
 
 #### 6. Free streaming
 
@@ -691,8 +714,11 @@ formation surface with the radiation era solved, is v1.4.0's lead figure.
 The v1.5.0-dev line is open. Supplement v1.5.1 registers its three steps
 before any is built: helium in the recombination on every background,
 `LCDM_MODEL`'s radiation, and the tight-coupling transition (A-5), each scored
-against the one before. Until they land this tree computes what v1.4.0
-released.
+against the one before. Supplement v1.5.2 changes no equation: it writes the
+construction in the covariant $\tau_\ell$, and gates notation borrowed from
+first-order gauge-invariant formalisms, whose identifications fail at the
+second order v1.6.0 computes. Until the steps land this tree computes what
+v1.4.0 released.
 
 ### Artefacts
 
@@ -1057,7 +1083,7 @@ content. The full history is in `CHANGELOG.md`; the decisions behind it are in
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried three documents, `v2` the legacy 1999 work, `v3` the correction and `v4` this paper |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.5.1.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.1.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.5.2.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.2.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Associated antecedent** | Gebbie, T.; Dunsby, P. K. S.; Ellis, G. F. R. (2000). *1+3 covariant cosmic microwave background anisotropies II: the almost-Friedmann–Lemaître model*. Annals of Physics **282**, 321–394. [doi:10.1006/aphy.2000.6034](https://doi.org/10.1006/aphy.2000.6034) |
