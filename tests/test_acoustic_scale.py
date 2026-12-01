@@ -50,9 +50,15 @@ from diagnostic_d9_acoustic_scale import Z_MAX_AS_SHIPPED  # noqa: E402
 #: measured 2026-10-16. Wider than the measurement because $\eta_*$ moves a
 #: little with the recombination grid; narrow enough that halving the loss
 #: fails here.
+#:
+#: **`LCDM_MODEL`'s band moved 2026-12-01, v1.5.0's second step.** It carries
+#: its photons now ($z_{\rm eq}=5943$), so its early universe is radiation
+#: dominated, as Planck's is, and the start at $z=3000$ misses half of $r_s$
+#: (0.501), where the matter-only background missed 0.60--0.69. The band is
+#: Planck's.
 MISSING_AS_SHIPPED = {
     "CDM": (CDM_MODEL, 0.0224, 0.60, 0.69),
-    "LCDM": (LCDM_MODEL, 0.0224, 0.60, 0.69),
+    "LCDM": (LCDM_MODEL, 0.0224, 0.46, 0.55),
     "PLANCK": (PLANCK_MODEL, PLANCK_OMEGA_B_H2, 0.46, 0.55),
 }
 

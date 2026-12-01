@@ -115,17 +115,22 @@ INTENDED = {
 #: lowers $\kappa'$ and moves the visibility earlier; every configuration
 #: moves by the size on its row. The background is `LCDM_MODEL`, which v1.5.0's
 #: second step gives its radiation, so these values move once more there.
+#:
+#: **Re-frozen 2026-12-01, v1.5.0's second step: `LCDM_MODEL`'s photons.** The
+#: background gains $\Omega_r=5.047\times10^{-5}$ ($z_{\rm eq}=5943$) and its
+#: potential is solved through the radiation era; the size of each move is on
+#: its row.
 RTOL = 1e-7
 FROZEN: dict[str, tuple[float, float, float, float]] = {
-    "released": (5.6915317055891643e+00, 4.6733725887180686e+00, 2.7505656303429773e+00, -4.6358614634039935e-43),  # T-198 l=2 +6.0818393806e+00; helium moved 6.5e-02
-    "bracket_at_w": (-7.1165892581747077e+00, -3.4759036179614053e+00, -1.0334976396350861e+00, -1.9462158718533806e-45),  # T-198 l=2 -7.1217279562e+00; helium moved 6.5e-04
-    "bracket_at_w_partners": (-7.1347010254121273e+00, -3.4939878460989329e+00, -1.0473760549190523e+00, -1.1333971671114446e-45),  # T-198 l=2 -7.1401362284e+00; helium moved 6.9e-04
-    "slot_split": (-1.6035473854704372e+00, 1.0429286285287593e+00, 1.6171823916111800e+00, -4.5212207186996135e-43),  # T-198 l=2 -1.2173229460e+00; helium moved 2.1e-01
-    "slot_split_isw_half": (-7.5814982247579155e-01, 1.4886307057552510e+00, 1.8326240083214693e+00, -4.5675254356901188e-43),  # T-198 l=2 -3.7096294578e-01; helium moved 1.9e-01
-    "slot_split_thomson_shear": (-1.9684555587570323e+01, -1.3749457138873465e+01, -7.0331159587315275e+00, 1.0323041299609284e-42),  # T-198 l=2 -2.0527664485e+01; helium moved 4.1e-02
-    "isw_at_w": (5.6755216107132780e+00, 4.6680498144416847e+00, 2.7504376452469410e+00, -4.6358614631742195e-43),  # T-198 l=2 +6.0658221124e+00; helium moved 6.5e-02
-    "split_by_parts": (-7.1156003655694731e+00, -3.4743992009520763e+00, -1.0319707030062075e+00, -1.7849833262392876e-45),  # T-198 l=2 -7.1193332644e+00; helium moved 4.6e-04
-    "split_by_parts_partners": (-7.1337121328068909e+00, -3.4924834290896056e+00, -1.0458491182901735e+00, -9.7216462149735147e-46),  # T-198 l=2 -7.1377415366e+00; helium moved 5.0e-04
+    "released": (4.3790829821129362e+00, 4.2359823765752704e+00, 3.1243191770077856e+00, -2.1610355292597905e-43),  # T-198 l=2 +6.0818393806e+00, moved 3.8e-04; helium moved 6.5e-02; LCDM radiation moved 2.3e-01
+    "bracket_at_w": (-5.8060924343007381e+00, -2.8337574988139913e+00, -8.2859520654334551e-01, -9.9268880578623307e-46),  # T-198 l=2 -7.1217279562e+00, moved 6.7e-05; helium moved 6.5e-04; LCDM radiation moved 1.8e-01
+    "bracket_at_w_partners": (-5.8194851372312826e+00, -2.8492822053386768e+00, -8.4248529075456313e-01, -5.8045906500754946e-46),  # T-198 l=2 -7.1401362284e+00, moved 6.6e-05; helium moved 6.9e-04; LCDM radiation moved 1.8e-01
+    "slot_split": (-1.5528356215124552e+00, 1.2748298153874358e+00, 2.1955772985725619e+00, -2.1117263526133799e-43),  # T-198 l=2 -1.2173229460e+00, moved 1.5e-03; helium moved 2.1e-01; LCDM radiation moved 3.6e-01
+    "slot_split_isw_half": (-1.0507185779954900e+00, 1.5439701163452888e+00, 2.3331600166531032e+00, -2.1264186751508560e-43),  # T-198 l=2 -3.7096294578e-01, moved 1.1e-03; helium moved 1.9e-01; LCDM radiation moved 2.7e-01
+    "slot_split_thomson_shear": (-1.7346868612571335e+01, -1.3955229141989294e+01, -8.9909289040430362e+00, 5.7310006635779860e-43),  # T-198 l=2 -2.0527664485e+01, moved 1.4e-04; helium moved 4.1e-02; LCDM radiation moved 1.2e-01
+    "isw_at_w": (4.3412219451768479e+00, 4.2069853598228386e+00, 3.1053833962359314e+00, -2.1503810266849135e-43),  # T-198 l=2 +6.0658221124e+00, moved 3.8e-04; helium moved 6.5e-02; LCDM radiation moved 2.4e-01
+    "split_by_parts": (-5.8057830090160278e+00, -2.8329651613443882e+00, -8.2759058169683741e-01, -9.2133704037854721e-46),  # T-198 l=2 -7.1193332644e+00, moved 6.7e-05; helium moved 4.6e-04; LCDM radiation moved 1.8e-01
+    "split_by_parts_partners": (-5.8191757119465715e+00, -2.8484898678690720e+00, -8.4148066590805493e-01, -5.0910729959986367e-46),  # T-198 l=2 -7.1377415366e+00, moved 6.7e-05; helium moved 5.0e-04; LCDM radiation moved 1.8e-01
 }
 
 #: **The digests this file froze until T-198**, kept as the record they are:

@@ -5,6 +5,25 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.0 in preparation
 
+### v1.5.0, step 2: the radiation of ΛCDM
+
+- **`LCDM_MODEL` carries its photons** (supplement, `sec:a5-construction`).
+  $\Omega_r=\Omega_\gamma h^2/h^2=5.047\times10^{-5}$ at the $h=0.7$ its figures
+  use (`LCDM_H`), $\Omega_m=0.3$ and $\Omega_\Lambda=0.7-\Omega_r$, so that
+  $z_{\rm eq}=5943$, and it carries the solved potential of
+  `sec:a3-construction`, as `PLANCK_MODEL` does.
+- ***(g1)* and *(g2)* are measured on Einstein–de Sitter alone.** *(g2)* is
+  restated: Einstein–de Sitter keeps the released potential bit for bit, and
+  its spectrum moves by helium and by A-5 alone.
+- **One helium number.** `decoupling.Y_P` is `flrw.PLANCK_Y_HE`, the value the
+  CAMB and CLASS references are run with, so the two cannot drift apart.
+- **Recorded.** With its radiation era, ΛCDM's start at $z=3000$ misses 0.501
+  of the sound horizon (T-51's control), where the matter-only background
+  missed 0.60–0.69; the band is now Planck's. The nine weighting
+  configurations, on `LCDM_MODEL` at $k=60$, move by 0.12 to 0.36 of their
+  largest values and are re-frozen. Criterion 5b's background moves with this
+  step, and 5b is measured again at its gate in the regeneration.
+
 ### v1.5.0, step 1: helium in the recombination
 
 - **Helium enters the recombination on every background** (T-208;

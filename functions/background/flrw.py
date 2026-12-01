@@ -189,7 +189,8 @@ class Background:
 # v1.0.0 regardless, because the marginal cost over the CDM case is the expansion
 # law and the late-time integrated term and nothing else.
 CDM_MODEL = Background(omega_m=1.0, omega_lambda=0.0, omega_r=0.0, h0=1.0)
-LCDM_MODEL = Background(omega_m=0.3, omega_lambda=0.7, omega_r=0.0, h0=1.0)
+# LCDM_MODEL is defined below OMEGA_GAMMA_H2, whose photons it carries since
+# v1.5.0's second step.
 
 
 # ---------------------------------------------------------------------------
@@ -214,21 +215,39 @@ def _omega_gamma_h2(t_cmb_k: float = 2.7255) -> float:
 
 OMEGA_GAMMA_H2 = _omega_gamma_h2()
 
+#: The Hubble parameter `LCDM_MODEL`'s figures use (F9 and every diagnostic
+#: that reads it run at $h=0.7$).
+LCDM_H = 0.7
+_LCDM_OR = OMEGA_GAMMA_H2 / LCDM_H**2
+
+#: **$\Lambda$CDM with its photons: v1.5.0's second step** (supplement,
+#: `sec:a5-construction`, registered 26 November 2026).
+#: $\Omega_r=\Omega_\gamma h^2/h^2=5.047\times10^{-5}$ at $h=0.7$, $\Omega_m=0.3$
+#: and $\Omega_\Lambda=0.7-\Omega_r$, so that $z_{\rm eq}=5943$, and it carries the
+#: solved potential of `sec:a3-construction`, as `PLANCK_MODEL` does. Until
+#: v1.5.0 it kept the matter-only background of *Annals II*'s \S8.3.2, and a
+#: matter-only background has no radiation era to drive the oscillator.
+#: Einstein--de Sitter keeps $\Omega_r=0$: it is the antecedent's model, and
+#: *(g1)* and *(g2)* are measured on it alone from this step on.
+LCDM_MODEL = Background(omega_m=0.3, omega_lambda=0.7 - _LCDM_OR,
+                        omega_r=_LCDM_OR, h0=1.0)
+
 #: **The stamped Planck 2018 VI column, with a radiation era, for criterion 5b
 #: and nothing else.**
 #:
-#: `CDM_MODEL` and `LCDM_MODEL` both carry $\Omega_r=0$: *Annals II*'s \S8.3.2
-#: standard CDM is Einstein--de Sitter, and this bundle's $\Lambda$CDM extension
-#: kept the same matter-only background. A matter-only background **has no
+#: `CDM_MODEL` carries $\Omega_r=0$, and `LCDM_MODEL` did until v1.5.0's second
+#: step: *Annals II*'s \S8.3.2 standard CDM is Einstein--de Sitter, and this
+#: bundle's $\Lambda$CDM extension kept the same matter-only background. A matter-only background **has no
 #: equality**, so it has no $z_{eq}$, no radiation-driven decay of the potential
 #: and a sound horizon belonging to a different cosmology from anything CAMB or
 #: CLASS will produce. Comparing acoustic peak positions from such a background
 #: against an external code measures the missing radiation era and reads as a
 #: failure of the reconstruction. That is **finding T-37**.
 #:
-#: This third constant exists so that 5b has a like-for-like cosmology **without
-#: moving a single released number**: `CDM_MODEL` and `LCDM_MODEL` are untouched,
-#: and nothing outside the 5b path refers to this one.
+#: This third constant was made so that 5b had a like-for-like cosmology
+#: **without moving a single released number**; it is now also the released
+#: Planck background of every figure, and v1.5.0's second step gives
+#: `LCDM_MODEL` the same photons.
 #:
 #: **Photons only, $N_{eff}=0$,** and that is a deliberate specialisation rather
 #: than an omission. This bundle's hierarchy has one radiation species. Adding

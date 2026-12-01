@@ -76,7 +76,7 @@ import numpy as np
 from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import CubicSpline
 
-from functions.background.flrw import Background
+from functions.background.flrw import PLANCK_Y_HE, Background
 
 __all__ = [
     "Weighting",
@@ -100,7 +100,9 @@ _T_CMB_K = 2.7255
 #: electrons, present above $z\simeq2000$ where the visibility has no support,
 #: are not carried, and their omission lowers $\kappa'$ there by 8%.
 #: `y_he=0.0` reproduces the hydrogen-only recombination of v1.4.0 exactly.
-Y_P: float = 0.245
+#: One number with the references' `PLANCK_Y_HE`, which CAMB and CLASS are run
+#: with, so the two cannot drift apart.
+Y_P: float = PLANCK_Y_HE
 _K_B_EV_PER_K = 8.617333262e-5
 _M_E_EV = 510998.95
 

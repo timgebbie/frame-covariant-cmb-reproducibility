@@ -161,9 +161,13 @@ def _heath_d_over_a(background, eta):
     return d / d[0]
 
 
-@pytest.mark.parametrize("background", [CDM_MODEL, LCDM_MODEL], ids=["EdS", "LCDM"])
+@pytest.mark.parametrize("background", [CDM_MODEL], ids=["EdS"])
 def test_g1_the_solve_is_d_over_a_where_omega_r_vanishes(background):
-    """(g1): baryons as dust, no radiation, the solve equals D/a to 1e-10."""
+    """(g1): baryons as dust, no radiation, the solve equals D/a to 1e-10.
+
+    On Einstein--de Sitter alone since v1.5.0's second step, which gives
+    `LCDM_MODEL` its photons (sec:a5-construction).
+    """
     rec = RecombinationHistory.build(background, omega_b_h2=0.0224, h=0.674)
     eta_i = common_start_eta(background, K_MAX)
     eta = np.linspace(eta_i, background.eta_0, 41)
@@ -173,9 +177,14 @@ def test_g1_the_solve_is_d_over_a_where_omega_r_vanishes(background):
         assert np.max(np.abs(m.phi_a - reference)) < 1e-10
 
 
-@pytest.mark.parametrize("background", [CDM_MODEL, LCDM_MODEL], ids=["EdS", "LCDM"])
+@pytest.mark.parametrize("background", [CDM_MODEL], ids=["EdS"])
 def test_g2_the_wiring_cannot_move_a_background_without_radiation(background):
-    """(g2): where Omega_r = 0 the solved environment keeps the released potential."""
+    """(g2): where Omega_r = 0 the solved environment keeps the released potential.
+
+    Restated at v1.5.0 (sec:a5-construction): Einstein--de Sitter keeps the
+    released potential bit for bit, and its spectrum moves by helium and A-5
+    alone. `LCDM_MODEL` carries its photons since the second step.
+    """
     kw = dict(omega_m=background.omega_m, omega_lambda=background.omega_lambda,
               omega_r=0.0, acoustic_start="radiation era", line_of_sight_weight="printed")
     released = build_environment(60.0, **kw)
