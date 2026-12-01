@@ -59,16 +59,17 @@ runs the honest three-level model and recombines measurably later; the
 difference is what the fudge is worth, and `tests/` measures it rather than
 asserting it.
 
-## Helium is not modelled, and that is a scope statement
+## Helium's mass fraction is carried; its electrons are not
 
-$x_e$ here is $n_e/n_H$ from **hydrogen only**. Helium recombines at
-$z\sim2000$–$6000$, above the range where the visibility has support, so it does
-not move last scattering; what it does do is change $x_e$ at high $z$ (the true
-curve starts near $1.16$, not $1$) and contribute to $n_e$ through $Y_p$. The
-helium *mass fraction* enters here only through $n_H=(1-Y_p)n_b$, which is a
-normalisation, and `y_he=0.0` reproduces the existing Saha convention exactly so
-that a Saha/Peebles comparison measures freeze-out and nothing else. **One
-change at a time**: turning helium on is v1.2.0's business, with 5b.
+$x_e$ here is $n_e/n_H$ from **hydrogen**. Since v1.5.0's first step (T-208)
+the helium *mass fraction* enters through $n_H=(1-Y_p)n_b$, with
+$Y_p=0.245$ (`decoupling.Y_P`) on every background, as it enters Saha and the
+Thomson scale: the CAMB and CLASS references carry it, and the heights were
+read against them. Helium's own recombination, at $z\sim2000$–$6000$, lies above
+the range where the visibility has support, so its electrons are not carried
+(the true $x_e$ starts near $1.16$, not $1$, and $\kappa'$ there is low by 8%).
+`y_he=0.0` reproduces the hydrogen-only recombination of v1.4.0 exactly, so a
+Saha/Peebles comparison at either value measures freeze-out and nothing else.
 
 ## Why `h` appears here when the rest of the bundle runs at $h_0=1$
 
@@ -89,7 +90,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from functions.background.flrw import Background
-from functions.spectra.decoupling import saha_ionisation
+from functions.spectra.decoupling import Y_P, saha_ionisation
 
 __all__ = [
     "PeeblesSolution",
@@ -193,7 +194,7 @@ def peebles_ionisation(
     z_end: float = 100.0,
     omega_b_h2: float = 0.0224,
     h: float = 0.674,
-    y_he: float = 0.0,
+    y_he: float = Y_P,
     fudge: float = RECFAST_FUDGE,
     n_points: int = 2000,
 ) -> PeeblesSolution:
@@ -247,7 +248,8 @@ def peebles_ionisation(
 
         return [suppression * net / (hz * (1.0 + z))]
 
-    x_start = float(saha_ionisation(np.array([z_start]), omega_b_h2=omega_b_h2)[0])
+    x_start = float(saha_ionisation(np.array([z_start]), omega_b_h2=omega_b_h2,
+                                    y_he=y_he)[0])
     z_grid = np.linspace(z_start, z_end, int(n_points))
 
     solution = solve_ivp(

@@ -27,7 +27,7 @@ being possible.
 
 ### `eta` — the recombination history: kappa', visibility and opacity in eta
 
-`functions/spectra/decoupling.py:248`, `np.linspace`
+`functions/spectra/decoupling.py:264`, `np.linspace`
 
 **1.2% in the primary source at eta_*, measured.** `n_eta=4000`, spacing
 4.9e-04, which is COARSER than the line-of-sight grid it is interpolated onto.
@@ -397,7 +397,7 @@ this low can matter against the 51-64% that finding **T-51** is about.
 
 ### `z_grid` — the output sampling of the Peebles ionisation solution x_e(z)
 
-`functions/spectra/peebles.py:251`, `np.linspace`
+`functions/spectra/peebles.py:253`, `np.linspace`
 
 `n_points=2000`. **Converged to 1.0e-05**, measured 2026-10-15 over
 2000 -> 16000. It is `t_eval` on a `Radau` solve at rtol 1e-8 with

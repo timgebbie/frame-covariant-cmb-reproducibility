@@ -13322,3 +13322,13 @@ Q15. Measured by P1-T, 26 November. Not repaired here: v1.5.0's first
 registered step puts $Y_p=0.245$ into the recombination on every background,
 through $n_{\rm H}=(1-Y_p)n_b$ in Saha, in the Peebles equation and in the
 Thomson scale (supplement, `sec:a5-construction`, gate (h)).
+
+## T-208, repaired — helium in the recombination (v1.5.0, step 1)
+
+$Y_p=0.245$ enters through $n_{\rm H}=(1-Y_p)\thinspace n_b$ in Saha, in the Peebles
+equation and in the Thomson scale, on every background (`decoupling.Y_P`), and
+`y_he=0.0` returns the hydrogen-only history bit for bit. Gate *(h)*: on
+`PLANCK_MODEL` the visibility maximum lands at $z=1088.08$ and
+$k_D(\eta_\ast)$ at $R(\eta)$ with $16/15$ at 0.13649 Mpc$^{-1}$, against the
+registered 1088.1 and 0.1365. The heights are read against the references
+like for like from this step on.

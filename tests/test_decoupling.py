@@ -205,12 +205,18 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
     # followed the h correction there -- +0.16%, which is the size of a
     # quadrature improvement rather than of a physics change, and the ratio
     # above is untouched at 0.8660.
-    assert abs(tight - 643.18) < 1.0
+    #
+    # **The fourth move is v1.5.0's helium (T-208)**, 2026-12-01: the
+    # recombination carries n_H = (1 - Y_p) n_b with Y_p = 0.245, which
+    # lowers kappa' and moves the visibility maximum from z = 1079.4 to
+    # 1088.1. Both pins fall by 4.5% (643.18 -> 614.53, 557.01 -> 532.19), and
+    # the ratio is 0.866 still.
+    assert abs(tight - 614.53) < 1.0
     # The same T-108 shift on the f_2-corrected branch: 536.87 -> 556.11.
     # Both pinned values move together and by the same ~3.6%, which is the
     # check that this is kappa' and not something that reached only one of
     # them. T-39's RATIO -- what f_2 is worth -- is unchanged by it.
-    assert abs(corrected - 556.11) < 1.0
+    assert abs(corrected - 532.19) < 1.0
     assert abs(corrected / tight - 0.866) < 0.005
 
 

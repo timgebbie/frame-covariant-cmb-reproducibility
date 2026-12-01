@@ -194,7 +194,12 @@ def test_T14_the_transfer_function_is_NOT_frame_invariant_under_177_to_179():
         # from: measured 1.205 where the band was 0.45-0.75. A pinned record
         # of a defect's size tracks its inputs --- a band that could not move
         # when kappa' moved would be asserting the input, not the defect.
-        assert 0.9 < relative < 1.6, (
+        # **Band moved 2026-12-01, v1.5.0's helium (T-208), for the same
+        # reason.** n_H = (1 - Y_p) n_b lowers kappa' and moves the visibility
+        # earlier, and the transfer both columns are built from moves with it:
+        # measured 0.780, 0.750 and 0.749 at l = 2, 5 and 10, where it was
+        # 1.150, 1.118 and 1.118. The collapse is of order one still.
+        assert 0.6 < relative < 1.0, (
             f"l={ell}: expected the known T-14 collapse, got {relative:.3e}. "
             "If the generic-u^a source has landed, this test is now wrong and "
             "should assert invariance instead."

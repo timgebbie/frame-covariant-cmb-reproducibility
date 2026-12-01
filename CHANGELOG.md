@@ -5,6 +5,30 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.0 in preparation
 
+### v1.5.0, step 1: helium in the recombination
+
+- **Helium enters the recombination on every background** (T-208;
+  supplement, `sec:a5-construction`). $Y_p=0.245$, the references' value,
+  through $n_{\rm H}=(1-Y_p)\thinspace n_b$ in Saha, in the Peebles equation and in the
+  Thomson scale (`decoupling.Y_P`); helium's own electrons, above
+  $z\simeq2000$ where the visibility has no support, are not carried.
+  `y_he=0.0` returns v1.4.0's hydrogen-only history bit for bit.
+- **Gate *(h)* holds.** On `PLANCK_MODEL` the visibility maximum moves from
+  $z=1079.44$ to $1088.08$, against the registered $1088.1$, and
+  $k_D(\eta_\ast)$ at $R(\eta)$ with $16/15$ from 0.14304 to
+  0.13649 Mpc$^{-1}$, against 0.1365: $2\times10^{-5}$ and $7\times10^{-5}$
+  of the registered values, where the gate allows $10^{-3}$
+  (`tests/test_helium.py`).
+- **What moved with it, recorded.** On Planck, at $\eta_\ast$ with $R=0$,
+  $k_D$ falls by 4.5% (643.18 to 614.53 with $4/5$, 557.01 to 532.19 with
+  $16/15$) and T-39's ratio stays 0.866. The solve meets Kodama and Sasaki at
+  its new $\eta_\ast$ to $10^{-8}$; the A-3 registration's 0.92539 and 0.37906
+  are checked on the hydrogen-only recombination they were registered on. The
+  nine weighting configurations, on `LCDM_MODEL` at $k=60$, move by
+  $4.6\times10^{-4}$ to 0.21 of their largest values and are re-frozen;
+  T-14's collapse reads 0.78, 0.75 and 0.75 at $\ell=2$, 5 and 10, where it
+  read 1.15, 1.12 and 1.12, of order one still.
+
 ### Corrected in the v1.4.0 record
 
 - **D42's summary** read the frames as agreeing to $2.5\times10^{-13}$, the

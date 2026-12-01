@@ -91,6 +91,16 @@ __all__ = [
 # combinations and the one dimensionful input is the baryon number density.
 _B_HYDROGEN_EV = 13.605693
 _T_CMB_K = 2.7255
+
+#: **The helium mass fraction, on every background: v1.5.0's first step
+#: (supplement, `sec:a5-construction`; T-208).** The recombination was hydrogen
+#: alone while the CAMB and CLASS spectra the heights are read against carry
+#: $Y_{\rm He}=0.245$. Helium enters through $n_{\rm H}=(1-Y_p)\,n_b$ in three
+#: places: Saha, the Peebles equation and the Thomson scale. Helium's own
+#: electrons, present above $z\simeq2000$ where the visibility has no support,
+#: are not carried, and their omission lowers $\kappa'$ there by 8%.
+#: `y_he=0.0` reproduces the hydrogen-only recombination of v1.4.0 exactly.
+Y_P: float = 0.245
 _K_B_EV_PER_K = 8.617333262e-5
 _M_E_EV = 510998.95
 
@@ -168,8 +178,13 @@ class Recombination(Enum):
     PEEBLES = "peebles"
 
 
-def saha_ionisation(z: np.ndarray, *, omega_b_h2: float = 0.0224) -> np.ndarray:
-    """Equilibrium ionisation fraction x_e(z), Saha.
+def saha_ionisation(z: np.ndarray, *, omega_b_h2: float = 0.0224,
+                    y_he: float = Y_P) -> np.ndarray:
+    r"""Equilibrium ionisation fraction x_e(z) = n_e/n_H, Saha.
+
+    Hydrogen's equilibrium, with $n_{\rm H}=(1-Y_p)\,n_b$: the helium mass
+    fraction is a normalisation of the hydrogen density here, as it is in the
+    Peebles equation (v1.5.0, T-208).
 
     Equilibrium only: no freeze-out, so this overestimates how fast the universe
     recombines. It places last scattering within a few percent in redshift, which
@@ -178,10 +193,10 @@ def saha_ionisation(z: np.ndarray, *, omega_b_h2: float = 0.0224) -> np.ndarray:
     z = np.asarray(z, dtype=float)
     temperature_ev = _K_B_EV_PER_K * _T_CMB_K * (1.0 + z)
 
-    # n_b = 1.123e-5 Omega_b h^2 (1+z)^3 cm^-3; the Saha right-hand side is
-    # (1/n_b)(m_e T/2pi)^{3/2} e^{-B/T} in natural units, assembled as a pure
-    # number so that no unit system has to be carried through the module.
-    n_b_cm3 = 1.123e-5 * omega_b_h2 * (1.0 + z) ** 3
+    # n_H = (1 - Y_p) 1.123e-5 Omega_b h^2 (1+z)^3 cm^-3; the Saha right-hand
+    # side is (1/n_H)(m_e T/2pi)^{3/2} e^{-B/T} in natural units, assembled as a
+    # pure number so that no unit system has to be carried through the module.
+    n_b_cm3 = (1.0 - float(y_he)) * 1.123e-5 * omega_b_h2 * (1.0 + z) ** 3
     # (m_e T / 2 pi)^{3/2} in cm^-3, with hbar c = 1.9733e-5 eV cm
     hbar_c_ev_cm = 1.9733e-5
     thermal = (_M_E_EV * temperature_ev / (2.0 * np.pi)) ** 1.5 / hbar_c_ev_cm**3
@@ -240,6 +255,7 @@ class RecombinationHistory:
         z_max: float = 3000.0,
         recombination: "Recombination" = None,  # type: ignore[assignment]
         h: float = 0.674,
+        y_he: float = Y_P,
     ) -> "RecombinationHistory":
         # T-108: under "released" the Peebles ODE runs at h = 0.674 on every
         # background, which is what every shipped number was computed with.
@@ -253,7 +269,7 @@ class RecombinationHistory:
             recombination = Recombination.PEEBLES
 
         if recombination is Recombination.SAHA:
-            x_e = saha_ionisation(z, omega_b_h2=omega_b_h2)
+            x_e = saha_ionisation(z, omega_b_h2=omega_b_h2, y_he=y_he)
         else:
             # **Imported here rather than at module scope, deliberately.**
             # `peebles` imports `saha_ionisation` from this module for its own
@@ -266,7 +282,7 @@ class RecombinationHistory:
             z_hi = min(float(np.max(z)), 2000.0)
             solution = peebles_ionisation(
                 background, z_start=z_hi, z_end=max(float(np.min(z)), 10.0),
-                omega_b_h2=omega_b_h2, h=h_used,
+                omega_b_h2=omega_b_h2, h=h_used, y_he=y_he,
             )
             # Above the integration's start the gas is still in equilibrium by
             # construction (see `peebles_ionisation`), so Saha is the solution
@@ -274,14 +290,14 @@ class RecombinationHistory:
             x_e = np.where(
                 z <= z_hi,
                 solution.at(np.clip(z, solution.z.min(), z_hi)),
-                saha_ionisation(z, omega_b_h2=omega_b_h2),
+                saha_ionisation(z, omega_b_h2=omega_b_h2, y_he=y_he),
             )
 
         # kappa' = a n_e sigma_T, in units where the normalisation is absorbed
         # into `thomson_scale`: only the shape and the location of the visibility
         # peak matter for the tests, and the scale is fixed by requiring
         # kappa(eta_0) = 0 with kappa increasing backwards in time.
-        thomson_scale = _thomson_scale(omega_b_h2, h_used)
+        thomson_scale = _thomson_scale(omega_b_h2, h_used, y_he=y_he)
         kappa_prime = thomson_scale * x_e * a ** (-2)
 
         # kappa(eta) = Int_eta^eta_0 kappa' d(eta'), so kappa(eta_0) = 0
@@ -369,8 +385,12 @@ RECOMBINATION_H: str = "corrected"
 _RELEASED_H: float = 0.674
 
 
-def _thomson_scale(omega_b_h2: float, h: float | None = None) -> float:
-    r"""$\sigma_Tn_{b,0}c/H_0$, dimensionless, for $a_0=1$.
+def _thomson_scale(omega_b_h2: float, h: float | None = None,
+                   y_he: float = Y_P) -> float:
+    r"""$\sigma_Tn_{{\rm H},0}c/H_0$, dimensionless, for $a_0=1$.
+
+    $x_e=n_e/n_{\rm H}$, so the scale carries $n_{\rm H}=(1-Y_p)\,n_b$ (v1.5.0,
+    T-208); `y_he=0.0` is the hydrogen-only scale of v1.4.0.
 
     $n_{b,0}=1.123\times10^{-5}\,\Omega_bh^2$ cm$^{-3}$,
     $\sigma_T=6.6525\times10^{-25}$ cm$^2$, and the Hubble length
@@ -390,7 +410,7 @@ def _thomson_scale(omega_b_h2: float, h: float | None = None) -> float:
     states the rule and then breaks it, with the code implementing the
     docstring rather than the arithmetic.
     """
-    n_b0 = 1.123e-5 * omega_b_h2
+    n_b0 = (1.0 - float(y_he)) * 1.123e-5 * omega_b_h2
     sigma_t = 6.6525e-25
     hubble_length_cm = 9.2506e27          # c/H0 at h = 1
     scale = n_b0 * sigma_t * hubble_length_cm

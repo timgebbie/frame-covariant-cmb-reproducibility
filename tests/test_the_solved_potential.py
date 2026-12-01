@@ -44,6 +44,22 @@ def planck():
     return PLANCK_MODEL, eta_i, float(rec.eta_star)
 
 
+@pytest.fixture(scope="module")
+def planck_as_registered():
+    """The recombination the A-3 registration's numbers were measured on.
+
+    0.92539 and 0.37906 were registered on 4 November on the hydrogen-only
+    recombination. v1.5.0's helium (T-208) moves the visibility maximum earlier,
+    and with it Phi(eta_*): the solve still meets Kodama and Sasaki at its own
+    eta_* to 1e-8, which `planck` checks; the registered numbers are checked
+    where they were registered.
+    """
+    rec = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=0.0224, h=0.674,
+                                     y_he=0.0)
+    eta_i = common_start_eta(PLANCK_MODEL, K_MAX)
+    return PLANCK_MODEL, eta_i, float(rec.eta_star)
+
+
 def _solve(background, eta_i, eta_star, k, eta=None, **kw):
     grid = (np.array([eta_i, eta_star, background.eta_0]) if eta is None else eta)
     return solve_mode(k, background, grid, eta_i=eta_i, eta_star=eta_star,
@@ -106,22 +122,27 @@ def test_t194_the_leading_order_start_does_not_converge(planck):
     assert lead[0] - ks > 0.05 and abs(lead[0] - lead[1]) < 1e-5
 
 
-def test_kodama_sasaki_outside_the_horizon(planck):
-    """Phi(eta_*) = 0.92539 Phi_i at k -> 0, the registered super-horizon fall."""
-    bg, eta_i, eta_star = planck
-    y_star = float(bg.a_of_eta(eta_star)) * bg.omega_m / bg.omega_r
-    m = _solve(bg, eta_i, eta_star, 1e-3)
-    assert m.phi_a_star == pytest.approx(float(kodama_sasaki(y_star)[0][0]), abs=1e-8)
-    assert m.phi_a_star == pytest.approx(0.92539, abs=5e-6)
+def test_kodama_sasaki_outside_the_horizon(planck, planck_as_registered):
+    """Phi(eta_*) meets Kodama and Sasaki at k -> 0; 0.92539 Phi_i where registered."""
+    for fixture, registered in ((planck, None), (planck_as_registered, 0.92539)):
+        bg, eta_i, eta_star = fixture
+        y_star = float(bg.a_of_eta(eta_star)) * bg.omega_m / bg.omega_r
+        m = _solve(bg, eta_i, eta_star, 1e-3)
+        assert m.phi_a_star == pytest.approx(float(kodama_sasaki(y_star)[0][0]), abs=1e-8)
+        if registered is not None:
+            assert m.phi_a_star == pytest.approx(registered, abs=5e-6)
 
 
-def test_the_sachs_wolfe_source_at_k_to_zero_is_the_registered_number(planck):
-    """(dT + Phi_A)(eta_*) = 2 Phi_A(eta_*) - (3/2) Phi_i = 0.379 Phi_A(eta_*)."""
-    bg, eta_i, eta_star = planck
-    m = _solve(bg, eta_i, eta_star, 1e-3, phi_i=SOLVED_PHI_I)
-    source = (m.delta_t_star + m.phi_a_star) / m.phi_a_star
-    assert source == pytest.approx(2.0 - 1.5 * SOLVED_PHI_I / m.phi_a_star, abs=1e-8)
-    assert source == pytest.approx(0.37906, abs=2e-5)
+def test_the_sachs_wolfe_source_at_k_to_zero_is_the_registered_number(
+        planck, planck_as_registered):
+    """(dT + Phi_A)(eta_*) = 2 Phi_A(eta_*) - (3/2) Phi_i; 0.379 Phi_A(eta_*) where registered."""
+    for fixture, registered in ((planck, None), (planck_as_registered, 0.37906)):
+        bg, eta_i, eta_star = fixture
+        m = _solve(bg, eta_i, eta_star, 1e-3, phi_i=SOLVED_PHI_I)
+        source = (m.delta_t_star + m.phi_a_star) / m.phi_a_star
+        assert source == pytest.approx(2.0 - 1.5 * SOLVED_PHI_I / m.phi_a_star, abs=1e-8)
+        if registered is not None:
+            assert source == pytest.approx(registered, abs=2e-5)
 
 
 def _heath_d_over_a(background, eta):
@@ -296,7 +317,10 @@ def test_the_solved_potential_carries_no_j5_and_one_amplitude(solved_planck):
     """No (J.5) on the solve; Phi_i = 10/9, so the matter-era k -> 0 value is 1."""
     env = solved_planck
     h = mode_history(0.05, env)
-    assert h.solved.phi_a_star == pytest.approx(SOLVED_PHI_I * 0.92539, rel=1e-4)
+    bg = env.background
+    y_star = float(bg.a_of_eta(env.eta_star)) * bg.omega_m / bg.omega_r
+    assert h.solved.phi_a_star == pytest.approx(
+        SOLVED_PHI_I * float(kodama_sasaki(y_star)[0][0]), rel=1e-4)
     halved = dataclasses.replace(env, eta_i=env.eta_i / 2)
     assert np.max(np.abs(mode_history(0.05, halved).phi_a - h.phi_a)) < 1e-8
 
