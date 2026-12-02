@@ -80,7 +80,7 @@ from functions.background.flrw import (  # noqa: E402
 from functions.spectra.acoustic import common_start_eta  # noqa: E402
 from functions.spectra.angular import cl_covariant_route, d_ell  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
-from functions.spectra.decoupling import F2_DEFAULT, RecombinationHistory  # noqa: E402
+from functions.spectra.decoupling import F2_POLARISED, RecombinationHistory  # noqa: E402
 from functions.spectra.integral_solution import required_multipoles  # noqa: E402
 from functions.spectra.line_of_sight import kernel_set, three_slots  # noqa: E402
 from functions.spectra.pipeline import primordial_power, required_k_points  # noqa: E402
@@ -137,8 +137,12 @@ def planck_environment(**kw):
         K_MAX, omega_m=PLANCK_MODEL.omega_m, omega_lambda=PLANCK_MODEL.omega_lambda,
         omega_r=PLANCK_MODEL.omega_r, omega_b_h2=PLANCK_OMEGA_B_H2,
         transfer_gamma=shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H),
-        hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed",
-        acoustic_start="radiation era", potential="solved", **kw)
+        hubble_h=PLANCK_H, f_2=F2_POLARISED, line_of_sight_weight="printed",
+        acoustic_start="radiation era", potential="solved",
+        # D46 is A-3's instrument: its registered numbers are scored on the
+        # configuration they were registered on, the held pair with step 2's
+        # factor. A-5's spectrum-level gates are D47's.
+        transition="held", **kw)
 
 
 def solve(env, k, **kw):

@@ -227,13 +227,16 @@ class Slots:
     v_pair: np.ndarray           # - Int V (vhat_B + C_2) K'
     w_c2_prime: np.ndarray       # - Int W C_2' K'
     direct: np.ndarray           #   Int W {C_0 K + C_1 K' + C_2 K''}
+    #: + Int V fbar_2 tau_2 (K/3 + K''/k^2): zero where the sources carry none.
+    v_quadrupole: np.ndarray | None = None
 
     TERMS = ("w_c0", "v_c1_grav", "w_c1_grav_prime", "v_pair", "w_c2_prime")
 
     @property
     def total(self) -> np.ndarray:
-        return (self.w_c0 + self.v_c1_grav + self.w_c1_grav_prime
-                + self.v_pair + self.w_c2_prime)
+        total = (self.w_c0 + self.v_c1_grav + self.w_c1_grav_prime
+                 + self.v_pair + self.w_c2_prime)
+        return total if self.v_quadrupole is None else total + self.v_quadrupole
 
 
 def slots(kernels: Kernels, s: Sources) -> Slots:
@@ -248,6 +251,10 @@ def slots(kernels: Kernels, s: Sources) -> Slots:
         return np.trapezoid(rows * f, eta, axis=1)
 
     w_c0 = integral(K, W * s.c0)
+    # The in-scattered quadrupole is read where it is, never integrated by
+    # parts: one term, the same in every assembly (eq:a5-quadrupole-slot).
+    quadrupole = (np.zeros(kernels.ell.size) if s.quadrupole is None
+                  else integral(K / 3.0 + Kpp / (k * k), V * s.quadrupole))
     return Slots(
         ell=kernels.ell, k_com=k, w_c0=w_c0,
         v_c1_grav=integral(K, -V * s.c1_grav),
@@ -255,4 +262,5 @@ def slots(kernels: Kernels, s: Sources) -> Slots:
         v_pair=integral(Kp, -V * (s.v_hat_b + s.c2)),
         w_c2_prime=integral(Kp, -W * s.c2_prime),
         direct=(w_c0 + integral(Kp, W * s.c1_grav - V * s.v_hat_b)
-                + integral(Kpp, W * s.c2)))
+                + integral(Kpp, W * s.c2) + quadrupole),
+        v_quadrupole=quadrupole)

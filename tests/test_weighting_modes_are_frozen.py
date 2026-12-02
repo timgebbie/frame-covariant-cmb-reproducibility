@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
-from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
+from functions.spectra.decoupling import F2_POLARISED  # noqa: E402
 from functions.spectra import integral_solution as _is  # noqa: E402
 from functions.spectra.integral_solution import (  # noqa: E402
     integral_solution, required_multipoles)
@@ -177,7 +177,10 @@ def fixture():
     env = build_environment(
         60.0, omega_m=LCDM_MODEL.omega_m, omega_lambda=LCDM_MODEL.omega_lambda,
         omega_r=LCDM_MODEL.omega_r, omega_b_h2=0.0224, transfer_gamma=0.48,
-        hubble_h=0.5, f_2=F2_DEFAULT, line_of_sight_weight="printed")
+        # The configurations are the nine as they were frozen, and their
+        # factor was the polarised 16/15: named, so v1.5.0's move of the
+        # default to 9/10 (T-206) is not a move of any of them.
+        hubble_h=0.5, f_2=F2_POLARISED, line_of_sight_weight="printed")
     s = coefficient_sets(K, env, source="as built")[1]
     needed = required_multipoles(ELLS)
     eta_0 = float(env.background.eta_0)

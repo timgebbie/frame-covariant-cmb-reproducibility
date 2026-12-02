@@ -125,7 +125,7 @@ def _env(index: int, k_max: float = K_MAX):
         omega_r=bg.omega_r, omega_b_h2=omega_b_h2,
         transfer_gamma=shape_parameter(bg.omega_m, h), hubble_h=h,
         f_2=F2_DEFAULT, line_of_sight_weight="printed",
-        acoustic_start="radiation era", potential="solved")
+        acoustic_start="radiation era", potential="solved", transition="a5")
 
 
 def _rel(a, b, mask=slice(None)) -> float:

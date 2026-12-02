@@ -170,8 +170,12 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
     assert abs(quadrupole_from_f2(F2_ANISOTROPIC) - 8.0 / 9.0) < 1e-15
     assert abs(quadrupole_from_f2(F2_POLARISED) - 16.0 / 15.0) < 1e-15
 
-    # **The default is the corrected one**, per the PI 2026-10-15.
-    assert F2_DEFAULT == F2_POLARISED
+    # **The default is the released collision term's one input** (v1.5.0,
+    # T-206): unpolarised Thomson scattering, fbar_2 = 1/10, since Paper 1
+    # computes no polarisation (the PI, 26 November 2026). The 2026-10-15
+    # default, the polarised 3/4, was for a factor on a path with no collision
+    # term; the predecessor names F2_POLARISED.
+    assert F2_DEFAULT == F2_ANISOTROPIC
 
     # A positive f_2 is required; the coefficient is a division by it.
     import pytest
@@ -189,7 +193,9 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
     zero = np.zeros_like(history.eta)
     tight = float(diffusion_scale(history, r_of_eta=zero,
                                   f_2=F2_TIGHT_COUPLING)(history.eta_star))
-    corrected = float(diffusion_scale(history, r_of_eta=zero)(history.eta_star))
+    corrected = float(diffusion_scale(history, r_of_eta=zero,
+                                      f_2=F2_POLARISED)(history.eta_star))
+    released = float(diffusion_scale(history, r_of_eta=zero)(history.eta_star))
     # **619.92 until 2026-10-21; 642.14 after T-108; 643.18 since
     # 2026-10-30.** k_D follows kappa', and kappa' was low by 1/h: the
     # released Thomson scale used c/H_0 at h = 1 on a docstring's claim that
@@ -218,6 +224,11 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
     # them. T-39's RATIO -- what f_2 is worth -- is unchanged by it.
     assert abs(corrected - 532.19) < 1.0
     assert abs(corrected / tight - 0.866) < 0.005
+    # **v1.5.0: the default is the unpolarised 9/10 (T-206), 8/9 in the
+    # coefficient**, and k_D at R = 0 is 583.0: sqrt(9/10) of the tight
+    # coupling value, as the one input says it must be.
+    assert abs(released - 583.0) < 1.0
+    assert abs(released / tight - (9.0 / 10.0) ** 0.5) < 1e-6
 
 
 def test_t191_one_kappa_makes_the_visibility_the_derivative_of_the_opacity():

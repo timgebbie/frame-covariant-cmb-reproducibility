@@ -73,7 +73,7 @@ spanning a factor of two thousand in k, which is why no number is chosen.
 
 ### `eta` — the eta grid for the two-frame evaluation of (102): F2, F5, F7
 
-`functions/spectra/two_frame.py:364`, `np.linspace`
+`functions/spectra/two_frame.py:390`, `np.linspace`
 
 `required_n_eta(k_max, span)` when `n_eta is None`, which is how every
 figure calls it, and `check_k` RAISES when a caller asks for a mode the grid
@@ -83,7 +83,7 @@ nothing in the bundle does.
 
 ### `mode_eta` — one acoustic mode's integration grid on the (102) generic-u^a route
 
-`functions/spectra/two_frame.py:537`, `np.linspace`
+`functions/spectra/two_frame.py:564`, `np.linspace`
 
 The same construction as `pipeline.py::mode_eta` and in the same
 release, because **T-51 had one instance per route**: `pipeline.run`,
@@ -329,7 +329,7 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `k_com` — the k grid D46's spectrum part is integrated on: F9's
 
-`scripts/diagnostic_d46_the_solved_potential.py:272`, `np.linspace`
+`scripts/diagnostic_d46_the_solved_potential.py:276`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the halving is read on the quadrature the figure uses.
@@ -475,7 +475,7 @@ under-resolved grid produces.
 
 ### `grid` — the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0
 
-`functions/spectra/two_frame.py:650`, `np.geomspace`
+`functions/spectra/two_frame.py:689`, `np.geomspace`
 
 Only Einstein-de Sitter reaches it, where the released potential is
 constant (D/a = 1) and the spline is exact. The potential the line of sight
@@ -590,7 +590,7 @@ not gate. Thirteen logarithmic modes from 0.1 to 1500 in the bundle's units.
 
 ### `eta` — where D46 reads the photons after eta_* at k = 1e-3: the stress's extremum and the dipole
 
-`scripts/diagnostic_d46_the_solved_potential.py:207`, `np.linspace`
+`scripts/diagnostic_d46_the_solved_potential.py:211`, `np.linspace`
 
 Not a quadrature: the solve's own output grid, from eta_* to eta_0 in
 20001 points, spacing 1.6e-4, which is 0.2% of eta_*. The extremum of
@@ -692,7 +692,7 @@ well conditioned.
 
 ### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
 
-`functions/spectra/transition.py:292`, `np.arange`
+`functions/spectra/transition.py:308`, `np.arange`
 
 An index array into the transition's state, l = 3..ell_max: the diagonal
 entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is

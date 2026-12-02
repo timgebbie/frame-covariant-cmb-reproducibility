@@ -257,6 +257,19 @@ def check_weight_is_stated(failures: list[str]) -> int:
                     else func.attr if isinstance(func, ast.Attribute) else None)
             if name != "build_environment":
                 continue
+            # v1.5.0: where the one start is named, A-5 or the held pair is
+            # named beside it, so a figure says which photons it reads.
+            one_start = any(kw.arg == "acoustic_start"
+                            and isinstance(kw.value, ast.Constant)
+                            and kw.value.value == "radiation era"
+                            for kw in node.keywords)
+            if one_start and not any(kw.arg in ("transition", None)
+                                     for kw in node.keywords):
+                failures.append(
+                    f"{rel}:{node.lineno}: builds the one start without naming "
+                    "transition, so it does not say whether its photons are "
+                    "the held pair or carried through the transition (A-5). "
+                    "Pass transition='a5' or ='held' deliberately.")
             if any(kw.arg == "line_of_sight_weight" for kw in node.keywords):
                 stated += 1
                 continue

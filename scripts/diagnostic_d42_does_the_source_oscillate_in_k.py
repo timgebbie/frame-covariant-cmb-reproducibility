@@ -207,8 +207,10 @@ SERIES = ("sachs_wolfe", "doppler", "integrated", "c0")
 
 #: PLANCK's environment as F9 builds it, and as D42 built it on 3 November.
 CONFIGURATIONS = {
-    "released": dict(acoustic_start="radiation era", potential="solved"),
-    "antecedent": dict(acoustic_start="derived", potential="released"),
+    "released": dict(acoustic_start="radiation era", potential="solved",
+                     transition="a5"),
+    "antecedent": dict(acoustic_start="derived", potential="released",
+                       transition="held"),
 }
 
 

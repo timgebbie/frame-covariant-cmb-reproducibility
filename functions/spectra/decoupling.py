@@ -75,7 +75,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 import numpy as np
-from scipy.integrate import cumulative_trapezoid
+from scipy.integrate import cumulative_trapezoid, quad
 from scipy.interpolate import CubicSpline
 
 from functions.background.flrw import PLANCK_Y_HE, Background
@@ -569,7 +569,17 @@ F2_POLARISED = 3.0 / 4.0
 #: $\frac45(27/40)^{-1}=32/27$, which is not a value anyone reports. So
 #: $f_2=3/4$ is the fully corrected figure and carries both effects.
 #: Finding **T-43**, decision **S31a**.
-F2_DEFAULT = F2_POLARISED
+#:
+#: **v1.5.0: $\tfrac9{10}$, the unpolarised value, and one input (T-206).**
+#: $f_2=1-\bar f_2$ is the in-scattered quadrupole's collision term as well as
+#: the factor's coefficient, and eq:a5-bridge derives $\bar f_2=\tfrac1{10}$ for
+#: unpolarised Thomson scattering. Paper 1 computes no polarisation, so A-5
+#: carries $\tfrac9{10}$ in the hierarchy and the fourth slot, and applies no
+#: factor (the PI, 26 November 2026); $\tfrac34$ is the polarised sensitivity,
+#: measured beside it. The 2026-10-15 move to $\tfrac34$ was made for the
+#: factor of a path that had no collision term, and the predecessor keeps it by
+#: naming `F2_POLARISED` (gate *(k)*, D46).
+F2_DEFAULT = F2_ANISOTROPIC
 
 
 def quadrupole_from_f2(f_2: float) -> float:
@@ -584,6 +594,7 @@ def diffusion_scale(
     *,
     r_of_eta: np.ndarray | None = None,
     f_2: float = F2_DEFAULT,
+    start: str = "history",
 ):
     """k_D(eta) from (dif-damp), by the integral it implies.
 
@@ -605,12 +616,17 @@ def diffusion_scale(
     exp[-(k/k_D)^2] at the epoch they are being integrated over, rather than at a
     single stipulated value.
 
-    **The integral starts at the history's first point, z = 3000, not at the
-    start (finding T-209).** It misses 3.4% of k_D^-2 at eta_* on Planck, and
-    most of it where tight coupling ends early for large k. It is kept so for
-    the predecessor's factor and criterion 5b's routes; A-5's envelope is the
-    integral from the start.
+    **`start="history"` begins the integral at the history's first point,
+    z = 3000, and not at the start (finding T-209).** It misses 3.4% of
+    k_D^-2 at eta_* on Planck, and most of it where tight coupling ends early
+    for large k. It is kept so for the predecessor's factor and criterion 5b's
+    routes. `start="big bang"` adds the damping accumulated before the history
+    begins, with kappa' continued in Saha (`kappa_prime_at`) and R carried as
+    a, which is A-5's envelope: the hierarchy damps from the start.
     """
+    if start not in ("history", "big bang"):
+        raise ValueError("start is 'history' (z = 3000, the predecessor's) or "
+                         "'big bang' (A-5's envelope)")
     eta = history.eta
     r = np.zeros_like(eta) if r_of_eta is None else np.asarray(r_of_eta, dtype=float)
     integrand = (
@@ -620,6 +636,24 @@ def diffusion_scale(
         / (1.0 + r) ** 2
     )
     accumulated = np.concatenate(([0.0], cumulative_trapezoid(integrand, eta)))
+    if start == "big bang":
+        background = history.background
+        a_first = float(background.a_of_eta(eta[0]))
+        r_per_a = float(r[0]) / a_first
+        coefficient = quadrupole_from_f2(f_2)
+        kappa_prime_at = history.kappa_prime_at()
+
+        def per_ln_a(x: float) -> float:
+            a = math.exp(x)
+            kp = float(kappa_prime_at(a)[0])
+            rr = r_per_a * a
+            return ((rr * rr + coefficient * (1.0 + rr))
+                    / (6.0 * kp * (1.0 + rr) ** 2) / float(background.conformal_hubble(a)))
+
+        x_first = math.log(a_first)
+        accumulated = accumulated + quad(
+            per_ln_a, x_first - _SAHA_TABLE_SPAN, x_first, limit=200,
+            epsabs=0.0, epsrel=1e-12)[0]
 
     # Spline the *accumulated* quantity, which is smooth and monotone, and take
     # the reciprocal square root afterwards. Splining k_D directly fails: near

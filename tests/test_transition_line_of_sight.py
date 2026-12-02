@@ -155,3 +155,23 @@ def test_einstein_de_sitter_keeps_the_released_potential_under_a5():
     np.testing.assert_allclose(phi_a, h_a5.phi_a, rtol=1e-10, atol=1e-14)
     np.testing.assert_allclose(phi_h_prime, h_a5.phi_h_prime, rtol=0, atol=1e-8)
     assert not np.allclose(h_held.delta_t, h_a5.delta_t)
+
+
+@pytest.mark.parametrize("key, value, transition", [
+    ("factor", False, "held"), ("doppler", "photons", "a5"), ("quadrupole", False, "a5")])
+def test_each_reading_of_a5_in_four_moves_the_transfer(predecessor, a5, key, value, transition):
+    """The record's controls are connected: each moves the transfer, and one set
+    on the wrong path raises rather than measuring the released configuration."""
+    from functions.spectra import two_frame
+    env = predecessor if transition == "held" else a5
+    other = a5 if transition == "held" else predecessor
+    k = 400.0
+    base = _transfers(env, k)["newtonian"]
+    two_frame.A5_READING[key] = value
+    try:
+        moved = _transfers(env, k)["newtonian"]
+        with pytest.raises(ValueError):
+            _transfers(other, k)
+    finally:
+        two_frame.A5_READING.clear()
+    assert np.max(np.abs(moved - base)) > 1e-3 * np.max(np.abs(base))

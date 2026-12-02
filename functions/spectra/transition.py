@@ -107,8 +107,10 @@ SWITCH = 1e-2
 READ_END = 1e-4
 #: Where the hierarchy's integrator changes from implicit to explicit: the
 #: slip's relaxation rate $\kappa'(1+R)/R$ over $\max(k,\mathcal H)$. A choice
-#: of method, not of physics; the rows are the same on both sides.
-STIFF_RATIO = 30.0
+#: of method, not of physics; the rows are the same on both sides. Measured on
+#: Planck: 100 is the fastest of 10, 30 and 100 (2.3 s at $k=1500$ against
+#: 2.9 and 2.5), with $E_*$ the same to two figures.
+STIFF_RATIO = 100.0
 #: How the slip's derivative enters the pair's momentum row. `"pair"` is the
 #: registration's, along the zeroth-order pair; `"trajectory"` differentiates
 #: the first-order slip along the first-order solution itself, which is the one
@@ -149,10 +151,24 @@ def switch_scale_factor(k_com: float, background: Background,
 
 def read_end_scale_factor(opacity: np.ndarray, a_grid: np.ndarray,
                           threshold: float = READ_END) -> float:
-    r"""The first grid $a$ at which $1-W$ is at most `threshold`, $W=e^{-\kappa}$; 1 if never."""
+    r"""Where $1-W$ falls to `threshold`, $W=e^{-\kappa}$; 1 if it never does.
+
+    Between the two grid points that bracket the crossing, $\ln(1-W)$ is
+    interpolated linearly in $\ln a$, so the read end does not move with the
+    grid's spacing.
+    """
     still_to_come = 1.0 - np.asarray(opacity, dtype=float)
+    a_grid = np.asarray(a_grid, dtype=float)
     below = np.nonzero(still_to_come <= threshold)[0]
-    return float(np.asarray(a_grid, dtype=float)[below[0]]) if below.size else 1.0
+    if not below.size:
+        return 1.0
+    i = int(below[0])
+    if i == 0 or still_to_come[i - 1] <= 0.0 or still_to_come[i] <= 0.0:
+        return float(a_grid[i])
+    y0, y1 = math.log(still_to_come[i - 1]), math.log(still_to_come[i])
+    x0, x1 = math.log(a_grid[i - 1]), math.log(a_grid[i])
+    t = (math.log(threshold) - y0) / (y1 - y0) if y1 != y0 else 1.0
+    return math.exp(x0 + min(max(t, 0.0), 1.0) * (x1 - x0))
 
 
 class _Mode:

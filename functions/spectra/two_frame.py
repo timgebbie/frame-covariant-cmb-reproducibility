@@ -71,7 +71,7 @@ from functions.spectra.potentials import (
     potentials,
 )
 from functions.spectra.radiation_era import SolvedMode, solve_mode
-from functions.spectra.transition import read_end_scale_factor, solve_transition
+from functions.spectra.transition import READ_END, read_end_scale_factor, solve_transition
 from functions.spectra.transfer import (
     ANNALS_II_GAMMA,
     transfer_function,
@@ -106,6 +106,32 @@ SOLVED_PHI_I = 10.0 / 9.0
 #: The two readings of the photons through the end of tight coupling: the
 #: predecessor's held pair, and A-5 (`TwoFrameEnvironment.transition`).
 TRANSITIONS = ("held", "a5")
+
+#: **A-5 taken apart, for the registered record (`sec:a5-construction`).**
+#: Released empty, so nothing moves until a diagnostic sets a key, measures,
+#: and restores it in a `finally`, as `BULK_SOURCE_CONTROLS` is used:
+#:
+#: - `"factor": False` removes the factor from the held pair, and nothing else;
+#: - `"doppler": "photons"` has A-5's Doppler slot and Thomson term read the
+#:   photons' dipole, as the pair did, where the released path reads the
+#:   baryons' own velocity;
+#: - `"quadrupole": False` drops A-5's fourth slot.
+#:
+#: Removing the factor, then carrying the hierarchy through the transition,
+#: then reading the baryons' velocity, then adding the quadrupole slot, is the
+#: registration's A-5 in four; each key raises where it cannot act.
+A5_READING: dict[str, object] = {}
+
+
+def _check_a5_reading(env: "TwoFrameEnvironment") -> None:
+    """A key of `A5_READING` set on the path it does not read on raises."""
+    keys = set(A5_READING)
+    allowed = {"doppler", "quadrupole"} if env.transition == "a5" else {"factor"}
+    if keys - allowed:
+        raise ValueError(f"A5_READING {sorted(keys - allowed)} does not read on "
+                         f"the {env.transition!r} path")
+    if A5_READING.get("doppler", "baryons") not in ("baryons", "photons"):
+        raise ValueError("A5_READING['doppler'] is 'baryons' or 'photons'")
 
 @dataclass(frozen=True)
 class TwoFrameEnvironment:
@@ -487,6 +513,7 @@ def mode_history(k_com: float, env: TwoFrameEnvironment,
     from functions.spectra.pipeline import (
         TAU_CONTINUATION, _continue_by_free_streaming)
 
+    _check_a5_reading(env)
     if env.transition == "a5":
         return _transition_history(k, env, **solve_options)
     if solves_potential(env):
@@ -576,18 +603,22 @@ def mode_history(k_com: float, env: TwoFrameEnvironment,
         shift=cdm_frame_shift(eta, phi_a, float(k_com), background=bg))
 
 
-def _kappa_prime_at(env: TwoFrameEnvironment):
-    r"""The environment's $\kappa'(a)$, built once per recombination history."""
+def _kappa_prime_at(env: TwoFrameEnvironment, read_end: float = READ_END):
+    r"""The environment's $\kappa'(a)$, built once per recombination history, and the read end.
+
+    The read end is where $1-W$ first falls to `read_end` on the history's own
+    grid, interpolated in $\ln(1-W)$ against $\ln a$ between the two points
+    that bracket it, so it is a property of the history and not of a grid.
+    """
     held = _KAPPA_PRIME_AT.get(id(env.recombination))
     if held is None or held[0] is not env.recombination:
-        held = (env.recombination, env.recombination.kappa_prime_at(),
-                read_end_scale_factor(
-                    env.recombination.opacity,
-                    np.asarray(env.background.a_of_eta(env.recombination.eta))))
+        held = (env.recombination, env.recombination.kappa_prime_at())
         if len(_KAPPA_PRIME_AT) > 8:
             _KAPPA_PRIME_AT.clear()
         _KAPPA_PRIME_AT[id(env.recombination)] = held
-    return held[1], held[2]
+    return held[1], read_end_scale_factor(
+        env.recombination.opacity,
+        np.asarray(env.background.a_of_eta(env.recombination.eta)), read_end)
 
 
 _KAPPA_PRIME_AT: dict = {}
@@ -605,7 +636,8 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
     hierarchy is not held, and past the read end the photons supply no source.
     """
     eta, bg = env.eta, env.background
-    kappa_prime_at, a_read_end = _kappa_prime_at(env)
+    # (l) moves the read end: 1e-4 is registered, 1e-5 its convergence.
+    kappa_prime_at, a_read_end = _kappa_prime_at(env, options.pop("read_end", READ_END))
     common = dict(eta_i=env.eta_i, eta_star=float(env.eta_star),
                   kappa_prime_at=kappa_prime_at, a_read_end=a_read_end,
                   omega_b_h2=env.omega_b_h2, f_2=env.f_2, **options)
@@ -634,11 +666,18 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
     def until_read_end(values):
         return np.where(read, np.nan_to_num(values), 0.0)
 
+    photons_in_doppler = A5_READING.get("doppler", "baryons") == "photons"
     return ModeHistory(
         phi_a=phi_a, phi_h=phi_h, phi_a_prime=phi_a_prime, phi_h_prime=phi_h_prime,
         delta_t=until_read_end(mode.delta_t), tau_1=until_read_end(mode.tau_1),
-        shift=shift, solved=mode, v_b=mode.v_b, v_b_prime=mode.v_b_prime,
-        photon_quadrupole=until_read_end(mode.photon_quadrupole))
+        shift=shift, solved=mode,
+        # The record's second step reads the photons' dipole where the pair
+        # did; the coefficients then take (152)'s tau_1' for the Thomson
+        # term's derivative, which the three slots do not read.
+        v_b=None if photons_in_doppler else mode.v_b,
+        v_b_prime=None if photons_in_doppler else mode.v_b_prime,
+        photon_quadrupole=(None if A5_READING.get("quadrupole", True) is False
+                           else until_read_end(mode.photon_quadrupole)))
 
 
 def _released_potential(bg, env: TwoFrameEnvironment, t_k: float):
@@ -670,7 +709,10 @@ def diffusion_factor(k_com: float, env: TwoFrameEnvironment) -> float:
     would count the diffusion twice (`sec:a5-construction`); the factor
     survives only in the predecessor and in criterion 5b's routes.
     """
+    _check_a5_reading(env)
     if env.transition == "a5":
+        return 1.0
+    if A5_READING.get("factor", True) is False:
         return 1.0
     return float(np.exp(-((float(k_com) / env.damping_k) ** 2)))
 

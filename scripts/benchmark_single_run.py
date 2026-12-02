@@ -118,7 +118,7 @@ def main() -> int:
             omega_lambda=background.omega_lambda, omega_r=background.omega_r,
             omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma,
             hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed",
-            acoustic_start="radiation era", potential="solved")
+            acoustic_start="radiation era", potential="solved", transition="a5")
 
     # **Derived here and not at module scope, because the rule needs the
     # environment.** `required_k_points` resolves the j_ell^2 period from the
