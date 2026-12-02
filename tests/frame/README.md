@@ -87,6 +87,18 @@ instrument's machine-readable record (`##RESULT##` line), and the generator
 exits non-zero on any failure, so **a failing suite cannot produce a document.**
 To change the document, change the instrument.
 
+**A re-run that reproduces every result does not rewrite it** (the PI's
+decision of 2 December). The provenance table records the environment of the
+generation that wrote the committed numbers. A fresh install may resolve a
+newer patch release than the one recorded: numpy 2.5.5 against 2.5.3 on
+2 December. Rewriting the document for that row alone moved its mtime past
+the manifests, and `run_all.py --strict` aborted on a clean clone. So the
+comparison sets aside the stamp and the four environment rows, keeps the
+recorded environment, and prints this run's beside it. A changed result
+rewrites the document, environment included. So does a changed generator,
+because its own sha256 row is compared. The guard carries a control in both
+directions and stops the generator if the control fails.
+
 ## What this suite does not establish — read first
 
 Nothing here is a claim about the spectrum. Every assertion is a condition on

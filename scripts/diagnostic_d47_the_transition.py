@@ -24,7 +24,13 @@ WHAT IS MEASURED, on PLANCK_MODEL with F9's environment, k grid and multipoles
        - the polarised sensitivity, $\bar f_2=\tfrac14$ in the hierarchy and
          the fourth slot, against the released $\tfrac1{10}$, beside the
          registration's brackets: T-21's envelope at $\eta_*$ and over the
-         visibility, from the start (T-209) and from $z=3000$ as registered.
+         visibility, from the start (T-209) and from $z=3000$ as registered,
+         read at $k=\ell/r_\theta$, the registration's estimator;
+       - the same brackets on the spectrum: the step-2 spectrum with its
+         scattering slots under each envelope in place of v1.4.0's factor.
+         A-5's heights are read against these, since a height is a ratio of
+         spectra and at $\ell$ the spectrum carries power from
+         $k>\ell/r_\theta$.
 
 HOW
     Every spectrum is the Newtonian frame's: one solve, F9's three slots and
@@ -108,6 +114,10 @@ CONFIGURATIONS = {
     "A-5, polarised (fbar_2 = 1/4)": ("polarised", {}, {}),
 }
 GATE_L = ("(l) ell_max doubled", "(l) switch thresholds halved", "(l) read end at 1e-5")
+#: The step before A-5. Its scattering and integrated slots are kept per mode,
+#: undamped, so that T-21's envelopes can stand on the spectrum in place of
+#: v1.4.0's factor (`brackets_on_the_spectrum`).
+STEP_TWO = "step 2: the held pair, step 2's factor"
 IN_FOUR = ("step 2: the held pair, step 2's factor", "1. the factor removed",
            "2. the hierarchy through the transition", "3. the baryons' own velocity",
            "A-5")
@@ -124,8 +134,14 @@ def environment(kind: str):
         transition="held" if kind == "held" else "a5")
 
 
-def spectrum(name: str, envs: dict) -> np.ndarray:
-    """One configuration's D_l on ELLS, Newtonian frame, checkpointed per mode."""
+def spectrum(name: str, envs: dict) -> tuple[np.ndarray, tuple | None]:
+    """One configuration's D_l on ELLS, Newtonian frame, checkpointed per mode.
+
+    For the step before A-5 it also returns its slots, `(k, scattering,
+    integrated, factor)`: the Sachs--Wolfe and Doppler slots summed and
+    undamped, the integrated slot, and v1.4.0's factor, per mode, so that
+    `transfer = factor * scattering + integrated` mode by mode.
+    """
     kind, reading, options = CONFIGURATIONS[name]
     env = envs[kind]
     eta_0 = float(env.background.eta_0)
@@ -139,12 +155,16 @@ def spectrum(name: str, envs: dict) -> np.ndarray:
                                                     k_com.size, K_MAX))).encode()).hexdigest()[:16]
     cache = Path(os.environ.get("D47_CACHE", tempfile.gettempdir())) / f"d47-{key}.npz"
     transfer = np.zeros((ELLS.size, k_com.size))
+    keep = name == STEP_TWO
+    kept = {"scattering": np.zeros_like(transfer), "integrated": np.zeros_like(transfer),
+            "factor": np.zeros(k_com.size)} if keep else {}
     start = 0
     if cache.exists():
         try:
             held = np.load(cache)
-            if held["transfer"].shape == transfer.shape:
+            if held["transfer"].shape == transfer.shape and all(n in held.files for n in kept):
                 transfer, start = held["transfer"].copy(), int(held["done"])
+                kept = {n: held[n].copy() for n in kept}
                 print(f"      {name}: resuming at mode {start} of {k_com.size}", flush=True)
         except Exception as exc:      # a bad cache is a recompute, not an error
             print(f"      {name}: cache unreadable ({exc}); recomputing", flush=True)
@@ -161,10 +181,15 @@ def spectrum(name: str, envs: dict) -> np.ndarray:
             newtonian, _ = two_frame.coefficient_sets(k, env, source="paper 1",
                                                       history=history)
             sources, damping = two_frame.line_of_sight_inputs(k, newtonian, env)
-            transfer[:, j] = three_slots(kern, sources).transfer(damping)
+            slots = three_slots(kern, sources)
+            transfer[:, j] = slots.transfer(damping)
+            if keep:
+                kept["scattering"][:, j] = slots.sachs_wolfe + slots.doppler
+                kept["integrated"][:, j] = slots.integrated
+                kept["factor"][j] = damping
             if (j + 1) % 50 == 0 or j + 1 == k_com.size:
                 tmp = cache.with_suffix(".tmp.npz")
-                np.savez(tmp, transfer=transfer, done=j + 1)
+                np.savez(tmp, transfer=transfer, done=j + 1, **kept)
                 os.replace(tmp, cache)
                 if (j + 1) % 500 == 0:
                     print(f"      {name}: mode {j + 1:5d} of {k_com.size} "
@@ -172,8 +197,11 @@ def spectrum(name: str, envs: dict) -> np.ndarray:
     finally:
         two_frame.A5_READING.clear()
     power = primordial_power(k_com, n_s=PLANCK_N_S, amplitude=1.0)
-    return d_ell(ELLS, np.array([cl_covariant_route(int(l), k_com, transfer[i], power)
-                                 for i, l in enumerate(ELLS)]))
+    d = d_ell(ELLS, np.array([cl_covariant_route(int(l), k_com, transfer[i], power)
+                              for i, l in enumerate(ELLS)]))
+    if not keep:
+        return d, None
+    return d, (k_com, kept["scattering"], kept["integrated"], kept["factor"])
 
 
 def reference(name: str) -> tuple[np.ndarray, np.ndarray]:
@@ -249,12 +277,66 @@ def brackets(env) -> dict:
     return out
 
 
+def brackets_on_the_spectrum(slots: tuple, env) -> dict:
+    r"""T-21's two envelopes on the step-2 spectrum, in place of v1.4.0's factor.
+
+    The registration's estimator (`brackets`) reads each $\ell$ at the one
+    $k=\ell/r_\theta$. A height is a ratio of spectra, and at $\ell$ the
+    spectrum carries power from $k>\ell/r_\theta$ through the projection and
+    the Doppler slot's $j_\ell'$, so the bracket a height is read against is
+    measured on the spectrum: the step before A-5, slot by slot per mode, with
+    its scattering slots multiplied by $e^{-(k/k_D(\eta_*))^2}$ or by
+    $\int\mathcal V e^{-(k/k_D(\eta))^2}\mathrm d\eta$ in place of v1.4.0's
+    factor, the integrated slot untouched. 8/9 at $R(\eta)$, and the released
+    over the polarised; relative to $\ell=30$ and to the step-2 spectrum. Each
+    from the start (T-209) and from $z=3000$.
+    """
+    k_com, scattering, integrated, factor = slots
+    rec, bg = env.recombination, env.background
+    r = baryon_photon_ratio(np.asarray(bg.a_of_eta(rec.eta)), omega_b_h2=env.omega_b_h2)
+    eta, visibility = np.asarray(env.eta, dtype=float), np.asarray(env.visibility, dtype=float)
+    power = primordial_power(k_com, n_s=PLANCK_N_S, amplitude=1.0)
+
+    def heights_with(f: np.ndarray) -> np.ndarray:
+        t = f[None, :] * scattering + integrated
+        return heights(d_ell(ELLS, np.array([cl_covariant_route(int(l), k_com, t[i], power)
+                                             for i, l in enumerate(ELLS)])))
+
+    def at(h: np.ndarray, l: int) -> float:
+        return float(np.interp(l, ELLS, h))
+
+    base = heights_with(factor)
+    out = {}
+    for start in ("big bang", "history"):
+        envelope = {}
+        for f2 in (F2_ANISOTROPIC, F2_POLARISED):
+            k_d = diffusion_scale(rec, r_of_eta=r, f_2=f2, start=start)
+            inverse_square = 1.0 / np.asarray(k_d(eta), dtype=float) ** 2
+            star = 1.0 / float(k_d(env.eta_star)) ** 2
+            envelope[f2] = (
+                heights_with(np.exp(-k_com**2 * star)),
+                heights_with(np.array([np.trapezoid(visibility * np.exp(-k**2 * inverse_square), eta)
+                                       for k in k_com])))
+        (a_star, a_vis), (p_star, p_vis) = envelope[F2_ANISOTROPIC], envelope[F2_POLARISED]
+        for l in HEIGHTS_AT:
+            out[f"on the spectrum, envelope at eta_*, from {start}, l = {l}"] = (
+                at(a_star, l) / at(base, l))
+            out[f"on the spectrum, envelope over the visibility, from {start}, l = {l}"] = (
+                at(a_vis, l) / at(base, l))
+            out[f"on the spectrum, released over polarised at eta_*, from {start}, l = {l}"] = (
+                at(a_star, l) / at(p_star, l))
+            out[f"on the spectrum, released over polarised over the visibility, from {start}, "
+                f"l = {l}"] = at(a_vis, l) / at(p_vis, l)
+    return out
+
+
 def compute() -> dict:
     envs = {kind: environment(kind) for kind in ("a5", "held", "polarised")}
-    d = {}
+    d, step_two_slots = {}, None
     for name in CONFIGURATIONS:
         print(f"    {name}", flush=True)
-        d[name] = spectrum(name, envs)
+        d[name], kept = spectrum(name, envs)
+        step_two_slots = kept if kept is not None else step_two_slots
     ref = {n: d_ell(*reference(n.lower())) for n in ("CAMB", "CLASS")}
     ref = {n: np.interp(ELLS, reference(n.lower())[0], v) for n, v in ref.items()}
     released = d["A-5"]
@@ -266,7 +348,9 @@ def compute() -> dict:
                          for name in ("step 2: the held pair, step 2's factor", "A-5",
                                       "A-5, polarised (fbar_2 = 1/4)")
                          for n in ref},
-             "in four": {}, "brackets": brackets(envs["a5"])}
+             "in four": {},
+             "brackets": {**brackets(envs["a5"]),
+                          **brackets_on_the_spectrum(step_two_slots, envs["held"])}}
     for before, after in zip(IN_FOUR[:-1], IN_FOUR[1:]):
         hb, ha = heights(d[before]), heights(d[after])
         found["in four"][after] = {f"l = {l}": float(np.interp(l, ELLS, ha)
@@ -344,7 +428,27 @@ def report(found: dict, stamp: str) -> int:
     say("   the registration's brackets, relative to l = 30 and v1.4.0's factor:")
     for q, v in found["brackets"].items():
         say(f"     {q}: {v:.4f}")
+    say("\n   A-5 over the step before, against the bracket on the spectrum (from the start;")
+    say("   a height outside it is a finding about the tail, not a failure):")
+    for l in HEIGHTS_AT:
+        step = _over_step_two(found, l)
+        lo = found["brackets"].get(f"on the spectrum, envelope over the visibility, from big bang, l = {l}")
+        hi = found["brackets"].get(f"on the spectrum, envelope at eta_*, from big bang, l = {l}")
+        if step is None or lo is None or hi is None:
+            continue
+        inside = min(lo, hi) <= step <= max(lo, hi)
+        say(f"     l = {l}: {step:.4f} in [{min(lo, hi):.4f}, {max(lo, hi):.4f}]"
+            f"   {'inside' if inside else 'OUTSIDE: the tail'}")
     return 0 if worst < 1e-4 else 1
+
+
+def _over_step_two(found: dict, l: int) -> float | None:
+    """A-5's height over the step before, relative to l = 30, from the kept spectra."""
+    spectra = found["spectra"]
+    if "A-5" not in spectra or STEP_TWO not in spectra:
+        return None
+    a, b = heights(np.asarray(spectra["A-5"])), heights(np.asarray(spectra[STEP_TWO]))
+    return float(np.interp(l, ELLS, a) / np.interp(l, ELLS, b))
 
 
 def main() -> int:

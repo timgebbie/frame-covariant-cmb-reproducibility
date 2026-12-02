@@ -231,21 +231,85 @@ out = HERE.parents[1] / 'docs' / 'THEORY-AUDIT.md'
 # **Unchanged content is not rewritten (2026-11-04).** The stamp is the only
 # line that moves on every run, and rewriting the file for it alone moved its
 # mtime past the manifests that hash it, so `run_all.py --strict` failed the
-# release-hygiene gate on a document whose every number was unchanged. The
-# comparison ignores the two stamp lines and nothing else.
+# release-hygiene gate on a document whose every number was unchanged.
+#
+# **Nor is an unchanged result in a new environment (2026-12-02, the PI's
+# decision).** The provenance table records the environment of the generation
+# that wrote the committed numbers. A fresh install takes whatever the
+# requirements allow: on 2 December that was numpy 2.5.5 against the recorded
+# 2.5.3, and rewriting the document for that one row moved its mtime past the
+# manifests, so `run_all.py --strict` aborted on a clean clone with every
+# result reproduced (P1-B's release-gate measurement of that day). So the
+# comparison sets aside the environment rows as well as the stamp. When every
+# result reproduces, the committed document stays the record of its own
+# generation, and this run's environment is printed beside the recorded one,
+# so nothing is silent. A changed result rewrites the document, environment
+# included, and the hygiene gate then rightly asks for new manifests. The
+# generator's own sha256 row is not set aside: a changed generator is a new
+# generation.
+ENVIRONMENT_ROWS = ('python', 'numpy', 'scipy', 'sympy')
+_ENV_ROW = re.compile(r'^\| (%s) \| (.*) \|$' % '|'.join(ENVIRONMENT_ROWS), re.M)
+
+
 def _unstamped(doc: str) -> str:
     doc = re.sub(r'at \d{4}-\d\d-\d\d \d\d:\d\d UTC', 'at <stamp>', doc)
     return re.sub(r'^\| generated \| .* \|$', '| generated | <stamp> |', doc,
                   flags=re.M)
 
+
+def _environment(doc: str) -> dict:
+    return dict(_ENV_ROW.findall(doc))
+
+
+def _comparable(doc: str) -> str:
+    """The document with the stamp and the environment rows set aside."""
+    return _ENV_ROW.sub(r'| \1 | <environment> |', _unstamped(doc))
+
+
+# The control, in both directions: a document that differs only in its stamp
+# and its environment compares equal; one that differs in a result, or in the
+# generator's own row, does not.
+_probe = ('**Status: ALL CHECKS PASS** — 1 assertions across 1 instruments.\n'
+          '| C1  a condition | **PASS** — 0.5 |\n'
+          '| generated | 2026-12-01 16:23 UTC |\n| python | 3.13.18 |\n'
+          '| numpy | 2.5.3 |\n| scipy | 1.18.1 |\n| sympy | 1.14.0 |\n'
+          '| generator | `tests/frame/gen_theory_audit.py`, sha256 `abc…` |\n')
+_moved = (_probe.replace('2026-12-01 16:23', '2026-12-02 11:53')
+          .replace('| numpy | 2.5.3 |', '| numpy | 2.5.5 |'))
+_control = {
+    'the stamp and the environment are set aside':
+        _comparable(_probe) == _comparable(_moved),
+    'a changed result is not':
+        _comparable(_probe) != _comparable(_moved.replace('0.5', '0.6')),
+    "the generator's own row is not":
+        _comparable(_probe) != _comparable(_moved.replace('`abc', '`abd')),
+    'the environment is read':
+        _environment(_moved) == {'python': '3.13.18', 'numpy': '2.5.5',
+                                 'scipy': '1.18.1', 'sympy': '1.14.0'},
+}
+if not all(_control.values()):
+    sys.exit('CONTROL FAILED in the rewrite guard -- document NOT written: '
+             + '; '.join(k for k, ok in _control.items() if not ok))
+
 if allok:
     out.parent.mkdir(exist_ok=True)
     old = out.read_text(encoding='utf-8') if out.exists() else ''
-    if _unstamped(old) == _unstamped(text + '\n'):
-        print(f'\nunchanged {out.relative_to(HERE.parents[1])} '
-              '(only the stamp would move; not rewritten)', file=sys.stderr)
+    new = text + '\n'
+    if old and _comparable(old) == _comparable(new):
+        was, now_env = _environment(old), _environment(new)
+        moved = [f'{k} {was.get(k)} recorded, {v} here'
+                 for k, v in now_env.items() if was.get(k) != v]
+        if not moved:
+            print(f'\nunchanged {out.relative_to(HERE.parents[1])} '
+                  '(only the stamp would move; not rewritten)', file=sys.stderr)
+        else:
+            print(f'\nunchanged {out.relative_to(HERE.parents[1])}: every result '
+                  'reproduces in this environment (' + '; '.join(moved) + '). '
+                  'The recorded environment is the generation that wrote the '
+                  'committed numbers, and it is kept; not rewritten.',
+                  file=sys.stderr)
     else:
-        out.write_text(text + '\n', encoding='utf-8', newline='\n')
+        out.write_text(new, encoding='utf-8', newline='\n')
         print(f'\nwrote {out.relative_to(HERE.parents[1])}', file=sys.stderr)
     if NORMALISED:
         print(f'\n  {len(NORMALISED)} render normalisation(s) applied to '

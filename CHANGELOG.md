@@ -77,9 +77,13 @@ with the regeneration.
   switch thresholds halved, the read end at $10^{-5}$, each against $10^{-4}$
   of the maximum of $D_\ell$) and the registered record (the heights against
   CAMB and CLASS before and after A-5, A-5 in four, and the polarised
-  sensitivity beside the brackets). Nine Planck spectra, each checkpointed per
-  mode; `--configuration N` fills one spectrum's cache, so they can run as
-  separate processes.
+  sensitivity beside the brackets). The brackets stand twice: at
+  $k=\ell/r_\theta$, the registration's estimator, and on the spectrum, the
+  step-2 spectrum's scattering slots under each envelope in place of v1.4.0's
+  factor; A-5's heights are read against the second, since a height is a
+  ratio of spectra. Nine Planck spectra, each checkpointed per mode;
+  `--configuration N` fills one spectrum's cache, so they can run as separate
+  processes.
 - **A stamp covers the scripts its generator imports** (T-211), transitively,
   read from the source. D46 records *(g1)*: the solve is $D/a$ on
   Einstein–de Sitter to $2.6\times10^{-11}$ over 201 points. The hygiene gate
@@ -96,10 +100,15 @@ with the regeneration.
   unpolarised $\tfrac9{10}$; and `acoustic` states that dropping (153)'s
   $-\mathcal H\Phi_A$ is exact (B-18), so `expansion_coupling=False` is the 1+3
   equation and not the antecedent's "small scale approximation".
-- **numpy, scipy and sympy are pinned** to the versions the theory audit
-  records (2.5.3, 1.18.1, 1.14.0). On a fresh clone a newer numpy patch release
-  rewrote the audit's version table, staled the manifests and stopped
-  `run_all.py --strict` before F1, while every number stood unchanged.
+- **The theory audit keeps its record when every result reproduces** (the
+  PI's decision, 2 December). On a fresh clone a newer numpy patch release
+  rewrote `docs/THEORY-AUDIT.md` for its version row alone, staled the
+  manifests and stopped `run_all.py --strict` before F1, with every number
+  unchanged. The generator now sets aside the environment rows, as it did the
+  stamp, prints this run's environment beside the recorded one, and rewrites
+  the document only for a changed result or a changed generator.
+  `requirements.txt`'s header says what it pins: the ranges the bundle is
+  tested within.
 - **Cost.** A Planck mode takes 0.1 s at $k\le10$ to 2.3 s at $k=1500$: the
   hierarchy is integrated implicitly while the slip relaxes faster than
   $100\max(k,\mathcal H)$, and explicitly after. The cost of a whole spectrum

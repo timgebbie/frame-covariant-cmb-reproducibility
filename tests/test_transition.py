@@ -46,12 +46,23 @@ from functions.spectra.two_frame import SOLVED_PHI_I
 K_MAX = 1500.0
 COEFFICIENTS = {F2_ANISOTROPIC: "8/9", F2_POLARISED: "16/15", F2_TIGHT_COUPLING: "4/5"}
 
-#: Gate (i)'s registered configuration (supplement v1.5.2, `sec:a5-construction`):
-#: k, and the epoch where x = k/kappa' = 0.1 in units of eta_*. The registered
-#: exponents, 0.0171, 0.0438, 0.0736 and 0.0691, are T-21's integral taken from
-#: the recombination history's first point, z = 3000, and not from the start the
-#: hierarchy damps from (finding T-209); the gate is scored on its statement.
-REGISTERED_EPOCHS = {150.0: 0.894, 300.0: 0.827, 600.0: 0.682, 1000.0: 0.565}
+#: Gate (i)'s configuration (`sec:a5-construction`): k, and the epoch where
+#: x = k/kappa' = 0.1 in units of eta_*, restated to the bundle's own kappa'.
+#: The registration of 26 November put the epochs at 0.894, 0.827, 0.682 and
+#: 0.565 eta_*, on a replica, and its exponents 0.0171, 0.0438, 0.0736 and
+#: 0.0691 are T-21's integral from the recombination history's first point,
+#: z = 3000, where the hierarchy damps from the start (finding T-209). Both
+#: are restated: the epochs below, and the exponents in RESTATED_EXPONENTS.
+REGISTERED_EPOCHS = {150.0: 0.8893, 300.0: 0.8260, 600.0: 0.6789, 1000.0: 0.5593}
+
+#: T-21's k^2/k_D^2 from the start at those epochs, R(eta), for each coefficient,
+#: as restated (`sec:a5-construction`), from a quadrature independent of this
+#: file's: the test's own envelope is checked against it before it gates.
+RESTATED_EXPONENTS = {
+    F2_ANISOTROPIC: {150.0: 0.0183, 300.0: 0.0509, 600.0: 0.1014, 1000.0: 0.1458},
+    F2_POLARISED: {150.0: 0.0215, 300.0: 0.0601, 600.0: 0.1205, 1000.0: 0.1738},
+    F2_TIGHT_COUPLING: {150.0: 0.0167, 300.0: 0.0463, 600.0: 0.0919, 1000.0: 0.1318},
+}
 
 
 @pytest.fixture(scope="module")
@@ -127,10 +138,18 @@ def envelope(planck):
     return out
 
 
-def test_the_epochs_are_the_registered_ones(envelope):
-    """x = 0.1 falls where the registration put it, to the precision it was stated with."""
-    for k, registered in REGISTERED_EPOCHS.items():
-        assert envelope[k, F2_ANISOTROPIC]["epoch"] == pytest.approx(registered, rel=1.2e-2)
+def test_the_epochs_are_the_restated_ones(envelope):
+    """x = 0.1 falls at the restated epochs, to the four places they are stated with."""
+    for k, restated in REGISTERED_EPOCHS.items():
+        assert envelope[k, F2_ANISOTROPIC]["epoch"] == pytest.approx(restated, abs=1e-4)
+
+
+def test_the_envelope_is_the_restated_one(envelope):
+    """The test's T-21 exponents equal the restatement's independent quadrature, to its figures."""
+    for f_2, table in RESTATED_EXPONENTS.items():
+        for k, restated in table.items():
+            assert envelope[k, f_2]["t21"] == pytest.approx(restated, abs=6e-5), (
+                COEFFICIENTS[f_2], k)
 
 
 @pytest.mark.parametrize("k", [300.0, 600.0, 1000.0])
@@ -150,10 +169,11 @@ def test_the_hierarchy_damps_at_t21s_rate_where_tight_coupling_holds(envelope, k
 
 
 @pytest.mark.xfail(strict=True, reason=(
-    "At k = 150 the epoch's H/k is 0.15, and T-21's constant-coefficient rate "
-    "omits first-order terms in H^2/kappa' that lower the exponent by 4.8%; the "
-    "hierarchy measures 6.7% below it. Scored against the first-order rate in "
-    "the next test. P1-T's to restate."))
+    "The registered point that was ill-posed (sec:a5-construction): at k = 150 "
+    "the epoch's H/k is 0.15, and T-21's constant-coefficient rate omits the "
+    "first-order system's terms in H^2/kappa', which lower its rate by 4.8%. "
+    "The hierarchy measures 6.7% below T-21 and 2.1% from the first-order rate, "
+    "which the next test gates at every k. Kept as the record of that point."))
 def test_the_envelope_at_k_150_as_registered(envelope):
     for f_2 in COEFFICIENTS:
         assert envelope[150.0, f_2]["measured"] == pytest.approx(
@@ -169,6 +189,12 @@ def test_the_hierarchy_damps_at_the_first_order_rate(envelope, k):
     for f_2, name in COEFFICIENTS.items():
         e = envelope[k, f_2]
         assert e["measured"] == pytest.approx(e["full"], rel=0.03), name
+        # The negative control: the other two coefficients' first-order rates
+        # lie 10% and more away, and the measurement resolves them.
+        for other in COEFFICIENTS:
+            if other != f_2:
+                assert abs(e["measured"] / envelope[k, other]["full"] - 1.0) > 0.03, (
+                    name, COEFFICIENTS[other])
 
 
 def test_the_stress_constraint_before_decoupling(planck):
@@ -237,10 +263,12 @@ def test_the_pair_derivative_leaves_the_momentum_budget_open(planck):
 
 
 def test_the_switch_falls_where_it_is_registered(planck):
-    r"""$\mathcal H/\kappa'$ reaches $10^{-2}$ at $z=1358$ for every $k$; $x$ first, above it, for larger $k$.
+    r"""$\mathcal H/\kappa'$ reaches $10^{-2}$ at $z=1360.57$ for every $k$; $x$ first, above it, for larger $k$.
 
-    The registration's two numbers: $z=1358$, and $x$ reaching $10^{-2}$ before
-    $z=3000$ for $k>156$, where $\kappa'$ is continued in Saha.
+    The two numbers as restated to the bundle's own $\kappa'$: $z=1360.57$
+    (registered as 1358 on a replica), and $x$ reaching $10^{-2}$ at the
+    history's first point, $z=3000$, for $k=156.1$, above which $\kappa'$ is
+    continued in Saha.
     """
     bg, rec, eta_i, eta_star, kp_at = planck
     eta = np.array([eta_i * 1.01, eta_star])
@@ -248,12 +276,10 @@ def test_the_switch_falls_where_it_is_registered(planck):
               phi_i=SOLVED_PHI_I, omega_b_h2=PLANCK_OMEGA_B_H2)
     z_of = lambda m: 1.0 / float(bg.a_of_eta(m.eta_switch)) - 1.0  # noqa: E731
     slow = solve_transition(1.0, bg, eta, **kw)
-    # Registered as z = 1358; measured 1360.6 (the registration's arithmetic,
-    # like its epochs, sits within a few parts in 10^3 of the bundle's own).
-    assert z_of(slow) == pytest.approx(1358.0, rel=3e-3)
+    assert z_of(slow) == pytest.approx(1360.57, abs=0.01)
     z_grid = 1.0 / float(bg.a_of_eta(rec.eta[0])) - 1.0
     k_at_grid = 0.01 * float(kp_at(1.0 / (1.0 + z_grid))[0])
-    assert k_at_grid == pytest.approx(156.0, rel=0.01)
+    assert k_at_grid == pytest.approx(156.1, abs=0.05)
     assert z_of(solve_transition(1.1 * k_at_grid, bg, eta, **kw)) > z_grid
 
 

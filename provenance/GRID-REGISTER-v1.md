@@ -336,7 +336,7 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `k_com` — the k grid D47's spectra are integrated on: F9's
 
-`scripts/diagnostic_d47_the_transition.py:133`, `np.linspace`
+`scripts/diagnostic_d47_the_transition.py:149`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so (l) and the record are read on the quadrature the figure uses.
@@ -855,7 +855,7 @@ the spectrum F9 draws. Each ell is an independent quadrature.
 
 ### `ELLS` — the multipoles D47's spectra are evaluated at: F9's
 
-`scripts/diagnostic_d47_the_transition.py:91`, `np.arange`
+`scripts/diagnostic_d47_the_transition.py:97`, `np.arange`
 
 F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
 draws; l = 840 is on it. Each ell is an independent quadrature.

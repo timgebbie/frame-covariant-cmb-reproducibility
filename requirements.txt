@@ -1,8 +1,8 @@
-# Pinned to the versions the release is verified with: numpy, scipy and sympy
-# exactly as docs/THEORY-AUDIT.md records them, since a different patch
-# release rewrites that record and stales the manifests on the release route.
-numpy==2.5.3
-scipy==1.18.1
-sympy==1.14.0
+# The ranges the bundle is tested within. docs/THEORY-AUDIT.md records the exact
+# versions of the generation that wrote its numbers, and a re-run that reproduces
+# every result under other versions keeps that record.
+numpy>=2.0,<3
+scipy>=1.14,<2
+sympy>=1.13,<2
 matplotlib>=3.9,<4
 pytest>=8.0
