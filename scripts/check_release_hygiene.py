@@ -650,6 +650,8 @@ STAMPED = (
      "scripts/diagnostic_d45_the_slots_sum_back.py"),
     ("diagnostics/d46-the-solved-potential.csv",
      "scripts/diagnostic_d46_the_solved_potential.py"),
+    ("diagnostics/d47-the-transition.csv",
+     "scripts/diagnostic_d47_the_transition.py"),
     # T-199 stamped D42; T-202 stamped the checkpoints D32 to D35 keep, which
     # are their tables. Listed so that a stale one is named, as the rest are.
     ("diagnostics/d42-does-the-source-oscillate-in-k.csv",
@@ -671,6 +673,17 @@ STAMPED_DOCUMENTS = (
     ("provenance/MODEL-PARAMETERS-v1.3.0.md", "scripts/make_model_table.py"),
     ("tables/model-parameters-v1.3.0.tex", "scripts/make_model_table.py"),
     ("tables/model-parameters-layout-v1.3.5.tex", "scripts/make_model_table.py"),
+)
+
+#: **Frozen records.** Stamped CSVs that no script in the tree computes now:
+#: written by F9 under diagnostic flags as the record of a withdrawn control,
+#: printed "not a release artefact" at the call site and written up in
+#: `provenance/BUNDLE-DEFECTS-v1.md`. They keep the stamp of the code that wrote
+#: them, and are named here so that the banner's count says which files it
+#: counts and which it leaves as records.
+FROZEN = (
+    "diagnostics/d15-f9-b-slot-repair.csv",
+    "diagnostics/d37-f9-split-by-parts.csv",
 )
 
 #: A generated CSV computed from another generated CSV names the stamp it read.
@@ -720,6 +733,10 @@ def check_generated_files_are_stamped(failures: list[str]) -> str:
               and derived_rel not in stale):
             stale.append(derived_rel)
     n = len(STAMPED) + len(STAMPED_DOCUMENTS)
+    for rel in FROZEN:
+        if not (ROOT / rel).is_file() or not stamp_of(ROOT / rel):
+            failures.append(f"{rel} is listed as a frozen record and is not one "
+                            "(missing, or unstamped).")
     if stale:
         # **T-203: a stale stamp fails.** It used to be listed under the PASS
         # banner with exit 0, so from 19 to 25 November a tree on which 0 of 15
@@ -731,7 +748,8 @@ def check_generated_files_are_stamped(failures: list[str]) -> str:
         failures.append(
             f"{len(stale)} of {n} generated files carry a stamp this tree's code "
             f"does not compute; regenerate them: {', '.join(stale)} (T-197, T-203).")
-    return f"      {n - len(stale)}/{n} generated files carry this tree's stamp."
+    return (f"      {n - len(stale)}/{n} generated files carry this tree's stamp; "
+            f"{len(FROZEN)} frozen records keep the stamp of the code that wrote them.")
 
 
 def main() -> int:

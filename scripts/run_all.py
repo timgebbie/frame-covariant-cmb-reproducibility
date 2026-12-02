@@ -396,6 +396,12 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # eta_i halved. Its spectrum part checkpoints outside the tree, as D44's.
     ("D46 the solved potential, step 2, scored as registered",
      "scripts/diagnostic_d46_the_solved_potential.py --replot"),
+    # D47 scores A-5 on the spectrum (sec:a5-construction): gate (l), the
+    # heights against CAMB and CLASS before and after it, A-5 taken apart in
+    # four and the polarised sensitivity beside the registered brackets.
+    # Nine Planck spectra, each checkpointed per mode outside the tree.
+    ("D47 the tight-coupling transition, (l) and the record",
+     "scripts/diagnostic_d47_the_transition.py --replot"),
 ]
 
 

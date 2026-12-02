@@ -18,10 +18,10 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 30 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 31 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 9 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 37 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 30
+## derived — 31
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -329,10 +329,17 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `k_com` — the k grid D46's spectrum part is integrated on: F9's
 
-`scripts/diagnostic_d46_the_solved_potential.py:276`, `np.linspace`
+`scripts/diagnostic_d46_the_solved_potential.py:316`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the halving is read on the quadrature the figure uses.
+
+### `k_com` — the k grid D47's spectra are integrated on: F9's
+
+`scripts/diagnostic_d47_the_transition.py:127`, `np.linspace`
+
+`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
+(T-56), so (l) and the record are read on the quadrature the figure uses.
 
 ### `k_com` — the k grid D4 integrates C_ell by rank on
 
@@ -575,7 +582,7 @@ every mode on a grid with half the step.
 
 ### `CHECK_K` — the modes D46 checks the solve at, 1e-3..1500, 25 logarithmic
 
-`scripts/diagnostic_d46_the_solved_potential.py:113`, `np.geomspace`
+`scripts/diagnostic_d46_the_solved_potential.py:114`, `np.geomspace`
 
 Not a quadrature: each mode is checked on its own (energy and stress
 constraints, exit, truncation). Logarithmic because the checks change
@@ -583,14 +590,14 @@ character with k eta_* rather than with k.
 
 ### `TRANSFER_K` — the modes at which the solved late-time transfer is set beside (J.5)
 
-`scripts/diagnostic_d46_the_solved_potential.py:116`, `np.geomspace`
+`scripts/diagnostic_d46_the_solved_potential.py:117`, `np.geomspace`
 
 Not a quadrature: the comparison sec:a3-construction records and does
 not gate. Thirteen logarithmic modes from 0.1 to 1500 in the bundle's units.
 
 ### `eta` — where D46 reads the photons after eta_* at k = 1e-3: the stress's extremum and the dipole
 
-`scripts/diagnostic_d46_the_solved_potential.py:211`, `np.linspace`
+`scripts/diagnostic_d46_the_solved_potential.py:269`, `np.linspace`
 
 Not a quadrature: the solve's own output grid, from eta_* to eta_0 in
 20001 points, spacing 1.6e-4, which is 0.2% of eta_*. The extremum of
@@ -648,7 +655,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 36
+## index — 37
 
 ### `phase` — the i^ell phase factor
 
@@ -841,10 +848,17 @@ and not on a copy of it.
 
 ### `ELLS` — the multipoles D46's spectrum part is evaluated at: F9's
 
-`scripts/diagnostic_d46_the_solved_potential.py:107`, `np.arange`
+`scripts/diagnostic_d46_the_solved_potential.py:108`, `np.arange`
 
 F9's own ELLS, so the eta_i halving and the frame gap are measured on
 the spectrum F9 draws. Each ell is an independent quadrature.
+
+### `ELLS` — the multipoles D47's spectra are evaluated at: F9's
+
+`scripts/diagnostic_d47_the_transition.py:85`, `np.arange`
+
+F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
+draws; l = 840 is on it. Each ell is an independent quadrature.
 
 ### `ELLS` — the multipoles criterion 5a is stated over
 

@@ -13391,3 +13391,16 @@ Check G should read the docstrings and comments in `functions/` and `scripts/`
 too. On this tree its patterns find there only the comparators' own module,
 `functions/harmonics/external.py`, and F1's caption, both quoting a comparator
 in its own notation with the attribution at the site.
+
+## T-211 — A stamp did not cover the sibling scripts its generator imports
+
+D42, D44 and D45 take $r_s$ from `make_model_table.row`, and F9 reports its
+first peak through `_peak`: a generator's numbers depend on the sibling scripts
+it imports as surely as on `functions/`, and a stamp of `functions/` and the
+caller alone could not see a change to them. Repaired:
+`_fingerprint.source_fingerprint` also hashes every `scripts/` module the
+generator imports, transitively, read statically from the source so that the
+set is the tree's and not the run's (T-129). Every stamp moves, so it landed
+with A-5's regeneration. The hygiene gate also names the two frozen records,
+`d15` and `d37`, which keep the stamp of the withdrawn controls that wrote them,
+so that its count says which files it counts.

@@ -90,4 +90,44 @@ def source_fingerprint(script: pathlib.Path | str) -> str:
     script = pathlib.Path(script).resolve()
     digest.update(script.name.encode("utf-8"))
     digest.update(script.read_bytes())
+    for path in sibling_imports(script):
+        digest.update(str(path.relative_to(ROOT).as_posix()).encode("utf-8"))
+        digest.update(path.read_bytes())
     return digest.hexdigest()[:16]
+
+
+def sibling_imports(script: pathlib.Path | str) -> list[pathlib.Path]:
+    """The `scripts/` modules `script` imports, transitively, read from the tree.
+
+    **T-211.** D42, D44 and D45 take $r_s$ from `make_model_table.row`, and F9
+    takes its first peak from `_peak`: a generator's numbers depend on the
+    sibling scripts it imports as surely as on `functions/`, and a stamp of
+    `functions/` and the caller alone could not see a change to them. Read
+    statically from the source, so the set is the tree's and not the run's
+    (T-129).
+    """
+    import ast
+
+    scripts = ROOT / "scripts"
+    start = pathlib.Path(script).resolve()
+    seen: dict[str, pathlib.Path] = {}
+    stack = [start]
+    while stack:
+        current = stack.pop()
+        try:
+            tree = ast.parse(current.read_text(encoding="utf-8"))
+        except (SyntaxError, UnicodeDecodeError, OSError):
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names = [alias.name.split(".")[0] for alias in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                names = [node.module.split(".")[0]]
+            else:
+                continue
+            for name in names:
+                candidate = (scripts / f"{name}.py").resolve()
+                if name not in seen and candidate.is_file() and candidate != start:
+                    seen[name] = candidate
+                    stack.append(candidate)
+    return [seen[name] for name in sorted(seen)]

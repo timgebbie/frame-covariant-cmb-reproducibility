@@ -1013,3 +1013,17 @@ constant (D/a = 1) and the spline is exact. The potential the line of sight
 reads there is the environment's own arrays, bit for bit (the restated (g2));
 the spline is what the photons and baryons feel through the transition, and
 `tests/test_transition_line_of_sight.py` holds it to the arrays on the grid."""
+
+[[grid]]
+key = "scripts/diagnostic_d47_the_transition.py::ELLS"
+what = "the multipoles D47's spectra are evaluated at: F9's"
+status = "index"
+note = """F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
+draws; l = 840 is on it. Each ell is an independent quadrature."""
+
+[[grid]]
+key = "scripts/diagnostic_d47_the_transition.py::k_com"
+what = "the k grid D47's spectra are integrated on: F9's"
+status = "derived"
+note = """`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
+(T-56), so (l) and the record are read on the quadrature the figure uses."""

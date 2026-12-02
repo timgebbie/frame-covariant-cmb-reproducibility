@@ -71,6 +71,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.background.flrw import (  # noqa: E402
+    CDM_MODEL,
     Background,
     PLANCK_H,
     PLANCK_MODEL,
@@ -127,6 +128,7 @@ KEY_PLANCK_ISW = "PLANCK integrated term, radiation era and Lambda"
 KEY_PLANCK_END = "PLANCK Phi_A(eta_0)/Phi_i"
 KEY_STRESS = "extremum of (Phi_A + Phi_H)/Phi_A after eta_*"
 KEY_STRESS_AT = "where, in units of eta_*"
+KEY_G1 = "(g1) max |Phi_A/Phi_i - D/a| over 201 points of eta, Einstein-de Sitter, k = 0.05 and 300"
 
 #: Where the dipole in the constraint is set against the matter era's.
 DIPOLE_TIMES = (3.0, 10.0, 30.0)
@@ -236,6 +238,44 @@ def the_registered_numbers(env) -> dict:
     }
 
 
+def _heath_d_over_a(background, eta):
+    """D/a in closed form at the exact a(eta), independent of the solve and of its spline."""
+    from scipy.integrate import quad
+
+    def hubble(x):
+        return np.sqrt(background.omega_m / x**3 + background.omega_lambda
+                       + background.omega_k / x**2)
+    a = np.asarray(background.a_of_eta(eta), dtype=float).copy()
+    for _ in range(3):      # Newton on eta(a) = Int da / (a^2 H)
+        eta_a = np.array([quad(lambda x: 1 / (x * x * hubble(x)), 0, ai,
+                               epsabs=0, epsrel=2e-14, limit=200)[0] for ai in a])
+        a -= (eta_a - eta) * a**2 * hubble(a)
+    d = np.array([hubble(ai) * quad(lambda x: 1 / (x * hubble(x)) ** 3, 0, ai,
+                                    epsabs=0, epsrel=2e-14, limit=200)[0] / ai
+                  for ai in a])
+    return d / d[0]
+
+
+def the_g1() -> float:
+    r"""(g1), restated at v1.5.0: on Einstein--de Sitter the solve is $D/a$, over 201 points of $\eta$.
+
+    Baryons as dust and no radiation, so nothing but the matter sources the
+    potential; the suite asserts it on 41 points, and this records the worst
+    deviation on a grid five times finer.
+    """
+    bg = CDM_MODEL
+    rec = RecombinationHistory.build(bg, omega_b_h2=0.0224, h=0.674)
+    eta_i = common_start_eta(bg, K_MAX)
+    eta = np.linspace(eta_i, bg.eta_0, 201)
+    reference = _heath_d_over_a(bg, eta)
+    worst = 0.0
+    for k in (0.05, 300.0):
+        m = solve_mode(k, bg, eta, eta_i=eta_i, eta_star=float(rec.eta_star),
+                       eta_couple=6.0 * float(rec.eta_star), baryons="dust")
+        worst = max(worst, float(np.max(np.abs(m.phi_a - reference))))
+    return worst
+
+
 def the_checks(env) -> dict[str, np.ndarray]:
     """Part 3, per mode on CHECK_K."""
     rows = {key: [] for key in (
@@ -338,6 +378,7 @@ def compute() -> dict:
     found["start"] = the_start(env)
     print("    2. the registered numbers", flush=True)
     found["registered"] = the_registered_numbers(env)
+    found["registered"][KEY_G1] = the_g1()
     print("    3. the checks", flush=True)
     found["checks"] = the_checks(env)
     print("    4. the transfer", flush=True)
@@ -422,6 +463,9 @@ def report(found: dict, stamp: str) -> int:
     say("   the dipole in the constraint over -(k eta/3) Phi_A: " + ", ".join(
         f"{r[f'dipole over -(k eta/3) Phi_A at {t:g} eta_*']:.4f} at {t:g} eta_*"
         for t in DIPOLE_TIMES))
+    if KEY_G1 in r:
+        say(f"   (g1) on Einstein-de Sitter: max |Phi_A/Phi_i - D/a| = {r[KEY_G1]:.1e} over "
+            "201 points of eta, k = 0.05 and 300   (registered < 1e-10)")
     c = found["checks"]
     say("\n3. THE CHECKS, per mode")
     say("   E is the energy constraint over the sum of its terms' magnitudes; 'as dust'"
