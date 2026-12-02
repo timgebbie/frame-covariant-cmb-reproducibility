@@ -34,6 +34,12 @@ HOW
 
     python scripts/diagnostic_d47_the_transition.py            # compute, write, report
     python scripts/diagnostic_d47_the_transition.py --replot   # report from the stamped CSV
+    python scripts/diagnostic_d47_the_transition.py --configuration 3   # one spectrum's cache
+
+    `--configuration N` fills the cache of the N-th configuration (0 to 8, in
+    the order of `CONFIGURATIONS`) and writes nothing in the tree, so the nine
+    spectra can be computed by nine processes, on any machine with this
+    commit checked out, and the run without it finds them done.
 """
 
 from __future__ import annotations
@@ -345,7 +351,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--replot", action="store_true",
                     help="rewrite the report from the stamped CSV alone")
+    ap.add_argument("--configuration", type=int, choices=range(len(CONFIGURATIONS)),
+                    help="fill one configuration's cache and write nothing in the tree")
     args = ap.parse_args()
+    if args.configuration is not None:
+        name = list(CONFIGURATIONS)[args.configuration]
+        kind = CONFIGURATIONS[name][0]
+        print(f"    {name}", flush=True)
+        spectrum(name, {kind: environment(kind)})
+        print(f"    {name}: cache complete", flush=True)
+        return 0
     if not args.replot:
         _write_csv(compute(), _digest(__file__))
     loaded = _from_csv()
