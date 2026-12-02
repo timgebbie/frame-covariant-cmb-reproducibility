@@ -89,6 +89,11 @@ with the regeneration.
   Einstein–de Sitter to $2.6\times10^{-11}$ over 201 points. The hygiene gate
   names the two frozen records, `d15` and `d37`, whose stamps are the
   withdrawn controls'.
+- **A-5's photons start where the predecessor's do** (T-213). On the
+  released potential, which F10 draws on Planck, they were started on the
+  matter era's adiabatic mode; they start on the radiation era's wherever the
+  background has radiation, so A-5 changes their passage through the
+  transition and nothing before it.
 - **The diffusion factor has one definition** (T-212):
   `two_frame.diffusion_factor`, $e^{-(k/k_D)^2}$ on the held pair and 1 under
   A-5. Twenty call sites in seventeen scripts wrote it out from `damping_k`;

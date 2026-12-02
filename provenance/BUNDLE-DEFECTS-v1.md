@@ -13418,3 +13418,23 @@ twice the day it was pointed at an A-5 environment. Found reading A-5's wiring
 before its regeneration. Repaired: every site calls `diffusion_factor`, and the
 hygiene gate fails a script that computes the factor itself. A second copy of a
 physics choice, T-125's shape.
+
+## T-213 — On a background with radiation, A-5's released potential started the photons on the matter era's mode
+
+`two_frame._transition_history` hands the released potential to the photons
+wherever the potential is not solved: on Einstein–de Sitter, where
+$\Omega_r=0$, and wherever the released potential is asked for, which F10
+does on Planck. It started them with
+`adiabatic_growing_mode(..., radiation_era=False)`. That is right on
+Einstein–de Sitter. On Planck the predecessor's pair starts on the radiation
+era's mode, $\delta T=-\tfrac12\Phi$ against $-\tfrac23\Phi$, so A-5's
+$\delta T$ outside the horizon at $\eta_\ast$ was 29% larger than the step
+before's ($-0.734$ against $-0.567$ at $k=0.5$), and F10's late share at
+$\ell=2$ came out at $+0.55$. Gate *(k)* could not see it, because it runs the
+predecessor's path, and *(g2)* runs Einstein–de Sitter, where the two starts
+are one. Found by reading the regenerated F10 against v1.4.0's before it was
+kept. Repaired: the photons start on the predecessor's mode,
+`radiation_era` $=\Omega_r>0$. A test holds the two paths' $\delta T$
+together outside the horizon on both backgrounds, at the history's first point
+and at $\eta_\ast$, and fails on the old start. The regeneration restarted on
+the repaired tree.

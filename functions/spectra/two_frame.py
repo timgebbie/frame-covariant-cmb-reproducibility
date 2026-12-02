@@ -629,9 +629,10 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
 
     On a background with radiation the potential is solved with the matter
     and the photons, as under `"held"`, now with the photons' slip and
-    quadrupole in the constraints. Where $\Omega_r=0$ the released potential is
-    kept bit for bit, the restated (g2), and handed to the photons and baryons,
-    which feel it and do not source it. Either way the slots read the photons
+    quadrupole in the constraints. Where $\Omega_r=0$, or where the released
+    potential is asked for, it is kept bit for bit, the restated (g2), and
+    handed to the photons and baryons, which feel it and do not source it; the
+    photons start on the predecessor's adiabatic mode. Either way the slots read the photons
     until $1-W\le10^{-4}$ (`transition.READ_END`) and nothing after: the
     hierarchy is not held, and past the read end the photons supply no source.
     """
@@ -656,8 +657,12 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
         phi_a, phi_h = env.phi_a * t_k, env.phi_h * t_k
         phi_a_prime, phi_h_prime = env.phi_a_prime * t_k, env.phi_h_prime * t_k
         handed = _released_potential(bg, env, t_k)
+        # The photons start where the predecessor's pair does: on the
+        # radiation-era adiabatic mode wherever the background has radiation,
+        # so that A-5 changes the photons' passage through the transition and
+        # nothing before it (finding T-213).
         start = adiabatic_growing_mode(k, env.eta_i, float(handed(env.eta_i, "eta")[0]),
-                                       radiation_era=False)
+                                       radiation_era=float(bg.omega_r) > 0.0)
         mode = solve_transition(k, bg, eta, potential=handed,
                                 initial=(-start[0], start[1]), **common)
         shift = cdm_frame_shift(eta, phi_a, k, background=bg)

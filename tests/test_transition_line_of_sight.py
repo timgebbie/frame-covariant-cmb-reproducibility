@@ -157,6 +157,34 @@ def test_einstein_de_sitter_keeps_the_released_potential_under_a5():
     assert not np.allclose(h_held.delta_t, h_a5.delta_t)
 
 
+@pytest.mark.parametrize("omega_r, potential", [
+    (0.0, "solved"),                      # Einstein-de Sitter: the released potential
+    (PLANCK_MODEL.omega_r, "released"),   # Planck, the released potential asked for (F10)
+])
+def test_a5_starts_the_photons_where_the_predecessor_does(omega_r, potential):
+    r"""A-5 changes the photons' passage through the transition and nothing before it (T-213).
+
+    Where the potential is handed to the photons, they start on the
+    predecessor's adiabatic mode, the radiation era's wherever the background
+    has radiation. Outside the horizon the two paths' $\delta T$ then agree at
+    the history's first point, and at $\eta_*$ to the order of tight coupling
+    there; started on the matter era's mode on Planck, A-5's was 33% larger.
+    """
+    bg = PLANCK_MODEL if omega_r > 0.0 else CDM_MODEL
+    h = PLANCK_H if omega_r > 0.0 else 0.5
+    held, a5 = (build_environment(
+        400.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=omega_r,
+        omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=shape_parameter(bg.omega_m, h),
+        hubble_h=h, line_of_sight_weight="printed", acoustic_start="radiation era",
+        potential=potential, transition=t,
+        f_2=F2_POLARISED if t == "held" else F2_ANISOTROPIC) for t in ("held", "a5"))
+    i_star = int(np.argmin(np.abs(held.eta - held.eta_star)))
+    for k in (0.5, 3.0):
+        h_held, h_a5 = mode_history(k, held), mode_history(k, a5)
+        assert h_a5.delta_t[0] == pytest.approx(h_held.delta_t[0], rel=1e-6), k
+        assert h_a5.delta_t[i_star] == pytest.approx(h_held.delta_t[i_star], rel=1e-4), k
+
+
 @pytest.mark.parametrize("key, value, transition", [
     ("factor", False, "held"), ("doppler", "photons", "a5"), ("quadrupole", False, "a5")])
 def test_each_reading_of_a5_in_four_moves_the_transfer(predecessor, a5, key, value, transition):

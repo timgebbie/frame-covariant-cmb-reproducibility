@@ -482,7 +482,7 @@ under-resolved grid produces.
 
 ### `grid` — the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0
 
-`functions/spectra/two_frame.py:689`, `np.geomspace`
+`functions/spectra/two_frame.py:694`, `np.geomspace`
 
 Only Einstein-de Sitter reaches it, where the released potential is
 constant (D/a = 1) and the spline is exact. The potential the line of sight
