@@ -1,4 +1,4 @@
-"""v1.5.0's first step: helium in the recombination, on every background.
+r"""v1.5.0's first step: helium in the recombination, on every background.
 
 Supplement `sec:a5-construction`, gate *(h)*, registered 26 November 2026
 before the step was built; finding T-208. The CAMB and CLASS references carry

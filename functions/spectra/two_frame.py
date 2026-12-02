@@ -34,6 +34,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 from functions.background.flrw import Background
 from functions.spectra.acoustic import (
@@ -70,6 +71,7 @@ from functions.spectra.potentials import (
     potentials,
 )
 from functions.spectra.radiation_era import SolvedMode, solve_mode
+from functions.spectra.transition import read_end_scale_factor, solve_transition
 from functions.spectra.transfer import (
     ANNALS_II_GAMMA,
     transfer_function,
@@ -100,6 +102,10 @@ HUBBLE_RADIUS_MPC = 2997.92458
 #: matter-era $k\to0$ value the released potential is normalised to, so the
 #: two potentials carry one amplitude and step 2 is scored against step 1 at it.
 SOLVED_PHI_I = 10.0 / 9.0
+
+#: The two readings of the photons through the end of tight coupling: the
+#: predecessor's held pair, and A-5 (`TwoFrameEnvironment.transition`).
+TRANSITIONS = ("held", "a5")
 
 @dataclass(frozen=True)
 class TwoFrameEnvironment:
@@ -220,6 +226,19 @@ class TwoFrameEnvironment:
     #: `"solved"` the `phi_*` fields above stay the released potential, and a
     #: mode's own is `mode_history(k, env)`'s.
     potential: str = "released"
+    #: **The photons through the end of tight coupling (v1.5.0, A-5).**
+    #: `"held"` is the predecessor: the pair (152)--(153) to `eta_couple` and
+    #: held, no slip and no quadrupole, and the diffusion applied as a factor
+    #: at $R=0$. `"a5"` carries the photons through the transition by the
+    #: hierarchy with Thomson scattering (`transition`), reads them until
+    #: $1-W\le10^{-4}$, gives the Doppler slot the baryons' own velocity and
+    #: the in-scattered quadrupole its slot, and applies no factor
+    #: (`sec:a5-construction`). It needs the one start, `"radiation era"`.
+    transition: str = "held"
+    #: $f_2=1-\bar f_2$, the environment's one input for the quadrupole's
+    #: collision term (T-206): the factor's coefficient $\tfrac45f_2^{-1}$ under
+    #: `"held"`, and the hierarchy's and the fourth slot's under `"a5"`.
+    f_2: float = F2_DEFAULT
     #: The tabulated $r_s(\eta)$ from the big bang, and the single reference
     #: $\Phi_A$ is normalised at. `None` only on an environment built before
     #: these existed, which nothing now does.
@@ -300,6 +319,7 @@ def build_environment(
     acoustic_start: str = "derived",
     recombination_n_eta: int | None = None,
     potential: str = "released",
+    transition: str = "held",
 ) -> TwoFrameEnvironment:
     r"""The $k$-independent half: background, recombination, potentials.
 
@@ -362,6 +382,11 @@ def build_environment(
     if str(potential) == "solved" and str(acoustic_start) != "radiation era":
         raise ValueError("the solved potential starts every mode at the one "
                          "eta_i: it needs acoustic_start='radiation era'")
+    if str(transition) not in TRANSITIONS:
+        raise ValueError(f"transition is one of {TRANSITIONS}")
+    if str(transition) == "a5" and str(acoustic_start) != "radiation era":
+        raise ValueError("A-5 carries every mode from the one eta_i: it needs "
+                         "acoustic_start='radiation era'")
 
     phi_a, phi_h = (potentials(background, eta, constant_below=md_reference)
                     if derived else potentials(background, eta))
@@ -395,6 +420,7 @@ def build_environment(
         k_max=float(k_max), transfer_gamma=float(transfer_gamma),
         hubble_h=float(hubble_h), apply_transfer=bool(apply_transfer),
         damping_k=float(k_d(eta_star)), omega_b_h2=omega_b_h2,
+        transition=str(transition), f_2=float(f_2),
     )
 
 
@@ -415,6 +441,13 @@ class ModeHistory:
     tau_1: np.ndarray
     shift: FrameShift
     solved: SolvedMode | None = None
+    #: Under A-5: the baryons' own velocity and its derivative, for the
+    #: Doppler slot and the Thomson term, and the photons' quadrupole $\tau_2$
+    #: for the fourth slot. `None` on the predecessor's path, where the
+    #: baryons move with the pair ($v_b=\tau_1$) and there is no quadrupole.
+    v_b: np.ndarray | None = None
+    v_b_prime: np.ndarray | None = None
+    photon_quadrupole: np.ndarray | None = None
 
 
 def solves_potential(env: TwoFrameEnvironment) -> bool:
@@ -454,6 +487,8 @@ def mode_history(k_com: float, env: TwoFrameEnvironment,
     from functions.spectra.pipeline import (
         TAU_CONTINUATION, _continue_by_free_streaming)
 
+    if env.transition == "a5":
+        return _transition_history(k, env, **solve_options)
     if solves_potential(env):
         # **sec:a3-construction.** The potential, the CDM, the baryons and the
         # photons are one integration from eta_i; the pair the slots read is
@@ -541,6 +576,105 @@ def mode_history(k_com: float, env: TwoFrameEnvironment,
         shift=cdm_frame_shift(eta, phi_a, float(k_com), background=bg))
 
 
+def _kappa_prime_at(env: TwoFrameEnvironment):
+    r"""The environment's $\kappa'(a)$, built once per recombination history."""
+    held = _KAPPA_PRIME_AT.get(id(env.recombination))
+    if held is None or held[0] is not env.recombination:
+        held = (env.recombination, env.recombination.kappa_prime_at(),
+                read_end_scale_factor(
+                    env.recombination.opacity,
+                    np.asarray(env.background.a_of_eta(env.recombination.eta))))
+        if len(_KAPPA_PRIME_AT) > 8:
+            _KAPPA_PRIME_AT.clear()
+        _KAPPA_PRIME_AT[id(env.recombination)] = held
+    return held[1], held[2]
+
+
+_KAPPA_PRIME_AT: dict = {}
+
+
+def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHistory:
+    r"""**A-5** (`sec:a5-construction`): one mode with the photons carried through the transition.
+
+    On a background with radiation the potential is solved with the matter
+    and the photons, as under `"held"`, now with the photons' slip and
+    quadrupole in the constraints. Where $\Omega_r=0$ the released potential is
+    kept bit for bit, the restated (g2), and handed to the photons and baryons,
+    which feel it and do not source it. Either way the slots read the photons
+    until $1-W\le10^{-4}$ (`transition.READ_END`) and nothing after: the
+    hierarchy is not held, and past the read end the photons supply no source.
+    """
+    eta, bg = env.eta, env.background
+    kappa_prime_at, a_read_end = _kappa_prime_at(env)
+    common = dict(eta_i=env.eta_i, eta_star=float(env.eta_star),
+                  kappa_prime_at=kappa_prime_at, a_read_end=a_read_end,
+                  omega_b_h2=env.omega_b_h2, f_2=env.f_2, **options)
+    if solves_potential(env):
+        mode = solve_transition(k, bg, eta, phi_i=SOLVED_PHI_I, **common)
+        phi_a, phi_h = mode.phi_a, mode.phi_h
+        phi_a_prime, phi_h_prime = mode.phi_a_prime, mode.phi_h_prime
+        shift = FrameShift(
+            eta=eta, v=mode.v_c,
+            v_prime=-env.conformal_hubble * mode.v_c - k * mode.phi_a,
+            k_com=k, conformal_H=env.conformal_hubble, target="cdm")
+    else:
+        # The released potential, as the predecessor's path builds it: T(k)
+        # before the integration (T-37), constant below the history (T-51).
+        t_k = env.transfer_at(k)
+        phi_a, phi_h = env.phi_a * t_k, env.phi_h * t_k
+        phi_a_prime, phi_h_prime = env.phi_a_prime * t_k, env.phi_h_prime * t_k
+        handed = _released_potential(bg, env, t_k)
+        start = adiabatic_growing_mode(k, env.eta_i, float(handed(env.eta_i, "eta")[0]),
+                                       radiation_era=False)
+        mode = solve_transition(k, bg, eta, potential=handed,
+                                initial=(-start[0], start[1]), **common)
+        shift = cdm_frame_shift(eta, phi_a, k, background=bg)
+    read = np.asarray(env.a, dtype=float) <= a_read_end * (1.0 + 1e-14)
+
+    def until_read_end(values):
+        return np.where(read, np.nan_to_num(values), 0.0)
+
+    return ModeHistory(
+        phi_a=phi_a, phi_h=phi_h, phi_a_prime=phi_a_prime, phi_h_prime=phi_h_prime,
+        delta_t=until_read_end(mode.delta_t), tau_1=until_read_end(mode.tau_1),
+        shift=shift, solved=mode, v_b=mode.v_b, v_b_prime=mode.v_b_prime,
+        photon_quadrupole=until_read_end(mode.photon_quadrupole))
+
+
+def _released_potential(bg, env: TwoFrameEnvironment, t_k: float):
+    r"""The released $(\Phi_A,\Phi_H')$ times $T(k)$ as a function of $a$, from $\eta_i$ to $\eta_0$.
+
+    `potentials` with `constant_below` at the history's start, exactly as the
+    predecessor's pair is driven, splined in $\eta$ on a grid from the start.
+    """
+    grid = np.concatenate((np.geomspace(env.eta_i, float(env.recombination.eta[0]), 400)[:-1],
+                           np.linspace(float(env.recombination.eta[0]), float(bg.eta_0), 4000)))
+    phi_a, phi_h = potentials(bg, grid, constant_below=env.md_reference)
+    spline_a = CubicSpline(grid, phi_a * t_k)
+    slope_h = CubicSpline(grid, phi_h * t_k).derivative()
+
+    def handed(x, variable="a"):
+        at_eta = x if variable == "eta" else bg.eta_of_a(x)
+        if isinstance(at_eta, float) or np.ndim(at_eta) == 0:
+            e = float(at_eta)
+            return float(spline_a(e)), float(slope_h(e))
+        return spline_a(at_eta), slope_h(at_eta)
+
+    return handed
+
+
+def diffusion_factor(k_com: float, env: TwoFrameEnvironment) -> float:
+    r"""The factor on the two scattering slots: $e^{-(k/k_D)^2}$ under `"held"`, 1 under A-5.
+
+    Under A-5 the hierarchy diffuses the photons itself, and a factor on top
+    would count the diffusion twice (`sec:a5-construction`); the factor
+    survives only in the predecessor and in criterion 5b's routes.
+    """
+    if env.transition == "a5":
+        return 1.0
+    return float(np.exp(-((float(k_com) / env.damping_k) ** 2)))
+
+
 def coefficient_sets(
     k_com: float, env: TwoFrameEnvironment, *, source: str,
     history: ModeHistory | None = None,
@@ -566,7 +700,8 @@ def coefficient_sets(
         delta_t=h.delta_t, phi_a=h.phi_a, phi_a_prime=h.phi_a_prime,
         phi_h_prime=h.phi_h_prime, tau_1=h.tau_1, kappa_prime=env.kappa_prime,
         kappa_double_prime=env.kappa_second, conformal_hubble=env.conformal_hubble,
-        r_baryon=env.r_baryon, r_baryon_prime=env.r_baryon_prime)
+        r_baryon=env.r_baryon, r_baryon_prime=env.r_baryon_prime,
+        v_b=h.v_b, v_b_prime=h.v_b_prime)
 
     with rank_one_source(source):
         newtonian = newtonian_set(eta, float(k_com), **shared)
@@ -575,6 +710,11 @@ def coefficient_sets(
             conformal_hubble_prime=env.conformal_hubble_prime, scale_factor=env.a,
             rho=env.rho, pressure=env.pressure, v=h.shift.v, v_prime=h.shift.v_prime,
             eta_star=env.eta_star, **shared)
+    if h.photon_quadrupole is not None:
+        # The in-scattered quadrupole, fbar_2 tau_2: one array, both frames.
+        quadrupole = (1.0 - env.f_2) * np.asarray(h.photon_quadrupole, dtype=float)
+        newtonian = replace(newtonian, quadrupole=quadrupole)
+        cdm = replace(cdm, quadrupole=quadrupole)
     return newtonian, cdm
 
 
@@ -733,8 +873,10 @@ def line_of_sight_inputs(
         c2=np.asarray(c.c2, dtype=float),
         c2_prime=(zero if coefficients.c2_prime is None
                   else np.asarray(coefficients.c2_prime, dtype=float)),
-        c2_second=np.asarray(coefficients.c2_second, dtype=float))
-    return sources, float(np.exp(-((float(k_com) / env.damping_k) ** 2)))
+        c2_second=np.asarray(coefficients.c2_second, dtype=float),
+        quadrupole=(None if coefficients.quadrupole is None
+                    else np.asarray(coefficients.quadrupole, dtype=float)))
+    return sources, diffusion_factor(k_com, env)
 
 
 def transfer_by_rank(
@@ -754,7 +896,7 @@ def transfer_by_rank(
 
     Returned under keys `0`, `1`, `2` and `-1` for the total.
     """
-    diffusion = float(np.exp(-((float(k_com) / env.damping_k) ** 2)))
+    diffusion = diffusion_factor(k_com, env)
     # **`eta_floor` is stated here, not defaulted --- finding T-58.**
     # `integral_solution`'s default is (102)'s printed lower limit $\eta_*$,
     # and its docstring says the argument exists *"so the pipeline's

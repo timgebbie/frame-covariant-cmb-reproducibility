@@ -13332,3 +13332,62 @@ equation and in the Thomson scale, on every background (`decoupling.Y_P`), and
 $k_D(\eta_\ast)$ at $R(\eta)$ with $16/15$ at 0.13649 Mpc$^{-1}$, against the
 registered 1088.1 and 0.1365. The heights are read against the references
 like for like from this step on.
+
+## T-209 — T-21's damping integral starts at the recombination history's first point, not at the start
+
+`decoupling.diffusion_scale` accumulates
+$k_D^{-2}=\int\mathrm d\eta\thinspace [R^2+\tfrac45f_2^{-1}(1+R)]/[6\kappa'(1+R)^2]$
+from the history's first point, $z=3000$, and not from the start, although the
+damping it integrates is already acting there. The sound horizon had the same
+truncation (T-51), and the same cause: a grid that begins where the
+recombination history begins.
+
+- **At $\eta_\ast$ it is small.** On `PLANCK_MODEL` the integral misses 3.4% of
+  $k_D^{-2}$: with $\tfrac{16}{15}$ at $R(\eta)$, $k_D(\eta_\ast)$ is
+  0.13414 Mpc$^{-1}$ from the start against 0.13654 from $z=3000$ (CAMB's is
+  0.1347). Gate *(h)*'s 0.1365 was registered, and is met, on the truncated
+  integral, which is the configuration it was registered on.
+- **At gate *(i)*'s epochs it is not.** $x=k/\kappa'=0.1$ falls early for large
+  $k$, so most of the damping has accumulated before the history begins. From
+  the start the exponents are 0.0183, 0.0509, 0.1014 and 0.1458 at
+  $k=150$, 300, 600 and 1000; the registered 0.0171, 0.0438, 0.0736 and 0.0691
+  are the integral from $z=3000$.
+- **The hierarchy damps from the start.** Its acoustic amplitude, read by the
+  Wronskian of two solutions with the potentials off, meets the integral from
+  the start to 1.7%, 0.75% and 0.55% of the exponent at $k=300$, 600 and 1000,
+  and stands 14%, 37% and 110% above the registered exponents.
+
+Not repaired in `diffusion_scale`, whose docstring now states its lower limit:
+the predecessor's factor and criterion 5b's routes keep it, so gate *(k)*
+returns step 2's transfer exactly. Under A-5 the factor is off the released
+path, and *(i)* is scored on its statement, against the integral from the
+start, taken by quadrature in `tests/test_transition.py`.
+
+## T-210 — The solver's phase carried the shear's letter, and a first-order matching stood as an identity
+
+`radiation_era`'s docstring named the hierarchy's variables in the pair's phase
+$\sigma_\ell$, the shear's letter, and wrote that Ma & Bertschinger's stress
+constraint, with their Legendre quadrupole, *is* the bundle's, coefficient and
+sign. The second is eq:theta-dictionary, a first-order matching made in the
+frame normal to the comparator's slicing, stated as an identity. Found by P1-T
+with supplement v1.5.2's check G, which does not read code. Repaired:
+
+- the solver's variables are $s_\ell=(-1)^{\ell+1}\tau_\ell$, a stated map;
+  the comparator's constraint is quoted as theirs and matched at first order
+  in the Newtonian frame, through eq:theta-dictionary;
+- `SolvedMode.photon_quadrupole` is (F.1)'s $\tau_2$ at the interface in both
+  solvers, and `transition` is written in $\tau_\ell$ as eq:a5-hierarchy prints
+  it, with no map;
+- `scripts/run_all.py` no longer names P1-T's rank-0 reduction constant with
+  the shear's letter.
+
+> **M17 — an identification holds at the order it was made, and a symbol
+> carries its identification with it.** A first-order gate cannot see the
+> failure, because at first order the identification is true; it fails at
+> $O(\varepsilon^2\ell)$, where v1.6.0 computes. At second order an
+> identification is derived again in 1+3, never carried.
+
+Check G should read the docstrings and comments in `functions/` and `scripts/`
+too. On this tree its patterns find there only the comparators' own module,
+`functions/harmonics/external.py`, and F1's caption, both quoting a comparator
+in its own notation with the attribution at the site.

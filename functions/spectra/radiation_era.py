@@ -9,18 +9,20 @@ oscillator:
     Phi_H' = H Phi_A + (3 H^2 / 2k) sum_i Omega_i(a) (1 + w_i) v_i     (momentum: the source)
     k^2 Phi_H = (3/2) H^2 sum_i Omega_i(a) Delta_i,
         Delta_i = delta_i - 3 H (1 + w_i) v_i / k                       (energy: the check)
-    k^2 (Phi_A + Phi_H) = -(8/5) H^2 Omega_gamma(a) sigma_2             (the photons' stress)
+    k^2 (Phi_A + Phi_H) = (8/5) H^2 Omega_gamma(a) tau_2                (the photons' stress)
 
-with $H$ the conformal Hubble rate and $\Omega_i(a)$ each species' share of the
-critical density at $a$. The bundle's radiation is photons alone
-($N_{\rm eff}=0$), so the stress constraint has one term.
+with $H$ the conformal Hubble rate, $\Omega_i(a)$ each species' share of the
+critical density at $a$ and $\tau_2$ the photon quadrupole of (F.1). The
+bundle's radiation is photons alone ($N_{\rm eff}=0$), so the stress
+constraint has one term.
 
 **The species, in this bundle's Newtonian-frame variables.** They are derived
 in 1+3: from the pair (152)--(153), eq:momentum-constraint, the energy
 constraint and eq:stress-constraint (`sec:a3-construction`), with the hierarchy
-from eq:transport-exact. Ma & Bertschinger's conformal Newtonian gauge agrees
-with them term by term under $\psi=\Phi_A$, $\phi=-\Phi_H$ and
-$\theta_i=-kv_i$, which makes it the comparator and not the derivation:
+from eq:transport-exact. Ma & Bertschinger's conformal Newtonian gauge is the
+comparator and not the derivation: at first order, and in the Newtonian frame,
+their equations agree with these term by term once their two potentials and
+their velocity divergence are read as $\Phi_A$, $-\Phi_H$ and $-kv_i$.
 
     CDM:      delta_c' = k v_c - 3 Phi_H',   v_c' = -H v_c - k Phi_A
     photons:  dT' = -Phi_H' + (k/3) tau_1                                (153), expansion coupling dropped
@@ -39,35 +41,40 @@ backgrounds without radiation, and on PLANCK it leaves the momentum the photons
 give the baryons out of the constraint, which opened the energy constraint by up
 to 3% of its terms at $\eta_*$ (D46 at step 2).
 
-**After $\eta_*$ the photons are a hierarchy with gravitational sources.** In
-the velocity normalisation of (152)--(153), $\sigma_\ell=(-1)^{\ell+1}\tau_\ell$
-with $\tau_\ell$ the covariant multipoles of (F.1), the overall sign fixed by
-*Annals I*'s harmonics (`sec:a3-construction`), so $\sigma_0=\delta T$ and
-$\sigma_1=\tau_1$ hand over as they stand --- the pair's phase at every rank,
-which pairs with the stress constraint's $-\tfrac85$ on $\sigma_2=-\tau_2$,
-the supplement's $+\tfrac85$ on $\tau_2$ --- and
+**After $\eta_*$ the photons are a hierarchy with gravitational sources**,
+(F.1) continued to $\ell=0,1$ with eq:transport-exact's rank-0 and rank-1
+sources. The solver carries its rows multiplied by $(-1)^{\ell+1}$, in the
+variables $s_\ell=(-1)^{\ell+1}\tau_\ell$, the overall sign fixed by *Annals
+I*'s harmonics (`sec:a3-construction`). That is a map, stated here and checked
+in c17 (C17b), and not a second set of multipoles: it continues the pair's
+phase to every rank, so $s_0=\delta T$ and $s_1=\tau_1$ hand over as they
+stand, and $s_2=-\tau_2$ enters the stress constraint as
+$-\tfrac85\mathcal H^2\Omega_\gamma s_2$. In those variables
 
-    sigma_l' = k [ w_l sigma_{l+1} - sigma_{l-1} ] - delta_{l0} Phi_H' - delta_{l1} k Phi_A,
+    s_l' = k [ w_l s_{l+1} - s_{l-1} ] - delta_{l0} Phi_H' - delta_{l1} k Phi_A,
     w_l = (l+1)^2 / [(2l+3)(2l+1)],
 
-which is (F.1) continued to $\ell=0,1$ with eq:transport-exact's rank-0 and
-rank-1 sources, closed at `ell_max` by Ma & Bertschinger's free-streaming
-truncation. With $\sigma_2=\tfrac{15}2\Theta_2$ in their Legendre
-normalisation, their $k^2(\phi-\psi)=12\pi Ga^2(\bar\rho+\bar P)\sigma$ is the
-stress constraint above, coefficient and sign. **$\Phi_A$ is taken from it**,
-so its residual vanishes by construction and the energy constraint is the
-check on the whole solve; it holds to $10^{-11}$ with the stress and fails at
-$2$ to $4\times10^{-4}$ without it. The photons are carried until their term in
-the momentum constraint falls below `PHOTON_EXIT_FRACTION` of the sum, measured on
-the envelope $\sqrt{\sigma_1^2+3\sigma_0^2}$ so that a node of the dipole cannot
-end them early; the matter is carried to $\eta_0$.
+closed at `ell_max` by the free-streaming truncation of Ma & Bertschinger,
+transcribed to this normalisation. Their stress constraint,
+$k^2(\phi-\psi)=12\pi Ga^2(\bar\rho+\bar P)\sigma$ in their notation, has the
+coefficient and the sign of the one above once their quadrupole is read
+through eq:theta-dictionary, $\tau_2=-\tfrac{15}2\mathcal L^{\rm ext}_2$:
+a first-order matching in the Newtonian frame, and not an identity.
+**$\Phi_A$ is taken from the stress constraint**, so its residual vanishes by
+construction and the energy constraint is the check on the whole solve; it
+holds to $10^{-11}$ with the stress and fails at $2$ to $4\times10^{-4}$
+without it. The photons are carried until their term in the momentum
+constraint falls below `PHOTON_EXIT_FRACTION` of the sum, measured on the
+envelope $\sqrt{\tau_1^2+3\tau_0^2}$ so that a node of the dipole cannot end
+them early; the matter is carried to $\eta_0$.
 
 **The line of sight keeps the released photon pair.** The pair (152)--(153)
 continues past $\eta_*$ to `eta_couple` ($6\eta_*$) and is then held, as at step
 1, driven by the solved potential; it is what the Sachs--Wolfe and Doppler
 slots read where $\mathcal V\neq0$. The hierarchy is the photons as a source of
 gravity. Before $\eta_*$ the two are one state. Changing what the slots read in
-the visibility's tail is approximation A-5, and not this step.
+the visibility's tail is approximation A-5, built in `transition`; this module
+is its predecessor and is kept unchanged as gate *(k)*'s configuration.
 
 **The start lies on both constraints (finding T-194).** eq:radiation-ic is
 the growing mode at leading order in $(k\eta_i)^2$ and $a_i/a_{\rm eq}$. It
@@ -226,9 +233,10 @@ class SolvedMode:
     v_b: np.ndarray
     delta_t: np.ndarray
     tau_1: np.ndarray
-    #: The photons as the constraint carries them: the pair before $\eta_*$,
-    #: the hierarchy's $\sigma_1$ and $\sigma_2$ after it, and NaN once they
-    #: have left the constraint.
+    #: The photons as the constraints carry them, as (F.1)'s $\tau_1$ and
+    #: $\tau_2$: here the pair before $\eta_*$, whose quadrupole is zero, and
+    #: the hierarchy after it; in `transition` the photons throughout. NaN once
+    #: they have left the constraints.
     photon_dipole: np.ndarray
     photon_quadrupole: np.ndarray
     #: $\Phi_A$ at $\eta_*$ and the photon pair's $\delta T$ there.
@@ -245,6 +253,13 @@ class SolvedMode:
     #: and its largest magnitude after $\eta_*$ on the requested grid.
     stress_exit: float
     stress_max: float
+    #: Where tight coupling was left: `transition`'s switch. NaN here, where
+    #: the pair is handed to the hierarchy at $\eta_*$ instead.
+    eta_switch: float = float("nan")
+    #: The baryons' $v_b'$ from their own equation, where the solve carries
+    #: them through the transition (`transition`); `None` here, where they
+    #: move with the pair and the Thomson term reads (152)'s $\tau_1'$.
+    v_b_prime: np.ndarray | None = None
 
 
 def _free_streaming_weights(ell_max: int) -> np.ndarray:
@@ -519,8 +534,9 @@ def _assemble(k, background, eta, pieces, *, a_star, a_exit, stress_per_a2,
         out["delta_t"][inside], out["tau_1"][inside] = state[3], state[4]
         out["delta_b"][inside], out["v_b"][inside] = state[5], state[6]
         if phase == "free":
+            # s_1 = tau_1 and s_2 = -tau_2: the map, undone at the interface.
             out["photon_dipole"][inside] = state[8]
-            out["photon_quadrupole"][inside] = state[9]
+            out["photon_quadrupole"][inside] = -state[9]
         elif phase == "tight":
             out["photon_dipole"][inside] = state[4]
             out["photon_quadrupole"][inside] = 0.0

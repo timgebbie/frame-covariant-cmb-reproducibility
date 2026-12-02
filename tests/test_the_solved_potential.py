@@ -123,7 +123,11 @@ def test_t194_the_leading_order_start_does_not_converge(planck):
 
 
 def test_kodama_sasaki_outside_the_horizon(planck, planck_as_registered):
-    """Phi(eta_*) meets Kodama and Sasaki at k -> 0; 0.92539 Phi_i where registered."""
+    """Phi(eta_*) meets Kodama and Sasaki at k -> 0; 0.92539 Phi_i where registered.
+
+    Recorded beside it, not gated: 0.92553 on the recombination with helium,
+    where the solve still meets Kodama and Sasaki at its own eta_* to 1e-8.
+    """
     for fixture, registered in ((planck, None), (planck_as_registered, 0.92539)):
         bg, eta_i, eta_star = fixture
         y_star = float(bg.a_of_eta(eta_star)) * bg.omega_m / bg.omega_r
@@ -135,7 +139,10 @@ def test_kodama_sasaki_outside_the_horizon(planck, planck_as_registered):
 
 def test_the_sachs_wolfe_source_at_k_to_zero_is_the_registered_number(
         planck, planck_as_registered):
-    """(dT + Phi_A)(eta_*) = 2 Phi_A(eta_*) - (3/2) Phi_i; 0.379 Phi_A(eta_*) where registered."""
+    """(dT + Phi_A)(eta_*) = 2 Phi_A(eta_*) - (3/2) Phi_i; 0.379 Phi_A(eta_*) where registered.
+
+    Recorded beside it, not gated: 0.37931 on the recombination with helium.
+    """
     for fixture, registered in ((planck, None), (planck_as_registered, 0.37906)):
         bg, eta_i, eta_star = fixture
         m = _solve(bg, eta_i, eta_star, 1e-3, phi_i=SOLVED_PHI_I)

@@ -69,6 +69,8 @@ atom exists. Stated here rather than discovered later; see the release notes.
 
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 from enum import Enum
 
@@ -77,6 +79,7 @@ from scipy.integrate import cumulative_trapezoid
 from scipy.interpolate import CubicSpline
 
 from functions.background.flrw import PLANCK_Y_HE, Background
+from functions.spectra.scalar_spline import ScalarSpline
 
 __all__ = [
     "Weighting",
@@ -215,6 +218,12 @@ def saha_ionisation(z: np.ndarray, *, omega_b_h2: float = 0.0224,
     return np.where(rhs > 0.0, 2.0 * rhs / np.maximum(rhs + root, 1e-300), 0.0)
 
 
+#: The Saha table above the recombination grid that `kappa_prime_at` reads:
+#: its span in $\ln a$ below the grid's first point, and its points (0.005 apart).
+_SAHA_TABLE_SPAN = 14.0
+_SAHA_TABLE_POINTS = 2801
+
+
 @dataclass(frozen=True)
 class RecombinationHistory:
     """kappa, kappa', the visibility V and the opacity e^{-kappa} on an eta grid.
@@ -231,6 +240,10 @@ class RecombinationHistory:
     visibility: np.ndarray  # V = kappa' e^{-kappa}
     opacity: np.ndarray  # e^{-kappa}
     background: Background
+    #: The baryon density and helium fraction the history was built with, kept
+    #: so that `kappa_prime_at` can continue it upward in Saha (v1.5.0, A-5).
+    omega_b_h2: float = 0.0224
+    y_he: float = Y_P
 
     @classmethod
     def build(
@@ -315,9 +328,89 @@ class RecombinationHistory:
             visibility=kappa_prime * opacity,
             opacity=opacity,
             background=background,
+            omega_b_h2=float(omega_b_h2),
+            y_he=float(y_he),
         )
 
     # ---- derived quantities ------------------------------------------------
+
+    def kappa_prime_at(self):
+        r"""$\kappa'(a)$ and $\mathrm d\kappa'/\mathrm d\ln a$ at any $a\le1$, as a callable.
+
+        **v1.5.0, A-5** (supplement, `sec:a5-construction`). The transition is
+        integrated in $\ln a$ and needs the scattering rate between grid
+        points and, for $k>156$ on Planck, above the grid's $z=3000$, where
+        tight coupling ends earlier. Inside the grid $\ln\kappa'$ is splined in
+        $\ln a$; above it the history is continued in Saha equilibrium with
+        the same baryon density, helium fraction and Thomson scale, as the
+        registration asks.
+        """
+        a_grid = np.asarray(self.background.a_of_eta(self.eta), dtype=float)
+        x_grid = np.log(a_grid)
+        ln_kp = np.log(np.clip(self.kappa_prime, 1e-300, None))
+        spline = CubicSpline(x_grid, ln_kp)
+        slope = spline.derivative()
+        # kappa' = scale x_e a^-2 on the grid, so the scale is read off it.
+        scale = float(self.kappa_prime[0] * a_grid[0] ** 2 / self.x_e[0])
+        x_min = float(x_grid[0])
+        omega_b_h2, y_he = self.omega_b_h2, self.y_he
+
+        def saha(x):
+            z = np.atleast_1d(1.0 / np.exp(x) - 1.0)
+            return np.reshape(saha_ionisation(z, omega_b_h2=omega_b_h2, y_he=y_he),
+                              np.shape(x))
+
+        # Above the grid, ln kappa' = ln(scale x_e) - 2 ln a in Saha, tabulated
+        # once at 0.005 in ln a down to a factor e^14 below the grid's first a
+        # (z ~ 4e9) and splined, so its slope, d ln x_e/d ln a - 2, is the
+        # spline's; below the table Saha is evaluated directly, with the slope
+        # by a centred difference.
+        x_table = np.linspace(x_min - _SAHA_TABLE_SPAN, x_min, _SAHA_TABLE_POINTS)
+        table = CubicSpline(x_table, np.log(scale * saha(x_table)) - 2.0 * x_table)
+        x_floor = float(x_table[0])
+
+        def above(x):
+            x = np.asarray(x, dtype=float)
+            kp, dkp = np.empty_like(x), np.empty_like(x)
+            tab = x >= x_floor
+            kp[tab] = np.exp(table(x[tab]))
+            dkp[tab] = kp[tab] * table(x[tab], 1)
+            far = ~tab
+            if far.any():
+                xf = x[far]
+                kp[far] = scale * saha(xf) * np.exp(-2.0 * xf)
+                step = 1e-4
+                d_ln_xe = (np.log(saha(xf + step)) - np.log(saha(xf - step))) / (2.0 * step)
+                dkp[far] = kp[far] * (-2.0 + d_ln_xe)
+            return kp, dkp
+
+        fast, fast_table = ScalarSpline(spline), ScalarSpline(table)
+
+        def at(a):
+            if isinstance(a, float):
+                x = math.log(min(max(a, 1e-300), 1.0))
+                if x >= x_min:
+                    ln_kp, s = fast.with_slope(x)
+                elif x >= x_floor:
+                    ln_kp, s = fast_table.with_slope(x)
+                else:
+                    kp, dkp = above(np.asarray([x]))
+                    return float(kp[0]), float(dkp[0])
+                kp = math.exp(ln_kp)
+                return kp, kp * s
+            if np.ndim(a) == 0:
+                kp, dkp = at(float(a))
+                return np.asarray(kp), np.asarray(dkp)
+            x = np.log(np.clip(np.asarray(a, dtype=float), 1e-300, 1.0))
+            kp, dkp = np.empty_like(x), np.empty_like(x)
+            inside = x >= x_min
+            kp[inside] = np.exp(spline(x[inside]))
+            dkp[inside] = kp[inside] * slope(x[inside])
+            if not inside.all():
+                kp[~inside], dkp[~inside] = above(x[~inside])
+            return kp, dkp
+
+        return at
 
     @property
     def eta_star(self) -> float:
@@ -511,6 +604,12 @@ def diffusion_scale(
     Returned as a callable in eta so that (178) and (179) can evaluate
     exp[-(k/k_D)^2] at the epoch they are being integrated over, rather than at a
     single stipulated value.
+
+    **The integral starts at the history's first point, z = 3000, not at the
+    start (finding T-209).** It misses 3.4% of k_D^-2 at eta_* on Planck, and
+    most of it where tight coupling ends early for large k. It is kept so for
+    the predecessor's factor and criterion 5b's routes; A-5's envelope is the
+    integral from the start.
     """
     eta = history.eta
     r = np.zeros_like(eta) if r_of_eta is None else np.asarray(r_of_eta, dtype=float)

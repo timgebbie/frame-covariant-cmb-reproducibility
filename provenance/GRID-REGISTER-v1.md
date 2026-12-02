@@ -19,15 +19,15 @@ being possible.
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
 | **derived** | 30 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
-| **measured** | 8 | a chosen literal whose convergence has been measured, with the number stated. |
-| **described** | 19 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 35 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **measured** | 9 | a chosen literal whose convergence has been measured, with the number stated. |
+| **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
+| **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
 ### `eta` — the recombination history: kappa', visibility and opacity in eta
 
-`functions/spectra/decoupling.py:266`, `np.linspace`
+`functions/spectra/decoupling.py:279`, `np.linspace`
 
 **1.2% in the primary source at eta_*, measured.** `n_eta=4000`, spacing
 4.9e-04, which is COARSER than the line-of-sight grid it is interpolated onto.
@@ -73,7 +73,7 @@ spanning a factor of two thousand in k, which is why no number is chosen.
 
 ### `eta` — the eta grid for the two-frame evaluation of (102): F2, F5, F7
 
-`functions/spectra/two_frame.py:344`, `np.linspace`
+`functions/spectra/two_frame.py:364`, `np.linspace`
 
 `required_n_eta(k_max, span)` when `n_eta is None`, which is how every
 figure calls it, and `check_k` RAISES when a caller asks for a mode the grid
@@ -83,7 +83,7 @@ nothing in the bundle does.
 
 ### `mode_eta` — one acoustic mode's integration grid on the (102) generic-u^a route
 
-`functions/spectra/two_frame.py:502`, `np.linspace`
+`functions/spectra/two_frame.py:537`, `np.linspace`
 
 The same construction as `pipeline.py::mode_eta` and in the same
 release, because **T-51 had one instance per route**: `pipeline.run`,
@@ -367,7 +367,7 @@ Int dk j_l^2/k = 1/(2 l (l+1)). Finding **T-56**: the eta grid was derived from
 the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis.
 
-## measured — 8
+## measured — 9
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
@@ -395,6 +395,17 @@ too, and measured rather than argued: r_s = 0.036134482 at 1e-7, 0.036134539 at
 fraction is 0.507688 at all three. c_s is bounded by 1/sqrt(3), so no cutoff
 this low can matter against the 51-64% that finding **T-51** is about.
 
+### `x_table` — the Saha continuation of kappa' above the recombination grid, 0.005 apart in ln a over 14 e-folds
+
+`functions/spectra/decoupling.py:368`, `np.linspace`
+
+`kappa_prime_at` splines ln kappa' = ln(scale x_e) - 2 ln a, with x_e from
+Saha, on 2801 points below the grid's first a (z = 3000), and evaluates Saha
+directly below the table (z ~ 4e9). Measured against direct evaluation at
+a = 1e-7, 1e-5, 2e-4 and 3.2e-4: the value to rounding and d ln kappa'/d ln a
+to 1.4e-10 (`tests/test_transition.py`). On Planck x_e = 1 to that precision
+there, so the slope is -2.
+
 ### `z_grid` — the output sampling of the Peebles ionisation solution x_e(z)
 
 `functions/spectra/peebles.py:253`, `np.linspace`
@@ -407,7 +418,7 @@ measured rather than assumed.
 
 ### `ell` — the multipoles of the photon hierarchy after eta_*, 0..ell_max
 
-`functions/spectra/radiation_era.py:251`, `np.arange`
+`functions/spectra/radiation_era.py:266`, `np.arange`
 
 An index array whose length is the truncation `STEP_TWO_ELL_MAX = 32`,
 closed by Ma and Bertschinger's free-streaming truncation. Measured on
@@ -460,7 +471,17 @@ side of anything the grid could contribute.
 four external recursions match at 1e-13 to 1e-14 at scale exactly 1, which no
 under-resolved grid produces.
 
-## described — 19
+## described — 20
+
+### `grid` — the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0
+
+`functions/spectra/two_frame.py:650`, `np.geomspace`
+
+Only Einstein-de Sitter reaches it, where the released potential is
+constant (D/a = 1) and the spline is exact. The potential the line of sight
+reads there is the environment's own arrays, bit for bit (the restated (g2));
+the spline is what the photons and baryons feel through the transition, and
+`tests/test_transition_line_of_sight.py` holds it to the arrays on the grid.
 
 ### `K_COM` — the k grid the cost benchmark is measured on
 
@@ -627,7 +648,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 35
+## index — 36
 
 ### `phase` — the i^ell phase factor
 
@@ -662,12 +683,20 @@ grids spanning three decades in their lower limit.
 
 ### `_KS_N` — the orders of Kodama and Sasaki's series, n = 4..19
 
-`functions/spectra/radiation_era.py:126`, `np.arange`
+`functions/spectra/radiation_era.py:133`, `np.arange`
 
 Exact integer orders of the binomial series of sqrt(1+y). Used below
 y = 0.1, where the first omitted term is below 1e-16 and the closed form's
 cancellation costs under 2e-13, so the two branches meet where both are
 well conditioned.
+
+### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
+
+`functions/spectra/transition.py:292`, `np.arange`
+
+An index array into the transition's state, l = 3..ell_max: the diagonal
+entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is
+`STEP_TWO_ELL_MAX`, registered at `radiation_era.py::ell`.
 
 ### `ELLS` — the multipoles the cost benchmark projects onto
 

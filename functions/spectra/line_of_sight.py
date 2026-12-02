@@ -126,6 +126,12 @@ class Sources:
     c2: np.ndarray
     c2_prime: np.ndarray
     c2_second: np.ndarray
+    #: $\bar f_2\tau_2$, the in-scattered quadrupole (A-5), or `None` where
+    #: the photons carry none. eq:a5-quadrupole-slot gives it
+    #: $C_0=\tfrac13\kappa'\bar f_2\tau_2$ and $C_2=\kappa'\bar f_2\tau_2/k^2$, so
+    #: with $W\kappa'=\mathcal V$ its slot is $\mathcal V\bar f_2\tau_2(K/3+K''/k^2)$,
+    #: read on the undifferentiated $\tau_2$ and never integrated by parts.
+    quadrupole: np.ndarray | None = None
 
     def __post_init__(self):
         n = np.shape(self.eta)
@@ -133,32 +139,43 @@ class Sources:
                      "v_hat_b", "c2", "c2_prime", "c2_second"):
             if np.shape(getattr(self, name)) != n:
                 raise ValueError(f"{name} must share the eta grid")
+        if self.quadrupole is not None and np.shape(self.quadrupole) != n:
+            raise ValueError("quadrupole must share the eta grid")
 
 
 @dataclass(frozen=True)
 class ThreeSlots:
     r"""`three_slots`, slot by slot, over `ell`. Undamped: `transfer` applies
     the diffusion factor to the two scattering slots, which carry the
-    photon--baryon fluid at last scattering, and not to the integrated one."""
+    photon--baryon fluid at last scattering, and not to the integrated one.
+
+    Under A-5 a fourth slot, the in-scattered quadrupole, stands beside them
+    (eq:a5-quadrupole-slot), and the factor is 1: the hierarchy diffuses the
+    photons itself. The fourth slot is never damped by a factor."""
 
     ell: np.ndarray
     k_com: float
     sachs_wolfe: np.ndarray   # - Int V G K
     doppler: np.ndarray       # - Int V (vhat_B + C2) K'
     integrated: np.ndarray    #   Int W (C0 - G') K
-    #: `(3, n_ell, n_slices)`: each slot integrated from the start of the grid
-    #: up to each requested $\eta$, or `None` when no slices were asked for.
+    #: `(3, n_ell, n_slices)`, or `(4, ...)` with the quadrupole: each slot
+    #: integrated from the start of the grid up to each requested $\eta$, or
+    #: `None` when no slices were asked for.
     partial: np.ndarray | None = None
+    #: + Int V fbar_2 tau_2 (K/3 + K''/k^2), or `None` where there is none.
+    quadrupole: np.ndarray | None = None
 
     def transfer(self, damping: float = 1.0) -> np.ndarray:
-        return float(damping) * (self.sachs_wolfe + self.doppler) + self.integrated
+        total = float(damping) * (self.sachs_wolfe + self.doppler) + self.integrated
+        return total if self.quadrupole is None else total + self.quadrupole
 
     def partial_transfer(self, damping: float = 1.0) -> np.ndarray:
         """`transfer` laid down by each slice: `(n_ell, n_slices)`."""
         if self.partial is None:
             raise ValueError("no eta slices were requested")
-        sw, dop, isw = self.partial
-        return float(damping) * (sw + dop) + isw
+        sw, dop, isw = self.partial[:3]
+        total = float(damping) * (sw + dop) + isw
+        return total if self.partial.shape[0] == 3 else total + self.partial[3]
 
 
 def three_slots(kernels: Kernels, s: Sources,
@@ -175,14 +192,17 @@ def three_slots(kernels: Kernels, s: Sources,
     V, W = s.visibility, s.opacity
     g = s.c1_grav - s.c2_prime
     g_prime = s.c1_grav_prime - s.c2_second
-    integrands = (-kernels.j * (V * g),
+    integrands = [-kernels.j * (V * g),
                   k * kernels.jd * (V * (s.v_hat_b + s.c2)),
-                  kernels.j * (W * (s.c0 - g_prime)))
+                  kernels.j * (W * (s.c0 - g_prime))]
+    if s.quadrupole is not None:
+        # K/3 + K''/k^2 = j_l/3 + j_l'', the derivative in the kernel's own argument.
+        integrands.append((kernels.j / 3.0 + kernels.jdd) * (V * s.quadrupole))
     totals = [np.trapezoid(f, eta, axis=1) for f in integrands]
     partial = None
     if eta_slices is not None:
         at = np.asarray(eta_slices, dtype=float)
-        partial = np.empty((3, kernels.ell.size, at.size))
+        partial = np.empty((len(integrands), kernels.ell.size, at.size))
         for n, f in enumerate(integrands):
             cum = np.concatenate(
                 [np.zeros((f.shape[0], 1)),
@@ -191,7 +211,8 @@ def three_slots(kernels: Kernels, s: Sources,
             for i in range(f.shape[0]):
                 partial[n, i] = np.interp(at, eta, cum[i])
     return ThreeSlots(ell=kernels.ell, k_com=k, sachs_wolfe=totals[0],
-                      doppler=totals[1], integrated=totals[2], partial=partial)
+                      doppler=totals[1], integrated=totals[2], partial=partial,
+                      quadrupole=totals[3] if len(totals) > 3 else None)
 
 
 @dataclass(frozen=True)

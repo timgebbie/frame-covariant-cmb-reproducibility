@@ -981,3 +981,35 @@ note = """Not a quadrature: the solve's own output grid, from eta_* to eta_0 in
 (Phi_A + Phi_H)/Phi_A is read at a grid point, so its place carries that
 resolution and its value a relative error below 1e-6 there; the dipole is
 interpolated at 3, 10 and 30 eta_*."""
+
+# ---------------------------------------------------------------------------
+# v1.5.0, A-5: the tight-coupling transition (sec:a5-construction)
+# ---------------------------------------------------------------------------
+[[grid]]
+key = "functions/spectra/decoupling.py::x_table"
+what = "the Saha continuation of kappa' above the recombination grid, 0.005 apart in ln a over 14 e-folds"
+status = "measured"
+note = """`kappa_prime_at` splines ln kappa' = ln(scale x_e) - 2 ln a, with x_e from
+Saha, on 2801 points below the grid's first a (z = 3000), and evaluates Saha
+directly below the table (z ~ 4e9). Measured against direct evaluation at
+a = 1e-7, 1e-5, 2e-4 and 3.2e-4: the value to rounding and d ln kappa'/d ln a
+to 1.4e-10 (`tests/test_transition.py`). On Planck x_e = 1 to that precision
+there, so the slope is -2."""
+
+[[grid]]
+key = "functions/spectra/transition.py::diag"
+what = "the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'"
+status = "index"
+note = """An index array into the transition's state, l = 3..ell_max: the diagonal
+entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is
+`STEP_TWO_ELL_MAX`, registered at `radiation_era.py::ell`."""
+
+[[grid]]
+key = "functions/spectra/two_frame.py::grid"
+what = "the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0"
+status = "described"
+note = """Only Einstein-de Sitter reaches it, where the released potential is
+constant (D/a = 1) and the spline is exact. The potential the line of sight
+reads there is the environment's own arrays, bit for bit (the restated (g2));
+the spline is what the photons and baryons feel through the transition, and
+`tests/test_transition_line_of_sight.py` holds it to the arrays on the grid."""

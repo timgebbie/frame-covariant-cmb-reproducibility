@@ -5,6 +5,55 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.0 in preparation
 
+### v1.5.0, step 3: the tight-coupling transition (A-5), built
+
+The construction and its gates are in the tree; the released path still reads
+the held pair, and switches with the regeneration.
+
+- **The photons are carried through the end of tight coupling**
+  (`functions/spectra/transition.py`; supplement, `sec:a5-construction`). The
+  hierarchy of eq:a5-hierarchy in (F.1)'s $\tau_\ell$, with Thomson's term at
+  $\bar f_2=\tfrac1{10}$ and the baryons' drag $\kappa'(\tau_1-v_b)/R$; before
+  it, tight coupling to first order in $1/\kappa'$, slip and quadrupole in the
+  momentum and stress constraints; the switch at the first of $k/\kappa'$ and
+  $\mathcal H/\kappa'$ reaching $10^{-2}$; the photons kept in the constraints
+  until $1-W\le10^{-4}$, at $7.9\eta_\ast$. $\kappa'(a)$ is continued above
+  $z=3000$ in Saha (`RecombinationHistory.kappa_prime_at`). Where
+  $\Omega_r=0$ the released potential is handed to the photons, and
+  Einstein–de Sitter keeps it bit for bit, the restated *(g2)*.
+- **The line of sight reads them** (`two_frame`, `transition="a5"`): the
+  Sachs–Wolfe slot $\delta T=-\tau_0$, the Doppler slot the baryons' own
+  velocity, $C_0$ and (106) the photons' own dipole, a fourth slot
+  $\mathcal V\bar f_2\tau_2(K/3+K''/k^2)$, and no diffusion factor. The
+  baryons' velocity is separate from the dipole in both frames' coefficients,
+  and the boost moves both.
+- **Gates.** *(k)*: the predecessor's configuration returns step 2's transfer
+  exactly, in both frames, against a record taken on the step-2 tree. *(e)*:
+  the two frames differ by rounding, $10^{-16}$, mode by mode. *(m)*: the
+  energy constraint closes to $1.2\times10^{-10}$ of its terms at $\eta_\ast$,
+  $k=0.5$ to 1500. *(j)*: the stress before decoupling is eq:a5-stress, and
+  $-\tfrac89\Omega_\gamma/(\eta\kappa')$ outside the horizon to 1%. *(i)*: with
+  the potentials off, the hierarchy damps at T-21's rate integrated from the
+  start, to 1.7%, 0.75% and 0.55% of the exponent at $k=300$, 600 and 1000,
+  for each $\bar f_2$ against its own coefficient and resolving the other two;
+  at $k=150$, where $\mathcal H/k=0.15$, it meets the first-order rate with
+  its $\mathcal H$ terms to 2.1% and T-21's to 6.7% (held as an expected
+  failure). The registered exponents are T-21's integral from $z=3000$
+  (T-209).
+- **Two registered details changed in the build.** The slip's derivative is
+  taken along the first-order solution: along the zeroth-order pair, as
+  registered, the pair's total momentum is not conserved at second order in
+  $1/\kappa'$ and the energy constraint opens by $2\times10^{-8}$ at $k=10$.
+  The registered switch redshift 1358 is 1360.6 on the bundle's own
+  $\kappa'$, and gate *(i)*'s epochs agree to 1%.
+- **Notation** (T-210, M17): `radiation_era`'s docstring carries the solver's
+  map $s_\ell=(-1)^{\ell+1}\tau_\ell$ and quotes Ma & Bertschinger's stress
+  constraint as theirs, matched at first order; `photon_quadrupole` is $\tau_2$
+  in both solvers.
+- **Cost.** A Planck mode takes 0.1 s at $k\le10$ to 2.5 s at $k=1500$, about
+  four times the held pair: the hierarchy is integrated implicitly while the
+  slip relaxes faster than $30\max(k,\mathcal H)$ and explicitly after.
+
 ### v1.5.0, step 2: the radiation of ΛCDM
 
 - **`LCDM_MODEL` carries its photons** (supplement, `sec:a5-construction`).

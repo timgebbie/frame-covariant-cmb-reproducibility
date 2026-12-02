@@ -815,6 +815,11 @@ class CoefficientSet:
     #: $a\mathcal B_0$ to $C_0$ double-counts content $-C_1'$ already carries
     #: (T-107, refuted at 98.5%). This field exists to be READ.
     a_b0: np.ndarray | None = None
+    #: $\bar f_2\tau_2$, the in-scattered quadrupole the fourth slot reads
+    #: (eq:a5-quadrupole-slot), or `None` where the photons carry no
+    #: quadrupole (the predecessor's pair, $\bar f_2=0$). The same in both
+    #: frames: GDE99 (37) leaves $\tau_2$ unmoved at first order in the boost.
+    quadrupole: np.ndarray | None = None
 
 
 def tau_1_prime(
@@ -858,6 +863,8 @@ def newtonian_set(
     conformal_hubble: np.ndarray,
     r_baryon: np.ndarray,
     r_baryon_prime: np.ndarray,
+    v_b: np.ndarray | None = None,
+    v_b_prime: np.ndarray | None = None,
 ) -> CoefficientSet:
     r"""(102)'s full input set in the Newtonian frame, $\tilde\sigma_{ab}=0$.
 
@@ -867,20 +874,28 @@ def newtonian_set(
     covariant assembly --- decision **S2**'s *restricted case which must recover
     v1.0.0's numbers*.
 
+    **The baryons' velocity.** `v_b=None` is the predecessor's reading:
     $\tilde v_B=\tilde\tau_1$ by tight coupling (156 at zeroth order in the
     scattering time), so $(\kappa'\tilde v_B)'=\kappa'\tilde\tau_1'
     +\kappa''\tilde\tau_1$ **as (178) prints it**, with $\tilde\tau_1'$ from
-    (152) rather than from a spline.
+    (152) rather than from a spline. Under A-5 (`sec:a5-construction`) the
+    Thomson term reads the baryons' own velocity, `v_b`, with `v_b_prime`
+    from their own equation, drag included; $\tau_1$ stays the photons'
+    dipole wherever the rank-zero row reads it, in (106) and in $a\mathcal B_0$.
     """
     tau1 = np.asarray(tau_1, dtype=float)
     kp = np.asarray(kappa_prime, dtype=float)
-    t1p = tau_1_prime(k_com, tau_1=tau1, delta_t=delta_t, phi_a=phi_a,
-                      r_baryon=r_baryon, r_baryon_prime=r_baryon_prime)
+    if v_b is None:
+        v_b = tau1
+        v_b_prime = tau_1_prime(k_com, tau_1=tau1, delta_t=delta_t, phi_a=phi_a,
+                                r_baryon=r_baryon, r_baryon_prime=r_baryon_prime)
+    elif v_b_prime is None:
+        raise ValueError("the baryons' own velocity needs its own derivative")
     # **Finding T-66, 2026-10-18.** `solve_acoustic` returns the dipole in the
     # **velocity** normalisation and everything from (89) down assumes the
     # reduced one. `reduce_dipole` is the conversion that was never written.
-    vb_t = reduce_dipole(tau1, k_com)
-    vb_t_prime = reduce_dipole(t1p, k_com)
+    vb_t = reduce_dipole(v_b, k_com)
+    vb_t_prime = reduce_dipole(v_b_prime, k_com)
     kpvb_prime = (kp * vb_t_prime
                   + KAPPA_SECOND_LAMBDA
                   * np.asarray(kappa_double_prime, dtype=float) * vb_t)
@@ -1099,6 +1114,8 @@ def cdm_set(
     v: np.ndarray,
     v_prime: np.ndarray,
     eta_star: float,
+    v_b: np.ndarray | None = None,
+    v_b_prime: np.ndarray | None = None,
 ) -> CoefficientSet:
     r"""(102)'s full input set in the CDM frame, $A_a=0$, $\sigma_{ab}\ne0$.
 
@@ -1186,7 +1203,18 @@ def cdm_set(
     boost = v if DIPOLE_NORMALISATION == "velocity" else v / k
     boost_prime = vp if DIPOLE_NORMALISATION == "velocity" else vp / k
     tau_1_E = tau_1 - boost
-    tau_1_prime_E = tau_1_prime_N - boost_prime
+    # The baryons' velocity is shifted by the same boost as the photons'
+    # dipole: (37) moves every first-rank velocity by -v. Under the
+    # predecessor's reading the two are one (v_B = tau_1); under A-5 the
+    # baryons' own, with its own derivative.
+    if v_b is None:
+        v_b_E = tau_1_E
+        v_b_prime_E = tau_1_prime_N - boost_prime
+    elif v_b_prime is None:
+        raise ValueError("the baryons' own velocity needs its own derivative")
+    else:
+        v_b_E = np.asarray(v_b, dtype=float) - boost
+        v_b_prime_E = np.asarray(v_b_prime, dtype=float) - boost_prime
     # **The two are differently normalised and the names do not say so.**
     # `match_coefficients` takes kappa' v_B, which is k times the kappa' v~_B of
     # (109); `newtonian_c1_prime` takes the derivative of the *un*-multiplied
@@ -1198,8 +1226,8 @@ def cdm_set(
     # **T-66.** T-25 got the derivative right under a convention the oscillator
     # never honoured: both lines below assumed `tau_1_E` was already v~_B.
     # `reduce_dipole` is the conversion, and it is applied once, here.
-    vb_t_E = reduce_dipole(tau_1_E, k)
-    vb_t_prime_E = reduce_dipole(tau_1_prime_E, k)
+    vb_t_E = reduce_dipole(v_b_E, k)
+    vb_t_prime_E = reduce_dipole(v_b_prime_E, k)
     kappa_prime_v_b_E = k * kp * vb_t_E                        # for (89)
     kappa_prime_v_b_tilde_prime_E = (KAPPA_SECOND_LAMBDA * kpp * vb_t_E
                                      + kp * vb_t_prime_E)              # for (107)

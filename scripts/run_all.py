@@ -230,8 +230,8 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # for where the frame gap enters: a W-form that is frame-invariant where
     # (102) is not puts the gap in the assembly, and a W-form that carries it too
     # says the assembly is not the site. It reads O(1) in both columns and is
-    # held INCONCLUSIVE --- the rank-0 row needs sigma_0 and the CDM column needs
-    # S_2, both referred to P1-T. It is registered so that an instrument in the
+    # held INCONCLUSIVE --- the rank-0 row needs P1-T's rank-0 PSTF reduction
+    # constant and the CDM column needs S_2, both referred to P1-T. It is registered so that an instrument in the
     # tree cannot drift away from the harness that is supposed to run it.
     ("D17 P1-T's W-form against the released (102)",
      "scripts/diagnostic_d17_w_form.py"),
