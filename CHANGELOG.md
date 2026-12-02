@@ -5,10 +5,11 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.0 in preparation
 
-### v1.5.0, step 3: the tight-coupling transition (A-5), built
+### v1.5.0, step 3: the tight-coupling transition (A-5)
 
-The construction and its gates are in the tree; the released path still reads
-the held pair, and switches with the regeneration.
+The construction, its gates and the released path's switch to it are in the
+tree; every stamped artefact is regenerated under it, and the records land
+with the regeneration.
 
 - **The photons are carried through the end of tight coupling**
   (`functions/spectra/transition.py`; supplement, `sec:a5-construction`). The
@@ -50,9 +51,59 @@ the held pair, and switches with the regeneration.
   map $s_\ell=(-1)^{\ell+1}\tau_\ell$ and quotes Ma & Bertschinger's stress
   constraint as theirs, matched at first order; `photon_quadrupole` is $\tau_2$
   in both solvers.
-- **Cost.** A Planck mode takes 0.1 s at $k\le10$ to 2.5 s at $k=1500$, about
-  four times the held pair: the hierarchy is integrated implicitly while the
-  slip relaxes faster than $30\max(k,\mathcal H)$ and explicitly after.
+- **The released path reads A-5.** F9, F10 and F11, D42, D44, D45 and the
+  benchmark name `transition="a5"`; D46, A-3's instrument, names the held pair
+  and step 2's factor, so its registered numbers are scored where they were
+  registered. The hygiene gate fails a script that builds the one start
+  without naming which photons it reads.
+- **$f_2$'s one input is the unpolarised $\tfrac9{10}$** (T-206; the PI,
+  26 November): `F2_DEFAULT` is `F2_ANISOTROPIC`, for A-5's collision term
+  and fourth slot and for the factor where one remains. The predecessor and
+  the nine frozen weighting configurations name the polarised $\tfrac34$ they
+  were built with.
+- **The fourth slot stands in every assembly**, three slots, five slots and
+  the direct integral, read where it is and never integrated by parts.
+- **The envelope from the start** (T-209): `diffusion_scale(start="big bang")`
+  integrates T-21's rate from $\eta=0$, the envelope A-5 is scored against;
+  $k_D(\eta_\ast)$ with $16/15$ at $R(\eta)$ is 0.13410 Mpc$^{-1}$ from the
+  start and 0.13649 from $z=3000$.
+- **A-5 in four** (`two_frame.A5_READING`), for the registered record: the
+  factor removed, the hierarchy read with the photons' dipole in the Doppler
+  slot, the baryons' own velocity, the fourth slot. Each key raises on the
+  path it does not read on. Gate *(l)*'s read end at $10^{-5}$ is a solve
+  option, and the read end is interpolated on the history's own grid.
+- **D47** (`scripts/diagnostic_d47_the_transition.py`), A-5's spectrum
+  instrument: gate *(l)* (the hierarchy closed at twice $\ell_{\max}$, both
+  switch thresholds halved, the read end at $10^{-5}$, each against $10^{-4}$
+  of the maximum of $D_\ell$) and the registered record (the heights against
+  CAMB and CLASS before and after A-5, A-5 in four, and the polarised
+  sensitivity beside the brackets). Nine Planck spectra, each checkpointed per
+  mode; `--configuration N` fills one spectrum's cache, so they can run as
+  separate processes.
+- **A stamp covers the scripts its generator imports** (T-211), transitively,
+  read from the source. D46 records *(g1)*: the solve is $D/a$ on
+  Einstein–de Sitter to $2.6\times10^{-11}$ over 201 points. The hygiene gate
+  names the two frozen records, `d15` and `d37`, whose stamps are the
+  withdrawn controls'.
+- **The diffusion factor has one definition** (T-212):
+  `two_frame.diffusion_factor`, $e^{-(k/k_D)^2}$ on the held pair and 1 under
+  A-5. Twenty call sites in seventeen scripts wrote it out from `damping_k`;
+  they call it now, and the hygiene gate fails a script that writes its own.
+  No number moves.
+- **Three docstrings follow the code.** `transition` states the slip's
+  derivative as built, along the first-order solution, with the registration's
+  as the named control; `diffusion_scale` states its default $f_2$, the
+  unpolarised $\tfrac9{10}$; and `acoustic` states that dropping (153)'s
+  $-\mathcal H\Phi_A$ is exact (B-18), so `expansion_coupling=False` is the 1+3
+  equation and not the antecedent's "small scale approximation".
+- **numpy, scipy and sympy are pinned** to the versions the theory audit
+  records (2.5.3, 1.18.1, 1.14.0). On a fresh clone a newer numpy patch release
+  rewrote the audit's version table, staled the manifests and stopped
+  `run_all.py --strict` before F1, while every number stood unchanged.
+- **Cost.** A Planck mode takes 0.1 s at $k\le10$ to 2.3 s at $k=1500$: the
+  hierarchy is integrated implicitly while the slip relaxes faster than
+  $100\max(k,\mathcal H)$, and explicitly after. The cost of a whole spectrum
+  is measured in the regeneration.
 
 ### v1.5.0, step 2: the radiation of ΛCDM
 

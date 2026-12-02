@@ -67,6 +67,7 @@ from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.coefficients import _solved_match  # noqa: E402
 from functions.spectra.integral_solution import integral_solution  # noqa: E402
 from functions.spectra.two_frame import build_environment, coefficient_sets  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 ELLS = np.array([2, 10, 50, 200])
 KS = (10.0, 60.0, 300.0)
@@ -170,7 +171,7 @@ def _report() -> None:
         print(f"\n{'='*84}\n  {label}\n{'='*84}")
         for k in KS:
             n_, c_ = coefficient_sets(float(k), env, source="as built")
-            d = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+            d = _diffusion_factor(float(k), env)
             phi_a = np.asarray(env.phi_a, float) * env.transfer_at(float(k))
             # sigma on the REDUCED sources: C_1 = p1 (B1 + kappa' S1),
             # C_2 = p2 B2, and the l=0 row's B_0 coefficient is -1 (T-77).

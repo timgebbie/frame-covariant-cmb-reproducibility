@@ -71,6 +71,7 @@ VERSION = "v1.3.0"
 from functions.background.flrw import (  # noqa: E402
     CDM_MODEL, PLANCK_H, PLANCK_MODEL, PLANCK_N_S, PLANCK_OMEGA_B_H2)
 from functions.spectra import two_frame as _tf  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
 from functions.spectra.integral_solution import (  # noqa: E402
@@ -129,7 +130,7 @@ def _surface(label, bg, obh2, h, gamma):
     gate1 = 0.0
     for j, k in enumerate(k_com):
         sets = dict(zip(FRAMES, coefficient_sets(float(k), env, source="as built")))
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         for f in FRAMES:
             s = sets[f]
             common = dict(table=table, weight=env.weight, diffusion=diffusion,

@@ -599,9 +599,10 @@ def diffusion_scale(
     """k_D(eta) from (dif-damp), by the integral it implies.
 
     `f_2` is (dif-damp-correct)'s correction factor; the coefficient is
-    $\\frac45 f_2^{-1}$. It defaults to `F2_POLARISED`, the fully corrected
-    value the paper carries downstream. `F2_TIGHT_COUPLING` reproduces the
-    uncorrected (dif-damp).
+    $\\frac45 f_2^{-1}$. It defaults to `F2_DEFAULT`, the unpolarised
+    `F2_ANISOTROPIC` since v1.5.0, one input with A-5's collision term (T-206).
+    `F2_POLARISED` is the polarised sensitivity and the predecessor's factor;
+    `F2_TIGHT_COUPLING` reproduces the uncorrected (dif-damp).
 
     (dif-damp) prints the damping *rate*
 

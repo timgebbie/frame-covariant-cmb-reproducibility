@@ -85,6 +85,7 @@ from functions.background.flrw import (  # noqa: E402
     PLANCK_OMEGA_B_H2)
 from functions.spectra import coefficients as _co  # noqa: E402
 from functions.spectra import two_frame as _tf  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
 from functions.spectra.integral_solution import (  # noqa: E402
@@ -213,7 +214,7 @@ def _late_share(label, bg, obh2, h, gamma) -> tuple[dict, float]:
             _co.PHI_PRIME_DRIVING_LAMBDA = 1.0
         else:
             off = {}
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         common = dict(table=table, weight=env.weight, diffusion=diffusion,
                       damping_total=diffusion, eta_star=eta_star,
                       eta_floor=float(env.eta[0]), visibility=env.visibility,

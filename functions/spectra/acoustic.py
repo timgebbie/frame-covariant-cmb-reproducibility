@@ -14,15 +14,18 @@ Published equation numbers, resolved against the accepted manuscript.
 
 **The pair is implemented, not the oscillator.** (154) is derived from (152) and
 (153) by "ignoring the expansion coupled term (i.e the small scale
-approximation)", which is the paper's own description. Dropping a term is a
-specialisation, so the general object is the pair and (154) is a *consequence* of
-it. Implementing the pair and recovering (154) makes what was dropped measurable:
-`expansion_coupling=False` reproduces (154) exactly, and the difference between
-the two integrations is the size of the approximation at any $k$ and $\\eta$.
+approximation)", the paper's own description. The step is exact (finding
+**B-18**): the $-H\\Phi_A$ of the printed (153) is not in the 1+3 equations,
+because (149) drops the lapse term of the expansion gradient, which cancels
+(147)'s commutator term. So `expansion_coupling=False` is the 1+3 equation and
+the released path, and (154) holds without an approximation;
+`expansion_coupling=True` carries the printed term and is kept as the
+measurable control, which outside the horizon makes the adiabatic $\\delta T$
+drift as $-2\\Phi_A\\ln\\eta$ in the matter era where the 1+3 row keeps it
+constant.
 
-That ordering matters more than it looks. Implementing (154) directly would make
-the small-scale approximation invisible --- it would be baked into the only
-object that exists, and no figure could ever show its cost.
+Implementing the pair rather than (154) is what made that measurable: with the
+term baked into the only object that exists, no run could have shown it.
 
 **Finding B-8.** (181) prints $+R_*\\Phi_A$ where (180) gives $-R_*\\Phi_A$. The
 oscillating parts of the two agree exactly, so (181) is (180) with one sign
@@ -330,8 +333,10 @@ def solve_acoustic(
         tau_1' = -(R'/(1+R)) tau_1 - (k/(1+R)) dT - k Phi_A
         dT'    = -aH Phi_A - Phi_H' + (k/3) tau_1
 
-    `expansion_coupling=False` drops the $-aH\\Phi_A$ term, which is the paper's
-    "small scale approximation" and is exactly what turns the pair into (154).
+    `expansion_coupling=False` drops the $-aH\\Phi_A$ term, which the paper calls
+    the "small scale approximation" and which turns the pair into (154). The
+    step is exact: the 1+3 equations do not carry the term (B-18), so `False`
+    is the released path and `True` the printed control.
 
     Potentials are **supplied**, not solved for, on the same grid as `eta`. This
     module integrates the radiation; what drives it is someone else's problem,

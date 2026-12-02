@@ -94,6 +94,7 @@ from functions.spectra.integral_solution import (  # noqa: E402
 from functions.spectra.pipeline import primordial_power, required_k_points  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, bulk_source_primitives, coefficient_sets)
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 from _resumable import Checkpoint  # noqa: E402
 
@@ -132,7 +133,7 @@ def _accumulate(bg, zero, split):
     dk = k_com[1] - k_com[0]
     for j, k in enumerate(k_com):
         s = coefficient_sets(float(k), env, source="as built")[1]                 # CDM frame
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         # **The half is blanked in BOTH arms, not only the split one.**
         # $\Delta S=S_{\rm split}-S_{\rm released}$ is the object; a half
         # removed from the split arm alone would make $\Delta S$ a mixture of

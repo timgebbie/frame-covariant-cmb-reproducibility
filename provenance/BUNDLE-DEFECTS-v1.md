@@ -13404,3 +13404,17 @@ set is the tree's and not the run's (T-129). Every stamp moves, so it landed
 with A-5's regeneration. The hygiene gate also names the two frozen records,
 `d15` and `d37`, which keep the stamp of the withdrawn controls that wrote them,
 so that its count says which files it counts.
+
+## T-212 — The diffusion factor was written out at twenty call sites
+
+`two_frame.diffusion_factor` is the factor's one definition:
+$e^{-(k/k_D)^2}$ on the held pair, and 1 under A-5, where the hierarchy
+diffuses the photons itself and a second factor would count the diffusion
+twice (`sec:a5-construction`). Twenty call sites in seventeen scripts
+(thirteen diagnostics, F2, F5, F7 and the frame instrument) computed the
+exponential from `damping_k` themselves. Each runs on the held pair, where the
+two agree bit for bit, so no number moves; each would have applied the factor
+twice the day it was pointed at an A-5 environment. Found reading A-5's wiring
+before its regeneration. Repaired: every site calls `diffusion_factor`, and the
+hygiene gate fails a script that computes the factor itself. A second copy of a
+physics choice, T-125's shape.

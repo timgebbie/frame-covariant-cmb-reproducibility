@@ -34,6 +34,7 @@ from functions.spectra.two_frame import (  # noqa: E402
     build_environment,
     coefficient_sets,
 )
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 OMEGA_B_H2 = 0.0224
 ELLS = np.array([2, 5, 10, 30, 80, 200, 400], dtype=int)
@@ -59,7 +60,7 @@ RESIDUAL_FLOOR = 1e-12
 def both_frames(k: float, env, table: BesselTable, ells: np.ndarray) -> dict:
     """(102) evaluated in the Newtonian frame and in the CDM frame."""
     newtonian, cdm = coefficient_sets(float(k), env, source="as built")
-    diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+    diffusion = _diffusion_factor(float(k), env)
     common = dict(table=table, weight=env.weight, diffusion=diffusion,
                   damping_total=diffusion, eta_star=env.eta_star,
                   eta_0=float(env.background.eta_0))
@@ -89,7 +90,7 @@ def residual_decomposition(k: float, env: dict, table: BesselTable,
     v, vp, cH, cHp = shift.v, shift.v_prime, env.conformal_hubble, env.conformal_hubble_prime
     vpp = -cHp * v - cH * vp - k * env.phi_a_prime
     kp, kpp, V = env.kappa_prime, env.kappa_second, env.visibility
-    damping = np.exp(-((k / env.damping_k) ** 2))
+    damping = _diffusion_factor(float(k), env)
     x = k * (background.eta_0 - eta)
     x_star = k * (background.eta_0 - eta_star)
     inside = eta >= eta_star

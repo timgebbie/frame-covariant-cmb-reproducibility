@@ -62,6 +62,7 @@ from functions.spectra.pipeline import (  # noqa: E402
 from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, bulk_source_primitives, coefficient_sets)
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 #: **Step one, not fifteen.** Through the band D36's claim lives in, plus the
 #: plateau below the floor so the finder sees the same approach it saw before.
@@ -107,7 +108,7 @@ def _spectrum():
     dk = k_com[1] - k_com[0]
     for j, k in enumerate(k_com):
         sets = coefficient_sets(float(k), env, source="as built")
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         for f, which in FRAME_INDEX.items():
             s = sets[which]
             extra = dict(split_by_parts=True, by_parts_weight_terms=True)

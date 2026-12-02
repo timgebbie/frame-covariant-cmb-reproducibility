@@ -45,7 +45,12 @@ map; this module does not.)
   quadrupole $\tau_2=k\tau_1/(f_2\kappa')$. The pair's momentum row is the
   photon and baryon rows summed,
   $(1+R)\tau_1'=-R'\tau_1+k\tau_0-(1+R)k\Phi_A-\tfrac4{15}k\tau_2-R(\Delta'+\mathcal H\Delta)$,
-  with $\Delta'$ along the zeroth-order pair. The quadrupole enters the
+  with $\Delta'$ the derivative of the first-order slip along the first-order
+  solution itself (`slip_derivative="trajectory"`, the default). The
+  registration takes $\Delta'$ along the zeroth-order pair (`"pair"`); the two
+  differ at second order in $1/\kappa'$, and only the first keeps the pair's
+  total momentum equal to the summed rows, so only it closes the energy
+  constraint to gate *(m)*'s $10^{-9}$. The quadrupole enters the
   stress constraint, $k^2(\Phi_A+\Phi_H)=\tfrac85\mathcal H^2\Omega_\gamma\tau_2$,
   which before decoupling is eq:a5-stress (gate *(j)*).
 * **The switch** to the hierarchy falls at the first of $k/\kappa'$ and

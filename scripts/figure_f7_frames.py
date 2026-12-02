@@ -92,6 +92,7 @@ from functions.spectra.two_frame import (  # noqa: E402
     build_environment,
     coefficient_sets,
 )
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 #: **The dipole is included deliberately.** Every other figure in this bundle
 #: starts at $\ell=2$, because the dipole is frame-dependent and so is not an
@@ -130,7 +131,7 @@ def compute() -> dict:
     # shape. The lower panel, which is what T-31 is about, is evaluated only at
     # `K_PROBE` and was never affected; the upper panel was.
     env = build_environment(float(K_COM.max()), line_of_sight_weight="printed")
-    damping = float(np.exp(-((K_COM.max() / env.damping_k) ** 2)))
+    damping = _diffusion_factor(float(K_COM.max()), env)
     if damping >= DAMPING_GATE:
         raise ValueError(
             f"k_max={K_COM.max():.0f} leaves exp[-(k_max/k_D)^2]={damping:.2e} "
@@ -146,7 +147,7 @@ def compute() -> dict:
     transfer = {f: np.zeros((ELLS.size, K_COM.size)) for f in ("newtonian", "cdm")}
     for j, k in enumerate(K_COM):
         sets = dict(zip(("newtonian", "cdm"), coefficient_sets(float(k), env, source="as built")))
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         for name, cs in sets.items():
             transfer[name][:, j] = integral_solution(
                 ELLS, coefficients=cs.coefficients, c1_prime=cs.c1_prime,
@@ -165,7 +166,7 @@ def compute() -> dict:
     per_k = {}
     for k in K_PROBE:
         sets = dict(zip(("newtonian", "cdm"), coefficient_sets(float(k), env, source="as built")))
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         t = {name: integral_solution(
                 ELLS, coefficients=cs.coefficients, c1_prime=cs.c1_prime,
                 c2_second=cs.c2_second, c2_prime_star=cs.c2_prime_star,

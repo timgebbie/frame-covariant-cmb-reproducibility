@@ -72,6 +72,7 @@ from functions.spectra.two_frame import (  # noqa: E402
     coefficient_sets,
     transfer_by_rank,
 )
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 ELLS = np.unique(np.round(np.logspace(np.log10(2.0), np.log10(400.0), 16)).astype(int))
 
@@ -98,7 +99,7 @@ RANK_SLOT = {0: 3, 1: 1, 2: 2}
 
 def compute() -> dict:
     env = build_environment(float(K_COM.max()), line_of_sight_weight="printed")
-    damping = float(np.exp(-((K_COM.max() / env.damping_k) ** 2)))
+    damping = _diffusion_factor(float(K_COM.max()), env)
     if damping >= DAMPING_GATE:
         raise ValueError(
             f"k_max={K_COM.max():.0f} leaves exp[-(k_max/k_D)^2]={damping:.2e} "

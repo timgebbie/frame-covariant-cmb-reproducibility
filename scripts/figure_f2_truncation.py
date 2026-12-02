@@ -84,6 +84,7 @@ from functions.spectra.two_frame import (  # noqa: E402
     coefficient_sets,
     transfer_by_rank,
 )
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 #: **Two $\ell$ grids, because the two panels cost different amounts.** The
 #: upper panel is evaluated at three $k$ and is free, so it takes a dense grid
@@ -214,7 +215,7 @@ def compute() -> dict:
     # Two edges, and the sampling is not the one that bit. `damping` is where the
     # grid stops relative to k_D; `sensitivity` is what the top 10% of it was
     # still contributing to the ratio drawn below.
-    damping = float(np.exp(-((K_COM.max() / env.damping_k) ** 2)))
+    damping = _diffusion_factor(float(K_COM.max()), env)
     short = cost_on(K_COM <= K_COM.max() * 0.9)
     sensitivity = np.abs(short["cdm"] - cost["cdm"]) / np.abs(cost["cdm"])
     print(f"  k grid: k_max={K_COM.max():.0f}, k_D={env.damping_k:.1f}, "

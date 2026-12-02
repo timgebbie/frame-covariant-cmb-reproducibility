@@ -53,6 +53,7 @@ from functions.background.flrw import (  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.integral_solution import integral_solution  # noqa: E402
 from functions.spectra.two_frame import build_environment, coefficient_sets  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 ELLS = np.array([2, 10, 50, 200])
 KS = (10.0, 60.0, 300.0)
@@ -100,7 +101,7 @@ def _report() -> None:
 
         for k in KS:
             n_, c_ = coefficient_sets(float(k), env, source="as built")
-            diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+            diffusion = _diffusion_factor(float(k), env)
             common = dict(table=table, weight=env.weight, diffusion=diffusion,
                           damping_total=diffusion, eta_star=env.eta_star,
                           eta_floor=float(env.eta[0]), visibility=env.visibility,

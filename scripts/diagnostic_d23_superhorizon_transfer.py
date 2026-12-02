@@ -103,6 +103,7 @@ from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.integral_solution import required_multipoles  # noqa: E402
 from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra import two_frame as _tf  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, coefficient_sets, transfer_by_rank)
 
@@ -196,7 +197,7 @@ def _run(label, bg, obh2, h, gamma):
     for k in KS:
         sets = dict(zip(FRAMES, coefficient_sets(float(k), env, source="as built")))
         x_star = float(k) * d_eta
-        damping = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        damping = _diffusion_factor(float(k), env)
         j_star = np.array([float(table(int(l), np.array([x_star]))[0])
                            for l in ELLS])
         sw_written = phi_star_3 * damping * j_star           # route (b)

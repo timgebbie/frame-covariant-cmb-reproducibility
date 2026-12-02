@@ -69,6 +69,7 @@ from functions.spectra.integral_solution import (  # noqa: E402
 from functions.spectra.pipeline import primordial_power, required_k_points  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, bulk_source_primitives, coefficient_sets)
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 from _resumable import Checkpoint  # noqa: E402
 
@@ -125,7 +126,7 @@ def _late(bg, obh2, h, gamma, zero):
     dk = k_com[1] - k_com[0]
     for j, k in enumerate(k_com):
         s = coefficient_sets(float(k), env, source="as built")[1]          # CDM frame
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         extra = dict(split_by_parts=True,
                      by_parts_weight_terms=zero not in (
                          "partners", "everything", "c0_and_partners"))

@@ -81,6 +81,7 @@ from functions.spectra.pipeline import (  # noqa: E402
     N_ETA_FLOOR, primordial_power, required_k_points, required_n_eta)
 from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import build_environment, coefficient_sets  # noqa: E402
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 from _resumable import Checkpoint  # noqa: E402
 
@@ -127,7 +128,7 @@ def _spectrum(n_eta: int) -> np.ndarray:
     acc, dk = np.zeros(ELLS.size), k_com[1] - k_com[0]
     for j, k in enumerate(k_com):
         s = coefficient_sets(float(k), env, source="as built")[1]          # CDM frame
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         res = integral_solution(
             ELLS, coefficients=s.coefficients, c1_prime=s.c1_prime,
             c2_second=s.c2_second, c2_prime_star=s.c2_prime_star,

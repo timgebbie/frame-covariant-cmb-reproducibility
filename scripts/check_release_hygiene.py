@@ -284,6 +284,42 @@ def check_weight_is_stated(failures: list[str]) -> int:
     return stated
 
 
+def check_one_diffusion_factor(failures: list[str]) -> str:
+    r"""No script computes the diffusion factor from `damping_k` itself.
+
+    **v1.5.0, A-5.** The factor $e^{-(k/k_D)^2}$ is a property of the path:
+    the held pair carries it, and under A-5 the hierarchy diffuses the photons
+    itself, so the factor is 1 and a second one counts the diffusion twice
+    (`sec:a5-construction`). `two_frame.diffusion_factor` is its one
+    definition. Ten diagnostics wrote the exponential out at the call site,
+    right on the held path they run on and wrong the day one is pointed at an
+    A-5 environment: a second copy of a physics choice, T-125's shape.
+    """
+    copies = 0
+    for path in sorted(bundle_files(ROOT)):
+        rel = path.relative_to(ROOT).as_posix()
+        if path.suffix != ".py" or not rel.startswith("scripts/"):
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+        except (UnicodeDecodeError, SyntaxError, ValueError):
+            continue        # already reported by `check_encoding`
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "exp"):
+                continue
+            if any(isinstance(inner, ast.Attribute) and inner.attr == "damping_k"
+                   for arg in node.args for inner in ast.walk(arg)):
+                copies += 1
+                failures.append(
+                    f"{rel}:{node.lineno}: computes exp(-(k/k_D)^2) from "
+                    "damping_k itself. The factor belongs to the path, and under "
+                    "A-5 it is 1: call two_frame.diffusion_factor(k, env), its "
+                    "one definition.")
+    return ("      the diffusion factor has one definition, "
+            "two_frame.diffusion_factor; no script writes its own.")
+
+
 #: **Parameters whose correct value depends on which `Background` is in play.**
 #:
 #: P1-T's greppable form of **S43**, and the rule it enforces: *such a
@@ -758,6 +794,7 @@ def main() -> int:
     note = check_supplement_set(failures)
     scanned = check_no_hardcoded_names(failures)
     stated = check_weight_is_stated(failures)
+    one_factor = check_one_diffusion_factor(failures)
     declared = check_model_dependent_defaults(failures)
     artefacts = check_no_build_artefacts(failures)
     audited = check_generated_artefacts_are_current(failures)
@@ -779,6 +816,7 @@ def main() -> int:
     print(note)
     print(f"      {stated} released callers of build_environment name their "
           f"line-of-sight weight (A-1, T-57).")
+    print(one_factor)
     print(declared)
     print(artefacts)
     print(audited)

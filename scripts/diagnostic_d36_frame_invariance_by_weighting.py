@@ -105,6 +105,7 @@ from functions.spectra.pipeline import primordial_power, required_k_points  # no
 from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, bulk_source_primitives, coefficient_sets)
+from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 
 from _resumable import Checkpoint  # noqa: E402
 
@@ -171,7 +172,7 @@ def _measure(bg, obh2, h, gamma, controls):
     gate, dk = 0.0, k_com[1] - k_com[0]
     for j, k in enumerate(k_com):
         sets = dict(zip(FRAMES, coefficient_sets(float(k), env, source="as built")))
-        diffusion = float(np.exp(-((float(k) / env.damping_k) ** 2)))
+        diffusion = _diffusion_factor(float(k), env)
         common = dict(table=table, weight=env.weight, diffusion=diffusion,
                       damping_total=diffusion, eta_star=eta_star,
                       eta_floor=float(env.eta[0]), visibility=env.visibility,

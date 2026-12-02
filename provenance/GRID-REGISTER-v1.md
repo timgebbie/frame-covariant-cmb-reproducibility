@@ -198,7 +198,7 @@ that preceded it or the comparison it exists to make cannot be read.
 
 ### `k_com` — the k grid the accumulated C_ell is integrated over
 
-`scripts/diagnostic_d30_formation_surface.py:119`, `np.linspace`
+`scripts/diagnostic_d30_formation_surface.py:120`, `np.linspace`
 
 `required_k_points(K_MAX, r_theta)` at 3 samples per j_ell^2
 oscillation --- T-56's derivation, as everywhere else. K_MAX = 300 rather than
@@ -210,7 +210,7 @@ it.
 
 ### `k_com` — the k grid the ISW discriminator integrates the late share over
 
-`scripts/diagnostic_d32_isw_discriminator.py:199`, `np.linspace`
+`scripts/diagnostic_d32_isw_discriminator.py:200`, `np.linspace`
 
 `required_k_points(K_MAX, r_theta)` at 3 samples per j_ell^2
 oscillation, K_MAX = 120 rather than D30's 300: this instrument asks only
@@ -221,7 +221,7 @@ columns rather than loosen them.
 
 ### `k_com` — the k grid D33 integrates the plateau and the peak over
 
-`scripts/diagnostic_d33_w_path_integral.py:123`, `np.linspace`
+`scripts/diagnostic_d33_w_path_integral.py:124`, `np.linspace`
 
 `required_k_points(K_MAX, span)`, K_MAX = 420. Derived at 3 samples
 per `j_ell^2` oscillation and raising if the scale cannot be met. K_MAX is
@@ -233,7 +233,7 @@ them.
 
 ### `k_com` — the k grid D34 integrates the bump, the plateau and the peak over
 
-`scripts/diagnostic_d34_split_by_parts.py:129`, `np.linspace`
+`scripts/diagnostic_d34_split_by_parts.py:130`, `np.linspace`
 
 `required_k_points(K_MAX, span)`, K_MAX = 460 --- the largest in the
 bundle, and higher than D33's 420 because the peak is predicted to MOVE here
@@ -243,7 +243,7 @@ be met.
 
 ### `k_com` — the k grid D35 integrates the term-by-term late share over
 
-`scripts/diagnostic_d35_which_term_accumulates.py:117`, `np.linspace`
+`scripts/diagnostic_d35_which_term_accumulates.py:118`, `np.linspace`
 
 `required_k_points(K_MAX, span)`, K_MAX = 160 --- far below D34's
 460, and deliberately. D35 scores NO peak and NO position: it reports the late
@@ -255,7 +255,7 @@ truncation.
 
 ### `k_com` — the k grid the frame gap is integrated over
 
-`scripts/diagnostic_d36_frame_invariance_by_weighting.py:163`, `np.linspace`
+`scripts/diagnostic_d36_frame_invariance_by_weighting.py:164`, `np.linspace`
 
 `required_k_points(K_MAX, span)`, K_MAX = 460, matching D34 so the
 two instruments measure the same configurations on the same quadrature and a
@@ -267,7 +267,7 @@ columns rather than loosening them.
 
 ### `k_com` — the k grid D38 integrates Delta S over
 
-`scripts/diagnostic_d38_which_half_carries_the_residue.py:124`, `np.linspace`
+`scripts/diagnostic_d38_which_half_carries_the_residue.py:125`, `np.linspace`
 
 `required_k_points(K_MAX, span)`, K_MAX = 160, matching D35 exactly
 so the two instruments' residue numbers are comparable and a disagreement
@@ -279,7 +279,7 @@ reduction is a stated choice rather than a truncation.
 
 ### `k_com` — the k grid D39 integrates over
 
-`scripts/diagnostic_d39_eta_grid_convergence.py:120`, `np.linspace`
+`scripts/diagnostic_d39_eta_grid_convergence.py:121`, `np.linspace`
 
 `required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
 every refinement so the only thing moving is n_eta. 300 and not 1500 because
@@ -290,7 +290,7 @@ being measured, not sharpen it.
 
 ### `k_com` — the k grid D40 integrates over
 
-`scripts/diagnostic_d40_recombination_grid_bias.py:155`, `np.linspace`
+`scripts/diagnostic_d40_recombination_grid_bias.py:156`, `np.linspace`
 
 `required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
 every refinement of the RECOMBINATION grid so the only thing moving is the one
@@ -304,7 +304,7 @@ need a different K_MAX and must therefore be a different row.
 
 ### `k_com` — the k grid D41 integrates over
 
-`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:99`, `np.linspace`
+`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:100`, `np.linspace`
 
 `required_k_points(K_MAX, span)` at K_MAX = 460, D36's exactly. The
 point of this instrument is that ONE thing differs from D36 -- the ell grid --
@@ -387,7 +387,7 @@ adaptive refinement restarts rather than the accuracy. Nothing rests on it.
 
 ### `eta` — the samples r_s(eta) = Int_0^eta c_s deta is accumulated on
 
-`functions/spectra/acoustic.py:216`, `np.logspace`
+`functions/spectra/acoustic.py:219`, `np.logspace`
 
 **Logarithmic, and that is not a style choice.** c_s -> 1/sqrt(3) as
 eta -> 0 while the span to eta_* covers five decades, so a uniform grid spends
@@ -619,7 +619,7 @@ Taken from `required_n_eta` via the same derivation the pipeline uses; the emiss
 
 ### `K_COM` — the k quadrature grid for the truncation-convergence figure
 
-`scripts/figure_f2_truncation.py:119`, `np.arange`
+`scripts/figure_f2_truncation.py:120`, `np.arange`
 
 `arange(0.05, 1900.0, pi/3)`. The limit is 1900 and not 420 because of
 finding **T-32**: every v1.2.0 figure had been drawn on a grid stopping at the
@@ -639,7 +639,7 @@ measured sufficiency instead of a choice.
 
 ### `K_COM` — the k quadrature grid for the source-decomposition figure
 
-`scripts/figure_f5_sources.py:90`, `np.arange`
+`scripts/figure_f5_sources.py:91`, `np.arange`
 
 As F2, raised to 1900 by finding T-32.
 
@@ -651,7 +651,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 ### `K_COM` — the k quadrature grid for the frame-specialisation figure
 
-`scripts/figure_f7_frames.py:112`, `np.arange`
+`scripts/figure_f7_frames.py:113`, `np.arange`
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
@@ -699,7 +699,7 @@ well conditioned.
 
 ### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
 
-`functions/spectra/transition.py:308`, `np.arange`
+`functions/spectra/transition.py:313`, `np.arange`
 
 An index array into the transition's state, l = 3..ell_max: the diagonal
 entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is
@@ -729,7 +729,7 @@ changes no value.
 
 ### `sl` — the conformal times the accumulated C_ell is reported at
 
-`scripts/diagnostic_d30_formation_surface.py:107`, `np.geomspace`
+`scripts/diagnostic_d30_formation_surface.py:108`, `np.geomspace`
 
 `eta_* + geomspace(span*1e-4, span, N_SLICES-1)` with a zero
 prepended, 24 slices. **It selects and it does not compute.** The bulk is
@@ -743,7 +743,7 @@ recombination.
 
 ### `sl` — the conformal times the ISW discriminator reports the late share at
 
-`scripts/diagnostic_d32_isw_discriminator.py:198`, `np.geomspace`
+`scripts/diagnostic_d32_isw_discriminator.py:199`, `np.geomspace`
 
 Same construction as D30's, at 12 slices. The question is only
 "before or after the visibility closed", and the answer is read at a single
@@ -753,7 +753,7 @@ same object.
 
 ### `ELLS` — the multipoles the (98) W-weighted path integral is scored on
 
-`scripts/diagnostic_d33_w_path_integral.py:90`, `np.arange`
+`scripts/diagnostic_d33_w_path_integral.py:91`, `np.arange`
 
 Dense below 30, then `arange(40, 321, 20)`. The pre-registration
 asks three questions of three different parts of this axis: the late share at
@@ -764,7 +764,7 @@ enough to quote a position. D34 steps by 10 for precisely that reason.
 
 ### `sl` — the conformal times D33 reports the late share at
 
-`scripts/diagnostic_d33_w_path_integral.py:122`, `np.geomspace`
+`scripts/diagnostic_d33_w_path_integral.py:123`, `np.geomspace`
 
 Same construction as D30's at 12 slices --- `eta_* +
 geomspace(span*1e-4, span, 11)` with a zero prepended. It SELECTS and does not
@@ -776,7 +776,7 @@ free-streaming era.
 
 ### `ELLS` — the multipoles P1-T's split by-parts is scored on
 
-`scripts/diagnostic_d34_split_by_parts.py:86`, `np.arange`
+`scripts/diagnostic_d34_split_by_parts.py:87`, `np.arange`
 
 Dense at the plateau (2--30) then `arange(40, 341, 10)`.
 **The step is 10 and not 20 because prediction 2 is `236.6 +/- 5`**: a grid
@@ -789,7 +789,7 @@ that a peak which ran PAST 236.6 --- the outcome fixed as a different finding
 
 ### `sl` — the conformal times D34 reports the late share at
 
-`scripts/diagnostic_d34_split_by_parts.py:128`, `np.geomspace`
+`scripts/diagnostic_d34_split_by_parts.py:129`, `np.geomspace`
 
 As D33's, 12 slices, same construction and the same argument. The
 late share is the EdS null control, read at one abscissa; the slice count sets
@@ -800,7 +800,7 @@ metric and not of the abscissae it is read at.
 
 ### `sl` — the conformal times D35 reports the late share at
 
-`scripts/diagnostic_d35_which_term_accumulates.py:116`, `np.geomspace`
+`scripts/diagnostic_d35_which_term_accumulates.py:117`, `np.geomspace`
 
 As D33's and D34's, 12 slices. D35 asks only which bracket term
 survives to the right of the visibility, so the abscissa is the same single
@@ -809,7 +809,7 @@ suppresses terms inside of.
 
 ### `ELLS` — the multipoles the frame gap is scored over
 
-`scripts/diagnostic_d36_frame_invariance_by_weighting.py:115`, `np.arange`
+`scripts/diagnostic_d36_frame_invariance_by_weighting.py:116`, `np.arange`
 
 Dense through the plateau (2--30), then `arange(40, 341, 15)`. The
 scored quantity is the MEDIAN frame gap over this axis, so the step sets how
@@ -821,7 +821,7 @@ from the same grid.
 
 ### `sl` — the conformal times D38 reports Delta S's support at
 
-`scripts/diagnostic_d38_which_half_carries_the_residue.py:123`, `np.geomspace`
+`scripts/diagnostic_d38_which_half_carries_the_residue.py:124`, `np.geomspace`
 
 `eta_* + geomspace(span*1e-4, span, 23)` with a zero prepended, **24
 slices and not D35's 12**. The extra resolution is load-bearing here and is
@@ -835,7 +835,7 @@ exactly the region T-155 showed the movement is NOT in.
 
 ### `ELLS` — the fine ell grid D41 re-finds the Newtonian maximum on
 
-`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:71`, `np.arange`
+`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:72`, `np.arange`
 
 `arange(28, 141, 1)` through the band D36's claim lives in, with
 `arange(145, 341, 15)` above it and D36's plateau points below. Step ONE where
@@ -938,13 +938,13 @@ Consecutive integers to `ELL_COMPARED`.
 
 ### `ELLS` — the multipoles F2's tail panel is drawn at
 
-`scripts/figure_f2_truncation.py:94`, `np.logspace`
+`scripts/figure_f2_truncation.py:95`, `np.logspace`
 
 Each ell is evaluated independently of the others, so the selection sets which points appear and no value.
 
 ### `ELLS_COST` — the multipoles F2's cost panel is drawn at
 
-`scripts/figure_f2_truncation.py:95`, `np.logspace`
+`scripts/figure_f2_truncation.py:96`, `np.logspace`
 
 Sixteen rather than thirty, because the cost panel is the expensive one. Selection only.
 
@@ -962,7 +962,7 @@ Selection only; each ell is an independent quadrature.
 
 ### `ELLS` — the multipoles F5 is drawn at
 
-`scripts/figure_f5_sources.py:76`, `np.logspace`
+`scripts/figure_f5_sources.py:77`, `np.logspace`
 
 Selection only.
 
@@ -974,7 +974,7 @@ Selection only.
 
 ### `ELLS` — the multipoles F7 is drawn at
 
-`scripts/figure_f7_frames.py:100`, `np.logspace`
+`scripts/figure_f7_frames.py:101`, `np.logspace`
 
 Selection only, with the dipole prepended so the probe is on the figure.
 
