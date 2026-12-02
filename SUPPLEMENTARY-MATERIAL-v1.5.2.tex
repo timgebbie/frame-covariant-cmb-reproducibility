@@ -1,5 +1,20 @@
 % Computational supplement to the associated paper.
 %
+% v1.5.2, 2026-12-01.  Notation (P1-T).  No equation's content changes.
+%   - The PI's ruling of 26 November: a symbol from a first-order
+%     gauge-invariant formalism brings an identification that holds at first
+%     order only, so notation leakage is a failure mode, recorded and gated.
+%     A paragraph, Notation leakage, after the withdrawal of Theta_ell in
+%     sec:theta-dictionary; check G of tests/frame/conformity.py.
+%   - sec:a5-construction in the covariant tau_ell.  The hierarchy, the
+%     first-order slip and quadrupole and the momentum row are written in the
+%     phase of (F.1), with tau_0 = -delta T, and the solver's (-1)^(ell+1) is
+%     stated as a map.  v1.5.1 wrote them in the solver's phase under
+%     sigma_ell, the shear's letter.
+%   - The fourth slot's standard form is read through eq:theta-dictionary,
+%     tau_2 = -(15/2) L^ext_2, where v1.5.1 quoted the comparators' own
+%     symbol, which was withdrawn on 2 November.
+%
 % v1.5.1, 2026-11-26.  The registration of v1.5.0, before any of it is built
 %   (P1-T).  A new section, sec:a5-construction, between the first acoustic
 %   peak and free streaming, as step 5 of the README's chain: the collision
@@ -621,7 +636,7 @@
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.5.1 --- 26 November 2026\\
+\date{Supplement v1.5.2 --- 1 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.5.0-dev}
 
 \begin{document}
@@ -1874,6 +1889,45 @@ subsection was unaffected and its vocabulary was not: a coefficient named in the
 it, and the frame drops out of the reader's view in a document whose subject
 is the frame. The symbol is withdrawn and the coefficients are named by their
 role.
+
+% 2026-12-01 (v1.5.2): the PI's ruling of 26 November, that first-order
+% notational alignment between the 1+3 covariant and the gauge-invariant
+% formalisms is not covariance at higher order.  Gated as check G.
+\paragraph{Notation leakage.} The withdrawal above is one instance of a
+failure mode, and from v1.5.2 the bundle records and gates it (the PI,
+26 November). A symbol taken from a gauge-invariant metric formalism brings
+with it an identification with a $1+3$ variable, and
+\eqref{eq:theta-dictionary} shows what that identification is: a matching
+made at first order, in the frame normal to the comparator's slicing at
+$\ell\le1$, and in every frame at $\ell\ge2$ only because \eqref{eq:gde37}
+leaves those multipoles unmoved at that order. The $1+3$ variables are defined
+exactly, on the rest spaces of $u^a$, and how they change with the frame is
+fixed at every order. At second order a tilt moves every $\ell\ge2$ multipole
+by the aberration relabelling, \eqref{eq:frame-residual-order}, through
+couplings whose weights grow with $\ell$; c17 measures the part of that change
+which is bilinear in the boost and the anisotropy, for the quadrupole under an
+exact Lorentz transformation of a test brightness. The metric formalism's
+variables at second order are constructed objects, fixed only by a choice of
+second-order gauge-invariant combination, which is the construction Paper~1's
+route does without. The dictionary therefore fails at $O(\varepsilon^2\ell)$,
+the order at which v1.6.0 computes. A symbol carried across with its
+first-order meaning would compile, keep the right limits and agree with every
+first-order comparator, and it would be wrong exactly where Paper~1's result
+lies. No first-order gate can see it, because at first order the
+identification is true. Alignment of notation at first order is not
+covariance at higher order.
+
+Three rules follow. A comparator's symbol appears only where that comparator
+is quoted, attributed at the site. Every identification between a $1+3$ object
+and a comparator's variable states its order and its frame. At second order an
+identification is derived again and not carried over. Check~G of
+\texttt{tests/frame/conformity.py} gates the four symbols that have leaked, or
+nearly leaked, into this bundle: the expansion's letter with a multipole index,
+the shear's letter on a photon multipole, a comparator's velocity divergence
+and a comparator's hierarchy coefficient. It reads this supplement, both
+READMEs and the instruments' audit prose, with a control on its own patterns,
+and a quoted site it allows must still exist. It sees symbols and not
+identifications, so the rules are the guard and the gate is a tripwire.
 
 
 % Step 1 of the physics chain, 2026-10-24.
@@ -3788,28 +3842,31 @@ feedback after decoupling, so the sensitivity bounds it.
 \subsection{The hierarchy through the transition}
 
 With \eqref{eq:a5-bridge} in \eqref{eq:transport-exact}, the hierarchy and the
-baryons read, in the pair's phase $\sigma_\ell=(-1)^{\ell+1}\tau_\ell$ of
-\S\ref{sec:a3-construction},
+baryons read, in the phase of (F.1), whose monopole is $\tau_0=-\delta T$
+(\S\ref{sec:a3-construction}),
 \begin{align}
-  \sigma_0'&=\tfrac k3\sigma_1-\Phi_H', &
-  \sigma_1'&=k\big[\tfrac4{15}\sigma_2-\sigma_0\big]-k\Phi_A+\kappa'(v_b-\sigma_1),
+  \tau_0'&=-\tfrac k3\tau_1+\Phi_H', &
+  \tau_1'&=k\big[\tau_0-\tfrac4{15}\tau_2\big]-k\Phi_A+\kappa'(v_b-\tau_1),
   \nonumber\\
-  \sigma_2'&=k\big[\tfrac9{35}\sigma_3-\sigma_1\big]-(1-\bar f_2)\kappa'\sigma_2, &
-  \sigma_\ell'&=k\big[w_\ell\sigma_{\ell+1}-\sigma_{\ell-1}\big]-\kappa'\sigma_\ell
+  \tau_2'&=k\big[\tau_1-\tfrac9{35}\tau_3\big]-(1-\bar f_2)\kappa'\tau_2, &
+  \tau_\ell'&=k\big[\tau_{\ell-1}-w_\ell\tau_{\ell+1}\big]-\kappa'\tau_\ell
   \quad(\ell\ge3),
   \nonumber\\
-  v_b'&=-\mathcal Hv_b-k\Phi_A+\frac{\kappa'}R(\sigma_1-v_b), &
+  v_b'&=-\mathcal Hv_b-k\Phi_A+\frac{\kappa'}R(\tau_1-v_b), &
   \delta_b'&=kv_b-3\Phi_H' .
   \label{eq:a5-hierarchy}
 \end{align}
-The baryon velocity is one object in both phases, as the dipole is, and the
-map $(-1)^{\ell+1}$ survives Thomson's term while $(-1)^\ell$ fails at its
-dipole as it fails at the sources (c17). The rank-zero row carries no
-collision term, which is photon number again, and the drag conserves momentum
-with $R=3\rho_b/(4\rho_\gamma)$. At zeroth order in $1/\kappa'$ the photon and
+The solver carries these rows multiplied by $(-1)^{\ell+1}$, which continues
+the acoustic pair's $\delta T$ and $\tau_1$ to every rank; that is a map,
+stated with its check, and not a second set of multipoles. The baryon velocity
+is one object in both phases, as the dipole is, and the map $(-1)^{\ell+1}$
+survives Thomson's term while $(-1)^\ell$ fails at its dipole as it fails at
+the sources (c17). The rank-zero row carries no collision term, which is
+photon number again, and the drag conserves momentum with
+$R=3\rho_b/(4\rho_\gamma)$. At zeroth order in $1/\kappa'$ the photon and
 baryon rows return the pair (152). The hierarchy is closed at $\ell_{\max}$ by
-the free-streaming truncation the solve already uses, with $-\kappa'\sigma_{\ell_{\max}}$
-beside it.
+the free-streaming truncation the solve already uses, with
+$-\kappa'\tau_{\ell_{\max}}$ beside it.
 
 Three things change with it. The baryons are no longer released as dust at
 $\eta_*$: the drag releases them, as the scattering rate falls. The photons
@@ -3825,12 +3882,11 @@ Early, $\kappa'$ is so large that \eqref{eq:a5-hierarchy} is stiff, and the
 photons are carried there by the expansion in the scattering time $1/\kappa'$,
 to first order in both $k/\kappa'$ and $\mathcal H/\kappa'$:
 \begin{equation}
-  v_b-\sigma_1=\frac{R\,(k\sigma_0-\mathcal H\sigma_1)}{(1+R)\kappa'},\qquad
-  \sigma_2=-\frac{k\,\sigma_1}{(1-\bar f_2)\kappa'},
+  v_b-\tau_1=-\frac{R\,(k\tau_0+\mathcal H\tau_1)}{(1+R)\kappa'},\qquad
+  \tau_2=\frac{k\,\tau_1}{(1-\bar f_2)\kappa'},
   \label{eq:a5-tight}
 \end{equation}
-so that in the phase of (F.1) $\tau_2=\tfrac{10}9(k/\kappa')\tau_1$ on the
-released path. In $1+3$ form the quadrupole is the rank-two row of
+so that $\tau_2=\tfrac{10}9(k/\kappa')\tau_1$ on the released path. In $1+3$ form the quadrupole is the rank-two row of
 \eqref{eq:transport-exact} with its time derivative and its divergence one
 rank up dropped at this order, and with $\tau_b\simeq v^B_b$:
 \begin{equation}
@@ -3850,8 +3906,8 @@ shear reaches the photons here, through the quadrupole that tight coupling
 suppresses, which is where v1.6.0's couplings act. The pair is carried with
 both. Its momentum row is the photon
 and baryon rows summed,
-$(1+R)\sigma_1'=-R'\sigma_1-k\sigma_0-(1+R)k\Phi_A+\tfrac4{15}k\sigma_2-R(\Delta'+\mathcal H\Delta)$,
-with $\Delta=v_b-\sigma_1$ and $\sigma_2$ from \eqref{eq:a5-tight} and
+$(1+R)\tau_1'=-R'\tau_1+k\tau_0-(1+R)k\Phi_A-\tfrac4{15}k\tau_2-R(\Delta'+\mathcal H\Delta)$,
+with $\Delta=v_b-\tau_1$ and $\tau_2$ from \eqref{eq:a5-tight} and
 $\Delta'$ taken along the zeroth-order pair.
 
 The switch to \eqref{eq:a5-hierarchy} falls at the first of $x=10^{-2}$ and
@@ -3932,10 +3988,10 @@ is tested as one.
 \subsection{The line of sight through the transition}
 
 The slots of \eqref{eq:assembly-invariant} keep their weights and kernels and
-change what they read. The Sachs--Wolfe slot reads the hierarchy's
-$\sigma_0=\delta T$. The Doppler slot reads $\hat v_B=v_b/k$, the baryons'
+change what they read. The Sachs--Wolfe slot reads the hierarchy's monopole,
+$\delta T=-\tau_0$. The Doppler slot reads $\hat v_B=v_b/k$, the baryons'
 own velocity, where the pair supplied $\tau_1$. $C_0$'s rank-zero source
-$\tfrac k3\tau_1$ is the photons' dipole $\sigma_1$, and the integrated slot is
+$\tfrac k3\tau_1$ is the photons' own dipole, and the integrated slot is
 unchanged in form, $-(\Phi_A'-\Phi_H')$, because the rank-zero row it rests on
 carries no collision term. The in-scattered quadrupole adds a fourth slot. In
 the matching it enters beside the gravitational rank-two source with the
@@ -3947,14 +4003,15 @@ and $C_2=\kappa'\bar f_2\tau_2/k^2$, so that
   \label{eq:a5-quadrupole-slot}
 \end{equation}
 carried at $\mathcal V$ on the undifferentiated $\tau_2$, since
-$W\kappa'=\mathcal V$, and never integrated by parts. With Ma \&
-Bertschinger's normalisation as the bundle identifies it,
-$\sigma_2=\tfrac{15}2\Theta_2$, the slot is
-$-\tfrac14\mathcal V\Theta_2(j_\ell+3j_\ell'')$, the standard form at the
-Sachs--Wolfe slot's sign (c17). GDE99~(37) leaves $\tau_{A_\ell}$ unmoved for
-$\ell\ge2$ at first order in the boost, and the boost shifts $v_b$ and
-$\sigma_1$ alike, so the fourth slot and the slip are each frame-invariant and
-the three conditions of \eqref{eq:frame-conditions} are untouched.
+$W\kappa'=\mathcal V$, and never integrated by parts. Through the dictionary
+\eqref{eq:theta-dictionary}, $\tau_2=-\tfrac{15}2\mathcal L^{\rm ext}_2$, the
+slot is $-\tfrac14\mathcal V\mathcal L^{\rm ext}_2(j_\ell+3j_\ell'')$, the
+standard form at the Sachs--Wolfe slot's sign (c17); the dictionary is a
+first-order matching, and so is this comparison. GDE99~(37) leaves
+$\tau_{A_\ell}$ unmoved for $\ell\ge2$ at first order in the boost, and the
+boost shifts $v_b$ and $\tau_1$ alike, so the fourth slot and the slip are
+each frame-invariant and the three conditions of \eqref{eq:frame-conditions}
+are untouched.
 
 The slots carry no diffusion factor. The hierarchy is carried as long as the
 line of sight reads it, until the visibility still to come, $1-W$, falls

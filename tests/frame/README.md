@@ -19,10 +19,11 @@ python3 -I c6_thomson.py                               # or run one
 
 **`conformity.py` is not a physics instrument**, and `run_all.py` does not
 collect it — the glob takes `c` followed by a digit, and the instrument count
-is a count of physics. It gates three things: that no maths span in the
+is a count of physics. It gates four things: that no maths span in the
 README files is butted against a letter, a digit or a dash; that its own
-regex cannot straddle two spans, which is the control on the first; and the
-supplement's voice. Since 11 November the voice check reads every section by
+regex cannot straddle two spans, which is the control on the first; the
+supplement's voice; and, since supplement v1.5.2, notation leakage (check G,
+below). Since 11 November the voice check reads every section by
 the PI's rule of 4 November: headings at every level short and
 object-centred, no bold sentence in prose (a short tag is the convention),
 none of the banned constructions. A section it does not read is named in
@@ -35,6 +36,26 @@ are the control in both directions, and three of the verdicts the first
 version asserted are reversed, because the 4 November rule replaced the one
 it encoded. Run against the editions before the audit it fails: 105 headings
 and 34 bold sentences on v1.4.1, 47 headings on v1.4.4.
+
+**Check G is notation leakage**, the PI's ruling of 26 November: first-order
+notational alignment between the $1+3$ covariant and the gauge-invariant
+formalisms is not covariance at higher order. A symbol borrowed from a
+gauge-invariant formalism brings an identification with a $1+3$ variable
+that holds at first order only, as the supplement's `eq:theta-dictionary`
+states, and it fails at $O(\varepsilon^2\ell)$, where v1.6.0 computes,
+without failing any first-order gate. G reads the latest supplement, both
+READMEs and every instrument's `AUDIT_TITLE` and `AUDIT_PROSE` for the four
+symbols that have leaked or nearly leaked: the expansion's letter with a
+multipole index, the shear's letter on a photon multipole, a comparator's
+velocity divergence and a comparator's hierarchy coefficient. A quoted site,
+a comparator quoted where it is compared or the withdrawal that names the
+symbol it withdraws, is listed with its reason in `LEAK_QUOTED`; the
+quotation excuses only itself, and an allowance whose site has gone fails.
+Its exemplars are the control in both directions. Run against v1.5.1 it
+fails on the supplement and both READMEs. It sees symbols and not
+identifications, so it is a tripwire under the supplement's three rules
+(*Notation leakage*, in `sec:theta-dictionary`) and not a substitute for
+them.
 
 **Start with `doctor.py` when anything fails.** It imports nothing outside the
 standard library, so it runs where the suite does not, and it reports the
@@ -394,13 +415,14 @@ $\tfrac34$ is a comparator here, read from Ma & Bertschinger's E-mode moments
 held at their tight-coupling values; Paper 1 computes no polarisation, and
 the released path does not carry it.
 
-C17b puts Thomson's term into the rows of both phases. The map
-$\sigma_\ell=(-1)^{\ell+1}\tau_\ell$ survives with the baryon velocity one
-object in both, as the dipole is, and $(-1)^\ell$ now fails at the Thomson
-dipole as well as at the sources. C17c expands to first order in
-$1/\kappa'$: the slip $v_b-\sigma_1=R(k\sigma_0-\mathcal H\sigma_1)/[(1+R)\kappa']$
-and the quadrupole $\tau_2=\tfrac{10}9(k/\kappa')\tau_1$ in the phase of
-(F.1).
+C17b puts Thomson's term into the rows of (F.1) and into the solver's, which
+carries them multiplied by $(-1)^{\ell+1}$. The map survives with the baryon
+velocity one object in both phases, as the dipole is, and $(-1)^\ell$ now
+fails at the Thomson dipole as well as at the sources. C17c expands to first
+order in $1/\kappa'$ in the phase of (F.1), whose monopole is
+$\tau_0=-\delta T$: the slip
+$v_b-\tau_1=-R(k\tau_0+\mathcal H\tau_1)/[(1+R)\kappa']$ and the quadrupole
+$\tau_2=\tfrac{10}9(k/\kappa')\tau_1$.
 
 C17d is the reason A-5 can drop the diffusion factor. The first-order system
 damps its acoustic root at
@@ -428,10 +450,12 @@ kernel
 $j_\ell/3+j_\ell''$ beside the rank-zero $j_\ell$, and a plane-wave projection
 confirms it, so the in-scattered quadrupole is a fourth slot,
 $\mathcal V\bar f_2\tau_2(K/3+K''/k^2)$, carried at $\mathcal V$ on the
-undifferentiated $\tau_2$. With $\sigma_2=\tfrac{15}2\Theta_2$ it is
-$-\tfrac14\mathcal V\Theta_2(j_\ell+3j_\ell'')$, the standard form at the
-Sachs–Wolfe slot's sign, a confirmation that imports Ma & Bertschinger's
-normalisation as the bundle identifies it. GDE99 (37) leaves the quadrupole
+undifferentiated $\tau_2$. Through the supplement's dictionary,
+`eq:theta-dictionary`, $\tau_2=-\tfrac{15}2\mathcal L^{\rm ext}_2$, so the
+slot is $-\tfrac14\mathcal V\mathcal L^{\rm ext}_2(j_\ell+3j_\ell'')$, the
+standard form at the Sachs–Wolfe slot's sign: a confirmation that imports the
+comparators' Legendre normalisation, and a first-order one, as the dictionary
+is. GDE99 (37) leaves the quadrupole
 unmoved by a boost at first order, so the slot and the slip are
 frame-invariant; an exact Lorentz transformation of a test brightness
 confirms it, moving the dipole by the boost and the quadrupole only at

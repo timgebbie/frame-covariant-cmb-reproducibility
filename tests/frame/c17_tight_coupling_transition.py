@@ -22,17 +22,21 @@ C17a  the collision term on the PSTF basis, CONFIRMATORY of c16.  c16 settles
       comparator, not derived here: the E-mode moments of Ma & Bertschinger's
       hierarchy, held at their tight-coupling values, return 1/4 of the
       quadrupole, so 1 - fbar_2 = 3/4.
-C17b  the hierarchy with scattering, in both phases.  The rows of (F.1) with
-      the collision term and the pair's rows map onto each other by
-      sigma_l = (-1)^(l+1) tau_l with the baryon velocity one object in both,
-      as the dipole is; (-1)^l fails at the Thomson dipole term as well as at
-      the sources (negative control).  The drag conserves momentum with
+C17b  the hierarchy with scattering, in (F.1)'s phase and in the solver's.
+      The solver carries (F.1)'s rows multiplied by (-1)^(l+1), continuing
+      the pair's delta T and tau_1 to every rank: a stated map, checked here,
+      and not a second set of multipoles.  With the collision term the map
+      holds with the baryon velocity one object in both, as the dipole is;
+      (-1)^l fails at the Thomson dipole term as well as at the sources
+      (negative control).  The drag conserves momentum with
       R = 3 rho_b / (4 rho_gamma), and at zeroth order the photon and baryon
-      rows give the pair (152).
-C17c  tight coupling at first order in the scattering time 1/kappa':
-          v_b - sigma_1 = R / ((1+R) kappa') (k sigma_0 - H sigma_1),
-          sigma_2 = -k sigma_1 / ((1 - fbar_2) kappa'),
-      so tau_2 = (10/9)(k/kappa') tau_1 in the phase of (F.1).
+      rows give the pair (152) with tau_0 = -delta T.
+C17c  tight coupling at first order in the scattering time 1/kappa', in the
+      phase of (F.1):
+          v_b - tau_1 = -R (k tau_0 + H tau_1) / ((1+R) kappa'),
+          tau_2 = k tau_1 / ((1 - fbar_2) kappa'),
+      so tau_2 = (10/9)(k/kappa') tau_1 on the released path, and in delta T
+      the slip is R (k delta T - H tau_1) / ((1+R) kappa').
 C17d  the damping.  The first-order system's acoustic root is
       k c_s - i Gamma with
           Gamma = k^2 / (6 (1+R) kappa') [ R^2/(1+R) + (4/5)/(1 - fbar_2) ],
@@ -56,14 +60,19 @@ C17f  the line of sight.  The weights come from the matching rows, which are
       read with the Rayleigh convention e^{-i x mu} = sum (2l+1)(-i)^l j_l P_l
       by Gauss-Legendre quadrature, to 1e-13.  The in-scattered
       quadrupole is therefore the slot  V fbar_2 tau_2 (K/3 + K''/k^2), carried
-      at V on the undifferentiated tau_2 (W kappa' = V).  CONFIRMATORY, with
-      Ma & Bertschinger's Legendre normalisation as the bundle identifies it
-      (sigma_2 = (15/2) Theta_2, radiation_era.py and c14): the slot is
-      -(1/4) V Theta_2 (j + 3 j''), the standard form at the Sachs-Wolfe
-      slot's sign.  GDE99 (37) leaves tau_A_l invariant for l >= 2 at first
-      order in v, so the slot and the slip v_b - sigma_1 are frame-invariant;
+      at V on the undifferentiated tau_2 (W kappa' = V).  CONFIRMATORY,
+      through the supplement's dictionary (eq:theta-dictionary), which
+      matches tau_l to the comparators' Legendre coefficient L_l on
+      (-i)^l (2l+1) P_l as L_l = (i^l / alpha_l) tau_l, alpha_l =
+      (2l+1)/beta_l, so tau_2 = -(15/2) L_2: the slot is
+      -(1/4) V L_2 (j + 3 j''), the standard form at the Sachs-Wolfe slot's
+      sign.  The dictionary is a first-order matching, and so is this
+      comparison.  GDE99 (37) leaves tau_A_l invariant for l >= 2 at first
+      order in v, so the slot and the slip v_b - tau_1 are frame-invariant;
       CONFIRMATORY, an exact Lorentz transformation of a test brightness moves
-      the dipole by the boost and the quadrupole only at second order.
+      the dipole by the boost and the quadrupole only at second order, by a
+      kinematic beta^2 and a part bilinear in beta and the anisotropy: the
+      order at which the dictionary stops holding.
 
 No project code is imported; `_common` checks that before anything runs.
 """
@@ -190,50 +199,57 @@ def rows_pair(l, sgn):
 
 maps = lambda sgn: all(sp.expand(rows_pair(l, sgn) - sgn(l) * rows_F1(l)) == 0
                        for l in range(LMAP))
-report("C17b  with Thomson's term the pair's multipoles are (-1)^(l+1) times (F.1)'s, "
+report("C17b  with Thomson's term the solver's rows are (F.1)'s times (-1)^(l+1), "
        "v_B shared as the dipole is", maps(lambda j: (-1) ** (j + 1)))
 report("C17b  (-1)^l fails at the Thomson dipole term too (negative control)",
        not maps(lambda j: (-1) ** j))
 
+# From here the rows are (F.1)'s, tau_l, with the monopole tau_0 = -delta T
+# (supplement, sec:a3-construction).  No symbol names the solver's phase.
 rho_g, rho_b = sp.symbols('rho_gamma rho_b', positive=True)
-s0, s1, Hc, Rb = sp.symbols('sigma_0 sigma_1 Hc R', positive=True)
+tau0s, tau1s, dT, Hc, Rb = sp.symbols('tau_0 tau_1 delta_T Hc R', positive=True)
 R_def = 3 * rho_b / (4 * rho_g)
-drag = sp.Rational(4, 3) * rho_g * kp * (vb - s1) + rho_b * (kp / R_def) * (s1 - vb)
+drag = sp.Rational(4, 3) * rho_g * kp * (vb - tau1s) + rho_b * (kp / R_def) * (tau1s - vb)
 report('C17b  the drag conserves momentum with R = 3 rho_b/(4 rho_gamma)',
        sp.simplify(drag) == 0)
-# zeroth order: v_b = sigma_1, photon row + R * baryon row, R' = Hc R
-s1p = sp.Symbol('s1p')
-photon = -k * s0 - k * PhiA + kp * (vb - s1)
-baryon = -Hc * vb - k * PhiA + (kp / Rb) * (s1 - vb)
-pair = sp.solve(sp.Eq(s1p + Rb * s1p, (photon + Rb * baryon).subs(vb, s1)), s1p)[0]
-pair_152 = -(Hc * Rb / (1 + Rb)) * s1 - k * s0 / (1 + Rb) - k * PhiA
-report('C17b  at zeroth order the photon and baryon rows give the pair (152)',
+# zeroth order: v_b = tau_1, tau_2 = 0, photon row + R * baryon row, R' = Hc R
+tau1p = sp.Symbol('tau_1p')
+photon = k * tau0s - k * PhiA + kp * (vb - tau1s)
+baryon = -Hc * vb - k * PhiA + (kp / Rb) * (tau1s - vb)
+pair = sp.solve(sp.Eq(tau1p + Rb * tau1p, (photon + Rb * baryon).subs(vb, tau1s)), tau1p)[0]
+# (152) as printed, in delta T, read with tau_0 = -delta T
+pair_152 = (-(Hc * Rb / (1 + Rb)) * tau1s - k * dT / (1 + Rb) - k * PhiA).subs(dT, -tau0s)
+report('C17b  at zeroth order the photon and baryon rows give the pair (152), with tau_0 = -delta T',
        sp.simplify(pair - pair_152) == 0)
 
 # --------------------------------------------------------------------------
-# C17c -- tight coupling at first order in 1/kappa'.
+# C17c -- tight coupling at first order in 1/kappa', in (F.1)'s phase.
 # The baryon row solved for the slip, with the zeroth-order derivative inside:
-slip = sp.simplify(-(Rb / kp) * (pair_152 + Hc * s1 + k * PhiA))
-slip_reg = Rb / ((1 + Rb) * kp) * (k * s0 - Hc * s1)
-report('C17c  the slip: v_b - sigma_1 = R (k sigma_0 - H sigma_1) / ((1+R) kappa\')',
+slip = sp.simplify(-(Rb / kp) * (pair + Hc * tau1s + k * PhiA))
+slip_reg = -Rb * (k * tau0s + Hc * tau1s) / ((1 + Rb) * kp)
+report('C17c  the slip: v_b - tau_1 = -R (k tau_0 + H tau_1) / ((1+R) kappa\')',
        sp.simplify(slip - slip_reg) == 0)
-# The quadrupole row: sigma_2' and sigma_3 are higher order, so
-s2 = sp.Symbol('sigma_2')
-quad = sp.solve(sp.Eq(-k * s1 - (1 - fb) * kp * s2, 0), s2)[0]
-report('C17c  the quadrupole: sigma_2 = -k sigma_1 / ((1 - fbar_2) kappa\')',
-       sp.simplify(quad + k * s1 / ((1 - fb) * kp)) == 0)
-tau2_coeff = sp.simplify(-quad / s1 * kp / k).subs(fb, sp.Rational(1, 10))
-report('C17c  in the phase of (F.1), tau_2 = (10/9)(k/kappa\') tau_1 on the released path',
+report('C17c  in delta T the slip is R (k delta T - H tau_1) / ((1+R) kappa\'), as the audit prose prints it',
+       sp.simplify(slip.subs(tau0s, -dT) - Rb * (k * dT - Hc * tau1s) / ((1 + Rb) * kp)) == 0)
+# The quadrupole row: tau_2' and tau_3 are higher order, so
+tau2s = sp.Symbol('tau_2')
+quad = sp.solve(sp.Eq(k * tau1s - (1 - fb) * kp * tau2s, 0), tau2s)[0]
+report('C17c  the quadrupole: tau_2 = k tau_1 / ((1 - fbar_2) kappa\')',
+       sp.simplify(quad - k * tau1s / ((1 - fb) * kp)) == 0)
+tau2_coeff = sp.simplify(quad / tau1s * kp / k).subs(fb, sp.Rational(1, 10))
+report('C17c  tau_2 = (10/9)(k/kappa\') tau_1 on the released path',
        tau2_coeff == sp.Rational(10, 9), f'{tau2_coeff}')
 
 # --------------------------------------------------------------------------
 # C17d -- the damping.  Constant R and kappa', no expansion and no gravity:
-# the system (sigma_0, sigma_1, sigma_2, v_b) with sigma_3 = 0, eps = 1/kappa'.
+# the system (tau_0, tau_1, tau_2, v_b) in (F.1)'s phase, with tau_3 = 0 and
+# eps = 1/kappa'.  The solver's phase is this matrix conjugated by
+# diag(-1, 1, -1, 1), which leaves every eigenvalue where it is.
 eps, lam, l0, l1 = sp.symbols('epsilon lambda l0 l1')
 g = 1 - fb
-A = sp.Matrix([[0, k / 3, 0, 0],
-               [-k, -1 / eps, sp.Rational(4, 15) * k, 1 / eps],
-               [0, -k, -g / eps, 0],
+A = sp.Matrix([[0, -k / 3, 0, 0],
+               [k, -1 / eps, -sp.Rational(4, 15) * k, 1 / eps],
+               [0, k, -g / eps, 0],
                [0, 1 / (eps * Rb), 0, -1 / (eps * Rb)]])
 charp = sp.expand(sp.simplify((A - lam * sp.eye(4)).det() * eps**2 * Rb))
 Pser = sp.expand(charp.subs(lam, l0 + eps * l1))
@@ -258,15 +274,16 @@ report('C17d  Gamma/k^2 is T-21\'s integrand [R^2 + (4/5) f_2^-1 (1+R)] / (6 kap
        sp.simplify(Gamma / k**2 / kp - t21) == 0)
 
 def hierarchy(fbar, x, R=0.6, L=40):
-    """The full hierarchy with scattering, constant coefficients, k = 1."""
+    """The full hierarchy with scattering, constant coefficients, k = 1, in
+    (F.1)'s phase: tau_l' = tau_(l-1) - w_l tau_(l+1) - collisions."""
     kap = 1.0 / x
     n = L + 2
     Am = np.zeros((n, n))
     for l in range(L + 1):
         if l < L:
-            Am[l, l + 1] += (l + 1) ** 2 / ((2 * l + 3) * (2 * l + 1))
+            Am[l, l + 1] -= (l + 1) ** 2 / ((2 * l + 3) * (2 * l + 1))
         if l > 0:
-            Am[l, l - 1] -= 1.0
+            Am[l, l - 1] += 1.0
     Am[1, 1] -= kap; Am[1, n - 1] += kap
     Am[2, 2] -= (1.0 - fbar) * kap
     for l in range(3, L + 1):
@@ -285,13 +302,15 @@ for fbar in (0.0, 0.1, 0.25):
         i_dn = int(np.argmin(np.abs(lams + 1j * cs)))
         gam = x / (6 * (1 + R0)) * (R0**2 / (1 + R0) + 0.8 / (1 - fbar))
         eig_err[(fbar, x)] = -lams[i_up].real / gam - 1
-        # a state on the slow manifold, then its fast part rebuilt by the hand-over
+        # a state on the slow manifold, then its fast part rebuilt by the
+        # hand-over: v_b - tau_1 = -R k tau_0/((1+R) kappa') and
+        # tau_2 = k tau_1/((1 - fbar_2) kappa'), with k = 1 and H = 0
         ref = np.real(vecs[:, i_up] / vecs[0, i_up])
         def handed(order):
             y = np.zeros_like(ref); y[0], y[1] = ref[0], ref[1]
-            y[-1] = ref[1] + (R0 / ((1 + R0)) * x * ref[0] if order else 0.0)
+            y[-1] = ref[1] - (R0 / ((1 + R0)) * x * ref[0] if order else 0.0)
             if order:
-                y[2] = -x * ref[1] / (1 - fbar)
+                y[2] = x * ref[1] / (1 - fbar)
             return y
         amp = lambda y: (lambda c: abs(c[i_up]) + abs(c[i_dn]))(
             np.linalg.solve(vecs, y.astype(complex)))
@@ -322,9 +341,9 @@ metrics.update(eigen_rel_err_x01=eig_err[(0.1, 0.01)],
 # C17e -- the stress constraint before decoupling.
 Om, t1s, eta = sp.symbols('Omega_gamma tau_1 eta', positive=True)
 tau2_tc = (k / ((1 - fb) * kp)) * t1s                       # (F.1)'s phase
-sig2_tc = -(k / ((1 - fb) * kp)) * t1s                      # the pair's, sigma_1 = tau_1
+solver2_tc = -(k / ((1 - fb) * kp)) * t1s                   # the solver's rank two, -tau_2
 F1_side = sp.Rational(8, 5) * Hc**2 * Om * tau2_tc          # +8/5 on tau_2
-pair_side = -sp.Rational(8, 5) * Hc**2 * Om * sig2_tc       # -8/5 on sigma_2
+pair_side = -sp.Rational(8, 5) * Hc**2 * Om * solver2_tc    # -8/5 on the solver's rank two
 released = sp.simplify(F1_side.subs(fb, sp.Rational(1, 10)))
 report('C17e  k^2 (Phi_A + Phi_H) = (16/9) Hc^2 Omega_g (k/kappa\') tau_1, the same in either phase',
        sp.simplify(F1_side - pair_side) == 0
@@ -363,11 +382,19 @@ jl, jll = sp.symbols('j jpp')
 kern = sp.simplify(sol[0] * jl + sol[2] * k**2 * jll)       # C_0 K + C_2 K''
 report('C17f  the matching rows give C_0 = r_2/3 and C_2 = r_2/k^2: the kernel K/3 + K\'\'/k^2',
        sp.simplify(kern - r2 * (jl / 3 + jll)) == 0)
-Th2, Vv = sp.symbols('Theta_2 V')
-slot = -Vv * sp.Rational(1, 10) * (sp.Rational(15, 2) * Th2) * (jl / 3 + jll)
-report('C17f  confirmatory (Ma & Bertschinger, sigma_2 = (15/2) Theta_2): the slot is -(1/4) V Theta_2 (j + 3 j\'\'), '
-       'the standard form at the Sachs-Wolfe slot\'s sign',
-       sp.simplify(slot + Vv * Th2 * (jl + 3 * jll) / 4) == 0)
+# The comparators' coefficient through the supplement's dictionary,
+# L_l = (i^l / alpha_l) tau_l, alpha_l = (2l+1)/beta_l, beta_l = l!/(2l-1)!!:
+# a first-order matching (eq:theta-dictionary), so this is a first-order check.
+L2, Vv = sp.symbols('L_2 V')
+beta2 = sp.factorial(2) / sp.factorial2(3)
+alpha2 = (2 * 2 + 1) / beta2
+tau2_of_L2 = sp.solve(sp.Eq(L2, sp.I**2 / alpha2 * tau2s), tau2s)[0]
+slot = Vv * sp.Rational(1, 10) * tau2_of_L2 * (jl / 3 + jll)
+report('C17f  confirmatory, through the dictionary (alpha_2 = 15/2, tau_2 = -(15/2) L_2): the slot is '
+       '-(1/4) V L_2 (j + 3 j\'\'), the standard form at the Sachs-Wolfe slot\'s sign',
+       alpha2 == sp.Rational(15, 2)
+       and sp.simplify(tau2_of_L2 + sp.Rational(15, 2) * L2) == 0
+       and sp.simplify(slot + Vv * L2 * (jl + 3 * jll) / 4) == 0)
 
 # Frame invariance at first order: the exact Lorentz transformation of a
 # brightness temperature T(n) = T0 exp(tau(n)) to an observer moving at beta.
