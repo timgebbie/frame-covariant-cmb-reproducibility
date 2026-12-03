@@ -109,8 +109,8 @@ first run also held the floor to 2e-3 of the pedestal as a pass-or-fail of
 its own; with the envelope terms the floor at k~200 is 2.5e-3, and since the
 floor already sets the threshold inside COHERENT, it is that and nothing more.
 
-READ ON v1.4.0 (the report beside the CSV carries every number)
----------------------------------------------------------------
+READ ON v1.4.0, THE HELD PAIR (history; this run's reading is computed at the end)
+---------------------------------------------------------------------------------
 All four sources oscillate coherently to k = 585, and the frames agree to
 3.3e-13. The Sachs--Wolfe and Doppler sources oscillate through zero
 (A/|P| from 4 to 340) at the table's sound horizon (0.992 and 0.991, the
@@ -129,15 +129,15 @@ unscored, the instrument's bias on that shape being 2.3%.
 
 ==============================================================================
   PLANCK, released: start 'radiation era', potential 'solved', Paper 1's source signs
-  r_s = 0.036836, acoustic period 2 pi / r_s = 170.57 in k, eta_* at the visibility maximum
+  r_s = 0.036657, acoustic period 2 pi / r_s = 171.40 in k, eta_* at the visibility maximum
 ==============================================================================
 
   CONTROL instrument
-    floor, smooth pedestal with no wave, A/|P| by window: k~100 8.8e-01  k~200 2.5e-03  k~300 2.2e-04  k~400 2.7e-04  k~500 1.9e-04
+    floor, smooth pedestal with no wave, A/|P| by window: k~100 9.0e-01  k~200 2.5e-03  k~300 2.2e-04  k~400 2.8e-04  k~500 2.0e-04
     the floor is a threshold inside COHERENT; each series' sound horizon is calibrated below, on known waves with its own envelope and A/|P|
 
   CONTROL frame, worst relative Newtonian-vs-CDM gap over the visibility window
-    sachs_wolfe 1.1e-15   doppler 3.3e-15   integrated 3.3e-13   c0 2.6e-15
+    sachs_wolfe 1.1e-15   doppler 1.6e-15   integrated 2.5e-13   c0 1.3e-15
 
   CONTROL identity, C_0 (Paper 1) against C_0 - a B_0 (as built): 0.0e+00
 
@@ -145,44 +145,44 @@ unscored, the instrument's bias on that shape being 2.3%.
   THE SOURCE AT eta_*, IN k
 ==============================================================================
 
-  sachs_wolfe:  sound horizon r_src / r_s = 0.99218, instrument bias on this shape 3.0e-03 (within 2%)
+  sachs_wolfe:  sound horizon r_src / r_s = 0.99048, instrument bias on this shape 2.2e-03 (within 2%)
     COHERENT
         k   pedestal P  amplitude A    A/|P|   phase   residual  
-      100   1.4450e-01   8.1119e-01    5.614   2.900   1.75e-05  (reported)
-      200   2.3047e-01   9.7224e-01    4.219   2.817   1.35e-05
-      300   1.1083e-01   1.1090e+00   10.006   2.829   9.26e-06
-      400   1.0341e-01   1.1956e+00   11.561   2.866   5.83e-06
-      500   6.0663e-02   1.2484e+00   20.579   2.898   3.86e-06
+      100   1.5784e-01   7.6090e-01    4.821   2.921   7.23e-06  (reported)
+      200   2.0802e-01   8.5549e-01    4.113   2.837   1.03e-05
+      300   9.7370e-02   8.9466e-01    9.188   2.848   1.23e-05
+      400   9.4295e-02   8.5436e-01    9.060   2.889   1.07e-05
+      500   4.7896e-02   7.5541e-01   15.772   2.925   5.85e-06
 
-  doppler:  sound horizon r_src / r_s = 0.99078, instrument bias on this shape 2.8e-03 (within 2%)
+  doppler:  sound horizon r_src / r_s = 0.98138, instrument bias on this shape 1.7e-03 (within 2%)
     COHERENT
         k   pedestal P  amplitude A    A/|P|   phase   residual  
-      100   8.5706e-02   1.0907e+00   12.726  -1.847   9.16e-06  (reported)
-      200  -1.0204e-01   1.3365e+00   13.097  -1.916   1.12e-05
-      300   3.3398e-02   1.5163e+00   45.400  -1.890   8.05e-06
-      400  -2.0238e-02   1.6227e+00   80.183  -1.853   3.86e-06
-      500   4.9256e-03   1.6910e+00  343.319  -1.822   1.18e-06
+      100   6.1217e-02   1.0093e+00   16.488  -1.801   1.62e-05  (reported)
+      200  -2.1020e-01   1.1716e+00    5.574  -1.838   2.33e-05
+      300  -1.7804e-02   1.2250e+00   68.804  -1.779   1.90e-05
+      400  -1.1755e-01   1.1703e+00    9.956  -1.713   1.00e-05
+      500  -6.2188e-02   1.0595e+00   17.038  -1.657   3.08e-06
 
-  integrated:  sound horizon r_src / r_s = 0.95111, instrument bias on this shape 2.3e-02 (unscored: the instrument's bias on this shape exceeds 1%)
+  integrated:  sound horizon r_src / r_s = 0.95264, instrument bias on this shape 4.4e-02 (unscored: the instrument's bias on this shape exceeds 1%)
     COHERENT in amplitude; sound horizon unscored
         k   pedestal P  amplitude A    A/|P|   phase   residual  
-      100   5.1767e+00   2.3204e+00    0.448  -2.849   6.68e-05  (reported)
-      200   2.0876e+00   2.1885e+00    1.048  -2.500   8.77e-05
-      300   1.6081e+00   1.7523e+00    1.090  -2.224   5.10e-05
-      400   1.0964e+00   1.3716e+00    1.251  -2.066   2.56e-05
-      500   9.0168e-01   1.1178e+00    1.240  -1.970   1.73e-05
+      100   5.0207e+00   3.1059e+00    0.619  -2.792   1.05e-04  (reported)
+      200   2.1728e+00   2.6258e+00    1.208  -2.452   9.87e-05
+      300   1.5644e+00   1.9180e+00    1.226  -2.196   4.85e-05
+      400   1.1048e+00   1.3559e+00    1.227  -2.048   2.36e-05
+      500   8.9066e-01   9.6822e-01    1.087  -1.953   1.76e-05
 
-  c0:  sound horizon r_src / r_s = 0.98489, instrument bias on this shape 2.1e-03 (within 2%)
+  c0:  sound horizon r_src / r_s = 0.99265, instrument bias on this shape 2.4e-03 (within 2%)
     COHERENT
         k   pedestal P  amplitude A    A/|P|   phase   residual  
-      100  -8.8662e+00   4.5868e+01    5.173  -2.015   1.92e-03  (reported)
-      200   2.0271e+00   9.7833e+01   48.262  -1.930   1.36e-03
-      300  -2.6459e+00   1.5777e+02   59.629  -1.885   9.00e-04
-      400   1.1539e+00   2.2108e+02  191.591  -1.848   6.07e-04
-      500  -1.3409e+00   2.8576e+02  213.107  -1.817   3.90e-04
+      100  -8.3391e+00   4.1110e+01    4.930  -2.286   3.43e-03  (reported)
+      200  -2.1400e+00   8.3649e+01   39.088  -2.155   1.55e-03
+      300   1.1415e+01   1.2373e+02   10.840  -2.090   4.61e-03
+      400  -5.2766e+00   1.5063e+02   28.546  -2.077   4.08e-03
+      500   3.7402e+00   1.6646e+02   44.506  -2.111   1.09e-03
 
   QUADRATURE, Doppler phase minus Sachs-Wolfe phase at the table's r_s, in units of pi/2 (reported):
-    k~100 +0.978   k~200 +0.987   k~300 +0.996   k~400 +0.996   k~500 +0.995
+    k~100 +0.994   k~200 +1.024   k~300 +1.054   k~400 +1.070   k~500 +1.083
 
 ==============================================================================
   CONTROLS AND OUTCOMES
@@ -193,3 +193,8 @@ unscored, the instrument's bias on that shape being 2.3%.
   doppler      COHERENT
   integrated   COHERENT in amplitude; sound horizon unscored
   c0           COHERENT
+
+  READ ON THIS RUN (released)
+    4 of 4 sources coherent over the scored windows (sachs_wolfe, doppler, integrated, c0); the frames agree to 2.5e-13.
+    Sound horizon over the table's: Sachs-Wolfe 0.9905, Doppler 0.9814.
+    Doppler minus Sachs-Wolfe phase: +0.994 to +1.083 of pi/2, so in quadrature to 8.3% of pi/2 across the windows.

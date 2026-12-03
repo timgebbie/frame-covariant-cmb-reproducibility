@@ -94,6 +94,12 @@ with the regeneration.
   matter era's adiabatic mode; they start on the radiation era's wherever the
   background has radiation, so A-5 changes their passage through the
   transition and nothing before it.
+- **D42 reads its own run** (T-214). Its report ends with a reading computed
+  from the run, where it gave v1.4.0's as fixed text. Under A-5 the four
+  sources stay coherent and the frames agree to $2.5\times10^{-13}$; the
+  Doppler source, which now reads the baryons' own velocity, drifts from
+  quadrature with the Sachs–Wolfe source by up to 8.3% of $\pi/2$ at
+  $k\sim500$, where the held pair kept it to 1.3%.
 - **The diffusion factor has one definition** (T-212):
   `two_frame.diffusion_factor`, $e^{-(k/k_D)^2}$ on the held pair and 1 under
   A-5. Twenty call sites in seventeen scripts wrote it out from `damping_k`;

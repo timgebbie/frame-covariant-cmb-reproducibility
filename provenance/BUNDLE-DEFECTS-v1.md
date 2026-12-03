@@ -13438,3 +13438,17 @@ kept. Repaired: the photons start on the predecessor's mode,
 together outside the horizon on both backgrounds, at the history's first point
 and at $\eta_\ast$, and fails on the old start. The regeneration restarted on
 the repaired tree.
+
+## T-214 — D42's report gave v1.4.0's reading and none of its own
+
+D42 prints its docstring above its tables, and the docstring carried the
+reading of v1.4.0's run as fixed text: the Doppler source in quadrature with
+the Sachs–Wolfe source "to 1.3% of pi/2", the two sound horizons at 0.992 and
+0.991. Regenerated under A-5, the tables read 0.994 to 1.083 of pi/2 (8.3% at
+k~500, where the Doppler slot now reads the baryons' own velocity, which falls
+out of phase as they decouple) and 0.9905 and 0.9814, under a paragraph that
+still gave the old numbers. It was labelled with its version, so it was history
+rather than a false statement, but the report gave no reading of its own
+numbers. T-205's shape. Repaired: the paragraph is marked as v1.4.0's, and the
+report ends with a reading computed from the run: the sources' verdicts, the
+frame gap, the sound horizons and the quadrature's range.

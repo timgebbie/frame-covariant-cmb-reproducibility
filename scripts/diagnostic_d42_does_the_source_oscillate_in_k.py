@@ -110,8 +110,8 @@ first run also held the floor to 2e-3 of the pedestal as a pass-or-fail of
 its own; with the envelope terms the floor at k~200 is 2.5e-3, and since the
 floor already sets the threshold inside COHERENT, it is that and nothing more.
 
-READ ON v1.4.0 (the report beside the CSV carries every number)
----------------------------------------------------------------
+READ ON v1.4.0, THE HELD PAIR (history; this run's reading is computed at the end)
+---------------------------------------------------------------------------------
 All four sources oscillate coherently to k = 585, and the frames agree to
 3.3e-13. The Sachs--Wolfe and Doppler sources oscillate through zero
 (A/|P| from 4 to 340) at the table's sound horizon (0.992 and 0.991, the
@@ -368,12 +368,13 @@ def _report(config: str) -> dict[str, np.ndarray]:
     identity_ok = identity < IDENTITY_BAR
 
     print(f"\n{'=' * 78}\n  THE SOURCE AT eta_*, IN k\n{'=' * 78}")
-    verdicts, phases = {}, {}
+    verdicts, phases, horizons = {}, {}, {}
     for n in SERIES:
         y = series[n]
         fits = [fit_window(K_GRID, y, c, r_s) for c in CENTRES]
         phases[n] = [f.phase for f in fits]
         r_src = sound_horizon(K_GRID, y, r_s)
+        horizons[n] = r_src / r_s
         bias = calibrate(K_GRID, r_s, fits)
         passed = [f.amplitude > COHERENT_SNR * max(f.residual, floor[f.centre]
                                                    * abs(f.pedestal))
@@ -407,11 +408,11 @@ def _report(config: str) -> dict[str, np.ndarray]:
                   f"{f.amplitude / abs(f.pedestal):8.3f} {f.phase:7.3f} "
                   f"{f.residual:10.2e}{tag}")
 
+    quadrature = [((phases['doppler'][i] - phases['sachs_wolfe'][i] + np.pi) % (2 * np.pi)
+                   - np.pi) / (np.pi / 2) for i in range(len(CENTRES))]
     print("\n  QUADRATURE, Doppler phase minus Sachs-Wolfe phase at the table's "
           "r_s, in units of pi/2 (reported):")
-    print("    " + "   ".join(
-        f"k~{c:.0f} {((phases['doppler'][i] - phases['sachs_wolfe'][i] + np.pi) % (2 * np.pi) - np.pi) / (np.pi / 2):+.3f}"
-        for i, c in enumerate(CENTRES)))
+    print("    " + "   ".join(f"k~{c:.0f} {q:+.3f}" for c, q in zip(CENTRES, quadrature)))
 
     print(f"\n{'=' * 78}\n  CONTROLS AND OUTCOMES\n{'=' * 78}")
     for name, ok in (("frame", frame_ok), ("identity", identity_ok)):
@@ -420,7 +421,23 @@ def _report(config: str) -> dict[str, np.ndarray]:
         print(f"  {n:<12} {verdicts[n]}")
     if not (frame_ok and identity_ok):
         print("\n  A control failed, so no outcome above is evidence.")
+    print(_reading(config, verdicts, frame, horizons, quadrature))
     return series
+
+
+def _reading(config, verdicts, frame, horizons, quadrature) -> str:
+    """This run's reading, chosen by its own numbers (T-205), not written beside them."""
+    coherent = [n for n in SERIES if verdicts[n].startswith("COHERENT")]
+    lines = [f"\n  READ ON THIS RUN ({config})",
+             f"    {len(coherent)} of {len(SERIES)} sources coherent over the scored windows"
+             f" ({', '.join(coherent) or 'none'}); the frames agree to "
+             f"{max(frame.values()):.1e}.",
+             f"    Sound horizon over the table's: Sachs-Wolfe {horizons['sachs_wolfe']:.4f}, "
+             f"Doppler {horizons['doppler']:.4f}.",
+             f"    Doppler minus Sachs-Wolfe phase: {min(quadrature):+.3f} to "
+             f"{max(quadrature):+.3f} of pi/2, so in quadrature to "
+             f"{max(abs(q - 1.0) for q in quadrature):.1%} of pi/2 across the windows."]
+    return "\n".join(lines)
 
 
 def main() -> int:

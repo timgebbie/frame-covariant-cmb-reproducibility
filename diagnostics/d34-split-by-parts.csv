@@ -1,50 +1,50 @@
-# sources: a0362d86b3c0b507
+# sources: 645a2ae007fbb0fb
 configuration,background,metric,value,gate,utc
-released || EdS,EdS,newtonian/late2,1.010886e-05,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,newtonian/bump7,4.282738e-01,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,newtonian/D2_D30,1.615811e+00,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,newtonian/peak,nan,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,cdm/late2,1.145133e-05,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,cdm/bump7,1.401964e+01,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,cdm/D2_D30,1.719918e+00,1.193e-11,2026-11-25T08:09:01Z
-released || EdS,EdS,cdm/peak,2.224605e+02,1.193e-11,2026-11-25T08:09:01Z
-released || LCDM,LCDM,newtonian/late2,1.317272e-05,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,newtonian/bump7,5.216564e-01,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,newtonian/D2_D30,1.538174e+00,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,newtonian/peak,nan,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,cdm/late2,1.554665e-05,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,cdm/bump7,7.938613e+00,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,cdm/D2_D30,9.607958e-01,5.418e-12,2026-11-25T08:11:53Z
-released || LCDM,LCDM,cdm/peak,2.160963e+02,5.418e-12,2026-11-25T08:11:53Z
-released || PLANCK,PLANCK,newtonian/late2,-1.231327e-05,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,newtonian/bump7,6.336899e-01,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,newtonian/D2_D30,1.922989e+00,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,newtonian/peak,nan,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,cdm/late2,2.020840e-05,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,cdm/bump7,8.809341e+00,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,cdm/D2_D30,5.733538e-01,3.338e-12,2026-11-25T08:14:34Z
-released || PLANCK,PLANCK,cdm/peak,2.659115e+02,3.338e-12,2026-11-25T08:14:34Z
-split by-parts || EdS,EdS,newtonian/late2,9.893582e-01,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,newtonian/bump7,2.824034e-01,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,newtonian/D2_D30,9.068470e-02,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,newtonian/peak,6.791813e+01,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,cdm/late2,9.999770e-01,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,cdm/bump7,2.933282e-01,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,cdm/D2_D30,9.673897e-02,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || EdS,EdS,cdm/peak,1.471091e+02,2.450e-13,2026-11-25T08:16:12Z
-split by-parts || LCDM,LCDM,newtonian/late2,9.919682e-01,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,newtonian/bump7,2.934945e-01,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,newtonian/D2_D30,9.869396e-02,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,newtonian/peak,6.763053e+01,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,cdm/late2,9.999837e-01,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,cdm/bump7,2.527691e-01,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,cdm/D2_D30,7.973262e-02,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || LCDM,LCDM,cdm/peak,2.357310e+02,2.247e-12,2026-11-25T08:19:41Z
-split by-parts || PLANCK,PLANCK,newtonian/late2,9.953507e-01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,newtonian/bump7,3.020750e-01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,newtonian/D2_D30,1.044129e-01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,newtonian/peak,6.043185e+01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,cdm/late2,9.998429e-01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,cdm/bump7,2.661508e-01,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,cdm/D2_D30,8.445952e-02,4.175e-12,2026-11-25T08:23:08Z
-split by-parts || PLANCK,PLANCK,cdm/peak,1.834878e+02,4.175e-12,2026-11-25T08:23:08Z
+released || EdS,EdS,newtonian/late2,1.073951e-05,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,newtonian/bump7,4.221540e-01,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,newtonian/D2_D30,1.618334e+00,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,newtonian/peak,nan,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,cdm/late2,1.220672e-05,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,cdm/bump7,1.420302e+01,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,cdm/D2_D30,1.742342e+00,1.906e-12,2026-12-03T11:38:14Z
+released || EdS,EdS,cdm/peak,2.236375e+02,1.906e-12,2026-12-03T11:38:14Z
+released || LCDM,LCDM,newtonian/late2,-1.133044e-05,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,newtonian/bump7,5.788267e-01,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,newtonian/D2_D30,1.703655e+00,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,newtonian/peak,3.714991e+01,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,cdm/late2,1.900161e-05,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,cdm/bump7,7.733728e+00,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,cdm/D2_D30,4.992985e-01,4.071e-12,2026-12-03T11:40:29Z
+released || LCDM,LCDM,cdm/peak,3.121237e+02,4.071e-12,2026-12-03T11:40:29Z
+released || PLANCK,PLANCK,newtonian/late2,-1.360385e-05,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,newtonian/bump7,6.337228e-01,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,newtonian/D2_D30,1.929200e+00,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,newtonian/peak,nan,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,cdm/late2,2.207238e-05,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,cdm/bump7,8.892541e+00,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,cdm/D2_D30,5.725723e-01,1.711e-12,2026-12-03T11:42:38Z
+released || PLANCK,PLANCK,cdm/peak,2.685452e+02,1.711e-12,2026-12-03T11:42:38Z
+split by-parts || EdS,EdS,newtonian/late2,9.893581e-01,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,newtonian/bump7,2.824065e-01,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,newtonian/D2_D30,9.068560e-02,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,newtonian/peak,6.791285e+01,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,cdm/late2,9.999770e-01,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,cdm/bump7,2.933566e-01,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,cdm/D2_D30,9.675046e-02,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || EdS,EdS,cdm/peak,1.470250e+02,1.044e-12,2026-12-03T11:44:03Z
+split by-parts || LCDM,LCDM,newtonian/late2,9.962811e-01,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,newtonian/bump7,2.905464e-01,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,newtonian/D2_D30,9.896410e-02,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,newtonian/peak,7.118608e+01,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,cdm/late2,9.999483e-01,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,cdm/bump7,2.518746e-01,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,cdm/D2_D30,7.943301e-02,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || LCDM,LCDM,cdm/peak,2.442881e+02,4.043e-13,2026-12-03T11:47:02Z
+split by-parts || PLANCK,PLANCK,newtonian/late2,9.952501e-01,1.059e-12,2026-12-03T11:50:05Z
+split by-parts || PLANCK,PLANCK,newtonian/bump7,3.020290e-01,1.059e-12,2026-12-03T11:50:05Z
+split by-parts || PLANCK,PLANCK,newtonian/D2_D30,1.044304e-01,1.059e-12,2026-12-03T11:50:05Z
+split by-parts || PLANCK,PLANCK,newtonian/peak,6.049841e+01,1.059e-12,2026-12-03T11:50:05Z
+split by-parts || PLANCK,PLANCK,cdm/late2,9.998453e-01,1.059e-12,2026-12-03T11:50:06Z
+split by-parts || PLANCK,PLANCK,cdm/bump7,2.657407e-01,1.059e-12,2026-12-03T11:50:06Z
+split by-parts || PLANCK,PLANCK,cdm/D2_D30,8.431930e-02,1.059e-12,2026-12-03T11:50:06Z
+split by-parts || PLANCK,PLANCK,cdm/peak,1.869863e+02,1.059e-12,2026-12-03T11:50:06Z
