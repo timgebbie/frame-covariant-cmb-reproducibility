@@ -168,7 +168,10 @@ def test_a5_starts_the_photons_where_the_predecessor_does(omega_r, potential):
     predecessor's adiabatic mode, the radiation era's wherever the background
     has radiation. Outside the horizon the two paths' $\delta T$ then agree at
     the history's first point, and at $\eta_*$ to the order of tight coupling
-    there; started on the matter era's mode on Planck, A-5's was 33% larger.
+    there. Started on the matter era's mode on Planck, A-5's $\delta T$ was
+    $4/3$ of the predecessor's at the start and 29% larger at $\eta_*$: the
+    offset, $-\tfrac16\Phi_A(\eta_i)$, is a homogeneous solution of the driven
+    pair and is carried outside the horizon unchanged.
     """
     bg = PLANCK_MODEL if omega_r > 0.0 else CDM_MODEL
     h = PLANCK_H if omega_r > 0.0 else 0.5
