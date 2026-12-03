@@ -24,17 +24,17 @@ arithmetic rather than by choice.**
 ==============================================================================
   quantity                     released      corrected      ratio
   ----------------------------------------------------------------
-  kappa'(eta_*)                  381.88         440.38     1.1532
-  z_*                            1125.6         1089.4     0.9678
-  eta_*                        0.059585       0.060567     1.0165
-  r_theta                        1.9404         1.9394     0.9995
-  visibility FWHM             0.0056457      0.0051548     0.9130
-  visibility peak                150.81         158.25     1.0493
-  r_s (sound horizon)          0.031642       0.032088     1.0141
-  l_A = pi r_theta / r_s         192.66         189.88     0.9856
+  kappa'(eta_*)                  355.21         388.88     1.0948
+  z_*                              1135         1089.4     0.9598
+  eta_*                         0.05934       0.060567     1.0207
+  r_theta                        1.9407         1.9394     0.9994
+  visibility FWHM             0.0058912      0.0054003     0.9167
+  visibility peak                144.78         154.17     1.0648
+  r_s (sound horizon)           0.03153       0.032088     1.0177
+  l_A = pi r_theta / r_s         193.36         189.88     0.9820
 
   z_* against CAMB/CLASS at N_eff = 0 (1088.5):
-      released   1125.62   (+37.12, +3.41%)
+      released   1134.96   (+46.46, +4.27%)
       corrected  1089.39   (+0.89, +0.08%)
       -> the correction moves z_* TOWARDS the external value
 
@@ -43,18 +43,18 @@ arithmetic rather than by choice.**
 ==============================================================================
   quantity                     released      corrected      ratio
   ----------------------------------------------------------------
-  kappa'(eta_*)                  232.14          230.5     0.9929
-  z_*                            1109.5         1077.4     0.9711
-  eta_*                         0.10958        0.11119     1.0148
-  r_theta                        3.1955         3.1939     0.9995
-  visibility FWHM             0.0097165      0.0093116     0.9583
-  visibility peak                88.554         88.486     0.9992
-  r_s (sound horizon)          0.058129       0.058863     1.0126
-  l_A = pi r_theta / r_s          172.7         170.46     0.9870
+  kappa'(eta_*)                  248.59         243.09     0.9779
+  z_*                            1121.2         1085.9     0.9685
+  eta_*                        0.071485       0.073097     1.0226
+  r_theta                        3.1867          3.185     0.9995
+  visibility FWHM             0.0088664      0.0084634     0.9545
+  visibility peak                92.924         93.441     1.0056
+  r_s (sound horizon)          0.037045       0.037777     1.0198
+  l_A = pi r_theta / r_s         270.25         264.87     0.9801
 
   z_* against CAMB/CLASS at N_eff = 0 (1088.5):
-      released   1109.49   (+20.99, +1.93%)
-      corrected  1077.38   (-11.12, -1.02%)
+      released   1121.21   (+32.71, +3.01%)
+      corrected  1085.92   (-2.58, -0.24%)
       -> the correction moves z_* TOWARDS the external value
 
 ==============================================================================
@@ -62,18 +62,18 @@ arithmetic rather than by choice.**
 ==============================================================================
   quantity                     released      corrected      ratio
   ----------------------------------------------------------------
-  kappa'(eta_*)                  264.16         258.01     0.9767
-  z_*                            1114.6         1079.4     0.9684
-  eta_*                        0.069738       0.071321     1.0227
-  r_theta                         3.129         3.1274     0.9995
-  visibility FWHM             0.0087059      0.0083102     0.9545
-  visibility peak                97.668         97.967     1.0031
-  r_s (sound horizon)          0.036118       0.036836     1.0199
-  l_A = pi r_theta / r_s         272.16         266.72     0.9800
+  kappa'(eta_*)                  258.45         257.06     0.9946
+  z_*                            1123.7         1088.1     0.9683
+  eta_*                        0.069342       0.070925     1.0228
+  r_theta                        3.1294         3.1278     0.9995
+  visibility FWHM             0.0087059      0.0087059     1.0000
+  visibility peak                94.899         95.965     1.0112
+  r_s (sound horizon)          0.035938       0.036657     1.0200
+  l_A = pi r_theta / r_s         273.56         268.06     0.9799
 
   z_* against CAMB/CLASS at N_eff = 0 (1088.5):
-      released   1114.64   (+26.14, +2.40%)
-      corrected  1079.44   (-9.06, -0.83%)
+      released   1123.72   (+35.22, +3.24%)
+      corrected  1088.08   (-0.42, -0.04%)
       -> the correction moves z_* TOWARDS the external value
 
   READING THIS

@@ -108,6 +108,19 @@ with the regeneration.
   matter era's adiabatic mode; they start on the radiation era's wherever the
   background has radiation, so A-5 changes their passage through the
   transition and nothing before it.
+- **The hand-over fields move with ΛCDM's radiation**
+  (`outputs/handover-params.txt`, the lensing kernel and the line-of-sight
+  ray): $\chi_\ast=3.18505$ where it was 3.19388 ($-0.28$%), $\eta_\ast=0.0731$
+  where it was 0.1112, and the ray's running excursion 1.2055 where it was
+  1.1933. Every diagnostic `run_all.py` runs was rerun on the regenerated
+  tree, and none fails; F1–F8 regenerate to the last byte.
+- **Gate *(k)* is scored where the photons take one exit** (T-217). Between
+  $k\simeq899$ and 901 the solved potential's photon envelope grazes the exit
+  fraction and the exit epoch is decided by rounding, moving the transfer by
+  $1.2\times10^{-4}$; the record at $k=900$ was made on another machine and
+  failed here while the code path held to the last bit. The fourth point is
+  $k=910$, recorded on the step-2 tree, and a test holds each point to one
+  exit, with a control at 900.
 - **F4's acceptance is the round trip's own roundoff bound** (T-215):
   $N\varepsilon\kappa_\ell$ at each multipole, with $\kappa_\ell$ the input
   spectrum's conditioning, in place of a fixed $10^{-13}$. $\Lambda$CDM's
@@ -231,7 +244,7 @@ with the regeneration.
   $\ell_{\rm peak}$ reproduces, and only the ratio column moves, by 0.011%.
   D27 imports the value.
 
-### The supplement and the README (v1.5.0 to v1.5.2)
+### The supplement and the README (v1.5.0 to v1.5.3)
 
 - **v1.5.0** (`2a8281f`): the v1.5.0-dev line's scope. v1.5.0 is A-5 alone,
   with T-21's $k_D$ and `LCDM_MODEL`'s radiation, and the second order in the
@@ -265,6 +278,10 @@ with the regeneration.
   $T_\ell$, and its step 5 is written in $1+3$ form and cites no comparator's
   notation. `c17` derives in $\tau_\ell$ and reproduces its numbers to the
   last digit.
+- **v1.5.3**: the A-5 regeneration, and no equation's content changes. The
+  figure section is re-spliced from `captions/`, where F2–F7 and F9–F11 carry
+  the regenerated numbers, and the model table it inputs computes its notes
+  (T-216). The README's four references to the edition move with it.
 
 ### Changed
 

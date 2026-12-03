@@ -36,7 +36,13 @@ from functions.spectra.two_frame import (
 )
 
 ELLS = np.array([2, 10, 60, 220, 540, 810, 1100])
-K = (30.0, 150.0, 400.0, 900.0, 1400.0)
+#: Gate (k)'s points. Each is one where the solved potential's photon exit is
+#: decided by the physics and not by the last bit (T-217): between k ~ 899 and
+#: 901 the photons' envelope grazes the exit fraction, the exit falls at
+#: eta = 0.113 or near 0.22 by rounding, and the transfer moves by 1.2e-4 of
+#: its maximum, which a record kept to 1e-10 cannot survive on another machine.
+#: `test_each_point_takes_one_exit` holds the choice.
+K = (30.0, 150.0, 400.0, 910.0, 1400.0)
 
 #: T_l(k) on the step-2 tree, both frames (gate (k)'s reference).
 STEP_TWO = {
@@ -46,8 +52,8 @@ STEP_TWO = {
     ("cdm", 150.0): (0.0006967568021771479, -0.00014698398817224287, -0.0011468292482502826, 9.455251644725796e-05, -2.1453040343764173e-15, 5.18692871047619e-120, 4.706749411402437e-287),
     ("newtonian", 400.0): (0.0002924352332427638, 0.00017595465327568293, 0.0004156513818009349, 0.00016411171405885308, -0.00037182103878016256, -0.00019024200256786487, -0.0004105345813191424),
     ("cdm", 400.0): (0.00029243523324468297, 0.00017595465327673, 0.00041565138180138565, 0.00016411171405905227, -0.00037182103878003023, -0.0001902420025678518, -0.00041053458131912397),
-    ("newtonian", 900.0): (3.56110160714568e-05, 2.005712909785243e-05, 2.6872448361125566e-06, 7.72951308408092e-06, 4.175272555880664e-06, 3.3563163348924034e-07, 1.1351224849982543e-06),
-    ("cdm", 900.0): (3.5611016071667985e-05, 2.0057129098202385e-05, 2.687244836230846e-06, 7.729513084185266e-06, 4.175272555895109e-06, 3.356316334780133e-07, 1.1351224850223895e-06),
+    ("newtonian", 910.0): (3.347945054960365e-05, 1.842142259961656e-05, 3.917476971077249e-06, 7.3862426816432815e-06, 2.0644369199146786e-06, -5.213362192608071e-06, 5.503930243357026e-06),
+    ("cdm", 910.0): (3.3479450550511046e-05, 1.842142259976651e-05, 3.917476971141592e-06, 7.386242681663867e-06, 2.0644369199295546e-06, -5.213362192605646e-06, 5.503930243372077e-06),
     ("newtonian", 1400.0): (1.0266978042552043e-05, 5.0150349762373e-06, 1.994073627922365e-06, 8.796964900355164e-07, 4.0474533673512067e-07, 2.2847970599654224e-07, 1.4409623980793437e-07),
     ("cdm", 1400.0): (1.026697804275728e-05, 5.01503497653403e-06, 1.994073628066033e-06, 8.796964901209769e-07, 4.0474533679457047e-07, 2.284797060481845e-07, 1.4409623983010723e-07),
 }
@@ -79,6 +85,25 @@ def predecessor():
 @pytest.fixture(scope="module")
 def a5():
     return _planck(f_2=F2_ANISOTROPIC, transition="a5")
+
+
+@pytest.mark.parametrize("k", K)
+def test_each_point_takes_one_exit(predecessor, k):
+    """**T-217.** A gate point is well conditioned: the photons leave the
+    constraint at one epoch under a change of k by 1e-9, so the record does not
+    depend on which side of a grazing exit a machine's rounding falls."""
+    exits = [mode_history(k * (1.0 + e), predecessor).solved.eta_exit
+             for e in (-1e-9, 0.0, 1e-9)]
+    assert max(exits) - min(exits) < 1e-6, (k, exits)
+
+
+def test_a_grazing_exit_is_seen():
+    """The control: at k = 900 the exit is decided by the last bit, which is
+    why the gate does not score there."""
+    env = _planck(f_2=F2_POLARISED, transition="held")
+    exits = [mode_history(900.0 * (1.0 + e), env).solved.eta_exit
+             for e in (-1e-9, -1e-10, 0.0, 1e-10, 1e-9)]
+    assert max(exits) - min(exits) > 1e-2, exits
 
 
 @pytest.mark.parametrize("k", K)

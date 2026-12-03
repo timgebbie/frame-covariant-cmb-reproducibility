@@ -52,14 +52,14 @@ their own earlier wording and against this file's first draft.
 ==============================================================================
       k frame        ratio at eta_*   worst, super-horizon
   ------------------------------------------------------------
-      2 newtonian          0.621685              1.065e+00
-      2 cdm                0.621685              1.065e+00
-     10 newtonian          0.552143              2.722e-01
-     10 cdm                0.552143              2.722e-01
-     60 newtonian         -1.384457                    nan
-     60 cdm               -1.384457                    nan
-    300 newtonian         -0.687372                    nan
-    300 cdm               -0.687372                    nan
+      2 newtonian          0.625223              1.064e+00
+      2 cdm                0.625223              1.064e+00
+     10 newtonian          0.556422              2.722e-01
+     10 cdm                0.556422              2.722e-01
+     60 newtonian         -1.365191                    nan
+     60 cdm               -1.365191                    nan
+    300 newtonian         -0.700254                    nan
+    300 cdm               -0.700254                    nan
 
   READING THIS
   ------------

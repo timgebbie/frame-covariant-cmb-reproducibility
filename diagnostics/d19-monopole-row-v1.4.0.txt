@@ -56,12 +56,12 @@ THE FOUR THINGS MEASURED
 ==============================================================================
       k     printed/built   corrected/built         +b0/built  corrected/paper1
   ----------------------------------------------------------------------------
-     10         2.500e+00         3.333e-01         1.164e-16         1.164e-16
-                   0.0000            0.0000            0.0196            0.0196
-     60         2.500e+00         3.333e-01         9.525e-17         9.525e-17
-                   0.0000            0.0000            0.2534            0.2531
-    300         2.500e+00         3.333e-01         9.108e-17         9.108e-17
-                   0.0000            0.0000            5.2499            5.2671
+     10         2.500e+00         3.333e-01         1.301e-16         1.301e-16
+                   0.0000            0.0000            0.0260            0.0259
+     60         2.500e+00         3.333e-01         1.099e-16         1.099e-16
+                   0.0000            0.0000            0.3357            0.3352
+    300         2.500e+00         3.333e-01         9.986e-17         9.986e-17
+                   0.0000            0.0000            5.2671            5.2671
   S48 ledger, corrected, as built: kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
   S48 ledger, corrected+b0, as built: kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
   S48 ledger, corrected, paper 1 (released): kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
@@ -71,12 +71,12 @@ THE FOUR THINGS MEASURED
 ==============================================================================
       k     printed/built   corrected/built         +b0/built  corrected/paper1
   ----------------------------------------------------------------------------
-     10         2.500e+00         3.333e-01         1.600e-16         1.600e-16
-                   0.0000            0.0000            0.0296            0.0295
-     60         2.500e+00         3.333e-01         1.234e-16         1.234e-16
-                   0.0000            0.0000            0.1809            0.1806
-    300         2.500e+00         3.333e-01         7.874e-17         7.874e-17
-                   0.0000            0.0000            2.2657            2.2571
+     10         2.500e+00         3.333e-01         1.477e-16         1.477e-16
+                   0.0000            0.0000            0.0390            0.0388
+     60         2.500e+00         3.333e-01         1.514e-16         1.514e-16
+                   0.0000            0.0000            0.2385            0.2381
+    300         2.500e+00         3.333e-01         9.511e-17         9.511e-17
+                   0.0000            0.0000            2.9948            2.9797
   S48 ledger, corrected, as built: kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
   S48 ledger, corrected+b0, as built: kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
   S48 ledger, corrected, paper 1 (released): kappa'-carrying part of C_0 = 0.000e+00  (CLEAN)
@@ -85,16 +85,16 @@ THE FOUR THINGS MEASURED
   ACCEPTANCE
 ==============================================================================
   PASS   A1  gamma = 2.5 for printed, as built              worst 4.4e-16
-  PASS   A2  gamma = 0.333333 for corrected, as built       worst 5.6e-17
-  PASS   A3  gamma = 0 for corrected+b0, as built           worst 1.6e-16
-  PASS   A4  gamma = 0 for corrected, paper 1 (released)    worst 1.6e-16
+  PASS   A2  gamma = 0.333333 for corrected, as built       worst 1.1e-16
+  PASS   A3  gamma = 0 for corrected+b0, as built           worst 1.5e-16
+  PASS   A4  gamma = 0 for corrected, paper 1 (released)    worst 1.5e-16
   PASS   A5  C_1 does not move with the row                 worst 0.0e+00
   PASS   A6  C_2 does not move with the row                 worst 0.0e+00
   PASS   A7  every corrected C_0 is clean under S48         worst 0.0e+00
   Newtonian rank-0 source, printed, as built              |C_0|/|C_1| 0.0000 to 0.0000
   Newtonian rank-0 source, corrected, as built            |C_0|/|C_1| 0.0000 to 0.0000
-  Newtonian rank-0 source, corrected+b0, as built         |C_0|/|C_1| 0.0196 to 5.2499
-  Newtonian rank-0 source, corrected, paper 1 (released)  |C_0|/|C_1| 0.0196 to 5.2671
+  Newtonian rank-0 source, corrected+b0, as built         |C_0|/|C_1| 0.0260 to 5.2671
+  Newtonian rank-0 source, corrected, paper 1 (released)  |C_0|/|C_1| 0.0259 to 5.2671
 
   READING THIS
   ------------

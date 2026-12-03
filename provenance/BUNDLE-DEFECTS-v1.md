@@ -13493,3 +13493,26 @@ done, could not have been read back. The models and the row now live in
 and the table's notes, captions and layout in `make_model_table.py`, which no
 diagnostic imports; `tests/test_stamp_sees_sibling_scripts.py` holds both. The
 half-done run was restarted on the new stamps rather than renamed onto them.
+
+## T-217 — Gate *(k)* was scored where the photons' exit is decided by the last bit
+
+Gate *(k)* compares the held path with transfers recorded on the step-2 tree
+at $k=30$, 150, 400, 900 and 1400, to $10^{-10}$ of each mode's largest. The
+solved potential carries the photons until their term in the momentum
+constraint falls below $10^{-4}$ of the budget, read on the envelope
+$\sqrt{\tau_1^2+3\tau_0^2}$ (`radiation_era.solve_mode`; `transition.py` reads
+the same criterion under A-5). Between $k\simeq899$ and 901 that envelope grazes
+the threshold: the exit falls at $\eta=0.113$ or near 0.22 according to the
+last bit of the arithmetic, and the transfer moves by $1.2\times10^{-4}$ of its
+maximum, the exit fraction's own size. The record at $k=900$ was made before
+the sandbox was rebuilt on 2 December and took the late exit; today's machine
+takes the early one at exactly $k=900$, for the step-2 tree and the predecessor
+alike, which agree with each other to the last bit there. So the gate failed
+on the record and not on the code path it scores. Found when the full suite
+ran on the regenerated tree. At 30, 150, 400, 1400 and 910 the exit epoch
+moves by under $2\times10^{-9}$ when $k$ moves by $10^{-9}$ of itself.
+Repaired: the fourth point is $k=910$, recorded on the step-2 tree;
+`test_each_point_takes_one_exit` holds every point to one exit, and a control
+sees the grazing at 900. The criterion's jump in $k$ is the registered exit
+fraction's and moves a spectrum by less than it; an exit monotone in $\eta$ is
+for the work after v1.5.0.

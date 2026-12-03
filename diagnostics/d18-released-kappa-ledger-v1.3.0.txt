@@ -62,191 +62,191 @@ split is void and this diagnostic says so instead of reporting a number.
 
 
 ==============================================================================
-  EdS    kappa'(eta_*) = 4.4038e+02
+  EdS    kappa'(eta_*) = 3.8888e+02
 ==============================================================================
 
   k = 2     Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0000    3.20e-20  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    2.12e-20  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0010    8.43e-17  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0013    1.40e-17  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 2     CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     0.9963    2.72e-16  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     0.9949    9.33e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0036    4.27e-17  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0048    5.66e-17  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 5     Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0000    6.15e-19  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    5.09e-20  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0065    5.60e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0086    7.43e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 5     CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0000    4.55e-20  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    2.41e-19  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0000    3.48e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0000    2.31e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 10    Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0000    2.35e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0001    1.01e-19  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0017    2.93e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0022    3.88e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 10    CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0000    3.51e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    1.45e-19  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0000    4.19e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0000    2.77e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 60    Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0005    3.76e-19  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0006    3.98e-18  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0005    2.68e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0006    3.55e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 60    CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     0.9972    1.10e-16  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     0.9961    1.51e-16  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0027    4.60e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0036    6.10e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 300   Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0001    8.70e-17  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0002    5.76e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     0.9952    4.49e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     0.7538    3.38e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 300   CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0000    1.11e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    4.72e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0007    2.30e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0010    3.04e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
 ==============================================================================
-  PLANCK    kappa'(eta_*) = 2.5801e+02
+  PLANCK    kappa'(eta_*) = 2.5706e+02
 ==============================================================================
 
   k = 2     Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0000    5.27e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    3.49e-18  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0014    3.64e-18  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0018    3.86e-17  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 2     CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     0.9979    1.31e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     0.9973    4.43e-16  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     0.9844    2.25e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     0.9795    2.97e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 5     Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0000    1.22e-17  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    2.02e-18  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0059    3.24e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0079    8.59e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 5     CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0008    2.42e-19  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0010    1.61e-19  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0011    5.02e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0014    3.32e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 10    Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0006    5.29e-19  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0009    2.92e-18  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0025    4.49e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0034    2.98e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 10    CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0026    3.64e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0035    1.54e-16  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0025    5.91e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0033    3.92e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 60    Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0012    2.84e-17  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0015    4.71e-18  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0008    7.16e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0010    4.74e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 60    CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0000    1.25e-16  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0000    4.13e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0103    6.77e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0137    4.50e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
   k = 300   Newtonian frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1'      bulk, weight                 YES     1.0066    6.36e-17  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0087    4.23e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                 n/a         --          --  identically zero in this frame
-  C_1       boundary-1, D only           YES     1.0019    4.40e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0025    2.92e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only           n/a         --          --  identically zero in this frame
 
   k = 300   CDM frame
   coefficient sits under            carries kp   kp share   linearity  verdict
   ----------------------------------------------------------------------------
   C_0       bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1'      bulk, weight                 YES     1.0034    1.87e-18  DEFECT: kappa' in a coefficient
+  C_1'      bulk, weight                 YES     1.0045    7.92e-17  DEFECT: kappa' in a coefficient
   C_2''     bulk, weight                  no     0.0000    0.00e+00  clean
-  C_1       boundary-1, D only           YES     1.0025    3.11e-16  DEFECT: kappa' in a coefficient
+  C_1       boundary-1, D only           YES     1.0033    4.12e-16  DEFECT: kappa' in a coefficient
   C_2       boundary-2, D only            no     0.0000    0.00e+00  clean
 
 ==============================================================================
@@ -268,23 +268,23 @@ split is void and this diagnostic says so instead of reporting a number.
   affine decomposition.
 
 
-  EdS   kappa'(eta_*) = 4.4038e+02   H(eta_*) = 3.3021e+01
+  EdS   kappa'(eta_*) = 3.8888e+02   H(eta_*) = 3.3021e+01
       k  pred kp/(kp+k)   sup-norm   pointwise  | dC_1 kp share  pred kp/(kp+H)
   ------------------------------------------------------------------------------
-      2          0.9955     1.0010      1.0389           1.0010          0.9302
-      5          0.9888     1.0065      1.0721           1.0010          0.9302
-     10          0.9778     1.0017      1.0469           1.0010          0.9302
-     60          0.8801     1.0005      0.9657           1.0010          0.9302
-    300          0.5948     0.9952      0.2082           1.0010          0.9302
+      2          0.9949     1.0013      1.0442           1.0013          0.9217
+      5          0.9873     1.0086      1.0824           1.0013          0.9217
+     10          0.9749     1.0022      1.0534           1.0013          0.9217
+     60          0.8663     1.0006      0.9613           1.0013          0.9217
+    300          0.5645     0.7538      0.1885           1.0013          0.9217
 
-  PLANCK   kappa'(eta_*) = 2.5801e+02   H(eta_*) = 2.0066e+01
+  PLANCK   kappa'(eta_*) = 2.5706e+02   H(eta_*) = 2.0159e+01
       k  pred kp/(kp+k)   sup-norm   pointwise  | dC_1 kp share  pred kp/(kp+H)
   ------------------------------------------------------------------------------
-      2          0.9923     1.0014      1.0317           1.0025          0.9278
-      5          0.9810     1.0059      1.0556           1.0025          0.9278
-     10          0.9627     1.0025      1.0352           1.0025          0.9278
-     60          0.8113     1.0008      0.8563           1.0025          0.9278
-    300          0.4624     1.0019      0.8746           1.0025          0.9278
+      2          0.9923     1.0018      1.0322           1.0034          0.9273
+      5          0.9809     1.0079      1.0568           1.0034          0.9273
+     10          0.9626     1.0034      1.0359           1.0034          0.9273
+     60          0.8108     1.0010      0.8578           1.0034          0.9273
+    300          0.4615     1.0025      0.8397           1.0034          0.9273
 
   READING THIS
   ------------
@@ -307,8 +307,8 @@ split is void and this diagnostic says so instead of reporting a number.
   coefficient carries kappa-prime    share: min        max
   --------------------------------------------------------
   C_0       no                             --         --
-  C_1       YES --- DEFECT             0.9844     1.0103
-  C_1'      YES --- DEFECT             0.9963     1.0066
+  C_1       YES --- DEFECT             0.7538     1.0137
+  C_1'      YES --- DEFECT             0.9949     1.0087
   C_2       no                             --         --
   C_2''     no                             --         --
 
