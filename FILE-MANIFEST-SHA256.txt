@@ -60,10 +60,10 @@ faba3296100837f83c91183b785e379ace883433aeeafa75005dec0457a1c127  diagnostics/d4
 6e48bf6fcc6d37a284d60abecdc25702cc98830a7b46d4e19c999d0ce5717ec4  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.png
 0ccd1008e1c9b7c693a70fa13cb1a924392bc8e10088975b09523ea8e860dffd  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.txt
 ade4481398a885544e10e42741faf4314a4c73b042170e3ecee3aead7c8a4b71  diagnostics/d44-line-of-sight-invariant-slots.csv
-74b4b3f359da17123c98c1606464fd66592fa54342df990961c37fd3bd63ef79  diagnostics/d45-the-slots-sum-back-per-mode.csv
-186764b5f8492c45067737d6608bf152cc9a107b11da2a35013f0a1dacce611f  diagnostics/d45-the-slots-sum-back-v1.4.0.png
-311dac1cae94c07847b1e83d5f7b13fe8b05b7732d6c8b05c2042b2f4b87153b  diagnostics/d45-the-slots-sum-back-v1.4.0.txt
-4f07d1b0b35e54909730ca2eba94cadf6ec4e1791a2ac537999604dafda86f1f  diagnostics/d45-the-slots-sum-back.csv
+30ee878f9a615035830bc6e692e6f5305072f0c39e9ae431e599d938287101f8  diagnostics/d45-the-slots-sum-back-per-mode.csv
+fdf880141a0e25dd66a2062bf61a9cc04b8a3fc846e78549e2591c83b9ff3898  diagnostics/d45-the-slots-sum-back-v1.4.0.png
+fad4066009b3c4bc4defe46b5b5a5328086e446b71eed4fc26518fdbaf659271  diagnostics/d45-the-slots-sum-back-v1.4.0.txt
+d49fcf4daa42185b69a9b3659b9f8d7717d1d5da7e58b2e319c5c42e979a7b79  diagnostics/d45-the-slots-sum-back.csv
 a89849b9c22ec8c9bff941e99577fd9ee191454c76d9580c844fd9caec83e1d0  diagnostics/d46-the-solved-potential.csv
 6a5002ace395dc08f5eca874f8e9f7ca3a29ef7f8f3abb3bbadb00b22f31b351  diagnostics/d5-sachs-wolfe-v1.0.0.txt
 a19aabba0bb72f28ec8e13f8e2361519c2390ca8f886348a4cd48868989773b9  diagnostics/d7-frame-identification-v1.2.0.txt
