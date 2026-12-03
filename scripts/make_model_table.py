@@ -74,6 +74,7 @@ from __future__ import annotations
 import re
 import sys
 from datetime import date
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -84,19 +85,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
-from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL,
-    LCDM_MODEL,
-    PLANCK_H,
-    PLANCK_MODEL,
-    PLANCK_N_S,
-    PLANCK_OMEGA_B_H2,
+from _model_scales import MODELS, row  # noqa: E402
+
+from functions.spectra.acoustic import baryon_photon_ratio  # noqa: E402
+from functions.spectra.decoupling import (  # noqa: E402
+    F2_DEFAULT,
+    RecombinationHistory,
+    diffusion_scale,
 )
-from functions.spectra.acoustic import (  # noqa: E402
-    baryon_photon_ratio,
-    sound_horizon_from_zero,
-)
-from functions.spectra.decoupling import RecombinationHistory, diffusion_scale  # noqa: E402
 
 VERSION = "v1.3.0"
 
@@ -105,72 +101,60 @@ VERSION = "v1.3.0"
 #: generator must not rename a file out from under a document it does not own.
 LAYOUT_VERSION = "v1.3.5"
 
-#: `(label, Background, omega_b_h2, h, n_s)`. `h` and `n_s` are the values the
-#: *figures* pass, which is the thing that matters for a shape comparison ---
-#: `Background` itself carries `h0 = 1` for all three, the bundle working in
-#: units of $c/H_0$.
-MODELS = [
-    ("CDM (Einstein-de Sitter)", CDM_MODEL, 0.0224, 0.5, 1.0),
-    ("LCDM", LCDM_MODEL, 0.0224, 0.7, 1.0),
-    ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H, PLANCK_N_S),
-]
 
+def t21_cost(bg, omega_b_h2) -> tuple[float, float]:
+    r"""$\ell_D=k_D r_\theta$ as `row` calls the scale, $R=0$, and with $R(\eta)$.
 
-def row(label, bg, omega_b_h2, hubble_h, n_s):
+    T-21's cost, computed for the note that states it rather than cited from
+    the day it was measured (T-216).
+    """
     rec = RecombinationHistory.build(bg, omega_b_h2=omega_b_h2)
     eta_star = float(rec.eta_star)
-    eta_rs, r_s_tab = sound_horizon_from_zero(bg, eta_star, omega_b_h2=omega_b_h2)
-    r_s = float(np.interp(eta_star, eta_rs, r_s_tab))
     r_theta = float(bg.eta_0) - eta_star
-    a_star = float(bg.a_of_eta(np.array([eta_star]))[0])
-    k_d = diffusion_scale(rec, r_of_eta=np.zeros_like(rec.eta))
-    return {
-        "model": label,
-        "Omega_m": bg.omega_m,
-        "Omega_L": bg.omega_lambda,
-        "Omega_r": bg.omega_r,
-        "omega_b h^2": omega_b_h2,
-        "h": hubble_h,
-        "n_s": n_s,
-        "eta_0": float(bg.eta_0),
-        "eta_*": eta_star,
-        "a_*": a_star,
-        "z_*": 1.0 / a_star - 1.0,
-        "R(eta_*)": float(baryon_photon_ratio(
-            np.array([a_star]), omega_b_h2=omega_b_h2)[0]),
-        "r_s": r_s,
-        "r_theta": r_theta,
-        "l_A": np.pi * r_theta / r_s,
-        "k_D": float(k_d(eta_star)),
-    }
+    as_called = diffusion_scale(rec, r_of_eta=np.zeros_like(rec.eta))
+    loaded = diffusion_scale(rec, r_of_eta=baryon_photon_ratio(
+        bg.a_of_eta(rec.eta), omega_b_h2=omega_b_h2))
+    return float(as_called(eta_star)) * r_theta, float(loaded(eta_star)) * r_theta
 
 
 KEYS = ["Omega_m", "Omega_L", "Omega_r", "omega_b h^2", "h", "n_s",
         "eta_0", "eta_*", "a_*", "z_*", "R(eta_*)",
         "r_s", "r_theta", "l_A", "k_D"]
 
-NOTE = {
-    "Omega_r": "zero on two of three -- **A-3 and T(k) are both identically "
-               "inapplicable there**, which is what makes EdS the control. "
-               "**For `LCDM` it is neither a control nor intended** and is "
-               "recorded at **T-80**: at $z_*\\simeq1109$ the omitted "
-               "radiation is not negligible",
-    "eta_*": "conformal time at the visibility peak, not at kappa = 1",
-    "R(eta_*)": "baryon loading; sets the acoustic amplitude (1+3R)/3 and the "
-                "offset -R",
-    "r_s": "sound horizon at eta_*, integrated from the big bang (T-51/S40)",
-    "r_theta": "eta_0 - eta_*, the angular-diameter distance in these units",
-    "l_A": "**pi r_theta / r_s -- where the acoustic peaks sit.** A difference "
-           "between two models' spectra is a parameter difference only if it "
-           "tracks this",
-    "k_D": "diffusion scale at eta_*; the damping knee. **This row is the "
-           "$R=0$ value** --- `diffusion_scale` is called with "
-           "`r_of_eta = zeros`, which is finding **T-21**, while the "
-           "oscillator beside it runs at the `R(eta_*)` three rows up. T-21 "
-           "measured the cost: $\\ell_D = 1783$ as called against $1985$ with "
-           "the $R$ the bundle already has. Read it as the damping the code "
-           "applies, **not** as the damping the parameters imply",
-}
+
+def notes() -> dict[str, str]:
+    """How to read each row. **The numbers in it are computed here**, from the
+    models the rows come from, so a note cannot outlive the table it stands
+    under (T-205's shape, T-216)."""
+    _, planck_bg, planck_omega_b_h2, _, _ = next(m for m in MODELS if m[0] == "PLANCK")
+    as_called, loaded = t21_cost(planck_bg, planck_omega_b_h2)
+    f_2 = Fraction(F2_DEFAULT).limit_denominator(100)
+    return {
+        "Omega_r": "zero on Einstein--de Sitter alone, where **A-3 and T(k) are "
+                   "both identically inapplicable**, which is what makes it the "
+                   "control. `LCDM` carries its photons since v1.5.0, "
+                   "$\\Omega_r=\\Omega_\\gamma h^2/h^2$ at its $h$, which "
+                   "repairs **T-81c**",
+        "eta_*": "conformal time at the visibility peak, not at kappa = 1",
+        "R(eta_*)": "baryon loading; sets the acoustic amplitude (1+3R)/3 and the "
+                    "offset -R",
+        "r_s": "sound horizon at eta_*, integrated from the big bang (T-51/S40)",
+        "r_theta": "eta_0 - eta_*, the angular-diameter distance in these units",
+        "l_A": "**pi r_theta / r_s -- where the acoustic peaks sit.** A difference "
+               "between two models' spectra is a parameter difference only if it "
+               "tracks this",
+        "k_D": f"diffusion scale at eta_*, (dif-damp) with $f_2={f_2}$ (T-206); "
+               "the damping knee of the factor, which survives in the printed "
+               "route and in criterion 5b. The released spectrum's photons "
+               "diffuse through A-5's hierarchy and carry no factor. **This row "
+               "is the $R=0$ value** --- `diffusion_scale` is called with "
+               "`r_of_eta = zeros`, which is finding **T-21**, while the "
+               "oscillator beside it runs at the `R(eta_*)` three rows up. On "
+               f"`PLANCK` the cost is $\\ell_D=k_Dr_\\theta={as_called:.0f}$ "
+               f"as called against ${loaded:.0f}$ with "
+               "$R(\\eta)$. Read it as the damping the factor applies, **not** "
+               "as the damping the parameters imply",
+    }
 
 
 def fmt(v):
@@ -198,7 +182,7 @@ def render(rows):
     for k in KEYS:
         out.append(f"| `{k}` | " + " | ".join(fmt(r[k]) for r in rows) + " |")
     out += ["", "## How to read it", ""]
-    for k, why in NOTE.items():
+    for k, why in notes().items():
         out.append(f"- **`{k}`** --- {why}.")
     out += ["",
             "**The last three rows are the ones that answer a shape question.** "
@@ -256,8 +240,8 @@ def render_tex(rows, *, layout: bool = False):
            r"question: two models whose peaks differ in position differ in "
            r"$\ell_A$, and two whose peaks sit at the same $\ell_A$ and still "
            r"differ do not differ by a parameter. $\Omega_r=0$ is the control "
-           r"on \textsc{cdm} and finding \textbf{T-81c} on \textsc{lcdm}; "
-           r"$k_D$ is the $R=0$ value, finding \textbf{T-21}.}",
+           r"on \textsc{cdm}, and \textsc{lcdm} carries its photons since "
+           r"v1.5.0; $k_D$ is the $R=0$ value, finding \textbf{T-21}.}",
            r"\label{tab:model-parameters}",
            r"\begin{tabular}{l" + "r" * len(rows) + "}", r"\toprule",
            " & " + " & ".join(r["model"].replace("Einstein-de Sitter",

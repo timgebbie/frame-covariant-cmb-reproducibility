@@ -19,21 +19,26 @@ one time deep in the radiation era, on the adiabatic growing mode
 (\\textbf{T-192}, \\textbf{T-193}), and on Planck each mode's potential is
 solved with the CDM, the baryons and the photons from that start, from a state
 on both constraints (\\textbf{T-194}), so one $\\Phi(k,\\eta)$ drives the
-oscillator and fills both slots.\\\\[2pt]
+oscillator and fills both slots. Since v1.5.0 the recombination carries helium,
+$\\Lambda$CDM carries its radiation and the solved potential, and the photons
+are carried through the tight-coupling transition by their own hierarchy
+(A-5, \\S\\ref{sec:a5-construction}): the Doppler term reads the baryons'
+velocity, the quadrupole's source stands as a fourth slot, and the diffusion is
+the hierarchy's own, with no factor applied.\\\\[2pt]
 \\textbf{(a)} The spectrum in the CDM frame. On Planck the first peak is at
 $\\ell\\simeq206$ ($0.77\\,\\ell_A$), as for CAMB and CLASS, and by the shared
 prominence rule the maxima stand at $\\ell=210$, 480 and 720 and the first
 interior minimum at 360, where CAMB's do. Relative to $\\ell=30$ the heights
-are within 6.4\\% of CAMB's at the three maxima and 15\\% at most in the
+are within 4.8\\% of CAMB's at the three maxima and 8.9\\% at most in the
 damping tail; below $\\ell\\simeq30$ the \\texttt{PLANCK\\_MODEL} curve lies
-within 1.8\\% of CAMB's shape.
-Einstein--de~Sitter and $\\Lambda$CDM have no radiation era and keep the
-released potential: their first peaks stay at $\\ell\\simeq160$ and $140$, and
-an undriven, baryon-loaded oscillator gives them odd peaks alone
-(\\textbf{A-3}). CAMB and CLASS are context, not a target
+within 0.07\\% of CAMB's shape. $\\Lambda$CDM, solved the same way, has its
+first peak at $\\ell\\simeq204$ and its maxima and minimum where Planck's
+stand. Einstein--de~Sitter has no radiation era and keeps the released
+potential: its first peak is at $\\ell\\simeq153$, and an undriven,
+baryon-loaded oscillator gives it odd peaks alone (\\textbf{A-3}). CAMB and CLASS are context, not a target
 (decision~\\textbf{S4c}).\\\\[2pt]
 \\textbf{(b)} Both frames, from one solve. The Newtonian and CDM spectra
-coincide to $3.2\\times10^{-14}$ at every multipole: a first-order change of
+coincide to $1.9\\times10^{-14}$ at every multipole: a first-order change of
 frame moves only the dipole, and here it moves nothing at $\\ell\\ge2$.
 """
 +++
@@ -47,28 +52,28 @@ covariant line of sight, for three backgrounds, in two frames.
 
 | | EdS | ΛCDM | Planck |
 |---|---:|---:|---:|
-| first peak, ℓ | 160 | 140 | 206 |
-| largest frame gap, any ℓ | 3.2e-14 | 3.0e-14 | 7.8e-15 |
+| first peak, ℓ | 153 | 204 | 206 |
+| largest frame gap, any ℓ | 1.9e-14 | 6.1e-15 | 9.5e-15 |
 
-On Planck the potential is solved with the CDM, the baryons and the photons
-from one start deep in the radiation era (the radiation era's construction,
-steps 1 to 3), and the even peaks stand beside the odd ones: by the shared
-prominence rule the maxima are at ℓ = 210, 480 and 720 and the first interior
-minimum at 360, CAMB's on the same grid, with the first maximum at 205.5
-against CAMB's 206.1. Below ℓ ≈ 30 the curve lies within 1.8 per cent of
-CAMB's shape. On
-Einstein–de Sitter and ΛCDM, which have no radiation era, the even peaks are
-absent: with no radiation-era driving the oscillation's zero point is set by
+On Planck, and since v1.5.0 on ΛCDM, the potential is solved with the CDM,
+the baryons and the photons from one start deep in the radiation era (the
+radiation era's construction, steps 1 to 3), the photons pass through the
+tight-coupling transition on their own hierarchy (A-5), and the even peaks
+stand beside the odd ones: by the shared prominence rule Planck's maxima are at
+ℓ = 210, 480 and 720 and the first interior minimum at 360, CAMB's on the same
+grid, with the first maximum at 206.0 against CAMB's 206.1. Below ℓ ≈ 30 the
+curve lies within 0.07 per cent of CAMB's shape. On Einstein–de Sitter, which
+has no radiation era, the even peaks are absent: with no radiation-era driving the oscillation's zero point is set by
 baryon loading, which suppresses the rarefaction peaks to a few per cent of the
 compression peaks. That is approximation **A-3**, and it is upstream of the
 line of sight.
 
 ## What it does not say
 
-* **It does not say the heights are right.** On Planck they are within 6.4
-  per cent of CAMB's at the three maxima and 15 per cent at most in the
-  damping tail; the bundle's radiation is photons alone and its damping a
-  factor on the transfer, and the tight-coupling transition is still held.
+* **It does not say the heights are right.** On Planck they are within 4.8
+  per cent of CAMB's at the three maxima and 8.9 per cent at most in the
+  damping tail; the bundle's radiation is photons alone, and its photons are
+  unpolarised ($f_2=9/10$).
 * **CAMB and CLASS are context and not a target** (**S4c**): they share a first
   peak at ℓ ≈ 206 and agree with each other to 0.3 per cent.
 

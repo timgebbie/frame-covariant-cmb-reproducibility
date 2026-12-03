@@ -95,7 +95,8 @@ MARKDOWN = _rendered_markdown()
 #: commit, which is the whole mechanism.
 COSMETIC_BASELINE = {
     # 17 -> 16, 2026-11-18: README.md cleared with the regenerated figures' rows.
-    "test_no_bare_asterisk_in_inline_maths": 16,  # 18 -> 17, 2026-11-02: Coordination cleared docs/CUSTODY.md (21f7260)
+    # 16 -> 15, 2026-12-03: the model table's notes are computed (T-216).
+    "test_no_bare_asterisk_in_inline_maths": 15,  # 18 -> 17, 2026-11-02: Coordination cleared docs/CUSTODY.md (21f7260)
     "test_no_inline_maths_immediately_after_a_hyphen": 12,
     #: **P1-T's #9, 2026-10-27.** Frozen at 11 files rather than enforced at
     #: zero, and the reason is not timidity: **163 of the 218 instances are in
@@ -104,7 +105,9 @@ COSMETIC_BASELINE = {
     #: guard that makes this class permanent in it. The root `README.md` and
     #: `handoff/P1B-to-P1T.md` were cleared in the landing that added this, so
     #: the public face carries none.
-    "test_no_maths_span_butted_against_a_word_or_dash": 10,  # 11 -> 10, same cleanup
+    #: 10 -> 9, 2026-12-03: F3's caption body, rewritten with the A-5
+    #: regeneration, writes ΛCDM as one token.
+    "test_no_maths_span_butted_against_a_word_or_dash": 9,  # 11 -> 10, same cleanup
 #: **Both lowered by one on 2026-10-25**, and not by a cleanup: `_prose`
 #: stopped judging `captions/*.md` front matter --- which is LaTeX stored
 #: for the build and was never going to render as prose --- by markdown

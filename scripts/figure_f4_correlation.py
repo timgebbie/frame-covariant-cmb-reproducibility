@@ -78,13 +78,21 @@ QUAD_NODES = ELL_MAX + 1
 
 THETA_DEG = np.linspace(0.0, 180.0, 721)
 
-#: **Measured, not chosen.** With the node count derived above, the residual is
-#: limited by summation roundoff over the $\ell$ range and by the dynamic range
-#: of $C_\ell$ across it. Measured at 1.8e-14 for a flat spectrum; 1e-13 leaves
-#: room for the conditioning of a real one without leaving room for a defect.
-#: The first version of this file carried 1e-12 because that is a round number,
-#: and it failed — which is the correct outcome for a tolerance nobody measured.
-ACCEPTANCE = 1e-13
+#: **Derived, not chosen.** With the node count derived above, the residual is
+#: summation roundoff, and roundoff in $C_\ell$ is set by the largest terms the
+#: sum carries against the one recovered: at each $\ell$ the bound is
+#: $N\varepsilon\,\kappa_\ell$ with $N$ the nodes and
+#: $\kappa_\ell=\sum_{\ell'}(2\ell'+1)|C_{\ell'}|/[(2\ell+1)|C_\ell|]$, the
+#: spectrum's own conditioning. A defect in the transform (T-3's aliasing, a
+#: wrong weight) is of order one, nine decades above it.
+#:
+#: It replaces a fixed 1e-13, chosen against 1.8e-14 measured on a flat
+#: spectrum when the real spectra came out at 8.0e-14. v1.5.0's $\Lambda$CDM,
+#: with its radiation and the solved potential, raised the largest
+#: $\kappa_\ell$ from 34 to 59 and the residual to 1.2e-13: roundoff, failing a
+#: bar fixed against an earlier input (T-215). The bar is now computed from the
+#: input it is applied to.
+EPS = float(np.finfo(float).eps)
 
 
 def load_spectrum() -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -144,8 +152,10 @@ def compute() -> list[dict]:
 
         recovered = inverse(ell, at_mu)
         residual = np.abs(recovered - cl) / np.abs(cl)
+        weight = (2.0 * np.asarray(ell) + 1.0) * np.abs(cl)
+        bound = QUAD_NODES * EPS * weight.sum() / weight
         rows.append({"label": label, "slot": slot, "ell": ell, "cl": cl,
-                     "c_theta": c_theta, "residual": residual})
+                     "c_theta": c_theta, "residual": residual, "bound": bound})
     return rows
 
 
@@ -163,6 +173,8 @@ def draw(rows: list[dict]) -> plt.Figure:
         bot.semilogy(row["ell"], np.maximum(row["residual"], 1e-18),
                      color=SERIES[row["slot"]], ls=SERIES_DASH[row["slot"]],
                      lw=1.5, zorder=3)
+        bot.semilogy(row["ell"], row["bound"], color=SERIES[row["slot"]],
+                     ls=(0, (1, 2)), lw=0.9, alpha=0.7, zorder=2)
 
     top.axhline(0.0, color=INK["grid"], lw=0.8, zorder=1)
     top.set_xlabel(r"separation  $\theta$  [degrees]")
@@ -170,9 +182,8 @@ def draw(rows: list[dict]) -> plt.Figure:
     top.set_xlim(0.0, 180.0)
     top.legend(frameon=False, loc="upper right", borderaxespad=0.0)
 
-    bot.axhline(ACCEPTANCE, color=INK["muted"], lw=0.9, ls=(0, (2, 2)), zorder=2)
-    bot.text(ELL_MIN + 0.3, ACCEPTANCE * 2.2,
-             rf"acceptance  ${ACCEPTANCE:.0e}$".replace("e-12", r"\times10^{-12}"),
+    bot.text(ELL_MIN + 0.3, 3e-12,
+             r"dotted: each spectrum's roundoff bound $N\varepsilon\,\kappa_\ell$",
              fontsize=7.4, color=INK["muted"], va="bottom")
     bot.set_xlabel(r"multipole  $\ell$")
     bot.set_ylabel("round-trip\nresidual")
@@ -228,10 +239,13 @@ def main() -> int:
     worst = 0.0
     for row in rows:
         w = float(np.max(row["residual"]))
-        worst = max(worst, w)
-        print(f"  {row['label']:16s} round-trip residual  max {w:.3e}")
-    print(f"  acceptance {ACCEPTANCE:.0e}: {'PASS' if worst <= ACCEPTANCE else 'FAIL'}")
-    return 0 if worst <= ACCEPTANCE else 1
+        ratio = float(np.max(row["residual"] / row["bound"]))
+        worst = max(worst, ratio)
+        print(f"  {row['label']:16s} round-trip residual  max {w:.3e}; "
+              f"at most {ratio:.2f} of its roundoff bound (largest "
+              f"{float(np.max(row['bound'])):.1e})")
+    print(f"  acceptance, every residual within its bound: {'PASS' if worst <= 1.0 else 'FAIL'}")
+    return 0 if worst <= 1.0 else 1
 
 
 if __name__ == "__main__":

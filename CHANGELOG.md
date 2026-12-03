@@ -94,6 +94,29 @@ with the regeneration.
   matter era's adiabatic mode; they start on the radiation era's wherever the
   background has radiation, so A-5 changes their passage through the
   transition and nothing before it.
+- **F4's acceptance is the round trip's own roundoff bound** (T-215):
+  $N\varepsilon\kappa_\ell$ at each multipole, with $\kappa_\ell$ the input
+  spectrum's conditioning, in place of a fixed $10^{-13}$. $\Lambda$CDM's
+  spectrum with its radiation is worse conditioned, 59 against 34, and its round
+  trip came out at 1.24e-13. Both spectra sit at most 0.62 of the bound.
+- **The model table's notes compute what they state** (T-216): $\Omega_r$ is
+  zero on Einstein–de Sitter alone, and the $k_D$ note computes T-21's cost,
+  $\ell_D$ 1823 as called against 2051 with $R(\eta)$ on Planck. The models
+  and their scales move to `scripts/_model_scales.py`, which D42, D44, D45 and
+  the table import, so a change to how the table reads no longer moves the
+  diagnostics' stamps.
+- **What moved the printed route's figures, measured commit by commit.** F2,
+  F3, F5 and F6 compute the antecedent's printed formalism, (102) and (176),
+  which reads neither A-5 nor the solved potential's photons. Helium (step 1)
+  lowers standard CDM's $C_\ell$ by 21% at every multipole in F3 and by 16–26%
+  in F5, through the visibility the printed weight puts on the sources; it
+  raises F2's shear cost at $\ell=600$ from 33.8% to 36.2% and lifts F6's
+  small-scale residual at $\ell\le7$ from $10^{-9}$ to $10^{-7}$.
+  $\Lambda$CDM's radiation (step 2) moves its shape: F3's minimum from
+  $\ell=6$ to 8. Step 3 moves F3 by under 1% to $\ell=200$, all of it
+  $f_2=\tfrac9{10}$ (restoring $\tfrac34$ restores step 2's numbers to the
+  last digit), and F5 by up to 3% at $\ell=400$; F7 moves by under 1%. The
+  captions carry the regenerated numbers.
 - **D42 reads its own run** (T-214). Its report ends with a reading computed
   from the run, where it gave v1.4.0's as fixed text. Under A-5 the four
   sources stay coherent and the frames agree to $2.5\times10^{-13}$; the

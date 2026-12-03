@@ -176,7 +176,7 @@ from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, coefficient_sets, covariant_coefficient_sets,
     line_of_sight_inputs)
-from make_model_table import MODELS, row  # noqa: E402
+from _model_scales import MODELS, row  # noqa: E402
 
 SLUG = "d42-does-the-source-oscillate-in-k"
 VERSION = "v1.4.0"

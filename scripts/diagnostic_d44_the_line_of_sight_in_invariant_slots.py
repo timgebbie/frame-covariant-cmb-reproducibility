@@ -96,7 +96,7 @@ from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, coefficient_sets, line_of_sight_inputs, mode_history,
     transfer_by_rank)
-from make_model_table import MODELS, row  # noqa: E402
+from _model_scales import MODELS, row  # noqa: E402
 
 VERSION = "v1.4.0"
 K_MAX = 1500.0

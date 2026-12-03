@@ -62,6 +62,12 @@ $\Omega_r=0$ — against the above:
 | $\ell_D$, $R$ included | **1985** | 1954 | **+1.6%** |
 | $\ell_D$, $R$ passed as zeros (**T-21**, as the code calls it) | 1783 | 1954 | $-8.8$% |
 
+**At v1.5.0** `LCDM_MODEL` carries its radiation and the recombination its
+helium, and the factor's $f_2$ is $\tfrac9{10}$ (T-206): $\Delta\eta_*$ is
+$3.1851\thinspace c/H_0$ (+2.2%), and $\ell_D$ is 2035 with $R$ included
+(+4.1%) and 1809 with $R$ passed as zeros ($-7.4$%).
+`provenance/MODEL-PARAMETERS-v1.3.0.md` computes them on every regeneration.
+
 **The conformal geometry is good to 2.5% at round-number parameters**, which is
 why the $\ell=k\Delta\eta$ comparisons in this record are meaningful at all.
 

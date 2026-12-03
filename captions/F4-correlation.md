@@ -15,8 +15,10 @@ dropping the acoustic modulation. Summing further would draw multipoles this
 release does not stand behind, and a real-space curve hides which $\\ell$
 contributed, so the restriction is made in the transform rather than in this
 caption. The lower panel shows the Legendre round trip
-$C_\\ell\\to C(\\theta)\\to C_\\ell$, at $8.0\\times10^{-14}$ at most
-for the two models against an acceptance of $10^{-13}$. It tests the transform
+$C_\\ell\\to C(\\theta)\\to C_\\ell$, at $1.2\\times10^{-13}$ at most,
+and at most 0.62 of each spectrum's roundoff bound
+$N\\varepsilon\\,\\kappa_\\ell$ (dotted), with $N$ the quadrature nodes and
+$\\kappa_\\ell$ the spectrum's conditioning at $\\ell$. It tests the transform
 and \\emph{not} the spectrum --- the two share their $C_\\ell$ --- which is the
 same caution Figure~3's residual panel carries and for the same reason.
 """
@@ -38,6 +40,13 @@ That is finding **T-3** seen from the other side. There a grid was too coarse
 and aliased the integrand; here one was too fine and accumulated roundoff. Both
 came of choosing a grid instead of deriving it from what the integrand needs.
 
-**The acceptance is measured rather than chosen** for the same reason. The
-first version carried $10^{-12}$ because it is a round number, and it failed —
-which is the right outcome for a tolerance nobody measured.
+**The acceptance is derived from the input it is applied to.** The first
+version carried $10^{-12}$ because it is a round number, and it failed — which
+is the right outcome for a tolerance nobody measured. The second fixed
+$10^{-13}$, chosen against 1.8e-14 measured on a flat spectrum when the real
+spectra came out at 8.0e-14. v1.5.0's ΛCDM, with its radiation and the solved
+potential, raised its conditioning from 34 to 59 and failed that bar at
+1.2e-13: a bar fixed against one input, failing roundoff on another (T-215).
+The bound is now $N\varepsilon\kappa_\ell$ at each $\ell$, with
+$\kappa_\ell=\sum_{\ell'}(2\ell'+1)|C_{\ell'}|/[(2\ell+1)|C_\ell|]$,
+computed from the spectrum it is applied to.

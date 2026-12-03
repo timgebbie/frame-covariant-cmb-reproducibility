@@ -13452,3 +13452,44 @@ rather than a false statement, but the report gave no reading of its own
 numbers. T-205's shape. Repaired: the paragraph is marked as v1.4.0's, and the
 report ends with a reading computed from the run: the sources' verdicts, the
 frame gap, the sound horizons and the quadrature's range.
+
+## T-215 — F4's acceptance was a bar fixed against one input
+
+F4 gates the Legendre round trip $C_\ell\to C(\theta)\to C_\ell$. Its bar was a
+fixed $10^{-13}$, chosen against 1.8e-14 measured on a flat spectrum, with the
+real spectra of its day at 8.0e-14. v1.5.0's $\Lambda$CDM carries its
+radiation and the solved potential, and its spectrum's minimum is deeper and
+later, at $\ell=8$: the largest conditioning
+$\kappa_\ell=\sum_{\ell'}(2\ell'+1)|C_{\ell'}|/[(2\ell+1)|C_\ell|]$ rose from
+34 to 59, and the round trip's residual to 1.24e-13. Roundoff failed the gate,
+and the regeneration's F4 exited 1. Repaired: the bound is
+$N\varepsilon\kappa_\ell$ at each $\ell$, with $N$ the quadrature nodes,
+computed from the spectrum it is applied to and drawn in the lower panel. Both
+spectra sit at most 0.62 of it. The README's "below $10^{-13}$" is P1-T's to
+restate.
+
+## T-216 — The model table's notes stood over rows that had moved
+
+`scripts/make_model_table.py` computes every cell of
+`provenance/MODEL-PARAMETERS-v1.3.0.md` and of the two tables the supplement
+inputs, and its notes were fixed text. After step 2 gave `LCDM_MODEL` its
+radiation, the regenerated table read $\Omega_r=5.0469\times10^{-5}$ for LCDM
+under a note saying $\Omega_r$ is zero "on two of three" and that T-81c stands,
+and the TeX caption said the same. The $k_D$ note cited T-21's
+$\ell_D=1783$ against 1985, measured before helium and before $f_2$ became
+$\tfrac9{10}$; Planck reads 1823 against 2051 now. T-205's shape. Found reading
+the regenerated table before it was kept. Repaired: the notes compute their
+numbers from the models the rows come from, and say where the factor still
+applies (the printed route and criterion 5b) and that the released spectrum
+carries none. `provenance/README.md`'s row and
+`provenance/COSMOLOGICAL-PARAMETERS-v1.md` say the same; T-81c is repaired by
+step 2 and T-81d by step 1.
+
+The repair would have restarted three diagnostics. D42, D44 and D45 took $r_s$
+from `make_model_table.row`, so by T-211 a change to a note moved their stamps
+and the keys of D44's and D45's checkpoints: D44's Einstein–de Sitter run, half
+done, could not have been read back. The models and the row now live in
+`scripts/_model_scales.py`, which the three diagnostics and the table import,
+and the table's notes, captions and layout in `make_model_table.py`, which no
+diagnostic imports; `tests/test_stamp_sees_sibling_scripts.py` holds both. The
+half-done run was restarted on the new stamps rather than renamed onto them.

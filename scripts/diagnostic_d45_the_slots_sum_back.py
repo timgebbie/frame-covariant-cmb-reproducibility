@@ -93,7 +93,7 @@ from functions.spectra.transfer import shape_parameter  # noqa: E402
 from functions.spectra.two_frame import (  # noqa: E402
     build_environment, cl_cross, covariant_coefficient_sets,
     line_of_sight_inputs)
-from make_model_table import MODELS  # noqa: E402
+from _model_scales import MODELS  # noqa: E402
 
 VERSION = "v1.4.0"
 TXT_REL = ("diagnostics", f"d45-the-slots-sum-back-{VERSION}.txt")
