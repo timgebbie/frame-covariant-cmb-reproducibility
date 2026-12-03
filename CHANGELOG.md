@@ -84,6 +84,20 @@ with the regeneration.
   ratio of spectra. Nine Planck spectra, each checkpointed per mode;
   `--configuration N` fills one spectrum's cache, so they can run as separate
   processes.
+- **What D47 measures on the regenerated tree.** Gate *(l)* passes: doubling
+  $\ell_{\max}$ moves $D_\ell$ by $1.7\times10^{-8}$ of its maximum, halving
+  the switch thresholds by $1.4\times10^{-5}$, reading to $10^{-5}$ by
+  $3.2\times10^{-5}$. Relative to $\ell=30$, A-5's heights stand $+0.29$,
+  $+1.92$, $+4.75$ and $+3.34$% from CAMB's at $\ell=210$, 480, 720 and 840,
+  rms 3.67% over $30\le\ell\le990$, where step 2 stood $+5.99$, $-4.04$,
+  $-0.42$ and $-18.43$%, rms 7.51%. A-5 over step 2 lies inside the bracket on
+  the spectrum at all four: 0.946, 1.062, 1.052 and 1.267 against
+  [0.937, 1.017], [0.841, 1.111], [0.830, 1.178] and [0.840, 1.280], rows that
+  meet the restated registration's to $6\times10^{-4}$. With the polarised
+  $\bar f_2=\tfrac14$ in place of the released $\tfrac1{10}$, recorded and not
+  released, the heights stand $+0.01$, $+0.37$, $+0.51$ and $+3.09$% from
+  CAMB's, rms 1.33%: at the first three maxima most of what separates A-5
+  from CAMB is the polarisation this release does not carry.
 - **A stamp covers the scripts its generator imports** (T-211), transitively,
   read from the source. D46 records *(g1)*: the solve is $D/a$ on
   Einstein–de Sitter to $2.6\times10^{-11}$ over 201 points. The hygiene gate
