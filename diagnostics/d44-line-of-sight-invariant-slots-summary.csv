@@ -1,53 +1,53 @@
-# sources: af9fc09955d045ed
+# sources: 72ba2d5a07f0bb8f
 background,quantity,value
 EdS,"conditions, as built, rank zero",1.0
-EdS,"conditions, as built, scattering",1.1876889115421555e-13
-EdS,"conditions, as built, gravitational",1.8383319350056577
-EdS,"conditions, as built, integrated source vs ISW",208078665755.2065
-EdS,"conditions, paper 1, rank zero",1.2335142279910578e-13
-EdS,"conditions, paper 1, scattering",1.1876889115421555e-13
-EdS,"conditions, paper 1, gravitational",6.006263550094863e-16
-EdS,"conditions, paper 1, integrated source vs ISW",4.118502021961357e-16
-EdS,"per mode, three",2.9938721289850196e-08
-EdS,"per mode, slot sw",9.112441054202706e-15
-EdS,"per mode, slot dop",1.6761243252531946e-13
-EdS,"per mode, slot isw",2.993872374279086e-08
-EdS,"per mode, five",1.7848820003021717
-EdS,"per mode, direct",1.5486037580761856
-EdS,"per mode, five vs three (CDM)",1.7848820008977393
-EdS,"per mode, identity (c)",1.64232008887786
-EdS,l_A,190.56425526979655
+EdS,"conditions, as built, scattering",5.818915805280327e-16
+EdS,"conditions, as built, gravitational",0.666666656807647
+EdS,"conditions, as built, integrated source vs ISW",137666831736.17358
+EdS,"conditions, paper 1, rank zero",3.61415322113239e-13
+EdS,"conditions, paper 1, scattering",5.818915805280327e-16
+EdS,"conditions, paper 1, gravitational",4.2375563064661253e-16
+EdS,"conditions, paper 1, integrated source vs ISW",4.1146112473056015e-16
+EdS,"per mode, three",6.725132901732829e-09
+EdS,"per mode, slot sw",1.5010005291012897e-15
+EdS,"per mode, slot dop",4.565017141061194e-14
+EdS,"per mode, slot isw",6.725125591573994e-09
+EdS,"per mode, five",1.8074673657051898
+EdS,"per mode, direct",1.9753930792999668
+EdS,"per mode, five vs three (CDM)",1.787463028163647
+EdS,"per mode, identity (c)",1.2006345589071825
+EdS,l_A,191.2552658370087
 LCDM,"conditions, as built, rank zero",1.0
-LCDM,"conditions, as built, scattering",2.8017539476283873e-13
-LCDM,"conditions, as built, gravitational",1.5437613781955297
-LCDM,"conditions, as built, integrated source vs ISW",100.0759288499469
-LCDM,"conditions, paper 1, rank zero",2.615079903561247e-13
-LCDM,"conditions, paper 1, scattering",2.8017539476283873e-13
-LCDM,"conditions, paper 1, gravitational",6.524009159772237e-16
-LCDM,"conditions, paper 1, integrated source vs ISW",4.2988217286206724e-16
-LCDM,"per mode, three",1.675437088965055e-10
-LCDM,"per mode, slot sw",3.0947463781977096e-16
-LCDM,"per mode, slot dop",8.146756984704426e-16
-LCDM,"per mode, slot isw",1.675437088965055e-10
-LCDM,"per mode, five",0.2098003040357071
-LCDM,"per mode, direct",1.3756447098707374
-LCDM,"per mode, five vs three (CDM)",0.9999001433432915
-LCDM,"per mode, identity (c)",1.2163997631963828
-LCDM,l_A,170.46116562874926
+LCDM,"conditions, as built, scattering",5.6687400255302215e-16
+LCDM,"conditions, as built, gravitational",0.8513932610156961
+LCDM,"conditions, as built, integrated source vs ISW",146.9449649593028
+LCDM,"conditions, paper 1, rank zero",1.7899805198975136e-14
+LCDM,"conditions, paper 1, scattering",5.6687400255302215e-16
+LCDM,"conditions, paper 1, gravitational",4.4315728786888204e-16
+LCDM,"conditions, paper 1, integrated source vs ISW",3.5652321802016683e-16
+LCDM,"per mode, three",1.4374602542885455e-10
+LCDM,"per mode, slot sw",3.2030720838458556e-16
+LCDM,"per mode, slot dop",1.1070689373472202e-15
+LCDM,"per mode, slot isw",1.437464761309516e-10
+LCDM,"per mode, five",0.23690002781095565
+LCDM,"per mode, direct",1.3899860703082032
+LCDM,"per mode, five vs three (CDM)",0.24412562730739687
+LCDM,"per mode, identity (c)",1.3331107720769149
+LCDM,l_A,264.8726385797572
 PLANCK,"conditions, as built, rank zero",1.0
-PLANCK,"conditions, as built, scattering",1.802626611528663e-14
-PLANCK,"conditions, as built, gravitational",1.9932351274295586
-PLANCK,"conditions, as built, integrated source vs ISW",186.63695297563243
-PLANCK,"conditions, paper 1, rank zero",2.017646207872884e-14
-PLANCK,"conditions, paper 1, scattering",1.802626611528663e-14
-PLANCK,"conditions, paper 1, gravitational",5.57943489320177e-16
-PLANCK,"conditions, paper 1, integrated source vs ISW",4.175231245230435e-16
-PLANCK,"per mode, three",1.8109423390403564e-10
-PLANCK,"per mode, slot sw",2.051896400581895e-15
-PLANCK,"per mode, slot dop",3.5050256934668414e-15
-PLANCK,"per mode, slot isw",1.8109423390403564e-10
-PLANCK,"per mode, five",0.08350474433831763
-PLANCK,"per mode, direct",1.6322750726195268
-PLANCK,"per mode, five vs three (CDM)",1.107609513517279
-PLANCK,"per mode, identity (c)",1.3322010195993212
-PLANCK,l_A,266.71996113413445
+PLANCK,"conditions, as built, scattering",4.709138175483385e-16
+PLANCK,"conditions, as built, gravitational",0.859306112305959
+PLANCK,"conditions, as built, integrated source vs ISW",105.1082010698076
+PLANCK,"conditions, paper 1, rank zero",1.825255762682128e-14
+PLANCK,"conditions, paper 1, scattering",4.709138175483385e-16
+PLANCK,"conditions, paper 1, gravitational",4.909022925880232e-16
+PLANCK,"conditions, paper 1, integrated source vs ISW",3.8647291847544836e-16
+PLANCK,"per mode, three",1.2576798277927626e-10
+PLANCK,"per mode, slot sw",3.615871420251963e-16
+PLANCK,"per mode, slot dop",1.18211003024791e-15
+PLANCK,"per mode, slot isw",1.2576798277927626e-10
+PLANCK,"per mode, five",0.20538077802580132
+PLANCK,"per mode, direct",1.4112905002881426
+PLANCK,"per mode, five vs three (CDM)",0.20650854815009875
+PLANCK,"per mode, identity (c)",1.4879675932083232
+PLANCK,l_A,268.0577691953145

@@ -56,10 +56,10 @@ f25916c00e7226d67408d5f549684165e25ea59f5bf2ecfae34ca90f6cecb21b  diagnostics/d3
 b2bf4d1ddaa9b401511bc4f5b042c5c748bc44455dd13fe5a1306553c77b0d69  diagnostics/d41-newtonian-maximum-fine-grid.csv
 faba3296100837f83c91183b785e379ace883433aeeafa75005dec0457a1c127  diagnostics/d42-does-the-source-oscillate-in-k-v1.4.0.txt
 45c43e411f341561e0e79a22f6b27916eb216907856d260718e20feab311f972  diagnostics/d42-does-the-source-oscillate-in-k.csv
-d957267fad58c6baaa1dedc881e8bf31d11f79eaae0a65b0657ea9f318848de1  diagnostics/d44-line-of-sight-invariant-slots-summary.csv
-67bcdc8a812db5db1213fce1729f71be9adf6654c8eb4e4777290300065b70a0  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.png
-61308be0e9d10ba9ef325cd72d0816c163b335761492e523e8c127ef7d1bf18f  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.txt
-0b81852bd71c23cd65cefd670e38b886bb19b1d63f48befb3145c9932d2c287a  diagnostics/d44-line-of-sight-invariant-slots.csv
+0ea359340703191e8a89b79aded8d5ae2a201774c76ecce6efe7fa3f4a80de43  diagnostics/d44-line-of-sight-invariant-slots-summary.csv
+6e48bf6fcc6d37a284d60abecdc25702cc98830a7b46d4e19c999d0ce5717ec4  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.png
+0ccd1008e1c9b7c693a70fa13cb1a924392bc8e10088975b09523ea8e860dffd  diagnostics/d44-line-of-sight-invariant-slots-v1.4.0.txt
+ade4481398a885544e10e42741faf4314a4c73b042170e3ecee3aead7c8a4b71  diagnostics/d44-line-of-sight-invariant-slots.csv
 74b4b3f359da17123c98c1606464fd66592fa54342df990961c37fd3bd63ef79  diagnostics/d45-the-slots-sum-back-per-mode.csv
 186764b5f8492c45067737d6608bf152cc9a107b11da2a35013f0a1dacce611f  diagnostics/d45-the-slots-sum-back-v1.4.0.png
 311dac1cae94c07847b1e83d5f7b13fe8b05b7732d6c8b05c2042b2f4b87153b  diagnostics/d45-the-slots-sum-back-v1.4.0.txt
