@@ -1,6 +1,6 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.5.0-dev** — the tight-coupling transition (approximation A-5).
+Version: **v1.5.0** — the tight-coupling transition (approximation A-5).
 The recombination first gains helium on every background, as the CAMB and
 CLASS spectra it is compared with carry it, and `LCDM_MODEL` gains its
 radiation. Then the photons are carried through the end of tight coupling,
@@ -13,12 +13,12 @@ envelope the hierarchy is scored against. Supplement v1.5.1 registered the
 three steps before any was built, and every registered gate holds (supplement
 v1.5.4): on Planck the first maximum lies at 206.0, and the heights, recorded
 and not gated, stand within 4.8% of CAMB's at the maxima.
-**Last release: v1.4.0** — 25 November 2026: the radiation era on the
-frame-invariant line of sight. Each mode starts deep in the radiation era on
-the adiabatic growing mode, and its potential is solved with the CDM, the
-baryons and the photons; that potential drives the acoustic oscillator and
-both slots (A-3). On Planck the first maximum lies at 205.5, inside the
-registered $206\pm6$, and the heights are recorded and not gated.
+**Last release: v1.5.0** — 9 December 2026. The previous release, v1.4.0
+(tagged 2026-11-25), solved the radiation era on the frame-invariant line of
+sight: each mode starts deep in the radiation era on the adiabatic growing
+mode, and its potential is solved with the CDM, the baryons and the photons;
+that potential drives the acoustic oscillator and both slots (A-3). On Planck
+the first maximum lay at 205.5, inside the registered $206\pm6$.
 
 Supplement: **v1.5.4** — `SUPPLEMENTARY-MATERIAL-v1.5.4.tex`. The supplement
 has its own version line. An edition records the state of the documentation
@@ -620,7 +620,7 @@ precondition for the next, so the version numbers follow the physics.
 | **v1.2.0** | *Is the antecedent's own algebra self-consistent when evaluated?* The full linear source, and (102) carried with a generic $u^a$ and specialised back | the complete rank-0, 1 and 2 assembly: `coefficients.py`, `integral_solution.py`, `frame_transform.py`. Criterion 5b closes at $9.5\times10^{-6}$ against $10^{-3}$ | F9, F5, F7, D8 · released |
 | **v1.3.0** | *Is the line of sight frame-invariant?* The line-of-sight integral in frame-invariant slots, built from Paper 1's source, with the acoustic oscillator on the derived recombination grid (S33) | `line_of_sight.py`, `RANK_ONE_SOURCE = "paper 1"` in `coefficients.py`, `two_frame.py`, `acoustic.py` | F9, F10, D44, D45 · released |
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | D10, F11 · released |
-| **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · **current** |
+| **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$ | planned |
 
 v1.6.0 is the release the repository is named for. §5.5 of the antecedent
@@ -702,7 +702,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.5.0-dev
+## Current situation: v1.5.0
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -1031,7 +1031,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.4.0; this tree is v1.5.0-dev.** Every artefact carries a
+**Released as v1.5.0; this tree is v1.5.0.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1066,9 +1066,9 @@ This file does not assert where the released tag sits. The repository carries
 that, so this file carries the check (T-30):
 
 ```
-git tag --list v1.4.0                                  # does it exist
-git log --oneline -1 v1.4.0                            # where does it point
-git merge-base --is-ancestor v1.4.0 HEAD; echo $?      # 0 if it is behind the tip
+git tag --list v1.5.0                                  # does it exist
+git log --oneline -1 v1.5.0                            # where does it point
+git merge-base --is-ancestor v1.5.0 HEAD; echo $?      # 0 if it is behind the tip
 ```
 
 `PORTABLE-MANIFEST-SHA256.txt` is the manifest that binds: it excludes the

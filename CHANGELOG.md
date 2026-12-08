@@ -3,7 +3,31 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
-## [Unreleased] — v1.5.0 in preparation
+## [1.5.0] — 2026-12-09
+
+### The release commit
+
+- **The release status promotes v1.5.0's four rows from P to S**, each with
+  its module, its tests and its harness entry verified: helium (gate *(h)*),
+  `LCDM_MODEL`'s photons, the transition (*(e)*, *(f)*, *(g1)*, *(h)* to *(m)*)
+  and T-21's $k_D$ as the envelope gate *(i)* scores against. ΛCDM's photons
+  had no test of their own; `test_lcdm_carries_its_photons_and_nothing_else`
+  pins $\Omega_r=\Omega_\gamma h^2/h^2$ at the $h$ its figures use, flat, with
+  Einstein–de Sitter's zero beside it.
+- **Criterion 5b's external comparison is regenerated with helium**
+  (`scripts/compare_criterion_5b.py`, outside the harness by design, last run
+  on 31 October). Against the stamped CAMB and CLASS spectra, (102) as built
+  stands 86.3% from them across the acoustic peaks (86.2%) and 868.8% in the
+  plateau (857.4%); its first acoustic peak is at $\ell=265$ (254) against
+  206 for both codes, which the 31 October table put at 198 under the
+  estimator the bundle has since shared; the damping coefficient's part is
+  18.0% (16.7%), and $z_\ast$ is 1088.1 against CAMB's 1088.5, where it was
+  1079.4. The supplement inputs the table.
+- **D18 reads its own run.** Its reading quoted $\kappa'(\eta_\ast)=3.82\times10^2$
+  and $2.64\times10^2$ and a $k=300$ share of 0.51 as fixed text, from before
+  T-108's units repair, under the words "read off this run"; the run printed
+  $3.89\times10^2$ and $2.57\times10^2$ and a share of 0.75 on Einstein–de Sitter.
+  The reading is computed from the run now, as D42's is (T-214).
 
 ### v1.5.0, step 3: the tight-coupling transition (A-5)
 

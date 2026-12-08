@@ -127,6 +127,7 @@ def _report() -> None:
 """)
 
     verdicts: list[tuple[str, str, str, bool, float]] = []
+    kp_star: dict[str, float] = {}
 
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
                                ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
@@ -136,6 +137,7 @@ def _report() -> None:
                                 line_of_sight_weight="printed")
         kp = np.asarray(env.kappa_prime, dtype=float)
         i_star = int(np.argmax(np.asarray(env.visibility, dtype=float)))
+        kp_star[label] = float(kp[i_star])
         print(f"\n{'='*78}")
         print(f"  {label}    kappa'(eta_*) = {kp[i_star]:.4e}")
         print(f"{'='*78}")
@@ -269,6 +271,19 @@ def _report() -> None:
         else:
             print(f"  {name:<9} {'no':<21} {'--':>11} {'--':>10}")
 
+    # **The reading quotes this run, not an earlier one.** Until v1.5.0 it
+    # carried kappa'(eta_*) = 3.82e2 and 2.64e2 and a k=300 share of 0.51 as
+    # literals, from before T-108's units repair, under the words "read off
+    # this run": a generated report cannot drift only if its numbers are
+    # computed where they are printed.
+    low = [(where, name, sh) for where, name, _slot, carries, sh in verdicts
+           if carries and sh < 0.95]
+    exceptions = "; ".join(f"{name} at {where}, {sh:.2f}" for where, name, sh in low)
+
+    def _e(v: float) -> str:
+        m, e = f"{v:.2e}".split("e")
+        return f"{m}e{int(e)}"
+
     print("""
   READING THIS
   ------------
@@ -287,15 +302,15 @@ def _report() -> None:
   **A share at or above 1.00 is the point.** It is a sup-norm ratio, so the
   kappa'-carrying part is not a correction to C_1 -- it is essentially the
   WHOLE of it, and values slightly above unity are the two parts partially
-  cancelling. The one exception is k=300 in the Newtonian frame, 0.51, where
+  cancelling. The exceptions, shares under 0.95, are @EXCEPTIONS@, where
   the gravitational half a B_1 / k finally becomes comparable. **k=300 is
   also the mode no repair variant has ever moved**, and this is the first
   structural difference measured at it rather than asserted about it.
 
   **boundary-1 is the second site and it is the sharper one.** C_1(eta_*)
   enters the released boundary term with the diffusion factor and NOTHING
-  else: no W, no V. The bare kappa'(eta_*) it carries is 3.82e2 on EdS and
-  2.64e2 on PLANCK -- read off this run, printed above -- and it multiplies
+  else: no W, no V. The bare kappa'(eta_*) it carries is @KP_EDS@ on EdS and
+  @KP_PLANCK@ on PLANCK -- read off this run, printed above -- and it multiplies
   vhat_B there under no exponential suppression at all. The W-form has no
   such term: its Thomson entry is V * S_1 * K^(1) with S_1 = fbar_1 v_B,
   kappa'-free, and its boundary vanishes because V does at both ends.
@@ -309,7 +324,9 @@ def _report() -> None:
   never established. A-2 remains a recorded choice of weight (SOURCE-
   APPROXIMATIONS-v1.md); this is a statement about the COEFFICIENTS, which
   no choice of weight reaches -- T-94 measured that independently.
-""")
+""".replace("@EXCEPTIONS@", exceptions or "none")
+     .replace("@KP_EDS@", _e(kp_star["EdS"]))
+     .replace("@KP_PLANCK@", _e(kp_star["PLANCK"])))
 
 
 def main() -> int:

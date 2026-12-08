@@ -10,7 +10,16 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL, Background, eds_scale_factor
+from functions.background.flrw import (
+    CDM_MODEL,
+    LCDM_H,
+    LCDM_MODEL,
+    OMEGA_GAMMA_H2,
+    PLANCK_H,
+    PLANCK_MODEL,
+    Background,
+    eds_scale_factor,
+)
 from functions.spectra.sachs_wolfe import eds_conformal_distance
 
 
@@ -52,6 +61,21 @@ def test_lambda_extends_conformal_time_beyond_the_eds_value():
     """Not a precision test --- a sanity direction. Lambda buys conformal time."""
     assert LCDM_MODEL.eta_0 > CDM_MODEL.eta_0
     assert 3.0 < LCDM_MODEL.eta_0 < 3.5
+
+
+def test_lcdm_carries_its_photons_and_nothing_else():
+    """**v1.5.0's second step.** `LCDM_MODEL` carries the photons and no other
+    radiation, as every background here does ($N_{\\rm eff}=0$, like the CAMB and
+    CLASS runs F9 draws beside it): $\\Omega_r=\\Omega_\\gamma h^2/h^2$ at the
+    $h=0.7$ its figures use, the same photon density Planck carries at its own
+    $h$, and the matter and $\\Lambda$ fractions closing flat. Until v1.5.0 it
+    carried $\\Omega_r=0$, a radiation era its potential could not have."""
+    assert LCDM_MODEL.omega_r == pytest.approx(OMEGA_GAMMA_H2 / LCDM_H**2, rel=1e-12)
+    assert PLANCK_MODEL.omega_r == pytest.approx(OMEGA_GAMMA_H2 / PLANCK_H**2, rel=1e-12)
+    assert LCDM_MODEL.omega_r == pytest.approx(5.047e-5, rel=1e-3)
+    assert LCDM_MODEL.omega_m + LCDM_MODEL.omega_lambda + LCDM_MODEL.omega_r == \
+        pytest.approx(1.0, abs=1e-12)
+    assert CDM_MODEL.omega_r == 0.0
 
 
 def test_radiation_start_is_regular():

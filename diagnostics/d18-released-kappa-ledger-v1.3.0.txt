@@ -329,15 +329,15 @@ split is void and this diagnostic says so instead of reporting a number.
   **A share at or above 1.00 is the point.** It is a sup-norm ratio, so the
   kappa'-carrying part is not a correction to C_1 -- it is essentially the
   WHOLE of it, and values slightly above unity are the two parts partially
-  cancelling. The one exception is k=300 in the Newtonian frame, 0.51, where
+  cancelling. The exceptions, shares under 0.95, are C_1 at EdS k=300 Newtonian, 0.75, where
   the gravitational half a B_1 / k finally becomes comparable. **k=300 is
   also the mode no repair variant has ever moved**, and this is the first
   structural difference measured at it rather than asserted about it.
 
   **boundary-1 is the second site and it is the sharper one.** C_1(eta_*)
   enters the released boundary term with the diffusion factor and NOTHING
-  else: no W, no V. The bare kappa'(eta_*) it carries is 3.82e2 on EdS and
-  2.64e2 on PLANCK -- read off this run, printed above -- and it multiplies
+  else: no W, no V. The bare kappa'(eta_*) it carries is 3.89e2 on EdS and
+  2.57e2 on PLANCK -- read off this run, printed above -- and it multiplies
   vhat_B there under no exponential suppression at all. The W-form has no
   such term: its Thomson entry is V * S_1 * K^(1) with S_1 = fbar_1 v_B,
   kappa'-free, and its boundary vanishes because V does at both ends.

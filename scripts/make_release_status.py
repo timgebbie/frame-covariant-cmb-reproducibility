@@ -350,19 +350,61 @@ ARTEFACTS: list[Artefact] = [
     # ---- v1.5.0: A-5 alone (the PI, 25 November), registered at v1.5.1 ----
     # Built in the three registered steps of sec:a5-construction, each scored
     # against the one before: helium, LCDM's radiation, then the transition.
-    Artefact("helium in the recombination, Y_p = 0.245 on every background", "P", "v1.5.0",
-             blocks=("registered as step 1 with gate (h); the recombination is "
-                     "hydrogen-only while F9's CAMB and CLASS carry Y_He = 0.245 (T-208)",)),
-    Artefact("Omega_r restored to LCDM_MODEL", "P", "v1.5.0",
-             blocks=("registered as step 2; LCDM_MODEL carries Omega_r = 0.0",)),
+    # Promoted P -> S by the release commit (8 December 2026): each step was
+    # built in the tree before it, scored as registered, and every stamped
+    # artefact regenerated under it (5c05dec).
+    Artefact("helium in the recombination, Y_p = 0.245 on every background", "S", "v1.5.0",
+             module="functions.spectra.decoupling",
+             objects=("RecombinationHistory", "Y_P"),
+             script="scripts/figure_f9_acoustic_spectrum.py",
+             tests=("test_h_last_scattering_moves_where_it_was_registered",
+                    "test_helium_enters_as_the_hydrogen_density_and_nothing_else",
+                    "test_helium_is_the_released_default"),
+             note="step 1, gate (h): n_H = (1 - Y_p) n_b in Saha, the Peebles "
+                  "equation and the Thomson scale, as F9's CAMB and CLASS carry "
+                  "it (T-208). The visibility maximum on Planck moves from "
+                  "z = 1079.4 to 1088.1, and l_A from 266.72 to 268.06. "
+                  "Helium's own electrons above z ~ 2000 are not carried"),
+    Artefact("Omega_r restored to LCDM_MODEL", "S", "v1.5.0",
+             module="functions.background.flrw",
+             objects=("LCDM_MODEL", "OMEGA_GAMMA_H2"),
+             script="scripts/figure_f9_acoustic_spectrum.py",
+             tests=("test_lcdm_carries_its_photons_and_nothing_else",),
+             note="step 2: LCDM_MODEL carries its photons, Omega_r = "
+                  "omega_gamma / h^2 = 5.05e-5 at h = 0.7, and the potential "
+                  "solved as on Planck; its spectrum carries the full series, "
+                  "first peak at l = 204 (F9)"),
     # Moved from v1.4.0 on 19 November 2026 with A-5: v1.4.0 is A-3 alone.
-    Artefact("A-5, the tight-coupling transition: slip and a growing quadrupole", "P", "v1.5.0",
-             blocks=("registered as step 3 with gates (i) to (m); the pair is "
-                     "held from 6 eta_* and the slots read no quadrupole",)),
-    Artefact("T-21's k_D at the baryon loading, the envelope A-5 is scored against", "P", "v1.5.0",
-             blocks=("the released path still applies exp[-(k/k_D)^2] with R = 0 "
-                     "and 16/15; A-5 removes the factor and keeps k_D as the "
-                     "envelope of gate (i)",)),
+    Artefact("A-5, the tight-coupling transition: slip and a growing quadrupole", "S", "v1.5.0",
+             module="functions.spectra.transition",
+             objects=("solve_transition", "switch_scale_factor",
+                      "read_end_scale_factor"),
+             script="scripts/diagnostic_d47_the_transition.py",
+             tests=("test_the_predecessor_returns_the_step_before_it",
+                    "test_one_transfer_in_both_frames_under_a5",
+                    "test_a5_reads_the_photons_and_the_baryons_and_applies_no_factor",
+                    "test_the_energy_constraint_closes_at_last_scattering",
+                    "test_the_stress_constraint_before_decoupling",
+                    "test_the_switch_falls_where_it_is_registered"),
+             note="step 3: the photons through the end of tight coupling on their "
+                  "own hierarchy in (F.1)'s tau_l, Thomson at fbar_2 = 1/10 and "
+                  "the baryons' drag, from first-order tight coupling to "
+                  "1 - W <= 1e-4; the line of sight reads them with a fourth "
+                  "slot and no diffusion factor (sec:a5-construction). The "
+                  "registered test passes: (e); (f), the first maximum at 206.0 "
+                  "against 206 +- 6; (g1); (h) to (m), (i) as restated. The "
+                  "heights are recorded, not gated: within 4.8% of CAMB's at "
+                  "the three maxima"),
+    Artefact("T-21's k_D at the baryon loading, the envelope A-5 is scored against", "S", "v1.5.0",
+             module="functions.spectra.decoupling",
+             objects=("diffusion_scale",),
+             script="scripts/diagnostic_d47_the_transition.py",
+             tests=("test_the_hierarchy_damps_at_t21s_rate_where_tight_coupling_holds",
+                    "test_the_envelope_is_the_restated_one"),
+             note="the released path applies no factor; T-21's rate, integrated "
+                  "from the start (T-209), is the envelope gate (i) scores the "
+                  "hierarchy against, to 1.7%, 0.75% and 0.55% of the exponent "
+                  "at k = 300, 600 and 1000"),
 
     # ---- v1.6.0: the second order in the shear (moved 25 November) --------
     Artefact("the quartic contribution and the nonlinear couplings", "P", "v1.6.0",
@@ -383,8 +425,9 @@ GATES: dict[str, tuple[str, ...]] = {
                "with CAMB and CLASS reported alongside as context",),
     "v1.4.0": ("none. The registered test of sec:a3-construction passes: "
                "(e), (f), (g1) and (g2) on F9 and D46",),
-    "v1.5.0": ("the registered test of sec:a5-construction: (h) to (m), "
-               "with (e), (f) and (g1) at every step",),
+    "v1.5.0": ("none. The registered test of sec:a5-construction passes: "
+               "(e), (f), (g1) and (h) to (m), (i) as restated, on F9, D46 "
+               "and D47",),
     "v1.6.0": ("Paper 1 (S2)", "v1.2.0, because a correction can only be read "
                "where the thing it corrects is already right",
                "v1.5.0, the A-5 baseline the shear couplings are scored against"),
