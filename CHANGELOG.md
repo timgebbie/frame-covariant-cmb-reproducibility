@@ -244,7 +244,7 @@ with the regeneration.
   $\ell_{\rm peak}$ reproduces, and only the ratio column moves, by 0.011%.
   D27 imports the value.
 
-### The supplement and the README (v1.5.0 to v1.5.3)
+### The supplement and the README (v1.5.0 to v1.5.4)
 
 - **v1.5.0** (`2a8281f`): the v1.5.0-dev line's scope. v1.5.0 is A-5 alone,
   with T-21's $k_D$ and `LCDM_MODEL`'s radiation, and the second order in the
@@ -282,6 +282,27 @@ with the regeneration.
   figure section is re-spliced from `captions/`, where F2–F7 and F9–F11 carry
   the regenerated numbers, and the model table it inputs computes its notes
   (T-216). The README's four references to the edition move with it.
+- **v1.5.4**: v1.5.0's registration restated and scored, the edition the
+  release carries. The restatement of 2 December, made before any record was
+  read, lands: (i) from the start and against the first-order system's own
+  rate, $k=150$ recorded; $\Delta'$ along the solution; the switch on the
+  bundle's $\kappa'$; (h) and A-3's numbers as registered, with their
+  from-start and helium values beside them. The brackets are stated in both
+  estimators, on the spectrum and at $k=\ell/r_\theta$, and the heights are
+  read against the spectrum's; three registered rows return to $5\times10^{-4}$
+  and the fourth $0.0013$ to $0.0017$ lower, on a replica's history. Gate (k)
+  carries the handed branch on a background with radiation (T-213) and scores
+  at $k=910$, off a grazing photon exit (T-217). A new subsection scores every
+  registered gate with the tests' own numbers and records the heights, A-5 in
+  four and the polarised sensitivity, which falls below both of its expected
+  rows. The polarised-coefficient paragraph called $16/15$ the released value,
+  which since A-5 is $8/9$, and Einstein–de Sitter's minimum between its two
+  maxima no longer meets the shared prominence rule, so registration (d) is
+  not met there as scored; both are stated. Current and Future situation, the
+  abstract, a v1.5.0 release subsection and the quotes the regeneration moved
+  in D44, D45, D42, F9, F11 and criterion 5b follow v1.5.0. Check G reads code
+  as well: every module under `functions/` and `scripts/` and the frame
+  instruments. The README states v1.5.0 as built and scored.
 
 ### Changed
 

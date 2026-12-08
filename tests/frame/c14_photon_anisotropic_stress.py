@@ -161,10 +161,11 @@ report("C14b  Annals II's D^b Q_ab = -(2/3)(ak)^-1(-k^2+3K) Q_a holds for Annals
 # is then fixed, overall sign included.  (F.1) in this phase:
 #   tau_l' = k [tau_{l-1} - w_l tau_{l+1}],  w_l = (l+1)^2 / ((2l+3)(2l+1)),
 # with +Phi_H' on tau_0 (the pair's -Phi_H' on dT = -tau_0) and -k Phi_A on
-# tau_1 (A_a = D_a Phi_A on the shared Q_a).  The pair's phase, as the
-# radiation-era solve carries it:
-#   sigma_l' = k [w_l sigma_{l+1} - sigma_{l-1}] - d_l0 Phi_H' - d_l1 k Phi_A.
-# sigma_l = (-1)^(l+1) tau_l maps one onto the other at every rank; (-1)^l,
+# tau_1 (A_a = D_a Phi_A on the shared Q_a).  The solver's phase, as the
+# radiation-era solve carries it, is the stated map s_l = (-1)^(l+1) tau_l
+# (T-210; the shear's letter is the shear's):
+#   s_l' = k [w_l s_{l+1} - s_{l-1}] - d_l0 Phi_H' - d_l1 k Phi_A.
+# s_l = (-1)^(l+1) tau_l maps one onto the other at every rank; (-1)^l,
 # which keeps the same relative phase and the other overall sign, maps the
 # free rows and fails on the sources -- the negative control.
 LMAP = 6

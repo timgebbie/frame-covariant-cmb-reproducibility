@@ -10,7 +10,8 @@ It gates four things, each of which has already cost this bundle something:
      T-44's requirement and the defect that produced a false 91 on 2026-10-28
   F  the supplement's own voice, on the sections listed below
   G  no notation leaks in from a first-order gauge-invariant formalism -- the
-     PI's ruling of 26 November 2026, with a control on its own patterns
+     PI's ruling of 26 November 2026, with a control on its own patterns; in
+     the documents since v1.5.2, and in the code since 2 December
 
 NO PROJECT CODE IS IMPORTED.  Nothing here is a physics claim and this file is
 not a frame instrument: `run_all.py` globs `c<digit>*.py` and will not collect
@@ -439,9 +440,17 @@ def check_voice():
 #
 # THE SCOPE is the latest supplement, both READMEs and the instruments'
 # AUDIT_TITLE and AUDIT_PROSE, read from their source text with `ast` as
-# gen_theory_audit.py reads them; nothing is imported.  Code is not read: a
-# docstring in functions/ belongs to its module's writer, and a variable name
-# is not prose.
+# gen_theory_audit.py reads them; nothing is imported.  SINCE 2 DECEMBER IT
+# READS CODE TOO, at P1-B's agreement (T-210): every module under functions/
+# and scripts/, and the frame instruments' whole source, this file excepted
+# because it carries the patterns.  A docstring is where code keeps its prose,
+# and T-210 found the solver's phase under the shear's letter in one, with a
+# first-order matching written as an identity beside it.  In code the LaTeX
+# spellings are read with Python's doubled backslashes undone, and the
+# plain-text spellings comments use (sigma_l, Theta_{l-1}, theta_b, F_l) are
+# read as well.  A module that IS a comparator's hierarchy in its author's
+# notation is allowed whole, in LEAK_QUOTED_FILES, and must still carry what
+# it is allowed for.
 #
 # WHAT IT CANNOT SEE.  An identification written in the 1+3 symbols
 # themselves -- tau_2 used at second order through a first-order dictionary --
@@ -469,7 +478,60 @@ LEAK_QUOTED = {
         "the same withdrawal, quoting the symbol's history",
     r'$F_\ell=j_\ell(kr)$. Their coefficients therefore sit at':
         "Ma & Bertschinger's own definition, quoted where their phase is read",
+    r'$\Theta_\ell = i^\ell\delta_\ell$ recovers the real, opposite-sign':
+        "F1's caption: Wilson's phase against Hu & Sugiyama's coefficient, both "
+        "named in the same sentence",
 }
+
+#: The plain-text spellings, read in code only: the supplement's own comments
+#: name withdrawn symbols in plain text on purpose (its edition notes).
+LEAKS_PLAIN = (
+    ("the expansion's letter with a multipole index",
+     re.compile(r'(?<![A-Za-z\\])Theta_\{?(?:l|ell|[0-9])(?![A-Za-z])')),
+    ("the shear's letter on a photon multipole",
+     re.compile(r'(?<![A-Za-z\\])sigma_\{?(?:l|ell|[0-9])(?![A-Za-z])')),
+    ("a comparator's velocity divergence",
+     re.compile(r'(?<![A-Za-z\\])theta_\{?(?:gamma|b)(?![A-Za-z])')),
+    ("a comparator's hierarchy coefficient",
+     re.compile(r'(?<![A-Za-z\\_.])[FG]_\{?(?:l|ell)(?![A-Za-z])')),
+)
+
+#: Where code is read: every module under these, and the frame instruments.
+CODE_ROOTS = ('functions', 'scripts')
+
+#: Modules that are a comparator's hierarchy in its author's notation, allowed
+#: whole, each with its reason.  An entry whose file has gone, or no longer
+#: carries any of the patterns, FAILS.
+LEAK_QUOTED_FILES = {
+    'functions/harmonics/external.py':
+        "the comparators' own hierarchies, each transcribed from its paper in its "
+        "author's notation and attributed at the site (Appendix F's match, F1)",
+}
+
+#: The control on the code spellings, in both directions.
+LEAK_EXEMPLARS_CODE = (
+    ('sigma_l', True),
+    ("sigma_l' = k [w_l sigma_{l+1} - sigma_{l-1}]", True),
+    ('sigma_2', True),
+    ('sigma_ell', True),
+    ('Theta_l^dot', True),
+    ('Theta_{l-1}', True),
+    ('theta_gamma', True),
+    ('theta_b', True),
+    ('F_l', True),
+    ('G_{l-1}', True),
+    ('"$\\\\Theta_\\\\ell$"', True),     # a non-raw docstring's doubled escapes
+    ('sigma_T', False),
+    ('sigma_ab', False),
+    ('sigma_lambda', False),
+    ('kappa_p', False),
+    ('F2_DEFAULT', False),
+    ('self.F_l', False),
+    ('theta_s', False),
+    ('tau_l', False),
+    ('s_l = (-1)^(l+1) tau_l', False),
+    ('Theta_lambda', False),
+)
 
 #: The control, in both directions: the patterns must reproduce every verdict.
 LEAK_EXEMPLARS = (
@@ -515,17 +577,29 @@ def _audit_strings():
     return out
 
 
-def leak_sites(text):
+def leak_sites(text, code=False):
     """Every leak in TEXT as (offset, what, symbol), with the quoted sites
-    blanked first; and the set of quoted sites that were found."""
+    blanked first; the set of quoted sites that were found; and the text the
+    offsets index.  With `code`, Python's doubled backslashes are undone first,
+    which keeps every newline, and the plain-text spellings are read too."""
+    if code:
+        text = text.replace('\\\\', '\\')
     used = set()
     for q in LEAK_QUOTED:
         if q in text:
             used.add(q)
             text = text.replace(q, ' ' * len(q))
+    pats = LEAKS + (LEAKS_PLAIN if code else ())
     found = [(m.start(), what, m.group(0))
-             for what, pat in LEAKS for m in pat.finditer(text)]
-    return sorted(found), used
+             for what, pat in pats for m in pat.finditer(text)]
+    return sorted(found), used, text
+
+
+def _code_files():
+    """Every module G reads as code: functions/, scripts/, the instruments."""
+    files = [p for root in CODE_ROOTS for p in sorted((ROOT / root).rglob('*.py'))]
+    files += [p for p in sorted(HERE.glob('c*.py')) if p.name[1:2].isdigit()]
+    return files
 
 
 def check_leakage():
@@ -534,18 +608,32 @@ def check_leakage():
     if SUPPLEMENT:
         docs.append((SUPPLEMENT[-1].name, SUPPLEMENT[-1].read_text(encoding='utf-8')))
     audit = _audit_strings()
+    code = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding='utf-8'))
+            for p in _code_files()]
     bad, used = [], set()
-    for name, text in docs + audit:
-        sites, found = leak_sites(text)
+    for name, text, is_code in ([(n, t, False) for n, t in docs + audit]
+                                + [(n, t, True) for n, t in code]):
+        sites, found, scanned = leak_sites(text, code=is_code)
         used |= found
+        if name in LEAK_QUOTED_FILES:
+            continue
         for off, what, sym in sites:
-            bad.append('%s:%d  %s  -- %s' % (name, text.count('\n', 0, off) + 1, sym, what))
+            bad.append('%s:%d  %s  -- %s' % (name, scanned.count('\n', 0, off) + 1, sym, what))
     for q in LEAK_QUOTED:
         if q not in used:
             bad.append('quoted site no longer found, so its allowance is stale:\n         %s' % q)
+    read = dict(code)
+    for name in LEAK_QUOTED_FILES:
+        if name not in read or not leak_sites(read[name], code=True)[0]:
+            bad.append('quoted module gone or no longer quoting, so its allowance is '
+                       'stale:\n         %s' % name)
 
     # the controls: every stated verdict, and an allowance that excuses only itself
     wrong = [s for s, fires in LEAK_EXEMPLARS if bool(leak_sites(s)[0]) != fires]
+    wrong += [s for s, fires in LEAK_EXEMPLARS_CODE
+              if bool(leak_sites(s, code=True)[0]) != fires]
+    wrong += [s for s, _ in LEAK_EXEMPLARS_CODE[:10]
+              if leak_sites(s)[0]]               # plain spellings are code's alone
     probe = r'\paragraph{The symbol $\Theta_\ell$.} Elsewhere $\Theta_2$ again.'
     if len(leak_sites(probe)[0]) != 1:
         wrong.append('the quoted-site allowance: %s' % probe)
@@ -554,8 +642,10 @@ def check_leakage():
                    'verdict(s) and must not be trusted:\n         %s'
                    % (len(wrong), '\n         '.join(wrong)))
 
-    detail = ('%d documents and %d audit strings read; %d quoted sites allowed, '
-              'each found' % (len(docs), len(audit), len(LEAK_QUOTED)))
+    detail = ('%d documents, %d audit strings and %d modules of code read; %d quoted '
+              'sites and %d quoted module allowed, each found'
+              % (len(docs), len(audit), len(code), len(LEAK_QUOTED),
+                 len(LEAK_QUOTED_FILES)))
     if bad:
         detail = '\n'.join(bad[:30]) + ('\n... and %d more' % (len(bad) - 30)
                                         if len(bad) > 30 else '')

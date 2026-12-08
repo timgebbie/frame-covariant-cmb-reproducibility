@@ -52,7 +52,16 @@ a comparator quoted where it is compared or the withdrawal that names the
 symbol it withdraws, is listed with its reason in `LEAK_QUOTED`; the
 quotation excuses only itself, and an allowance whose site has gone fails.
 Its exemplars are the control in both directions. Run against v1.5.1 it
-fails on the supplement and both READMEs. It sees symbols and not
+fails on the supplement and both READMEs. **Since 2 December it reads code
+as well** (T-210, with P1-B's agreement): every module under `functions/`
+and `scripts/`, and the frame instruments' whole source, this file excepted.
+In code the LaTeX spellings are read with Python's doubled backslashes
+undone, and the plain-text spellings comments use are read too; a module that
+is a comparator's hierarchy in its author's notation is allowed whole, in
+`LEAK_QUOTED_FILES`, and must still carry what it is allowed for. Run against
+`main` at `ed4fc97` it fails at nineteen sites in code: the solver's phase
+under the shear's letter in `radiation_era`'s docstring and in `c14`'s
+comment, and a comment in `run_all.py`. It sees symbols and not
 identifications, so it is a tripwire under the supplement's three rules
 (*Notation leakage*, in `sec:theta-dictionary`) and not a substitute for
 them.

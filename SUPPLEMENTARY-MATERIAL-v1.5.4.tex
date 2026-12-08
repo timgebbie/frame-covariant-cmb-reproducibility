@@ -1,5 +1,26 @@
 % Computational supplement to the associated paper.
 %
+% v1.5.4, 2026-12-08.  v1.5.0's registration restated and scored (P1-T), the
+%   edition the v1.5.0 release carries.
+%   - The restatement of 2 December, made before any record of v1.5.0 was
+%     read: (i) from the start and against the first-order system's rate,
+%     k = 150 recorded; Delta' along the solution; the switch at z = 1360.6
+%     on the bundle's kappa'; (h) and A-3's numbers kept as registered, with
+%     their from-start and helium values beside them.
+%   - The brackets in both estimators, on the spectrum and at k = l/r_theta,
+%     the heights read against the spectrum's; the control stated, three
+%     registered rows returned to 5e-4 and the fourth 0.0013 to 0.0017 lower;
+%     D47's rows meeting the table to 4.2e-4.
+%   - Gate (k) carries the handed branch on a background with radiation as a
+%     second configuration (T-213), and scores the transfer identity at
+%     k = 910, where the photon exit is well conditioned (T-217).
+%   - A new subsection, sec:a5-scored: every registered gate holds, with the
+%     tests' own numbers; the heights against CAMB and CLASS, the polarised
+%     configuration and A-5 taken apart in four, recorded; the polarised
+%     sensitivity outside its expectation, stated.
+%   - Current and Future situation, Q16 and the paragraph above the model
+%     table follow v1.5.0 as built (T-216).
+%
 % v1.5.3, 2026-12-03.  The A-5 regeneration: the figure section re-spliced from
 %   captions/ (F2-F7 and F9-F11 carry the regenerated numbers), and the model
 %   table's notes computed from the models (T-216).  No equation's content
@@ -641,7 +662,7 @@
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.5.3 --- 3 December 2026\\
+\date{Supplement v1.5.4 --- 8 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.5.0-dev}
 
 \begin{document}
@@ -682,14 +703,16 @@ adds the radiation era, approximation A-3: every mode starts deep in the
 radiation era on the adiabatic growing mode, and its potential is solved with
 the CDM, the baryons and the photons, whose anisotropic stress closes it after
 decoupling. On the Planck background the acoustic series is then in place.
-The first maximum lies at $\ell=205.5$, inside the registered $206\pm6$, and
-the maxima and the first interior minimum fall where CAMB's do on the same
-grid. The heights are recorded and not gated. v1.5.0 adds helium to the
-recombination and then the tight-coupling transition, A-5, registered before
-either is built, and the second order in the shear is v1.6.0.
+The maxima and the first interior minimum fall where CAMB's do on the same
+grid. v1.5.0 adds helium to the recombination and then carries the photons
+through the tight-coupling transition, A-5, on their own hierarchy, in steps
+registered before any was built, and every registered gate holds: the first
+maximum lies at $\ell=206.0$, inside the registered $206\pm6$, and the
+heights, recorded and not gated, stand within $4.8\%$ of CAMB's at the
+maxima. The second order in the shear is v1.6.0.
 Findings are recorded
 against the antecedent (B-1 to B-18) and against the implementation (T-1 to
-T-206), and an inventory of findings is not treated as a certification of
+T-217), and an inventory of findings is not treated as a certification of
 the physical calculation. CAMB and CLASS provide external comparisons, not
 inputs or calibration targets, and the supplement makes no claim of new
 physics. The identifier \texttt{astro-ph/9912072v4} refers to Paper~1; the
@@ -771,17 +794,18 @@ are deliberately distinct.}
 \section{Current situation}
 \label{sec:current-situation}
 
-\texttt{v1.3.0} was tagged on 4 November 2026, and this supplement documents
-\texttt{v1.4.0}. The released Python reconstruction has progressed from
+\texttt{v1.4.0} was tagged on 25 November 2026, and this supplement documents
+\texttt{v1.5.0}. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
 in frame-invariant slots in v1.3.0, built from Paper~1's source and summed
-back to the integral it rearranges, and to the radiation era in v1.4.0, built
-in three registered steps (\S\ref{sec:a3-construction}). v1.5.0 adds
-helium to the recombination and then the tight-coupling transition, A-5,
-registered in three steps before any is built (\S\ref{sec:a5-construction}),
-and the second order in the shear is v1.6.0 (\S\ref{sec:future-situation}). The pinned README revision
+back to the integral it rearranges, to the radiation era in v1.4.0, built
+in three registered steps (\S\ref{sec:a3-construction}), and to the
+tight-coupling transition in v1.5.0, A-5, with helium in the recombination
+and \textsc{lcdm}'s radiation, again in three steps registered before any was
+built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
+second order in the shear is v1.6.0 (\S\ref{sec:future-situation}). The pinned README revision
 this section cites was \texttt{v1.3.0-dev}, with \texttt{v1.2.0} the last
 tagged release named there.
 At v1.3.0 oscillations had been recovered and the physical spectrum had
@@ -792,10 +816,16 @@ era solved, all three are in place on the Planck background: the first
 maximum at $205.5$, inside the registered $206\pm6$; the curve below
 $\ell\simeq30$ within $1.8\%$ of CAMB's shape; and maxima at $\ell=210$,
 $480$ and $720$ with the first interior minimum at $360$, where CAMB's fall
-on the same grid. The physical spectrum is still not claimed. The heights are
-recorded and not gated, they wait on A-5, the bundle's radiation is
-photons alone, and until v1.5.0's first step its recombination is hydrogen
-alone. The existing Python files verify distinct
+on the same grid. In v1.5.0, with the photons carried through the transition
+on their own hierarchy, the first maximum lies at $206.0$ against CAMB's
+$206.1$, the curve below $\ell\simeq30$ within $0.07\%$ of CAMB's shape, the
+maxima and the first interior minimum where they were, and the heights within
+$4.8\%$ of CAMB's at the maxima and $3.67\%$ rms over $30\le\ell\le990$
+(\S\ref{sec:a5-scored}). The physical spectrum is still not claimed. The
+heights are recorded and not gated, the bundle's radiation is photons alone,
+and the quadrupole's Thomson feedback on the released path is unpolarised;
+the polarised configuration is recorded beside it, at $1.33\%$ rms. The
+existing Python files verify distinct
 algebraic and numerical steps, rather than certifying every assumption
 or the complete observed sky.
 
@@ -1303,14 +1333,15 @@ not, without further definition, a fraction of $C_\ell$. Approximation A-1 is
 established as (102)'s missing late-time weight. The assembly of
 \eqref{eq:assembly-invariant} carries the gravitational content at $W$, and
 D45 measures its slots directly (\S\ref{sec:w-form}): on
-\texttt{LCDM\_MODEL}, with no radiation in its background, the Sachs--Wolfe
-source at last scattering is $\Phi_A/3$ to three figures and the integrated
-slot carries the late $2\Delta\Phi$. On \texttt{PLANCK\_MODEL} the released
+\texttt{LCDM\_MODEL}, until v1.5.0 gave its background radiation, the
+Sachs--Wolfe source at last scattering was $\Phi_A/3$ to three figures and
+the integrated slot carried the late $2\Delta\Phi$. On \texttt{PLANCK\_MODEL} the released
 potential gave a Sachs--Wolfe source of $0.187$ against $\Phi_A/3=0.310$,
 because the radiation era was half present, so the plateau there was A-3's
 and not a v1.3.0 claim. With the radiation era solved the source is the
 registered $0.379\,\Phi_A(\eta_*)$, and the curve below $\ell\simeq30$ lies
-within $1.8\%$ of CAMB's shape (\S\ref{sec:a3-construction}).
+within $1.8\%$ of CAMB's shape (\S\ref{sec:a3-construction}), and within
+$0.07\%$ since v1.5.0 (\S\ref{sec:a5-scored}).
 
 
 \paragraph{Asserted, not gated.}
@@ -1340,18 +1371,21 @@ or measurement required to resolve them.
   displacement of the first maximum and the missing even peaks were the
   radiation era's: with the potential solved through it
   (\S\ref{sec:a3-construction}) the first maximum is at
-  $205.5=0.770\,\ell_A$, inside the registered $206\pm6$, and the series is
+  $206.0=0.768\,\ell_A$ since v1.5.0 ($205.5$ at v1.4.0), inside the
+  registered $206\pm6$, and the series is
   in place, with maxima at $\ell=210$, $480$ and $720$ on D46's grid and the
   first interior minimum at $360$, where CAMB's maxima and CAMB's first
   interior minimum fall too. \emph{(f)} is scored on the first maximum and
   the interior minimum and on nothing else. The heights are recorded beside
-  them and gated nowhere: relative to $\ell=30$ they lie within $6.4\%$ of
-  CAMB at the three maxima and $6.2\%$ rms over $30\le\ell\le990$, and $15\%$
-  low at $\ell=840$, in the damping tail where damping is still applied as a
-  factor (A-5). A-3 was ruled out for
+  them and gated nowhere: relative to $\ell=30$ they lie within $4.8\%$ of
+  CAMB at the three maxima and $3.67\%$ rms over $30\le\ell\le990$, and
+  $3.3\%$ high at $\ell=840$, with the photons carried through the transition
+  and no damping factor applied (\S\ref{sec:a5-scored}). A-3 was ruled out for
   (102)'s $\kappa''$-suppressed configuration, a property of that
   configuration and not of the project. On Einstein--de~Sitter the
-  assembly of \eqref{eq:assembly-invariant} carries the series (D44,
+  assembly of \eqref{eq:assembly-invariant} keeps its two maxima, and since
+  v1.5.0 the minimum between them falls under the shared rule's threshold, so
+  registration \emph{(d)} is not met there as scored (D44,
   \S\ref{sec:w-form}).
 \item The overall low-$\ell$ plateau shape and the secondary peaks have no morphology gate. Two of the
   three morphology failures are presently diagnosed from the spectrum figure.
@@ -1359,7 +1393,8 @@ or measurement required to resolve them.
   plateau morphology as a whole.
 \item Six is a modelling choice. $\eta_{\rm couple}=\min(\eta_0,
   6\eta_*)$ is not derived and is not claimed to be; Q16 is what would
-  close it. A-5 removes the hold (\S\ref{sec:a5-construction}).
+  close it. Since v1.5.0 A-5 removes the hold from the released path, which
+  reads the hierarchy until $1-W\le10^{-4}$ (\S\ref{sec:a5-construction}).
 \end{itemize}
 
 \section{Future situation}
@@ -1379,7 +1414,8 @@ evaluated at the baryon loading the oscillator runs at (T-21) and
 into the recombination on every background as the release's first step,
 since the CAMB and CLASS spectra the heights are read against carry it, and
 ruled that the physics is gated and the heights recorded;
-\S\ref{sec:a5-construction} registers the three steps. The PI set that scope on
+\S\ref{sec:a5-construction} registers the three steps, and
+\S\ref{sec:a5-scored} scores them: every registered gate holds. The PI set that scope on
 25 November, as he set A-3 apart from A-5 for v1.4.0: the shear enters the
 oscillator through the quadrupole that tight coupling suppresses, and A-5
 moves the heights against which the shear terms are to be scored. The
@@ -1487,19 +1523,20 @@ carry the late-time sources to the observer under $W$ rather than
   $\mathcal V\mathcal D$ & the late share at $\ell=2$ becomes $O(0.1)$ on
   \texttt{PLANCK\_MODEL} and stays exactly $0$ on Einstein--de~Sitter. The
   assembly of \eqref{eq:assembly-invariant} carries them at $W$, and D44
-  finds $2.6\times10^{-23}$ on Einstein--de~Sitter. On \texttt{PLANCK\_MODEL},
-  with the potential solved, F11 counts $21\%$ of today's $C_2$ laid down
+  finds $2.3\times10^{-23}$ on Einstein--de~Sitter. On \texttt{PLANCK\_MODEL},
+  with the potential solved, F11 counts $20\%$ of today's $C_2$ laid down
   after the visibility has closed & --- & measurement \\
 a peak repair that holds the two frames together & CDM and Newtonian peaks
   within the gap (102) already had, not $3.1\times$ apart. Closed by D44: the
-  three slots give one spectrum in both frames, to $4\times10^{-14}$ & --- &
+  three slots give one spectrum in both frames, to $2\times10^{-14}$ & --- &
   measurement \\
 whether A-3 is the remainder once such a repair exists & wire A-3 in: it must
   move the peak down and must land short of $0.7723\,\ell_A$. Closed by the
   third step: the criterion, restated against the assembly of
   \eqref{eq:assembly-invariant} as \emph{(f)}, is met, the
   \texttt{PLANCK\_MODEL} maximum moving from $0.71\,\ell_A$ to
-  $0.770\,\ell_A$, short of $0.7723\,\ell_A$, with the first interior minimum
+  $0.770\,\ell_A$, short of $0.7723\,\ell_A$, and since v1.5.0 to
+  $0.768\,\ell_A$ with $\ell_A=268.058$, with the first interior minimum
   at $360$ (D46) & --- & both \\
 whether the $j_\ell'$ counterpart moves the peak & restore that slot alone; it
   must move the peak down or not at all. The assembly of
@@ -2739,7 +2776,7 @@ the frame velocity carry one normalisation.
 
 \paragraph{Two-frame spectra.} An assembled spectrum is computed in two
 frames only through the three-slot assembly, \eqref{eq:assembly-invariant},
-whose two frames give one $C_\ell$ to $3.5\times10^{-14}$
+whose two frames give one $C_\ell$ to $2.3\times10^{-14}$
 (\S\ref{sec:w-form}). Re-evaluating \emph{Annals~II}'s Eqs.~(177)--(179) on
 transformed fields does not give one, as an earlier draft of this section
 claimed it did. Those equations are Newtonian-frame expressions: they descend from (106), which the corrections record flags in
@@ -2774,33 +2811,36 @@ $\tfrac45f_2^{-1}$, with $f_2=9/10$ for anisotropic scattering, which is Hu
 fraction of the quadrupole in Paper~1's Eq.~(38) (T-206): the printed $4/5$ is
 $\bar f_2=0$, $8/9$ is unpolarised Thomson scattering's $\tfrac1{10}$, and
 $16/15$ is the $\tfrac14$ that the E-mode moments return at tight coupling.
-Measured on \texttt{PLANCK\_MODEL} at $R=0$, on the release tree:
+Measured on \texttt{PLANCK\_MODEL} at $R=0$, on v1.5.0's tree with helium,
+on T-21's integral from $z=3000$ as the model table reads it:
 
 \begin{center}\small
 \begin{tabular}{@{}lccc@{}}
 \toprule
 & coefficient & $k_D(\eta_*)$ & ratio \\
 \midrule
-\emph{Annals~II} (168), as printed & $4/5$ & \textbf{643.3} & 1.000 \\
-Hu \& Sugiyama, unpolarised & $8/9$ & 610.3 & 0.949 \\
-with polarisation & $16/15$ & \textbf{557.1} & \textbf{0.866} \\
+\emph{Annals~II} (168), as printed & $4/5$ & \textbf{614.5} & 1.000 \\
+Hu \& Sugiyama, unpolarised & $8/9$ & 583.0 & 0.949 \\
+with polarisation & $16/15$ & \textbf{532.2} & \textbf{0.866} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent a 13.4\% reduction in $k_D$, which takes $e^{-(k/k_D)^2}$ from 0.679
-to 0.597 at $k=400$ and from 0.213 to 0.127 at $k=800$. It is one of the
-dominant terms in criterion~5b's residual.
+\noindent a 13.4\% reduction in $k_D$, which takes $e^{-(k/k_D)^2}$ from 0.655
+to 0.568 at $k=400$ and from 0.184 to 0.104 at $k=800$; from the start the
+three scales are $605.1$, $574.0$ and $524.0$. It is one of the dominant
+terms in criterion~5b's residual.
 
-The released value is $16/15$. \texttt{F2\_DEFAULT} has been
-\texttt{F2\_POLARISED} since 15 October 2026, when the PI moved the default
-to the corrected form that the paper carries downstream (decision~S31a,
-finding~T-43). Every figure and diagnostic passes it, and criterion~5b carries
-(169) at the same $f_2=3/4$. Until v1.5.1 this paragraph called $4/5$ the
-released value, which it has not been since then. The released path therefore
-sets one input twice: $\bar f_2=0$ in its collision term and $\bar f_2=\tfrac14$
-in its damping factor. A-5 removes the factor and carries
-$\bar f_2=\tfrac1{10}$ in the hierarchy (\S\ref{sec:a5-construction}).
+Since v1.5.0 the released value is $8/9$: \texttt{F2\_DEFAULT} is
+\texttt{F2\_ANISOTROPIC}, and the released spectrum carries
+$\bar f_2=\tfrac1{10}$ in the hierarchy and applies no damping factor
+(\S\ref{sec:a5-construction}). $16/15$ is the polarised sensitivity, recorded
+beside it, and criterion~5b still carries (169) at $f_2=3/4$. From
+15 October 2026, when the PI moved the default to the corrected form that the
+paper carries downstream (decision~S31a, finding~T-43), until v1.5.0 the
+default was \texttt{F2\_POLARISED}, and the released path set one input
+twice: $\bar f_2=0$ in its collision term and $\bar f_2=\tfrac14$ in its
+damping factor. Until v1.5.1 this paragraph called $4/5$ the released value.
 
 % Steps 4 and 5 of the physics chain, 2026-10-24.
 
@@ -3112,7 +3152,8 @@ the frame velocity, and the frame-invariant assembly, still undriven, puts the
 first maximum at $0.71\,\ell_A$ on \texttt{PLANCK\_MODEL} and $0.87\,\ell_A$ on
 Einstein--de~Sitter (\S\ref{sec:w-form}). With the radiation era solved the
 first maximum on \texttt{PLANCK\_MODEL} is at $0.770\,\ell_A$ against CAMB's
-$0.7723\,\ell_A$ (\S\ref{sec:a3-construction}), so nearly all of the
+$0.7723\,\ell_A$ (\S\ref{sec:a3-construction}), and at $206.0=0.768\,\ell_A$
+since v1.5.0, against CAMB's $206.1$ on the same $\ell_A$, so nearly all of the
 remaining displacement was the absent driving's.
 
 % === END source expansion: supplementary-materials/section-oscillator-v1.4.0.tex ===
@@ -3394,7 +3435,9 @@ projects. That comparison is of the released assembly, whose maximum
 \S\ref{sec:oscillator} and the paragraph on the released first peak above no
 longer read as a projected extremum; the frame-invariant assembly, undriven,
 puts it at $0.71\,\ell_A$, below the projection's $0.852$, and driven through
-the radiation era at $0.770\,\ell_A$ (\S\ref{sec:a3-construction}).
+the radiation era at $0.770\,\ell_A$ (\S\ref{sec:a3-construction}), and
+through the tight-coupling transition at $0.768\,\ell_A$ of v1.5.0's $\ell_A$
+(\S\ref{sec:a5-scored}).
 
 % ===========================================================================
 \subsection{Two closed candidates}
@@ -3450,7 +3493,8 @@ bundle as $\Phi=3\Phi_i\,j_1(x)/x$ with $x=k\eta/\sqrt3$
 v1.4.0 does not wire the closed form in. It solves the potential through the
 radiation era (\S\ref{sec:a3-construction}), and the closed form stays a
 diagnostic and a check. The tight-coupling transition and the slip and
-quadrupole terms of A-5 move to v1.5.0 (\S\ref{sec:future-situation}).
+quadrupole terms of A-5 move to v1.5.0, which builds them
+(\S\ref{sec:a5-construction}).
 
 \paragraph{The registered test.} On 4 November the v1.4.0 run was registered
 on the frame-invariant assembly \eqref{eq:assembly-invariant}, before any of
@@ -3719,7 +3763,9 @@ the main line as well (D46). It carries the photons in the pair's phase at
 every rank, so \eqref{eq:stress-constraint} enters with the opposite sign, and
 it meets each registration: $\Phi(\eta_*)=0.92539\,\Phi_i$, the two-fluid value
 to $3\times10^{-10}$; the Sachs--Wolfe source at $k\to0$ is
-$0.37906\,\Phi_A(\eta_*)$; the integrated term from the radiation era is
+$0.37906\,\Phi_A(\eta_*)$ (both on the hydrogen-only recombination they were
+registered on, and scored there; with v1.5.0's helium they read $0.92553$ and
+$0.37931$, recorded beside them); the integrated term from the radiation era is
 $-0.05473\,\Phi_A(\eta_*)$ on the $\Lambda$-free twin of
 \texttt{PLANCK\_MODEL}, where the formula gives $-0.05487$, the difference
 being the photons' free streaming after $\eta_*$; \emph{(e)} holds to
@@ -3780,6 +3826,11 @@ reconciled with it. Nothing in this section rests on either.
 % ---------------------------------------------------------------------------
 \section{The tight-coupling transition}
 \label{sec:a5-construction}
+
+\emph{This section is the registration of 26 November 2026, written before
+the build and restated on 2 December where marked; it describes v1.4.0's
+released path as its starting point, and \S\ref{sec:a5-scored} closes it with
+what v1.5.0 measured.}
 
 The released line of sight reads the photons through the end of tight
 coupling with three approximations that together make A-5. The acoustic pair
@@ -3912,8 +3963,17 @@ suppresses, which is where v1.6.0's couplings act. The pair is carried with
 both. Its momentum row is the photon
 and baryon rows summed,
 $(1+R)\tau_1'=-R'\tau_1+k\tau_0-(1+R)k\Phi_A-\tfrac4{15}k\tau_2-R(\Delta'+\mathcal H\Delta)$,
-with $\Delta=v_b-\tau_1$ and $\tau_2$ from \eqref{eq:a5-tight} and
-$\Delta'$ taken along the zeroth-order pair.
+with $\Delta=v_b-\tau_1$ and $\tau_2$ from \eqref{eq:a5-tight}, and
+$\Delta'$ the derivative of the first-order slip along the solution. That is
+the one choice under which the photons' and baryons' total momentum obeys its
+law, $(\tau_1+Rv_b)'=k\tau_0-\tfrac4{15}k\tau_2-(1+R)k\Phi_A$, exactly: with
+$D$ standing for the $\Delta'$ the row carries, the momentum the constraint
+reads departs from that law by $R(\Delta_1'-D)$ identically. Taken along the
+zeroth-order pair, as v1.5.1 registered it, $\Delta'$ differs at second order
+in $1/\kappa'$, by a term proportional to $\mathcal HR$, and the energy
+constraint opens: by $2\times10^{-8}$ at $k=10$ on the build, against
+\emph{(m)}'s $10^{-9}$. With constant coefficients the two coincide, so
+c17's numbers do not move.
 
 The switch to \eqref{eq:a5-hierarchy} falls at the first of $x=10^{-2}$ and
 $\mathcal H/\kappa'=10^{-2}$, and the hierarchy starts from the first-order
@@ -3922,9 +3982,11 @@ constant coefficients a hand-over with the slip and quadrupole left at zero
 errs in the slow amplitude by $O(x^2)$, and one at first order by $O(x^4)$:
 $2.3\times10^{-6}$ and $3.9\times10^{-10}$ at $x=10^{-2}$ (c17). On
 \texttt{PLANCK\_MODEL} with helium, $\mathcal H/\kappa'$ reaches $10^{-2}$ at
-$z=1358$ for every $k$, and $x$ reaches it before the recombination history
+$z=1360.6$ for every $k$, and $x$ reaches it before the recombination history
 begins, at $z=3000$, for $k>156$; there the history is extended upward in
-Saha equilibrium.
+Saha equilibrium, where $\kappa'$ is $\sigma_{\rm T}n_{\rm H}c/H_0\,a^{-2}$.
+Registered on 26 November as $z=1358$ from a replica of the history, and
+restated on 2 December to the bundle's own $\kappa'$.
 
 Before decoupling the tight-coupling quadrupole enters
 \eqref{eq:stress-constraint}, which is the first place the ruled overall sign
@@ -3951,8 +4013,9 @@ The first-order system damps its acoustic root at
   \Gamma=\frac{k^2}{6(1+R)\kappa'}\Big[\frac{R^2}{1+R}+\frac45\,\frac1{1-\bar f_2}\Big],
   \label{eq:a5-damping}
 \end{equation}
-with no shift of frequency at that order. Integrated over $\eta$, $\Gamma/k^2$
-is T-21's $k_D^{-2}$ with the coefficient of \eqref{eq:a5-bridge}: $4/5$,
+with no shift of frequency at that order. Integrated over $\eta$ from the
+start, $\Gamma/k^2$ is T-21's $k_D^{-2}$ with the coefficient of
+\eqref{eq:a5-bridge}: $4/5$,
 $8/9$ and $16/15$ at $\bar f_2=0$, $\tfrac1{10}$ and $\tfrac14$. The full
 hierarchy with constant coefficients and $\ell_{\max}=40$ has a slow
 eigenvalue whose real part meets $-\Gamma$ to $O(x^2)$ for all three,
@@ -3961,30 +4024,70 @@ photons itself, and a factor applied on top of it would count the diffusion
 twice. A-5 removes the factor from the released path. T-21's $k_D$, at the
 baryon loading $R(\eta)$ and with $8/9$, survives as the envelope the
 hierarchy is scored against where tight coupling holds, and not as a factor.
+The integral runs from the start, where the hierarchy's damping does:
+\texttt{decoupling.diffusion\_scale} begins at the recombination history's
+first point, $z=3000$, which at $\eta_*$ misses $3.4\%$ of $k_D^{-2}$ and at
+the epochs of \emph{(i)} most of it (T-209). Where the expansion is not
+negligible against $k$, the constant coefficients of \eqref{eq:a5-damping}
+are not enough:
+the first-order system's own rate is its trace, with the $\mathcal H$,
+$\mathcal H'$ and $\kappa''$ terms kept, and at $\mathcal H/k=0.15$ it lies
+$4.8\%$ below T-21's.
 
 The envelope does not decide the heights. Evaluated at $\eta_*$ alone it
-raises the height at $\ell=840$ by $19\%$ over v1.4.0's factor; averaged over
+raises the height at $\ell=840$ by $28\%$ over v1.4.0's factor; averaged over
 the visibility, $\int\mathcal V e^{-(k/k_D(\eta))^2}\mathrm d\eta$, it lowers
-it by $19\%$, because the damping keeps growing through the visibility's
+it by $16\%$, because the damping keeps growing through the visibility's
 tail. The two bracket what A-5 can do to the heights through the damping, and
 the tail physics that decides between them is what A-5 computes for the first
 time. Relative to $\ell=30$ and to the step before it, on the recombination
-with helium:
+with helium, with $k_D^{-2}$ integrated from the start, read in two ways:
 
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 $\ell$ & $210$ & $480$ & $720$ & $840$ \\
 \midrule
-envelope at $\eta_*$ & $1.011$ & $1.058$ & $1.136$ & $1.189$ \\
-envelope over the visibility & $0.924$ & $0.850$ & $0.815$ & $0.811$ \\
-released over polarised, at $\eta_*$ & $1.003$ & $1.018$ & $1.042$ & $1.057$ \\
-released over polarised, over the visibility & $1.011$ & $1.036$ & $1.066$ & $1.084$ \\
+\multicolumn{5}{@{}l}{\emph{on the spectrum}} \\
+envelope at $\eta_*$ & $1.0170$ & $1.1113$ & $1.1777$ & $1.2807$ \\
+envelope over the visibility & $0.9372$ & $0.8416$ & $0.8303$ & $0.8400$ \\
+released over polarised, at $\eta_*$ & $1.0061$ & $1.0390$ & $1.0609$ & $1.0938$ \\
+released over polarised, over the visibility & $1.0112$ & $1.0560$ & $1.0812$ & $1.1140$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{each $\ell$ at $k=\ell/r_\theta$}} \\
+envelope at $\eta_*$ & $1.0100$ & $1.0541$ & $1.1262$ & $1.1757$ \\
+envelope over the visibility & $0.9238$ & $0.8467$ & $0.8085$ & $0.8015$ \\
+released over polarised, at $\eta_*$ & $1.0035$ & $1.0189$ & $1.0432$ & $1.0593$ \\
+released over polarised, over the visibility & $1.0095$ & $1.0351$ & $1.0665$ & $1.0848$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
+A height is a ratio of spectra. On the spectrum each envelope multiplies the
+Sachs--Wolfe and Doppler slots of the step before A-5 at every $k$ of F9's
+grid before the projection, and the ratio is read from the projected
+$D_\ell$; the second estimator reads each $\ell$ at the single wavenumber
+$k=\ell/r_\theta$, $r_\theta=3.12778$. The two part most at $\ell=840$, where the envelope at
+$\eta_*$ reads $1.281$ on the spectrum and $1.176$ at the single $k$, because
+the projection carries power to $\ell$ from a band of $k$ and not from one.
+A-5's heights are read against the spectrum's rows.
+As registered on 26 November the rows were read at $k=\ell/r_\theta$, with
+$k_D^{-2}$ integrated from $z=3000$, and gave $1.011$, $1.058$, $1.136$,
+$1.189$; $0.924$, $0.850$, $0.815$, $0.811$; $1.003$, $1.018$, $1.042$,
+$1.057$; and $1.011$, $1.036$, $1.066$, $1.084$. They were restated on
+2 December, before any height of A-5 was read, from the start and in both
+estimators. The control is the registration's own estimator given the
+truncated integral. On the bundle's recombination history it returns three
+of the registered rows to $5\times10^{-4}$, and the fourth, released over
+polarised over the visibility, $0.0013$ to $0.0017$ lower: $1.009$, $1.034$,
+$1.065$ and $1.082$. The registered rows were computed on 26 November on a
+replica of the recombination with helium, before the bundle had one, and that
+row is the one the bundle's own history does not return. D47 computes all
+eight rows of the table, the spectrum's from its own step-two slots, and
+meets them to
+$4.2\times10^{-4}$, at most, over the visibility at $\ell=840$
+(\texttt{diagnostics/d47-the-transition.csv}).
 A height still $15\%$ low at $\ell=840$ after A-5 therefore cannot say that
 the factor stayed on, although the envelope at $\eta_*$ alone would suggest
 it. Whether the factor is applied is a property of the released path, and it
@@ -4027,13 +4130,15 @@ nothing to assert.
 
 \subsection{Helium and the radiation of $\Lambda$CDM}
 
-\paragraph{Helium.} The bundle's recombination is hydrogen alone, by the
-scope \texttt{functions/spectra/peebles.py} states, while the CAMB and CLASS
+\paragraph{Helium.} Until v1.5.0 the bundle's recombination was hydrogen
+alone, by the scope that \texttt{functions/\allowbreak spectra/\allowbreak
+peebles.py} states, while the
+CAMB and CLASS
 spectra F9 draws carry $Y_{\rm He}=0.245$. Measured
 with CAMB on the specialised Planck model, helium alone moves the heights
 relative to $\ell=30$ by $-0.3\%$, $-2.5\%$, $-4.9\%$ and $-3.0\%$ at
-$\ell=210$, $480$, $720$ and $840$. Against a helium-free CAMB the release
-tree's residuals are $+6.0\%$, $-3.9\%$, $-0.6\%$ and $-17.5\%$ rather than
+$\ell=210$, $480$, $720$ and $840$. Against a helium-free CAMB v1.4.0's
+residuals are $+6.0\%$, $-3.9\%$, $-0.6\%$ and $-17.5\%$ rather than
 $+6.4\%$, $-1.4\%$, $+4.5\%$ and $-15.0\%$. The comparison was therefore not
 like for like, and this answers Q15. The first step puts $Y_p=0.245$ into the
 recombination on every background through $n_{\rm H}=(1-Y_p)\,n_b$, in Saha,
@@ -4042,7 +4147,9 @@ which are present above $z\simeq2000$ where the visibility has no support,
 are not carried, and their omission lowers $\kappa'$ there by $8\%$. On
 \texttt{PLANCK\_MODEL} the visibility maximum moves from $z=1079.4$ to
 $1088.1$, against CAMB's $1087.5$; $k_D(\eta_*)$ at $R(\eta)$ with $16/15$
-from $0.1430$ to $0.1365\,{\rm Mpc}^{-1}$, against CAMB's $0.1347$; and
+from $0.1430$ to $0.1365\,{\rm Mpc}^{-1}$, against CAMB's $0.1347$, on T-21's
+integral from $z=3000$, and $0.1341$ from the start, which is the like
+comparison with CAMB's; and
 $\ell_A$ from $266.720$ to $268.058$, which leaves \emph{(f)}'s $206\pm6$
 clear. On the other two backgrounds the visibility widens by $4$ to $5\%$
 and $k_D$ falls by $4$ to $9\%$.
@@ -4065,17 +4172,37 @@ before it. Registered, on 26 November 2026, before any step is built:
 
 \emph{(h)} Helium: on \texttt{PLANCK\_MODEL} the visibility maximum lands at
 $z=1088.1$ and $k_D(\eta_*)$ at $0.1365\,{\rm Mpc}^{-1}$, each to $10^{-3}$ of
-the value this section measures, and \emph{(f)} holds.
+the value this section measures, and \emph{(f)} holds. \emph{(h)} is scored on
+T-21's integral from $z=3000$, the configuration it was registered on; from
+the start $k_D(\eta_*)$ is $0.1341\,{\rm Mpc}^{-1}$, recorded beside it.
 
 \emph{(i)} The envelope: with the potentials set to zero, the hierarchy's
 acoustic amplitude divided by the undamped pair's equals
-$e^{-k^2/k_D^2(\eta)}$, with $8/9$ and $R(\eta)$, to $3\%$ of the exponent at
-the epoch where $x=0.1$, for $k=150$, $300$, $600$ and $1000$. On
-\texttt{PLANCK\_MODEL} with helium that epoch is $0.894$, $0.827$, $0.682$
-and $0.565\,\eta_*$, and the exponents are $0.0171$, $0.0438$, $0.0736$ and
-$0.0691$. With $\bar f_2=\tfrac14$ the same holds against $16/15$, and with
-$\bar f_2=0$ against $4/5$, which is the negative control: the three
-coefficients lie $9$ and $18\%$ apart, and $3\%$ resolves them.
+$e^{-k^2/k_D^2(\eta)}$, with $8/9$, $R(\eta)$ and $k_D^{-2}$ integrated from
+the start, to $3\%$ of the exponent at the epoch where $x=0.1$, for $k=300$,
+$600$ and $1000$; and at each of $k=150$, $300$, $600$ and $1000$ it equals,
+to $3\%$ of the exponent, the damping of the first-order system itself, the
+trace of \eqref{eq:a5-tight} with the momentum row, whose $\mathcal H$,
+$\mathcal H'$ and $\kappa''$ terms \eqref{eq:a5-damping} drops. On
+\texttt{PLANCK\_MODEL} with helium that epoch is $0.8893$, $0.8260$, $0.6789$
+and $0.5593\,\eta_*$, and T-21's exponents from the start are $0.0183$,
+$0.0509$, $0.1014$ and $0.1458$. With $\bar f_2=\tfrac14$ the same holds
+against $16/15$, and with $\bar f_2=0$ against $4/5$, which is the negative
+control: the three coefficients lie about $10$ and $18$ to $19\%$ apart, and
+$3\%$ resolves them.
+
+\emph{Restated on 2 December 2026, before the records of v1.5.0 were read.}
+As registered on 26 November, \emph{(i)} named $k=150$ against T-21 as well,
+at epochs $0.894$, $0.827$, $0.682$ and $0.565\,\eta_*$, with exponents
+$0.0171$, $0.0438$, $0.0736$ and $0.0691$. Those exponents are T-21's
+integral from the recombination history's first point, $z=3000$, to those
+epochs, which a replica of the history placed up to $1\%$ later than the
+bundle's own; the hierarchy damps from the start, and the statement compares
+it with a pair started at the same $\eta_i$ (T-209). At $k=150$, where
+$\mathcal H/k=0.15$ at the epoch, T-21's constant-coefficient rate lies
+$4.8\%$ from the first-order system's own before any hierarchy is run, so a
+$3\%$ gate on it there could not pass for a correct hierarchy, and it is
+recorded instead. The statement and its tolerance are unchanged.
 
 \emph{(j)} The stress constraint before decoupling: outside the horizon,
 while $\mathcal H/\kappa'\le10^{-2}$, $(\Phi_A+\Phi_H)/\Phi_A$ is negative and
@@ -4086,6 +4213,25 @@ held from $6\eta_*$ and the factor applied, the construction returns the
 transfer of the step before it to $10^{-10}$. The factor is absent from the
 released path, which sums the four slots with unit weight; it survives only
 in criterion~5b's routes, where (177)--(179) print it.
+
+\emph{Extended after T-213, which a regenerated figure found on 2 December and
+no gate did.} \emph{(k)} says the new path contains the old, and that includes
+where the photons start. Where the potential is handed to them, on
+Einstein--de~Sitter and on \texttt{PLANCK\_MODEL} wherever the released
+potential is asked for, as F10 asks, A-5 had started them on the matter era's
+mode on a background with radiation. \emph{(k)} therefore carries a second
+configuration: there, $\delta T$ agrees with the predecessor's at the
+history's first point to $10^{-6}$, and at $\eta_*$, outside the horizon, to
+$10^{-4}$. Every cell of $\{$solved, handed$\}\times\{\Omega_r=0,\
+\Omega_r>0\}$ then has a gate. The ratio of the two starts is a ratio at an
+epoch: $4/3$ at the start and $1.29$ at $\eta_*$, both measured. The transfer
+identity is scored at $k=30$, $150$, $400$, $910$ and $1400$ in both frames,
+at $910$ and not $900$ (T-217): between $k\simeq899$ and $901$ the solved
+potential's photon exit grazes its threshold and falls at $\eta=0.113$ or
+near $0.22$ by the last bit, which moves the transfer by $1.2\times10^{-4}$ of
+its maximum, and a record kept to $10^{-10}$ cannot survive that on another
+machine. A comparison against a stored record is scored only where the
+computation is well conditioned, and each scored point is checked to be.
 
 \emph{(l)} Convergence: doubling $\ell_{\max}$, halving both switch thresholds
 and lowering the end of the reading from $10^{-4}$ to $10^{-5}$ each move
@@ -4114,7 +4260,8 @@ hierarchy through the transition, then reading the baryons' own velocity in
 the Doppler slot, and then adding the quadrupole slot.
 
 What a failure would mean. If \emph{(i)} fails, the hierarchy does not diffuse
-the photons at T-21's rate, and the first place to look is a coefficient:
+the photons at the first-order system's rate, and the first place to look is
+a coefficient:
 $\bar f_2$ entering as $\tfrac9{10}$ gives a quadrupole damped at
 $\kappa'/10$, nine times too slowly, which c16's negative control exists to
 catch. If \emph{(j)} fails in sign, the ruled sign of
@@ -4123,6 +4270,96 @@ If \emph{(k)} fails, the new path does not contain the old, which is an
 implementation defect to be read before any height. If the heights fall
 outside the brackets, the visibility's tail carries physics that neither
 envelope has.
+
+\subsection{The test, scored}
+\label{sec:a5-scored}
+
+Scored on the regenerated tree of 3 December 2026, as registered and as
+restated above. The numbers are the tests' own and D46's and D47's.
+
+\emph{(h)} holds: the visibility maximum at $z=1088.08$ and $k_D(\eta_*)$ at
+$0.13649\,{\rm Mpc}^{-1}$, $2\times10^{-5}$ and $5\times10^{-5}$ from the
+registered values.
+
+\emph{(i)} holds. With $8/9$ the hierarchy's exponent lies $1.7$, $0.75$ and
+$0.55\%$ below T-21's at $k=300$, $600$ and $1000$, and $2.1$, $0.92$, $0.61$
+and $0.50\%$ below the first-order system's at $k=150$, $300$, $600$ and
+$1000$. With $16/15$ and with $4/5$ each run meets its own coefficient within
+$2.5\%$, and every run misses the other two coefficients by more than $3\%$.
+At $k=150$ the exponent lies $6.75\%$ below T-21's, recorded as the
+restatement says.
+
+\emph{(j)} holds: at every point outside the horizon with
+$\mathcal H/\kappa'\le10^{-2}$, $(\Phi_A+\Phi_H)/\Phi_A$ is negative and equals
+\eqref{eq:a5-stress}, read with the solve's own $\tau_1$, to
+$3\times10^{-10}$, and its closed form deep in the radiation era within $1\%$.
+
+\emph{(k)} holds: the predecessor returns the step before it at the five
+points, in both frames, to $10^{-10}$ of each mode's largest transfer, and in
+the second configuration the photons start where the predecessor's do.
+
+\emph{(l)} holds: doubling $\ell_{\max}$ moves $D_\ell$ by $1.7\times10^{-8}$
+of its maximum, halving both switch thresholds by $1.4\times10^{-5}$, and
+reading to $10^{-5}$ by $3.2\times10^{-5}$.
+
+\emph{(m)} holds: the energy constraint closes at $\eta_*$ to
+$1.1\times10^{-10}$ of its terms, at most, over $k=0.5$ to $1500$.
+
+\emph{(e)}, \emph{(f)}, \emph{(g1)} and \emph{(g2)} hold. The two frames'
+spectra meet to $1.9\times10^{-14}$ on Einstein--de~Sitter and
+$9.5\times10^{-15}$ on \texttt{PLANCK\_MODEL}, and the fourth slot's two
+frames are one array. The first maximum lies at $\ell=206.0$, against CAMB's
+$206.1$; that is $0.768\,\ell_A$ with $\ell_A=268.058$ on the recombination
+with helium. The maxima on D46's grid are at $210$, $480$ and $720$ and the
+first interior minimum at $360$. The solved potential on Einstein--de~Sitter
+equals $D/a$ to $2.6\times10^{-11}$, and that background keeps the released
+potential bit for bit.
+
+Recorded and not gated, relative to $\ell=30$:
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\ell$ & $210$ & $480$ & $720$ & $840$ & rms \\
+\midrule
+A-5 over the step before it & $0.9462$ & $1.0621$ & $1.0520$ & $1.2669$ & \\
+the step before it, against CAMB & $+5.99\%$ & $-4.04\%$ & $-0.42\%$ & $-18.43\%$ & $7.51\%$ \\
+A-5, against CAMB & $+0.29\%$ & $+1.92\%$ & $+4.75\%$ & $+3.34\%$ & $3.67\%$ \\
+A-5, against CLASS & $+0.47\%$ & $+2.19\%$ & $+4.95\%$ & $+3.45\%$ & $3.81\%$ \\
+A-5 with $\bar f_2=\tfrac14$, against CAMB & $+0.01\%$ & $+0.37\%$ & $+0.51\%$ & $+3.09\%$ & $1.33\%$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{A-5's change taken apart in four, each step on the one before}} \\
+the factor removed & $+5.92\%$ & $+43.29\%$ & $+73.47\%$ & $+132.02\%$ & \\
+the hierarchy through the transition & $-0.24\%$ & $-19.31\%$ & $-30.12\%$ & $-39.48\%$ & \\
+the baryons' own velocity & $-10.45\%$ & $-8.71\%$ & $-13.24\%$ & $-12.19\%$ & \\
+the quadrupole slot & $-0.01\%$ & $+0.63\%$ & $+0.03\%$ & $+2.76\%$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The rms runs over $30\le\ell\le990$, and its largest term is $8.9\%$, at
+$\ell=990$; below $\ell=30$ the shape lies within $0.07\%$ of CAMB's. A-5's
+heights lie inside the spectrum's brackets at all four maxima, $0.0090$ above
+the lower edge at $\ell=210$ and $0.0138$ below the upper edge at $\ell=840$.
+At $\ell=840$ they lie above the single-$k$ bracket, whose upper edge is
+$1.1757$, which is why a height is read on the spectrum.
+
+The polarised sensitivity falls outside its expectation. The released
+spectrum over the polarised one is $1.0028$, $1.0155$, $1.0422$ and
+$1.0025$, below both of the table's rows at all four maxima, in both
+estimators, and furthest below at $\ell=840$. The rows bracket the damping
+alone. The in-scattered slot also carries $\bar f_2$, two and a half times
+larger in the polarised configuration, and at $\ell=840$ it adds most to the
+released height ($2.76\%$, the fourth step above). That is a reading of why
+the ratio stays near one at $\ell=840$, not a decomposition of the polarised
+run, which D47 does not make.
+
+A reading of the heights, as a reading: at the first three maxima most of what
+separates A-5 from CAMB is the polarisation the release does not carry, since
+the polarised configuration closes $0.29$, $1.92$ and $4.75\%$ to $0.01$,
+$0.37$ and $0.51\%$. At $\ell=840$ it closes $3.34\%$ only to $3.09\%$, and
+what remains there is not assigned.
 
 
 % === BEGIN exact v1.3.0 source expansion: supplementary-materials/section-free-streaming-v1.4.0.tex ===
@@ -4734,7 +4971,12 @@ In the environment of 3 November the Sachs--Wolfe source at $\eta_*$ carries
 the wave at $A/|P|$ of $0.5$ to $0.8$, on a pedestal larger than the
 oscillation. With the radiation era solved it oscillates through zero, with
 $A/|P|$ from $4$ to $21$, at the table's sound horizon to $0.8\%$, and the
-Doppler source is in quadrature with it to $1.3\%$ of $\pi/2$.
+Doppler source is in quadrature with it to $1.3\%$ of $\pi/2$ (v1.4.0). Since
+v1.5.0 the Doppler source reads the baryons' own velocity through the
+transition: the Sachs--Wolfe source oscillates with $A/|P|$ from $4$ to $16$,
+at $0.9905$ of the table's sound horizon, and the Doppler source oscillates
+at $0.9814$ of it, its phase less the Sachs--Wolfe phase $+0.994$ to $+1.083$
+of $\pi/2$ from $k\simeq100$ to $500$: in quadrature to $8.3\%$.
 
 \paragraph{The rank-zero frame rule.} The frame rule for rank zero is
 measured. Under a change of frame $C_0$ shifts by $+kv/3$ and $\tfrac k3\tau_1$ by $-kv/3$, so only their
@@ -4743,7 +4985,7 @@ to $2.1\times10^{-14}$ over the visibility window for $k=2$--$600$, which is
 double-precision roundoff, while $C_0$ alone is $0$ in the Newtonian frame and
 $185$ in the CDM frame at $k=300$ (D42 at \texttt{3bb4490}). The restated
 D42 reads the bracket as $C_0$ under Paper~1's source, which equals it
-identically, and finds the two frames agreeing to $2.6\times10^{-15}$. $C_0$
+identically, and finds the two frames agreeing to $1.3\times10^{-15}$. $C_0$
 is built from the
 shear, which vanishes in a shear-free frame, so there the bracket \emph{is}
 $\tfrac k3\tau_1$, the photon dipole relative to a shear-free $u^a$, and it
@@ -4910,19 +5152,20 @@ $j_\ell$ slot and returned, as $\hat v_B$, to the $j_\ell'$ slot it came
 from. The difference of the two sides of \eqref{eq:assembly-invariant} is
 zero in exact symbols, for arbitrary $W$, $\kappa'$ and coefficients.
 
-\paragraph{The registrations scored.} D44, released on 4 November and rerun
-on the solved potential at v1.4.0, scores
+\paragraph{The registrations scored.} D44, released on 4 November, rerun
+on the solved potential at v1.4.0 and on v1.5.0's tree, scores
 the four registrations on Einstein--de~Sitter, $\Lambda$CDM and
 \texttt{PLANCK\_MODEL}: at the coefficients for $k=2$ to $400$, and in the
 transfer on F9's $k$ grid to $k=1500$. Registration \emph{(a)} holds. With
 Paper~1's signs the largest relative frame shift over the window
-$W>10^{-10}$ is at most $2.6\times10^{-13}$ at rank zero,
-$2.8\times10^{-13}$ in the scattering condition and $6.5\times10^{-16}$ in the
+$W>10^{-10}$ is at most $3.6\times10^{-13}$ at rank zero (on
+Einstein--de~Sitter; $1.8\times10^{-14}$ on the other two),
+$5.8\times10^{-16}$ in the scattering condition and $4.9\times10^{-16}$ in the
 gravitational one, while as built the rank-zero and gravitational conditions
-fail at order one, $1.0$ and $1.5$--$2.0$. Registration \emph{(b)} holds: in
+fail at order one, $1.0$ and $0.67$--$0.86$. Registration \emph{(b)} holds: in
 the Newtonian frame the $W$-carried gravitational content equals
-$-(\Phi_A'-\Phi_H')$ to $4.3\times10^{-16}$, against $10^2$ to $2\times10^{11}$
-as built, so $\tfrac k3\tau_1$ cancels.
+$-(\Phi_A'-\Phi_H')$ to $4.1\times10^{-16}$, against $1.1\times10^2$ to
+$1.4\times10^{11}$ as built, so $\tfrac k3\tau_1$ cancels.
 
 Registration \emph{(c)} was printed against the bracket at $W$ with its
 visibility terms. On 3 November, before the run, it was restated as a
@@ -4930,18 +5173,19 @@ statement about the uncollapsed identity, which is the three-slot assembly
 term for term, because the collapsed form keeps
 $-\kappa'(\eta_*)\Delta C_2(\eta_*)$ at the boundary and drops the bulk
 partners that cancel it. In that form it holds. The three slots give one
-$C_\ell$ in both frames to $3.5\times10^{-14}$, and each mode to
-$3.0\times10^{-8}$, below D44's stated thresholds of $10^{-12}$ for $C_\ell$
+$C_\ell$ in both frames to $2.3\times10^{-14}$, and each mode to
+$6.7\times10^{-9}$, below D44's stated thresholds of $10^{-12}$ for $C_\ell$
 and $10^{-6}$ per mode; and on
 Einstein--de~Sitter the integrated slot carries a fraction
-$2.6\times10^{-23}$ of the power, so no power is put late where the
+$2.3\times10^{-23}$ of the power, so no power is put late where the
 potentials are constant. A competing prediction, that this slot would carry
 late power there, is refuted. The collapsed form, measured
-alongside, differs between the frames at order one, $1.2$ to $1.6$, as the
+alongside, differs between the frames at order one, $1.2$ to $1.5$, as the
 restatement said it would.
 
-Registration \emph{(d)} holds on Einstein--de~Sitter and, with the potential
-solved through the radiation era, on \texttt{PLANCK\_MODEL}. The three slots
+\emph{As scored at v1.4.0.} Registration \emph{(d)} held on
+Einstein--de~Sitter and, with the potential solved through the radiation era,
+on \texttt{PLANCK\_MODEL}. The three slots
 are identical in the two frames on every background, to
 $4.7\times10^{-15}$ on \texttt{PLANCK\_MODEL}. On Einstein--de~Sitter, with
 $\ell_A=190.6$, they put maxima of $D_\ell$ at $\ell=165$ and $495$ and a
@@ -4955,6 +5199,24 @@ $\ell_A=266.7$, they put maxima at $210$, $480$, $705$ and $990$ and a first
 trough at $375$ on D44's $\Delta\ell=15$ grid, with the first maximum at
 $0.77\,\ell_A$, where CAMB and CLASS put maxima at $206$, $491$, $730$,
 $1014$ and $1276$ ($1277$ for CLASS).
+
+\emph{Scored again on v1.5.0's tree.} Registration \emph{(d)} holds on
+\texttt{PLANCK\_MODEL} and, with its radiation, on $\Lambda$CDM, and is not met
+on Einstein--de~Sitter as scored. The three slots are identical in the two
+frames to $5.5\times10^{-15}$ on \texttt{PLANCK\_MODEL} and $2.3\times10^{-14}$
+at most. On \texttt{PLANCK\_MODEL}, with $\ell_A=268.1$, they put maxima at
+$210$, $495$, $720$ and $1005$ and a first trough at $375$, the first maximum
+at $0.76\,\ell_A$; on $\Lambda$CDM, maxima at $210$, $480$, $720$ and $1005$
+and a trough at $375$, the first at $0.77\,\ell_A$. On Einstein--de~Sitter,
+with $\ell_A=191.3$, they put maxima at $150$ and $495$, the first at
+$0.81\,\ell_A$. The minimum between them is still in the curve, at
+$\ell=345$ to $360$, but it stands $0.084$ of $D_{30}$ below the second
+maximum against the rule's threshold of $0.110$, a tenth of the first, so the
+rule counts no trough; at v1.4.0 it stood $0.123$ below against $0.116$. With
+\emph{(a)}--\emph{(c)} holding, the registration reads a failure of \emph{(d)}
+as a loss of the series that is not a frame defect, and that is what this
+is: a shallower minimum on the one background with no radiation era, whose
+even peaks are absent (F9).
 
 The registration reads a failure of \emph{(d)} with \emph{(a)}--\emph{(c)}
 holding as a loss of the series that is not a frame defect, and names the
@@ -4971,7 +5233,7 @@ $-\tfrac23\Phi_A$ and the radiation-era potential
 \eqref{eq:radiation-potential} was not wired: the radiation era was half
 present. The Sachs--Wolfe source at last scattering was then $0.187$ against
 $\Phi_A/3=0.310$, with $0.535$ in the integrated slot, where
-\texttt{LCDM\_MODEL}, whose background carries no radiation, returns
+\texttt{LCDM\_MODEL}, whose background then carried no radiation, returned
 $\Phi_A/3$ to three figures, $0.3331$, and $2\Delta\Phi=0.442$ in the
 integrated slot. F9's \texttt{PLANCK\_MODEL} curve below $\ell\simeq30$, its
 dip near $\ell=5$ included, was therefore the incomplete radiation era and
@@ -4982,10 +5244,11 @@ solved (\S\ref{sec:a3-construction}) the series appears.
 
 D45 measures where the slots cancel, and on the solved potential no pair
 cancels at $\ell=100$--$400$. There the integrated slot's own spectrum is
-$0.7$--$6.6\%$ of $C_\ell$, and twice its cross-spectrum with the
-Sachs--Wolfe slot adds up to $22\%$, largest at $\ell=165$--$180$ and $21\%$
-at the first maximum, in phase, turning negative near $\ell=370$. The maxima
-are the same with and without the integrated slot. From $\ell=2$ to $10$
+$1.0$--$6.8\%$ of $C_\ell$, and twice its cross-spectrum with the
+Sachs--Wolfe slot adds up to $23\%$, largest at $\ell=180$ and $23\%$ at the
+first maximum, in phase, turning negative at $\ell=375$. The maxima are the
+same with and without the integrated slot except the second, at $495$ with it
+and $480$ without, where $D_\ell$ differs by $0.2\%$. From $\ell=2$ to $10$
 twice that cross-spectrum runs from $-0.38$ to $-0.27$ of the total, against
 $-0.12$ at $\ell=2$ on $\Lambda$CDM, and the integrated slot's own spectrum
 is at most $0.38$ of the total, at $\ell=2$. On the released potential the
@@ -5055,9 +5318,9 @@ Raising the acoustic grid from $24$ to $96$ points per period moves the
 difference by a factor of $1.00$, and halving the line-of-sight step moves it
 by $1.00$, so it belongs to neither grid; anchoring the reconstruction at each
 mode's own start takes the difference between the two moments to
-$2$--$9\times10^{-5}$. On $\Lambda$CDM, whose potential is constant until
-$\Lambda$, the start rule does not act, and the $4\times10^{-4}$ there is not
-yet attributed. The start rule acts inside the slots as well: on
+$2$--$9\times10^{-5}$. On $\Lambda$CDM, whose potential was then constant
+until $\Lambda$, the start rule did not act, and the $4\times10^{-4}$ there was
+not attributed. The start rule acts inside the slots as well: on
 \texttt{PLANCK\_MODEL} the Sachs--Wolfe source at last scattering jumps from
 $0.185$ at $k=2.7$ to $0.296$ at $k=2.8$, and F9 carries a bump at
 $\ell\simeq7$--$12$, inside the region v1.3.0 already gives to A-3. The start
@@ -5491,7 +5754,7 @@ $-2v'/k$. Paper~1's source corrects both. Its rank-one gravitational term has
 the opposite sign, so $-C_1'$ carries $-\tfrac k3\tau_1$ and the row's
 $+\tfrac k3\tau_1$ cancels it rather than doubling it. The rank-zero
 coefficient is then the bracket $C_0+\tfrac k3\tau_1$, frame-invariant to
-$2.1\times10^{-14}$ (D42 at \texttt{3bb4490}) and to $2.6\times10^{-15}$ in the
+$2.1\times10^{-14}$ (D42 at \texttt{3bb4490}) and to $1.3\times10^{-15}$ in the
 restated D42. The table of \S\ref{sec:w-form} shows that
 neither correction works alone, and C8h--C8k in \texttt{c8} reproduce its
 rank-zero and gravitational columns from the frame table. So T-107 refutes the
@@ -5918,7 +6181,7 @@ Secs.~V--VI, must be included with the endpoint conditions.}
 This section is the record of the frame discrepancy of (102) as built, and of
 how its site was localised before the v1.3.0 assembly removed it
 (\S\ref{sec:w-form}; D44 gives one $C_\ell$ in both frames to
-$4\times10^{-14}$). Every exclusion below carries the instrument that licenses
+$2\times10^{-14}$). Every exclusion below carries the instrument that licenses
 it and a grade. The measurements are recorded in
 \texttt{provenance/BUNDLE-DEFECTS-v1.md}, which is authoritative; numbers
 appear here only where the argument cannot be followed without them.
@@ -6526,7 +6789,7 @@ $\ell=0$ row is settled by the frame conditions, C8h--C8k
 \texttt{RANK\_ONE\_SOURCE} to Paper~1's source at run time, so $C_0$ carries
 $a\mathcal B_0$ on the released route while the module default stays the
 antecedent's. The end-to-end two-frame test exists: D44 draws one $C_\ell$
-in both frames to $4\times10^{-14}$ from the assembly of
+in both frames to $2\times10^{-14}$ from the assembly of
 \eqref{eq:assembly-invariant} in \texttt{line\_of\_sight.py}, which places
 the gravitational slots at $W$ and the scattering slot at $\mathcal V$ by
 construction, so no weight switch selects them; and its registration
@@ -6535,9 +6798,10 @@ $10^{-13}$, the check the \texttt{frame\_transform.py} row asked for. Three
 things are still owed. The late integrated term on the $\Lambda$ backgrounds
 is measured (F11, D45) and scored by no registration of \S\ref{sec:w-form}. The
 photon hierarchy past decoupling is built as the photons' source of gravity
-(\S\ref{sec:a3-construction}), while the line of sight still reads the held
-pair (A-5). And the spectrum's heights, recorded beside \emph{(f)} and gated
-nowhere, wait on A-5.
+(\S\ref{sec:a3-construction}), and the line of sight read the held pair until
+v1.5.0, which carries the photons through the transition on their own
+hierarchy (\S\ref{sec:a5-construction}). And the spectrum's heights are
+recorded beside \emph{(f)} and gated nowhere (\S\ref{sec:a5-scored}).
 
 \subsection{Acceptance order for the physical spectrum}
 
@@ -6551,9 +6815,9 @@ it must be permitted to accumulate after the visibility has closed.
 A source weighted only by $\mathcal V$ cannot pass that late-time test
 if its potential evolution occurs where $\mathcal V$ is negligible. The
 assembly of \eqref{eq:assembly-invariant} carries the integrated term at
-$W$, and on Einstein--de~Sitter its slot holds $2.6\times10^{-23}$ of the
+$W$, and on Einstein--de~Sitter its slot holds $2.3\times10^{-23}$ of the
 power (registration \emph{(c)}, \S\ref{sec:w-form}). On
-\texttt{PLANCK\_MODEL}, with the potential solved, $21\%$ of today's $C_2$ is
+\texttt{PLANCK\_MODEL}, with the potential solved, $20\%$ of today's $C_2$ is
 laid down after the visibility has closed (F11), and no registration scores
 the $\Lambda$ backgrounds against this condition.\footnote{\texttt{TAU\_CONTINUATION="freeze"} in
 \texttt{functions/spectra/pipeline.py} holds the acoustic pair at its value
@@ -6572,22 +6836,24 @@ freeze remains a defect in its own right: the \texttt{free\_stream} branch
 carries no gravitational source, and the continuation the radiation era
 asks for is the hierarchy with its rank-zero and rank-one sources, which the
 construction carries as the photons' source of gravity
-(\S\ref{sec:a3-construction}) while the line of sight still reads the held
-pair (A-5).}
+(\S\ref{sec:a3-construction}), and since v1.5.0 the line of sight reads it
+through the transition (\S\ref{sec:a5-construction}).}
 These are separate conditions from the existence of acoustic
 oscillations in the source or the agreement of two internally shared
 normalisation routes. The released spectrum is therefore a reconstruction
 of the line of sight and not yet the physical $C_\ell$. On the solved
-potential the acoustic series is in place, and what separates it from the
-physical $C_\ell$ is A-5 and the bundle's radiation being photons
-alone.\footnote{F9 draws the
+potential the acoustic series is in place, and since v1.5.0 the photons
+pass through the transition on their own hierarchy. What separates it from
+the physical $C_\ell$ is the bundle's radiation being photons alone and the
+quadrupole's feedback on the released path being unpolarised.\footnote{F9 draws the
 assembly of \eqref{eq:assembly-invariant} since 4 November. At v1.3.0 its odd
 acoustic peaks were present on the Planck background and its even peaks
 absent, the first maximum was at $0.71\,\ell_A$ against the matched $0.7723$,
 and the low-$\ell$ plateau was not recovered. With the potential solved through
 the radiation era (\S\ref{sec:a3-construction}) the first maximum is at
-$205.5=0.770\,\ell_A$ by F9's estimator, which puts CAMB's at $206.1$, and
-inside the registered $206\pm6$, the acoustic series is
+$205.5=0.770\,\ell_A$ by F9's estimator at v1.4.0, and $206.0=0.768\,\ell_A$
+since v1.5.0, which puts CAMB's at $206.1$, and inside the registered
+$206\pm6$, the acoustic series is
 in place with maxima at $\ell=210$, $480$ and $720$ and the first interior
 minimum at $360$, CAMB's falling on the same grid points, the curve below
 $\ell=30$ lies within $1.8\%$ of CAMB's shape, and the heights, recorded and
@@ -6745,7 +7011,7 @@ The pinned inspection is read-only at commit
 and the frame-control branches were not run for it. Of the runs the first
 edition of this section asked for before a physical claim could close, the
 common-endpoint $C_\ell$ has been made: D44 gives one $C_\ell$ in both
-frames to $4\times10^{-14}$ on Einstein--de~Sitter, $\Lambda$CDM and the
+frames to $2\times10^{-14}$ on Einstein--de~Sitter, $\Lambda$CDM and the
 Planck set (\S\ref{sec:w-form}). The journal matching rows are derived
 above. The low-$\ell$ plateau and the peak heights are the radiation era's
 and remain open (\S\ref{sec:a3-construction}).
@@ -6863,7 +7129,7 @@ $\kappa'$ carried inside $C_1$. Until F5 was regenerated (T-197) this
 paragraph quoted a median of $15\%$, from a figure drawn before the
 line-of-sight weight and the dipole's normalisation were settled. The
 assembly of \S\ref{sec:w-form} has no such gap, one $C_\ell$ in both frames
-to $4\times10^{-14}$ (D44).
+to $2\times10^{-14}$ (D44).
 
 Third, a ratio of two spectra is not a ratio of two amplitudes.
 $D_\ell=\ell(\ell+1)C_\ell/2\pi$ is renormalised at $\ell=30$ in every released
@@ -6886,7 +7152,7 @@ The two route comparisons in this bundle check different things.
   alone & exact in $\mathbb Q$ to $\ell=2000$ \\
 \textbf{criterion 5b}: (102) against (177)--(179) & the \emph{assembly order}
   alone --- generic-then-specialised against Newtonian-from-the-start &
-  $5.1\times10^{-6}$ against a $10^{-3}$ bar \\
+  $2.5\times10^{-6}$ against a $10^{-3}$ bar \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -6912,7 +7178,7 @@ A-1 and A-2 record the difference, and at $C_\ell$ the two weightings differ
 by a factor of eighty across the Sachs--Wolfe plateau for that reason alone.
 Weighting both sides alike removes the one thing the comparison is not
 about, so that what remains is the assembly algebra, and 5b's
-$5.1\times10^{-6}$ therefore says nothing about the weight question of
+$2.5\times10^{-6}$ therefore says nothing about the weight question of
 \S\ref{sec:w-form}.
 
 \paragraph{External codes.} 5b says nothing about agreement with an external
@@ -6922,7 +7188,9 @@ itemised by approximation rather than totalled, in the table of
 \S\ref{sec:comparison}; the released
 assembly's distance is F9's, with first maxima at $165.4$, $143.8$ and
 $188.5$ at v1.3.0, $159.6$, $139.9$ and $188.1$ with the radiation era's
-start (T-193), and $159.6$, $139.8$ and $205.5$ with it solved (v1.4.0),
+start (T-193), $159.6$, $139.8$ and $205.5$ with it solved (v1.4.0), and
+$153.4$, $204.0$ and $206.0$ with the photons through the transition and
+$\Lambda$CDM's radiation (v1.5.0),
 against the external codes' $206$, and the driving that sets
 the heights is A-3's. A bundle gated on an external code would be measuring that
 code; this one is gated on its own two routes and reports the distance
@@ -6940,7 +7208,7 @@ rational weights & that \eqref{eq:186}'s and \eqref{eq:187-188}'s prefactors are
   both exactly~1, as rationals, to $\ell=2000$ &
   anything about $\tau_\ell$: the weights cancel whatever multiplies them \\
 \textbf{criterion 5b} & that the generic and Newtonian assemblies agree, at
-  $5.1\times10^{-6}$ & the background, the recombination history, the acoustic
+  $2.5\times10^{-6}$ & the background, the recombination history, the acoustic
   solve, the Bessel table, the damping, or \emph{the weight} --- every one of
   them is shared \\
 rank decomposition & that the ranks sum to the total, $4.1\times10^{-16}$ in
@@ -6956,7 +7224,8 @@ No gate in this section validates the assembled spectrum. The checks above
 pass, and they pass on (102) as built, whose first acoustic peak sits at
 $0.6476\,\ell_A$ against the matched $0.7723$; the released assembly's first
 maximum sat at $0.71\,\ell_A$ on the Planck set, and with the radiation era
-solved it is at $0.770\,\ell_A$ (F9), scored by the registered \emph{(f)} and
+solved it is at $0.770\,\ell_A$ (F9), and at $0.768\,\ell_A$ through the
+tight-coupling transition (v1.5.0), scored by the registered \emph{(f)} and
 reached by none of these gates. There is no
 contradiction in that, and it is why the table has its third column: every
 one of these gates holds fixed, or is indifferent to, the part that is
@@ -6999,7 +7268,7 @@ The tolerance is measured rather than chosen, and what it is measured
 against changed once it was run. The original rule took the CAMB--CLASS
 mutual difference as the floor, on the ground that no agreement can be
 claimed tighter than two independent codes agree with each other. That floor
-is $0.370\%$ across the acoustic peaks, and (102) as built stands at $86.2\%$
+is $0.370\%$ across the acoustic peaks, and (102) as built stands at $86.3\%$
 there, as the table below records: a slow-decoupling solution with no
 polarisation hierarchy, no neutrino anisotropic stress and a
 visibility-weighted line of sight, set against two full Boltzmann codes. A
@@ -7013,7 +7282,7 @@ The paper states the relation and carries it out on the page; computing both
 forms and comparing them is the part of the claim arithmetic can settle, and
 it had not been done. Measured here over three
 backgrounds, nine modes $0.3\le k\le600$ and $2\le\ell\le600$, the two agree to
-$5.1\times10^{-6}$ worst and $5.0\times10^{-11}$ median against a gate of
+$2.5\times10^{-6}$ worst and $4.3\times10^{-11}$ median against a gate of
 $10^{-3}$ on the release tree, and to $9.5\times10^{-6}$ and
 $2.7\times10^{-8}$ when the criterion closed at v1.2.0. The comparison is stated at the transfer level at fixed $k$ with the
 same line-of-sight weight on both sides: at $C_\ell$ the two branches differ by
@@ -7377,13 +7646,15 @@ and even peaks absent, with the first maximum at $0.71\,\ell_A$ on the Planck
 set against the matched $0.7723$, and the plateau on that background was not
 recovered (T-192). With the radiation era solved the series is in place, with
 the first maximum at $0.770\,\ell_A$ and the curve below $\ell\simeq30$
-within $1.8\%$ of CAMB's shape (F9, \S\ref{sec:a3-construction}).
+within $1.8\%$ of CAMB's shape (F9, \S\ref{sec:a3-construction}); through
+the tight-coupling transition, $0.768\,\ell_A$ and $0.07\%$
+(\S\ref{sec:a5-scored}).
 
 v1.3.0 did not bound the envelope approximations A-3, A-5 and the damping
 inputs, which were deferred to v1.4.0 because changing an envelope term
 mid-measurement moves the number being measured for reasons unrelated to it.
-v1.4.0 builds the radiation era, A-3 (\S\ref{sec:release-v140}), and A-5 and
-the damping inputs move to v1.5.0. No release has
+v1.4.0 builds the radiation era, A-3 (\S\ref{sec:release-v140}), and v1.5.0
+A-5 and the damping inputs (\S\ref{sec:release-v150}). No release has
 bounded the accuracy of the source as distinct from the consistency of its
 assembly. The recombination grid moved the primary term by $1.2\%$ and both
 routes of criterion~5b share it, so the criterion cannot see it; that is
@@ -7427,6 +7698,35 @@ with, which set $N_{\rm eff}=0$. The late integrated term on the $\Lambda$
 backgrounds is measured, $21\%$ of today's $C_2$ on \texttt{PLANCK\_MODEL}
 (F11) and $0.25$ of it on \texttt{LCDM\_MODEL} (D45), and no registration
 scores it.
+
+\subsection{v1.5.0: the tight-coupling transition}
+\label{sec:release-v150}
+v1.5.0 carries the photons through the end of tight coupling, approximation
+A-5, in the three steps registered before any was built
+(\S\ref{sec:a5-construction}): helium in the recombination on every
+background, \texttt{LCDM\_MODEL}'s radiation, and the transition itself. The
+photons leave the tight-coupling pair at the first of $x=10^{-2}$ and
+$\mathcal H/\kappa'=10^{-2}$ for their own hierarchy, with Thomson
+scattering's term and the baryons' drag. The quadrupole's feedback is
+unpolarised, $\bar f_2=\tfrac1{10}$. The Doppler slot reads the baryons' own
+velocity, and a fourth slot carries the in-scattered quadrupole. The
+hierarchy diffuses the photons itself, so no diffusion factor is applied on
+the released path. Every registered gate holds, and the heights are recorded
+(\S\ref{sec:a5-scored}). On \texttt{PLANCK\_MODEL} the first maximum lies at
+$\ell=206.0=0.768\,\ell_A$, and below $\ell\simeq30$ the curve lies within
+$0.07\%$ of CAMB's shape. The heights stand within $4.8\%$ of CAMB's at the
+three maxima and $3.67\%$ rms over $30\le\ell\le990$; with the polarised
+feedback, which is recorded and not released, they stand at $1.33\%$ rms.
+
+v1.5.0 does not establish the physical spectrum. The bundle's radiation is
+photons alone, as in the CAMB and CLASS runs it is compared with
+($N_{\rm eff}=0$). The released feedback is unpolarised, and the heights are
+gated nowhere. The photons' exit from the constraints jumps in $k$ by about
+$10^{-4}$ of a mode's transfer (T-217), which a criterion ruled for the next
+regeneration removes. On Einstein--de~Sitter the minimum between the two
+maxima no longer meets the shared prominence rule (\S\ref{sec:w-form}). The
+late integrated term on \texttt{PLANCK\_MODEL} is measured, $20\%$ of today's
+$C_2$ (F11), and no registration scores it.
 
 \paragraph{Planned end of the implementation sequence.}
 The physics-facing objective of v1.6.0 is to bring the \emph{full
@@ -7747,11 +8047,12 @@ $\Lambda$CDM and, at v1.3.0 on the released potential, a single maximum on
 \texttt{PLANCK\_MODEL} (registration \emph{(d)}). The even peaks it left out
 were the undriven oscillator's. With the potential solved through the
 radiation era (\S\ref{sec:a3-construction}) the series appears on
-\texttt{PLANCK\_MODEL}: D44 finds maxima at $\ell=210$, $480$, $705$ and $990$
+\texttt{PLANCK\_MODEL}: D44 finds maxima at $\ell=210$, $495$, $720$ and $1005$
 and a first trough at $375$ on its $\Delta\ell=15$ grid, D46 finds maxima at
 $\ell=210$, $480$ and $720$ and a first interior minimum at $360$ on its
-$\Delta\ell=30$ grid, and the first maximum is at $0.770\,\ell_A=205.5$,
-inside the registered $206\pm6$.
+$\Delta\ell=30$ grid, and the first maximum is at $0.768\,\ell_A=206.0$,
+inside the registered $206\pm6$ ($0.770\,\ell_A=205.5$ at v1.4.0, when D44's
+maxima were at $705$ and $990$).
 
 \section{Implications}
 \label{sec:implications}
@@ -7971,7 +8272,7 @@ settled it where something has. The supporting history is in
   (\S\ref{sec:a3-construction}, D46). The line of sight still reads the held
   pair, in v1.3.0 and in v1.4.0, until A-5,
   and $\mathcal V(\eta_{\rm couple})/\mathcal V(\eta_*)$ is not measured.
-  A-5's construction removes the hold: the hierarchy is carried until the
+  A-5 removes the hold from the released path in v1.5.0: the hierarchy is carried until the
   visibility still to come falls below $10^{-4}$
   (\S\ref{sec:a5-construction}).
   T-145 measured the hold. T-147's numbers for releasing it ran on a
@@ -7983,7 +8284,7 @@ settled it where something has. The supporting history is in
   zero on both sides and tests nothing there. & Answered by D44's
   registration \emph{(a)}: with Paper~1's signs the three frame conditions
   hold at the coefficients on every background, the gravitational one to
-  $6.5\times10^{-16}$ (\S\ref{sec:w-form}) \\
+  $4.9\times10^{-16}$ (\S\ref{sec:w-form}) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -8038,15 +8339,15 @@ signature is present.
 
 The second half has run. With the integrated term carried at $W$ in the
 assembly of \S\ref{sec:w-form}, the late share on Einstein--de~Sitter is
-$2.6\times10^{-23}$ (D44, registration \emph{(c)}), which is the control
+$2.3\times10^{-23}$ (D44, registration \emph{(c)}), which is the control
 holding. The late share at $\ell=2$ on the two $\Lambda$ backgrounds had to be
 non-zero, or discrepancy~(i) was not the mechanism and a second effect shared
 its signature. It is non-zero on both. On \texttt{LCDM\_MODEL}, whose
-potential is constant until $\Lambda$, the integrated slot is all late, and
-D45's slot spectra put the late share of $C_2$ at $0.25$: the slot's own
-$0.36$ with its crosses, $-0.12$ and $+0.01$. On \texttt{PLANCK\_MODEL}, with
-the potential solved, F11 counts $21\%$ of today's $C_2$ laid down after the
-visibility has closed. By the discriminator's own test the reading above is
+potential was constant until $\Lambda$ before v1.5.0 gave it radiation, the
+integrated slot was all late, and D45's slot spectra put the late share of
+$C_2$ at $0.25$: the slot's own $0.36$ with its crosses, $-0.12$ and $+0.01$.
+On \texttt{PLANCK\_MODEL}, with the potential solved, F11 counts $20\%$ of
+today's $C_2$ laid down after the visibility has closed ($21\%$ at v1.4.0). By the discriminator's own test the reading above is
 established.
 
 % === END source expansion: supplementary-materials/questions-open-v1.4.0.tex ===
@@ -9041,15 +9342,21 @@ $\ell_A=\pi r_\theta/r_s$. Two whose peaks sit at the same $\ell_A$ and still
 look different do not differ by a parameter, and the difference is in
 \texttt{provenance/BUNDLE-DEFECTS-v1.md}.
 
-Two rows carry a known defect and say so rather than being quietly correct for
-a different question. $\Omega_r=0$ is the control on Einstein--de~Sitter,
-which is what makes that background the one where A-3 and $T(k)$ are
-identically inapplicable; on \textsc{lcdm} it is neither a control nor
-intended, and it amounts to $37\%$ in $\ell_A$ through $\eta_*$ at
-$1.571\times$ and $r_s$ at $1.610\times$ (findings T-81c, T-83). $k_D$ is
-the $R=0$ value, because \texttt{diffusion\_scale} is called with $R$ zeroed
-while the oscillator beside it runs at $R(\eta_*)\simeq0.61$ (finding T-21,
-measured at $\ell_D=1783$ against $1985$).
+One row carries a known defect and says so rather than being quietly correct
+for a different question. $k_D$ is the $R=0$ value, because
+\texttt{diffusion\_scale} is called with $R$ zeroed while the oscillator
+beside it runs at $R(\eta_*)\simeq0.62$ (finding T-21): on
+\texttt{PLANCK\_MODEL}, with $f_2=\tfrac9{10}$ and helium, it puts
+$\ell_D=k_Dr_\theta$ at $1823$ as called, against $2051$ with $R(\eta)$. The
+factor that scale sets survives in the printed route and in criterion~5b; the
+released spectrum's photons diffuse through A-5's hierarchy and carry none.
+$\Omega_r=0$ is the control on Einstein--de~Sitter, which is what makes that
+background the one where A-3 and $T(k)$ are identically inapplicable. On
+\textsc{lcdm} it was zero as well until v1.5.0, neither a control nor
+intended, and cost $37\%$ in $\ell_A$ through $\eta_*$ at $1.571\times$ and
+$r_s$ at $1.610\times$ (findings T-81c, T-83). \textsc{lcdm} carries its
+photons since v1.5.0's second step (\S\ref{sec:a5-construction}), which
+repairs T-81c, and its row is computed with them (T-216).
 
 \input{tables/model-parameters-layout-v1.3.5.tex}
 

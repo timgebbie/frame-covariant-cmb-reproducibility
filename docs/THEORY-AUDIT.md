@@ -2,7 +2,7 @@
 
 > **Generated, not transcribed. Do not edit by hand.**
 >
-> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-02 12:10 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
+> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-08 17:01 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
 
 **Status: ALL CHECKS PASS** — 140 assertions across 17 instruments.
 
@@ -362,7 +362,7 @@ With the potentials defined by $E_{ab}\mp\tfrac12\pi_{ab}$ and the photons' stre
 | `planck_at_10` | -0.00393705 |
 | `opposite_phase` | 0.0422804 |
 
-*Instrument: `tests/frame/c14_photon_anisotropic_stress.py`, sha256 `963ede728a0c…`*
+*Instrument: `tests/frame/c14_photon_anisotropic_stress.py`, sha256 `6b555fa99ef8…`*
 
 ### The temperature row of the acoustic pair
 
@@ -484,7 +484,7 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 
 | | |
 |---|---|
-| generated | 2026-12-02 12:10 UTC |
+| generated | 2026-12-08 17:01 UTC |
 | python | 3.13.18 |
 | numpy | 2.5.3 |
 | scipy | 1.18.1 |
