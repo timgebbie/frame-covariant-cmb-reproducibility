@@ -3,6 +3,30 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
+## [Unreleased] — v1.5.1 in preparation
+
+### Opening v1.5.1-dev, and the sequence after v1.5.0
+
+- **v1.5.1-dev opens as a patch** (`scripts/bump_release.py --open 1.5.1`),
+  at the PI's ruling of 9 December: the photons' exit from the potential's
+  constraints (T-217) is corrected before v1.6.0, so that v1.6.0, with its new
+  terms switched off, reproduces a tagged release. The release sequence gains
+  the patch's row, the header describes the patch, and `Last release:` now
+  describes v1.5.0 rather than v1.4.0 (the T-16 class: the script flips the
+  version token, not the prose beside it).
+- **The README's *Future situation* records the sequence after v1.5.0**, as
+  the PI accepted it on 9 December. v1.6.0's test is registered under three
+  rules: a difference against v1.5.1 at a fixed treatment of polarisation, at
+  $\bar f_2=\tfrac1{10}$ and $\tfrac14$; the null, quartic in $\Phi$ and equal
+  to standard lensing; and the deflection counted once, with the deflection
+  taken as a remapping, the bounded remainder carried in the hierarchy, and
+  the seamless route kept as a control on a reduced range of $\ell$. After it:
+  v1.7.0 on every background; v1.8.0, the neutrinos, and v1.9.0, reionisation,
+  as Part A physics before any calibration; v1.10.0 only if still needed;
+  calibration in a separate repository, with an emulator; the v2 line, the
+  trace-free model as a register entry and the almost-EGS bounds; the v3 line,
+  Part B.
+
 ## [1.5.0] — 2026-12-09
 
 ### The release commit

@@ -1,24 +1,22 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.5.0** — the tight-coupling transition (approximation A-5).
-The recombination first gains helium on every background, as the CAMB and
-CLASS spectra it is compared with carry it, and `LCDM_MODEL` gains its
-radiation. Then the photons are carried through the end of tight coupling,
-with the baryons' slip and a quadrupole that grows as scattering weakens, in
-place of the moments v1.4.0 holds after $6\eta_\ast$. Thomson scattering
-feeds the quadrupole back unpolarised, and the polarised feedback is measured
-beside it. The hierarchy then diffuses the photons itself, so the diffusion
-factor comes off, and its scale, at the baryon loading, is kept as the
-envelope the hierarchy is scored against. Supplement v1.5.1 registered the
-three steps before any was built, and every registered gate holds (supplement
-v1.5.4): on Planck the first maximum lies at 206.0, and the heights, recorded
-and not gated, stand within 4.8% of CAMB's at the maxima.
-**Last release: v1.5.0** — 9 December 2026. The previous release, v1.4.0
-(tagged 2026-11-25), solved the radiation era on the frame-invariant line of
-sight: each mode starts deep in the radiation era on the adiabatic growing
-mode, and its potential is solved with the CDM, the baryons and the photons;
-that potential drives the acoustic oscillator and both slots (A-3). On Planck
-the first maximum lay at 205.5, inside the registered $206\pm6$.
+Version: **v1.5.1-dev** — a patch to v1.5.0: the photons' exit from the
+potential's constraints made independent of where in an oscillation it falls
+(T-217). On v1.5.0 the exit near $k\simeq900$ grazes its threshold and falls
+at $\eta=0.113$ or near $0.22$ by the last bit, which moves the transfer by
+$1.2\times10^{-4}$ of its maximum, and v1.5.0's gates are scored at $k=910$
+for that reason. The patch puts no term back and makes no new claim: the
+spectra are regenerated, every number they move is named and re-evidenced,
+and no gate's verdict may change, or the correction is not a patch. It comes
+before v1.6.0 so that v1.6.0, with its new terms switched off, reproduces a
+tagged release. Supplement v1.5.5 registers its test before it is built.
+**Last release: v1.5.0** — 9 December 2026: the tight-coupling transition
+(A-5). The photons are carried through the end of tight coupling on their own
+hierarchy, with Thomson scattering's unpolarised feedback and no diffusion
+factor; helium enters the recombination on every background, and
+`LCDM_MODEL` carries its photons. Every registered gate holds: on Planck the
+first maximum lies at 206.0, and the heights, recorded and not gated, stand
+within 4.8% of CAMB's at the maxima.
 
 Supplement: **v1.5.4** — `SUPPLEMENTARY-MATERIAL-v1.5.4.tex`. The supplement
 has its own version line. An edition records the state of the documentation
@@ -611,7 +609,9 @@ that replaced it.
 ### The release sequence
 
 Each release puts one term back into the calculation, and each is the
-precondition for the next, so the version numbers follow the physics.
+precondition for the next, so the version numbers follow the physics. A patch
+puts none back: it corrects the computation, names every number the
+correction moves, and changes no gate's verdict.
 
 | | the physical question | the term it puts back, and where | evidence |
 |---|---|---|---|
@@ -621,14 +621,17 @@ precondition for the next, so the version numbers follow the physics.
 | **v1.3.0** | *Is the line of sight frame-invariant?* The line-of-sight integral in frame-invariant slots, built from Paper 1's source, with the acoustic oscillator on the derived recombination grid (S33) | `line_of_sight.py`, `RANK_ONE_SOURCE = "paper 1"` in `coefficients.py`, `two_frame.py`, `acoustic.py` | F9, F10, D44, D45 · released |
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | D10, F11 · released |
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
-| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$ | planned |
+| **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase, so that its epoch is continuous in $k$ (T-217); the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · **current** |
+| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$, through the tight-coupling quadrupole's frame-invariant bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$; the effect measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · planned |
 
 v1.6.0 is the release the repository is named for. §5.5 of the antecedent
 drops the shear coupling from the oscillator at $\mathcal O(t_c\varepsilon)$
 on the grounds that $\sigma_{ab}$ is first order, and v1.6.0 stops assuming
 it. v1.5.0 comes first: A-5 makes the quadrupole through which the shear
 enters the oscillator, and it moves the heights v1.4.0 records, so the shear
-terms are scored against an A-5 baseline (the PI, 25 November). The term it restores, $\tfrac25\mathrm D^c\tau_{ac}$, enters the rank-one
+terms are scored against an A-5 baseline (the PI, 25 November), as the patch
+v1.5.1 leaves it, so that v1.6.0 with its new terms switched off reproduces a
+tagged release. The term it restores, $\tfrac25\mathrm D^c\tau_{ac}$, enters the rank-one
 row of the matching, the row v1.3.0 placed in frame-invariant slots, so the
 shear will enter an assembly whose frame behaviour is already measured. The
 shear itself is computed: `cdm_frame_shear` returns $\sigma$, $\dot\sigma$ and
@@ -702,7 +705,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.5.0
+## Current situation: v1.5.1-dev
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -741,7 +744,9 @@ at the maxima and 3.67% rms over $30\le\ell\le990$; with the polarised
 feedback, recorded and not released, 1.33% rms. Supplement v1.5.2 changed no
 equation: it writes the construction in the covariant $\tau_\ell$, and gates
 notation borrowed from first-order gauge-invariant formalisms, whose
-identifications fail at the second order v1.6.0 computes.
+identifications fail at the second order v1.6.0 computes. v1.5.1-dev corrects
+the photons' exit (T-217) as a patch before v1.6.0, and supplement v1.5.5
+registers its test and records the sequence after it (*Future situation*).
 
 ### Artefacts
 
@@ -896,25 +901,53 @@ public and why v1.5.0 and v1.6.0 are not on the critical path for Paper 1.
 
 ## Future situation
 
-v1.6.0 is the next row of the release sequence: the second order in the
-shear, the release this repository is named for. The PI split it from A-5 on
-25 November, as he split A-3 from A-5 for v1.4.0: the shear enters the
-oscillator through the quadrupole that tight coupling suppresses, so the
-shear terms are scored against v1.5.0's A-5 baseline. Every identification
-v1.6.0 uses at second order is derived again at that order in $1+3$
-variables and never carried from a first-order matching (the supplement's
-*Notation leakage*). The baseline is v1.5.0's construction: the photons
-carried through the transition on their own hierarchy, with Thomson
-scattering's unpolarised feedback and no diffusion factor, helium in the
-recombination and `LCDM_MODEL`'s radiation. Its registered test passes, and
-on Planck its heights stand within 4.8% of CAMB's at the maxima, recorded and
-not gated. The photons' exit from the constraints waits on the next
-regeneration (T-217).
+v1.5.1 comes first, a patch: the photons' exit from the constraints made
+independent of where in an oscillation it falls (T-217), so that v1.6.0, with
+its new terms switched off, reproduces a tagged release. v1.6.0 is then the
+next row of the release sequence: the second order in the shear, the release
+this repository is named for. The PI split it from A-5 on 25 November, as he
+split A-3 from A-5 for v1.4.0: the shear enters the oscillator through the
+quadrupole that tight coupling suppresses, so the shear terms are scored
+against the A-5 baseline as v1.5.1 leaves it. Every identification v1.6.0
+uses at second order is derived again at that order in $1+3$ variables and
+never carried from a first-order matching (the supplement's *Notation
+leakage*). The baseline is v1.5.0's construction: the photons carried through
+the transition on their own hierarchy, with Thomson scattering's unpolarised
+feedback and no diffusion factor, helium in the recombination and
+`LCDM_MODEL`'s radiation. Its registered test passes, and on Planck its
+heights stand within 4.8% of CAMB's at the maxima, recorded and not gated.
 
-| | what it adds, physically |
-|---|---|
-| **v2.0.0** | the almost-EGS bounds: how nearly isotropic the radiation has to be for the almost-Friedmann–Lemaître conclusion to hold. This is the theorem the line of work rests on, and the bundle has not yet bounded it; `provenance/ALMOST-EGS-BOUNDS-v1.md` is a table skeleton with no derived bound in it |
-| | possibly a second language. The per-mode loop is 98.3% of one spectrum and embarrassingly parallel, so a compiled implementation is a design question about that loop alone. `CovariantCMBR.jl` is the candidate, and it would port a reconstruction that is already right rather than reconstruct a second time |
+v1.6.0's test is registered in the supplement before any of it is built,
+under three rules. Its effect is measured as a difference against v1.5.1 at a
+fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and
+$\tfrac14$, so that polarisation, when it comes, cannot invalidate it. The
+null is registered with the term: the nonlinear coupling is the $1+3$
+hierarchy's route to lensing, and its contribution to $C_\ell$ is quartic in
+$\Phi$ and equals standard lensing; a residual beyond that is a finding to
+adjudicate, not a result. And the deflection is counted once. The part of the
+second-order angular operator that grows with $\ell$ is the deflection
+itself, and the rest is bounded, so the route the PI accepted on 9 December
+takes the deflection as a remapping, carries the bounded remainder in the
+hierarchy, and keeps the seamless route, everything in the hierarchy, as a
+control on a reduced range of $\ell$, where it converges. That keeps Paper 1's
+claim, one derivation with its frame covariance exhibited, without making the
+production run depend on the hierarchy's convergence at high $\ell$. That the
+hierarchy and the remapping do not count the deflection twice is a registered
+test.
+
+After v1.6.0 the sequence divides by scope, as the PI accepted it on
+9 December: **Part A** is the temperature spectrum, and **Part B** the
+coupled temperature and polarisation. These are planned stages, not results.
+
+| | the question | what it adds, physically |
+|---|---|---|
+| **v1.7.0** | *Is the second-order sky the same on every background?* | v1.6.0 through the full chain on the three models; the quartic contribution measured against its analytic size; the seamless route converged on its reduced range |
+| **v1.8.0** | *What do free-streaming neutrinos do?* | the neutrinos, massless at $N_{\rm eff}=3.044$ where the baseline carries $N_{\rm eff}=0$: a second, collisionless species with its own brightness hierarchy, whose anisotropic stress enters the shear and the electric part of the Weyl tensor, and whose density moves matter–radiation equality. A mass, if calibration needs one, is a later term of its own |
+| **v1.9.0** | *What does reionisation do?* | a second epoch of the visibility, through the Thomson term the hierarchy already carries; for the temperature spectrum, mostly a suppression degenerate with the amplitude |
+| **v1.10.0** | *Is Part A ready to be calibrated?* Only if still needed | performance work on the per-mode loop, the physics unchanged bit for bit. Calibration itself is planned in a separate repository, from a released Part A tag, with an emulator rather than sampling of the solver; nothing returns from it to this repository without a registration here |
+| **v2.x** | *Is trace-free gravity a fourth model? How nearly isotropic must the radiation be?* | the trace-free model as a register entry, which in its minimal form computes as ΛCDM, with $\Lambda$ entering as a constant of integration, and is checked against it for equivalence, with a residual closure only once one is accepted; then the almost-EGS bounds, the theorem the line of work rests on, which the bundle has not yet bounded: `provenance/ALMOST-EGS-BOUNDS-v1.md` is a table skeleton with no derived bound in it |
+| **v3.x** | *What does the polarised hierarchy add?* | Part B, from the screen-projected hierarchy. Its temperature spectrum reproduces Part A's exactly with polarisation generation switched off, and no Part A artefact is relabelled |
+| | | possibly a second language. The per-mode loop is 98.3% of one spectrum and embarrassingly parallel, so a compiled implementation is a design question about that loop alone. `CovariantCMBR.jl` is the candidate, and it would port a reconstruction that is already right rather than reconstruct a second time |
 
 An envelope term is not changed while the source assembly beneath it is being
 measured, because moving the envelope moves the number the measurement reads,
@@ -1031,7 +1064,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.5.0; this tree is v1.5.0.** Every artefact carries a
+**Released as v1.5.0; this tree is v1.5.1-dev.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
