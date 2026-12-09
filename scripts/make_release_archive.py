@@ -19,12 +19,17 @@ Three properties, each of which was a separate lesson somewhere else:
    same one the portability gate and the manifests use. Finding **T-1** was a
    fingerprint that disagreed with the bundle because it had its own idea of
    which files counted; there is one idea, and this is it.
-2. **The timestamps are fixed**, so the archive is byte-reproducible from the
-   same tree. Finding **T-11** is that `pdflatex` stamped a clock into the
-   supplement and `--strict` could never pass; a zip stamps the wall clock into
-   every member. Same defect, different generator, and the rule stated at the
-   end of T-11 was that *any* artefact the harness generates must be
-   byte-reproducible from the same inputs.
+2. **The archive is byte-reproducible from the same tree, on any machine.**
+   Finding **T-11** is that `pdflatex` stamped a clock into the supplement and
+   `--strict` could never pass; a zip stamps the wall clock into every member.
+   Same defect, different generator, and the rule stated at the end of T-11
+   was that *any* artefact the harness generates must be byte-reproducible
+   from the same inputs. So the timestamps are fixed, and since **T-218** so
+   is everything else a member's header can carry: the v1.5.0 archive built
+   on Windows and on Linux held the same 357 files with the same checksums and
+   differed as files, because each header names the system that wrote it and
+   deflate's output is the zlib build's. The members are stored, not
+   deflated, and every header names one system.
 3. **It extracts what it built and runs the gates inside it**, rather than
    trusting that a zip of the right files is a working bundle. That is
    **R2**'s discipline — the acceptance runs on the released tree, not on the
@@ -56,6 +61,9 @@ REPOSITORY = "frame-covariant-cmb-reproducibility"
 #: `SOURCE_DATE_EPOCH` to, so the two generators cannot disagree about when
 #: "now" is. **A build clock that moves is the entire problem** (T-11).
 FIXED_TIMESTAMP = (2026, 10, 9, 0, 0, 0)
+#: The system every member's header names (T-218): `zipfile` writes 0 on
+#: Windows and 3 elsewhere unless told.
+UNIX = 3
 
 #: The gates that must pass *inside* the extracted archive. Not a subset
 #: chosen for speed: these are the two that answer "is this a working bundle",
@@ -76,12 +84,13 @@ def build(version: str, destination: Path) -> tuple[Path, int]:
                    key=lambda p: order_key(p.relative_to(ROOT).as_posix()))
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    with zipfile.ZipFile(destination, "w", zipfile.ZIP_STORED) as archive:
         for path in files:
             relative = str(path.relative_to(ROOT)).replace("\\", "/")
             info = zipfile.ZipInfo(f"{prefix}/{relative}", date_time=FIXED_TIMESTAMP)
+            info.create_system = UNIX
             info.external_attr = 0o644 << 16
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             archive.writestr(info, path.read_bytes())
 
     return destination, len(files)

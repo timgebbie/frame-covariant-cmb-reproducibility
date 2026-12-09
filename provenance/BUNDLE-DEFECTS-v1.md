@@ -13516,3 +13516,62 @@ Repaired: the fourth point is $k=910$, recorded on the step-2 tree;
 sees the grazing at 900. The criterion's jump in $k$ is the registered exit
 fraction's and moves a spectrum by less than it; an exit monotone in $\eta$ is
 for the work after v1.5.0.
+
+## T-218 — The release archive was a different file on each platform
+
+Raised 2026-12-09, at v1.5.0's tag. The archive built on the PI's machine and
+one built here from the same tag held the same 357 files with the same names
+and checksums, and had different SHA-256 digests. Each member's header names
+the system that wrote it, and `zipfile` writes 0 on Windows and 3 elsewhere
+unless told; and a deflated member's bytes are the zlib build's, which the two
+machines do not share. So the archive was byte-reproducible from the same
+tree (T-11's rule) on one platform only, and a deposit's digest could be
+checked only where it was made. v1.5.0's deposited digest is the PI's,
+recorded in the CHANGELOG, and its contents were checked member by member
+against a build from the tag. Repaired in v1.5.1: every header names one
+system and the members are stored, not deflated, so the archive is one file
+on every machine, 14.3 MB where it was 10.0. `tests/test_release_archive.py`
+builds it twice, once as Windows would, and requires one digest.
+
+## T-219 — The photons left the constraints at an instant of an oscillation
+
+Raised and corrected in v1.5.1, the correction T-217 left for after v1.5.0
+and `sec:release-v151` registers. The photons' share of the momentum
+constraint oscillates at the free-streaming frequency, and v1.5.0 dropped them
+at the first instant it crossed $10^{-4}$, found by an event from its sign at
+the integrator's step ends. At $k=900$ that instant is a trough in which the
+share is below the fraction for under 1% of a period while its mean over the
+period is 34 times the fraction; whether a step landed in the trough decided
+the exit, which fell at $\eta=0.113$ at $k=900$ and $0.234$ at $k=910$. On the
+solved potential's predecessor path the transfer then stood up to
+$2.0\times10^{-4}$ of its maximum from a run keeping the photons in the
+constraints to $\eta_0$ ($k=899.5$), twice the fraction the criterion names.
+
+Corrected: the photons leave where the share's mean over the coming period
+$2\pi/k$ falls below the fraction (`functions/spectra/photon_exit.py`, one
+helper for `radiation_era` and `transition`, the tolerance it states beside
+the fraction). Against the photons kept to $\eta_0$ the transfer now moves by
+at most $1.6\times10^{-5}$ of its maximum, on $k=30$ to $1400$ including $850$
+to $920$, and from $k=899$ to $901$ the exit moves smoothly from $0.3764$ to
+$0.3758$. Under A-5 the photons are read to the read end, $\eta=0.561$ for
+$k\ge400$ on Planck, and leave there under either criterion: only the modes
+below that move, and their transfers by under $10^{-6}$ of the maximum. Gate
+*(k)*'s record was made again on the step-2 tree with this exit applied and
+nothing else, and scores $k=900$ beside $910$; the patched step-2 tree and
+v1.5.1's predecessor agree to the last bit at all six points. The
+predecessor's modes cost about twice what they did, since the photons now stay
+until their share is small over a period and not at one instant.
+
+What a period's mean does not remove: it keeps a slower modulation, by up to a
+factor of two over a few periods where $k\Delta\eta$ is far above the
+hierarchy's $\ell_{\max}=32$, and where one of its minima touches the fraction
+the exit moves to the next crossing. On $860\le k\le920$ at steps of $0.2$
+that happens at three places, by up to $0.050$ in $\eta$ (at $k=880.5$).
+Windows flat over two periods or tapered over four move the places and do not
+remove them: a stopping rule taken at a threshold has such places wherever
+the quantity it reads is not monotonic in $\eta$, which is T-217's "an exit
+monotone in $\eta$" answered. The exit is continuous in $k$ where the mean
+crosses the fraction once, and across each such place the transfer stays
+within $1.6\times10^{-5}$ of its maximum of the photons kept, below the
+$10^{-4}$ the criterion states. Score (i) of `sec:release-v151` is to be read
+against this.

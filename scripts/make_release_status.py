@@ -406,11 +406,28 @@ ARTEFACTS: list[Artefact] = [
                   "hierarchy against, to 1.7%, 0.75% and 0.55% of the exponent "
                   "at k = 300, 600 and 1000"),
 
+    # ---- v1.5.1: the patch (the PI, 9 December), registered in sec:release-v151 ----
+    Artefact("the photons' exit decided over a period, not at an instant", "R", "v1.5.1",
+             module="functions.spectra.photon_exit",
+             objects=("integrate_to_exit", "PHOTON_EXIT_FRACTION", "EXIT_TOLERANCE"),
+             script="scripts/diagnostic_d46_the_solved_potential.py",
+             tests=("test_the_exit_moves_smoothly_where_it_fell_by_the_last_bit",
+                    "test_the_exit_costs_the_transfer_less_than_the_tolerance",
+                    "test_the_exit_at_900_is_no_longer_decided_by_the_last_bit",
+                    "test_the_predecessor_returns_the_step_before_it"),
+             note="T-217, T-219: the photons leave the constraints where their "
+                  "share's mean over the coming period 2 pi/k falls below 1e-4, "
+                  "in radiation_era and transition alike. Against the photons "
+                  "kept to eta_0 the transfer moves by at most 1.6e-5 of its "
+                  "maximum, where v1.5.0's instant moved it by 2.0e-4; gate (k) "
+                  "scores k = 900 beside 910 on a record made again on the "
+                  "step-2 tree with this exit"),
+
     # ---- v1.6.0: the second order in the shear (moved 25 November) --------
     Artefact("the quartic contribution and the nonlinear couplings", "P", "v1.6.0",
              blocks=("gated on Paper 1 (S2)",
                      "the interface spec S24 is accepted but not frozen (S25)",
-                     "scored against the A-5 baseline v1.5.0 releases")),
+                     "scored against the A-5 baseline as v1.5.1 leaves it")),
     Artefact("the factorised interface of S24 (named bundle1-v1.5.0 there)", "P", "v1.6.0",
              blocks=("S24 accepted as option (a); the contract is not yet code",)),
 ]
@@ -428,9 +445,12 @@ GATES: dict[str, tuple[str, ...]] = {
     "v1.5.0": ("none. The registered test of sec:a5-construction passes: "
                "(e), (f), (g1) and (h) to (m), (i) as restated, on F9, D46 "
                "and D47",),
+    "v1.5.1": ("none beyond its own registered test, sec:release-v151: "
+               "(i) to (iv), with every gate of v1.5.0 keeping its verdict",),
     "v1.6.0": ("Paper 1 (S2)", "v1.2.0, because a correction can only be read "
                "where the thing it corrects is already right",
-               "v1.5.0, the A-5 baseline the shear couplings are scored against"),
+               "v1.5.1, the A-5 baseline with the exit corrected, that the "
+               "shear couplings are scored against"),
 }
 
 #: **The R -> S promotion is part of the release act, not a follow-up.**

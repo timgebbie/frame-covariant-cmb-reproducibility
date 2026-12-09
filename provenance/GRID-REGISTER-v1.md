@@ -19,7 +19,7 @@ being possible.
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
 | **derived** | 31 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
-| **measured** | 9 | a chosen literal whose convergence has been measured, with the number stated. |
+| **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
 | **index** | 37 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
@@ -374,7 +374,7 @@ Int dk j_l^2/k = 1/(2 l (l+1)). Finding **T-56**: the eta grid was derived from
 the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis.
 
-## measured — 9
+## measured — 10
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
@@ -423,9 +423,20 @@ there, so the slope is -2.
 It feeds the same interpolation chain as the row above it, which is why it is
 measured rather than assumed.
 
+### `j` — the samples of the photons' share, SAMPLES_PER_PERIOD = 64 per period 2 pi/k
+
+`functions/spectra/photon_exit.py:165`, `np.arange`
+
+The trapezoid rule for the share's mean over the coming period, which
+decides where the photons leave the constraints (T-217), on a grid uniform in
+eta from where the exit opens. Measured on PLANCK_MODEL's solved potential
+against 128 per period: the exit moves by at most 5e-6 in eta and the
+three-slot transfer by at most 7e-10 of the mode's maximum, at k = 30, 400,
+900, 910 and 1400; 32 per period moves them by 2e-5 and 2e-9.
+
 ### `ell` — the multipoles of the photon hierarchy after eta_*, 0..ell_max
 
-`functions/spectra/radiation_era.py:266`, `np.arange`
+`functions/spectra/radiation_era.py:262`, `np.arange`
 
 An index array whose length is the truncation `STEP_TWO_ELL_MAX = 32`,
 closed by Ma and Bertschinger's free-streaming truncation. Measured on
@@ -690,7 +701,7 @@ grids spanning three decades in their lower limit.
 
 ### `_KS_N` — the orders of Kodama and Sasaki's series, n = 4..19
 
-`functions/spectra/radiation_era.py:133`, `np.arange`
+`functions/spectra/radiation_era.py:129`, `np.arange`
 
 Exact integer orders of the binomial series of sqrt(1+y). Used below
 y = 0.1, where the first omitted term is below 1e-16 and the closed form's
@@ -699,7 +710,7 @@ well conditioned.
 
 ### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
 
-`functions/spectra/transition.py:313`, `np.arange`
+`functions/spectra/transition.py:315`, `np.arange`
 
 An index array into the transition's state, l = 3..ell_max: the diagonal
 entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is

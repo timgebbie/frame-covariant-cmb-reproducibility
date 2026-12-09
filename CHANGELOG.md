@@ -5,6 +5,51 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.1 in preparation
 
+### v1.5.1: the photons' exit decided over a period (T-217, T-219)
+
+- **The photons leave the potential's constraints where their share's mean
+  over the coming period $2\pi/k$ falls below $10^{-4}$**, not at the first
+  instant the share does. One helper, `functions/spectra/photon_exit.py`,
+  decides it for `radiation_era.solve_mode` and `transition.solve_transition`
+  alike, and states the tolerance beside the fraction (`EXIT_TOLERANCE`,
+  $10^{-4}$ of the mode's largest transfer). The instant was a trough a sliver
+  of a period wide, found or missed by the integrator's steps (T-219): at
+  $k=900$ the exit fell at $\eta=0.113$ with the share's mean over that period
+  34 times the fraction, at $k=910$ at $0.234$.
+- **Score (ii).** Against a run keeping the photons in the constraints to
+  $\eta_0$, the transfer moves by at most $1.6\times10^{-5}$ of its maximum on
+  $k=30$ to $1400$ including $850$ to $920$, where v1.5.0's exit moved it by up
+  to $2.0\times10^{-4}$. **Score (i).** From $k=899$ to $901$ the exit moves
+  smoothly from $0.3764$ to $0.3758$. Where the mean's own slower modulation
+  touches the fraction the exit still moves to the next crossing, at three
+  places on $860\le k\le920$, by up to $0.050$; across each the transfer stays
+  within $1.6\times10^{-5}$ (T-219 gives the measurement and why no threshold
+  removes them).
+- **Score (iii).** Gate *(k)* scores $k=900$ beside $910$. Its record was made
+  again on the step-2 tree (`d11abfe`) with this exit applied and nothing
+  else; v1.5.1's predecessor returns it to the last bit at all six points. The
+  control that saw the grazing at $k=900$ now holds the opposite.
+- **Under A-5 the photons are read to the read end**, $\eta=0.561$ for
+  $k\ge400$ on Planck, and leave there under either criterion: F9's modes
+  above that are unchanged, and those below move by under $10^{-6}$ of the
+  maximum. The predecessor's modes cost about twice what they did.
+- **The share's samples are registered** in the grid register: 64 per period,
+  against 128 the exit moves by at most $5\times10^{-6}$ and the transfer by
+  $7\times10^{-10}$ of its maximum.
+- **The release status** carries v1.5.1's row at R, and v1.6.0 is scored
+  against the A-5 baseline as v1.5.1 leaves it.
+
+### The release archive is one file on every machine (T-218)
+
+- **`scripts/make_release_archive.py` stores its members and names one system
+  in every header.** v1.5.0's archive built on Windows and on Linux held the
+  same 357 files with the same checksums and was two files, since each header
+  named the system that wrote it and deflate's bytes are the zlib build's.
+  The archive is 14.3 MB where it was 10.0, and its digest is the same
+  wherever it is built; `tests/test_release_archive.py` builds it twice, once
+  as Windows would.
+- **v1.5.0's tag line** records the deposited archive's digest.
+
 ### Supplement v1.5.5: the patch registered, and the sequence after v1.5.0
 
 - **`sec:release-v151`, new: v1.5.1 registered before it is built.** The
@@ -54,6 +99,9 @@ All notable changes to this bundle are recorded here. The version policy is in
   Part B.
 
 ## [1.5.0] — 2026-12-09
+
+Tag `v1.5.0` on `870557b`. Archive `frame-covariant-cmb-reproducibility-v1.5.0.zip`, 357 files, SHA-256
+`1d4ed3da28cd11b2b4a9583769514268ddc7279ee6dc4fe833d131b93e88c77b`.
 
 ### The release commit
 

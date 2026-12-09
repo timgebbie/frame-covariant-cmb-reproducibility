@@ -85,11 +85,11 @@ harness entry is missing fails the script instead of appearing here.
 
 - **Gate:** Paper 1 (S2)
 - **Gate:** v1.2.0, because a correction can only be read where the thing it corrects is already right
-- **Gate:** v1.5.0, the A-5 baseline the shear couplings are scored against
+- **Gate:** v1.5.1, the A-5 baseline with the exit corrected, that the shear couplings are scored against
 
 | | artefact | evidence |
 |---|---|---|
-| **P** | the quartic contribution and the nonlinear couplings | **blocked:** gated on Paper 1 (S2); **blocked:** the interface spec S24 is accepted but not frozen (S25); **blocked:** scored against the A-5 baseline v1.5.0 releases |
+| **P** | the quartic contribution and the nonlinear couplings | **blocked:** gated on Paper 1 (S2); **blocked:** the interface spec S24 is accepted but not frozen (S25); **blocked:** scored against the A-5 baseline as v1.5.1 leaves it |
 | **P** | the factorised interface of S24 (named bundle1-v1.5.0 there) | **blocked:** S24 accepted as option (a); the contract is not yet code |
 
 ## How to read this

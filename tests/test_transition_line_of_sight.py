@@ -6,6 +6,10 @@ factor's $f_2$ of step 2 --- the construction returns the transfer of the step
 before it to $10^{-10}$. The reference below was computed on the step-2 tree
 (`a5-build` at `d11abfe`, the merge of supplement v1.5.2), F9's Planck
 environment, before any of step 3 existed: it is a record, not a recomputation.
+v1.5.1 corrects the photons' exit in that step as well (`photon_exit`,
+sec:release-v151), so the record was made again on the same tree with the
+corrected exit applied to it and nothing else: the exit is the one change the
+patch makes to the step before it.
 
 **(e), the frames.** Under A-5 the Doppler slot reads the baryons' own velocity
 and the boost moves it as it moves the photons' dipole, so $\hat v_B+C_2$ stays
@@ -36,26 +40,27 @@ from functions.spectra.two_frame import (
 )
 
 ELLS = np.array([2, 10, 60, 220, 540, 810, 1100])
-#: Gate (k)'s points. Each is one where the solved potential's photon exit is
-#: decided by the physics and not by the last bit (T-217): between k ~ 899 and
-#: 901 the photons' envelope grazes the exit fraction, the exit falls at
-#: eta = 0.113 or near 0.22 by rounding, and the transfer moves by 1.2e-4 of
-#: its maximum, which a record kept to 1e-10 cannot survive on another machine.
-#: `test_each_point_takes_one_exit` holds the choice.
-K = (30.0, 150.0, 400.0, 910.0, 1400.0)
+#: Gate (k)'s points. k = 900 is scored beside 910 (score (iii) of
+#: sec:release-v151): up to v1.5.0 the exit there fell in a trough a sliver of
+#: a period wide, at eta = 0.113 or near 0.22 by the last bit (T-217), and the
+#: transfer moved by 1.2e-4 of its maximum. Decided over a period, it falls at
+#: 0.376 on every machine. `test_each_point_takes_one_exit` holds that.
+K = (30.0, 150.0, 400.0, 900.0, 910.0, 1400.0)
 
-#: T_l(k) on the step-2 tree, both frames (gate (k)'s reference).
+#: T_l(k) on the step-2 tree with v1.5.1's exit, both frames (gate (k)'s reference).
 STEP_TWO = {
-    ("newtonian", 30.0): (0.022748126732870366, 0.013224979573613158, -0.0035721854998017376, -6.439336313564761e-60, 0.0, 0.0, 0.0),
-    ("cdm", 30.0): (0.022748126732870733, 0.013224979573613311, -0.0035721854998016964, -6.43933631356476e-60, 0.0, 0.0, 0.0),
-    ("newtonian", 150.0): (0.000696756802177171, -0.0001469839881722897, -0.0011468292482502943, 9.455251644719272e-05, -2.1453040343764173e-15, 5.186928710476194e-120, 4.706749411402439e-287),
-    ("cdm", 150.0): (0.0006967568021771479, -0.00014698398817224287, -0.0011468292482502826, 9.455251644725796e-05, -2.1453040343764173e-15, 5.18692871047619e-120, 4.706749411402437e-287),
-    ("newtonian", 400.0): (0.0002924352332427638, 0.00017595465327568293, 0.0004156513818009349, 0.00016411171405885308, -0.00037182103878016256, -0.00019024200256786487, -0.0004105345813191424),
-    ("cdm", 400.0): (0.00029243523324468297, 0.00017595465327673, 0.00041565138180138565, 0.00016411171405905227, -0.00037182103878003023, -0.0001902420025678518, -0.00041053458131912397),
-    ("newtonian", 910.0): (3.347945054960365e-05, 1.842142259961656e-05, 3.917476971077249e-06, 7.3862426816432815e-06, 2.0644369199146786e-06, -5.213362192608071e-06, 5.503930243357026e-06),
-    ("cdm", 910.0): (3.3479450550511046e-05, 1.842142259976651e-05, 3.917476971141592e-06, 7.386242681663867e-06, 2.0644369199295546e-06, -5.213362192605646e-06, 5.503930243372077e-06),
-    ("newtonian", 1400.0): (1.0266978042552043e-05, 5.0150349762373e-06, 1.994073627922365e-06, 8.796964900355164e-07, 4.0474533673512067e-07, 2.2847970599654224e-07, 1.4409623980793437e-07),
-    ("cdm", 1400.0): (1.026697804275728e-05, 5.01503497653403e-06, 1.994073628066033e-06, 8.796964901209769e-07, 4.0474533679457047e-07, 2.284797060481845e-07, 1.4409623983010723e-07),
+    ("newtonian", 30.0): (0.022748135274903658, 0.013224985159737421, -0.0035721825466362845, -6.43933631361668e-60, 0.0, 0.0, 0.0),
+    ("cdm", 30.0): (0.022748135274903825, 0.013224985159737489, -0.003572182546636278, -6.43933631361668e-60, 0.0, 0.0, 0.0),
+    ("newtonian", 150.0): (0.0006967569014851804, -0.00014698392685536714, -0.0011468291609924492, 9.455257645250713e-05, -2.1453040343853847e-15, 5.186928710348985e-120, 4.706749411368936e-287),
+    ("cdm", 150.0): (0.000696756901486147, -0.0001469839268549058, -0.0011468291609922701, 9.455257645256535e-05, -2.145304034385385e-15, 5.1869287103489854e-120, 4.706749411368935e-287),
+    ("newtonian", 400.0): (0.00029243529811280827, 0.0001759545290657921, 0.00041565105115370395, 0.00016411154376042765, -0.0003718205125476092, -0.00019023987315823452, -0.0004105361517229516),
+    ("cdm", 400.0): (0.00029243529811401716, 0.00017595452906638725, 0.0004156510511540185, 0.00016411154376059332, -0.0003718205125475206, -0.00019023987315820265, -0.00041053615172293703),
+    ("newtonian", 900.0): (3.5610926380939345e-05, 2.0056905520500514e-05, 2.6873574919392193e-06, 7.729086487924071e-06, 4.175537564638951e-06, 3.3451709083016025e-07, 1.1364693921304763e-06),
+    ("cdm", 900.0): (3.5610926380742115e-05, 2.0056905520366148e-05, 2.6873574918679466e-06, 7.729086487925788e-06, 4.1755375646132895e-06, 3.3451709082408723e-07, 1.1364693921596606e-06),
+    ("newtonian", 910.0): (3.3479550282822784e-05, 1.8421434005935108e-05, 3.91740184613895e-06, 7.386064151593769e-06, 2.0644913338969207e-06, -5.213023589842484e-06, 5.502617698199839e-06),
+    ("cdm", 910.0): (3.34795502838903e-05, 1.842143400618241e-05, 3.917401846176528e-06, 7.386064151641261e-06, 2.064491333910952e-06, -5.213023589873819e-06, 5.502617698180433e-06),
+    ("newtonian", 1400.0): (1.0267044752154023e-05, 5.015083648358792e-06, 1.994140967815037e-06, 8.795519671004345e-07, 4.047137754071188e-07, 2.2832765567331046e-07, 1.441071336522994e-07),
+    ("cdm", 1400.0): (1.0267044752798818e-05, 5.0150836488552505e-06, 1.9941409679739936e-06, 8.79551967160152e-07, 4.0471377546497345e-07, 2.2832765571920646e-07, 1.441071336690993e-07),
 }
 
 
@@ -91,19 +96,19 @@ def a5():
 def test_each_point_takes_one_exit(predecessor, k):
     """**T-217.** A gate point is well conditioned: the photons leave the
     constraint at one epoch under a change of k by 1e-9, so the record does not
-    depend on which side of a grazing exit a machine's rounding falls."""
+    depend on how a machine's rounding meets an oscillation."""
     exits = [mode_history(k * (1.0 + e), predecessor).solved.eta_exit
              for e in (-1e-9, 0.0, 1e-9)]
     assert max(exits) - min(exits) < 1e-6, (k, exits)
 
 
-def test_a_grazing_exit_is_seen():
-    """The control: at k = 900 the exit is decided by the last bit, which is
-    why the gate does not score there."""
-    env = _planck(f_2=F2_POLARISED, transition="held")
-    exits = [mode_history(900.0 * (1.0 + e), env).solved.eta_exit
+def test_the_exit_at_900_is_no_longer_decided_by_the_last_bit(predecessor):
+    """Score (iii)'s condition. Up to v1.5.0 these five modes left at 0.113 or
+    near 0.22 by rounding; decided over a period they leave together."""
+    exits = [mode_history(900.0 * (1.0 + e), predecessor).solved.eta_exit
              for e in (-1e-9, -1e-10, 0.0, 1e-10, 1e-9)]
-    assert max(exits) - min(exits) > 1e-2, exits
+    assert max(exits) - min(exits) < 1e-6, exits
+    assert exits[2] == pytest.approx(0.376, abs=1e-3)
 
 
 @pytest.mark.parametrize("k", K)

@@ -64,9 +64,9 @@ a first-order matching in the Newtonian frame, and not an identity.
 construction and the energy constraint is the check on the whole solve; it
 holds to $10^{-11}$ with the stress and fails at $2$ to $4\times10^{-4}$
 without it. The photons are carried until their term in the momentum
-constraint falls below `PHOTON_EXIT_FRACTION` of the sum, measured on the
-envelope $\sqrt{\tau_1^2+3\tau_0^2}$ so that a node of the dipole cannot end
-them early; the matter is carried to $\eta_0$.
+constraint, as a mean over the coming period $2\pi/k$, falls below
+`PHOTON_EXIT_FRACTION` of the sum (`photon_exit`, T-217): no instant of an
+oscillation decides it. The matter is carried to $\eta_0$.
 
 **The line of sight keeps the released photon pair.** The pair (152)--(153)
 continues past $\eta_*$ to `eta_couple` ($6\eta_*$) and is then held, as at step
@@ -103,6 +103,7 @@ from scipy.special import binom
 
 from functions.background.flrw import Background
 from functions.spectra.acoustic import baryon_photon_ratio
+from functions.spectra.photon_exit import PHOTON_EXIT_FRACTION, integrate_to_exit
 
 __all__ = [
     "PHOTON_EXIT_FRACTION",
@@ -114,11 +115,6 @@ __all__ = [
     "photon_weight",
     "solve_mode",
 ]
-
-#: The supplement's stated fraction (sec:a3-construction): the photons leave the
-#: constraint once their term in the momentum constraint is below this share of
-#: the sum.
-PHOTON_EXIT_FRACTION = 1e-4
 
 #: Where the photon hierarchy is closed after $\eta_*$. Measured on
 #: `PLANCK_MODEL`: closed at 128 instead, the three-slot transfer moves by at
@@ -278,7 +274,7 @@ class _LogASolution:
         return self._sol.sol(np.log(a))
 
 
-def _integrate_in_log_a(rhs, a0, a1, y0, *, events, rtol, atol, k):
+def _integrate_in_log_a(rhs, a0, a1, y0, *, rtol, atol, k):
     r"""Integrate $\mathrm dy/\mathrm d\ln a$ = `rhs` from $a_0$ to $a_1$.
 
     **The variable is not a convenience.** Outside the horizon the solution is
@@ -292,7 +288,7 @@ def _integrate_in_log_a(rhs, a0, a1, y0, *, events, rtol, atol, k):
     grid.
     """
     sol = solve_ivp(rhs, (math.log(a0), math.log(a1)), y0, method="DOP853",
-                    rtol=rtol, atol=atol, dense_output=True, events=events)
+                    rtol=rtol, atol=atol, dense_output=True)
     if not sol.success:
         raise RuntimeError(f"the solve failed at k={k}: {sol.message}")
     return _LogASolution(sol)
@@ -424,22 +420,21 @@ def solve_mode(
                              *dust(h, d_phi_h, phi_a, v_b)]) / h
         return rhs
 
-    def exit_event(x, y):
-        phi_h, v_c, v_b = y[0], y[2], y[6]
-        s0, s1, s2 = y[7], y[8], y[9]
-        a, h, w_g, r = background_at(x)
-        phi_a = -phi_h - stress_per_a2 / (a * a) * s2
-        photons = 4.0 / 3.0 * w_g * math.sqrt(s1 * s1 + 3.0 * s0 * s0) / k
-        total = (abs(h * phi_a) + abs(c_c / a * v_c / k) + abs(c_b / a * v_b / k)
-                 + 4.0 / 3.0 * w_g * abs(s1) / k)
-        return photons - exit_fraction * total
-    exit_event.terminal = True
-    exit_event.direction = -1
+    def share(x, ys):
+        """The photons' share of the momentum constraint, vectorised in x = ln a."""
+        a = np.exp(x)
+        h = h0 * np.sqrt(o_r / (a * a) + o_m / a + o_k + o_l * a * a)
+        w_g = c_g / (a * a)
+        phi_a = -ys[0] - stress_per_a2 / (a * a) * ys[9]
+        photons = 4.0 / 3.0 * w_g * np.sqrt(ys[8] ** 2 + 3.0 * ys[7] ** 2) / k
+        total = (np.abs(h * phi_a) + np.abs(c_c / a * ys[2] / k) + np.abs(c_b / a * ys[6] / k)
+                 + 4.0 / 3.0 * w_g * np.abs(ys[8]) / k)
+        return photons / total
 
     scale = abs(float(phi_i))
 
-    def integrate(rhs, a0, a1, y0, events=None):
-        return _integrate_in_log_a(rhs, a0, a1, y0, events=events, rtol=rtol,
+    def integrate(rhs, a0, a1, y0):
+        return _integrate_in_log_a(rhs, a0, a1, y0, rtol=rtol,
                                    atol=atol * scale, k=k)
 
     a_of = background.a_of_eta
@@ -456,23 +451,34 @@ def solve_mode(
     # have none to leave it with: the matter goes on alone from eta_*.
     photons = c_g > 0.0
     y = sol.y[:, -1].copy()
-    if photons:
-        y = np.concatenate((y, y[3:5], np.zeros(ell_max - 1)))
-    a, a_exit = a_star, (a_end if photons else a_star)
+    stages, a = [], a_star
     for a_stop, active in ((a_couple, True), (a_end, False)):
-        if a >= a_stop:
-            continue
-        if photons:
-            sol = integrate(free(active), a, a_stop, y, events=exit_event)
-            a_reached = math.exp(float(sol.x[-1]))
-            pieces.append(("free", active, a, a_reached, sol))
-            y, a = sol.y[:, -1], a_reached
-            if sol.status == 1:
-                photons, a_exit, y = False, a, y[:7]
-        if not photons and a < a_stop:
-            sol = integrate(matter(active), a, a_stop, y)
-            pieces.append(("matter", active, a, a_stop, sol))
-            y, a = sol.y[:, -1], a_stop
+        if a_stop > a:
+            stages.append((a_stop, active))
+            a = a_stop
+    a, a_exit = a_star, a_star
+    if photons:
+        # The photons in the constraint become the hierarchy, and leave it where
+        # their share's mean over a period falls below the fraction.
+        y = np.concatenate((y, y[3:5], np.zeros(ell_max - 1)))
+        runs, x_exit = integrate_to_exit(
+            [(free(active), math.log(a_stop)) for a_stop, active in stages],
+            math.log(a_star), y, share=share,
+            eta_of_x=lambda x: float(eta_of_a(math.exp(x))),
+            x_of_eta=lambda e: np.log(np.minimum(np.asarray(background.a_of_eta(e), dtype=float), 1.0)),
+            k=k, fraction=exit_fraction, rtol=rtol, atol=atol * scale)
+        for i, x0, x1, run in runs:
+            pieces.append(("free", stages[i][1], math.exp(x0), math.exp(x1), _LogASolution(run)))
+        if x_exit is None:
+            stages, a_exit = [], a_end
+        else:
+            a = a_exit = math.exp(x_exit)
+            y = (runs[-1][3].y[:, -1] if runs else y)[:7]
+            stages = [(a_stop, active) for a_stop, active in stages if a_stop > a * (1 + 1e-14)]
+    for a_stop, active in stages:
+        sol = integrate(matter(active), a, a_stop, y)
+        pieces.append(("matter", active, a, a_stop, sol))
+        y, a = sol.y[:, -1], a_stop
 
     return _assemble(k, background, eta, pieces, a_star=a_star, a_exit=a_exit,
                      stress_per_a2=stress_per_a2, w_l=w_l, c_c=c_c, c_b=c_b,

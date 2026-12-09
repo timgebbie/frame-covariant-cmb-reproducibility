@@ -64,8 +64,9 @@ map; this module does not.)
   system's own matrix.
 * **The reading.** The photons are carried in the constraints until the
   visibility still to come, $1-W$, falls below `READ_END` (the caller's
-  `a_read_end`), and only after that may they leave by step 2's criterion,
-  `PHOTON_EXIT_FRACTION` of the momentum constraint. The baryons are released
+  `a_read_end`), and only after that may they leave by step 2's criterion:
+  their share of the momentum constraint, as a mean over a period, below
+  `PHOTON_EXIT_FRACTION` (`photon_exit`). The baryons are released
   by the drag as the scattering rate falls, not at $\eta_*$.
 
 The damping this hierarchy produces is the first-order rate eq:a5-damping,
@@ -86,6 +87,7 @@ from scipy.optimize import brentq
 from functions.background.flrw import Background
 from functions.spectra.acoustic import baryon_photon_ratio
 from functions.spectra.decoupling import F2_ANISOTROPIC
+from functions.spectra.photon_exit import integrate_to_exit
 from functions.spectra.scalar_spline import ScalarSpline
 from functions.spectra.radiation_era import (
     PHOTON_EXIT_FRACTION,
@@ -498,26 +500,25 @@ def solve_transition(
         a = math.exp(x)
         return np.array(mode.matter(a, y)[0], dtype=float) / mode.hubble(a)
 
-    def exit_event(x, y):
-        a = math.exp(x)
-        f = mode.hierarchy_fields(a, y, float(kp_at(a)[0]))
+    def share(x, ys):
+        """The photons' share of the momentum constraint, vectorised in x = ln a."""
+        a = np.exp(x)
+        f = mode.hierarchy_fields(a, ys, np.asarray(kp_at(a)[0], dtype=float))
         w_g = mode.c_g / a**2
-        photons = 4.0 / 3.0 * w_g * math.sqrt(y[_T0 + 1] ** 2 + 3.0 * y[_T0] ** 2) / k
-        total = (abs(float(mode.hubble(a)) * float(f["phi_a"]))
-                 + abs(mode.c_c / a * y[_VC] / k) + abs(mode.c_b / a * y[_VB] / k)
-                 + 4.0 / 3.0 * w_g * abs(y[_T0 + 1]) / k)
-        return photons - exit_fraction * total
-    exit_event.terminal = True
-    exit_event.direction = -1
+        photons = 4.0 / 3.0 * w_g * np.sqrt(ys[_T0 + 1] ** 2 + 3.0 * ys[_T0] ** 2) / k
+        total = (np.abs(np.asarray(mode.hubble(a), dtype=float) * f["phi_a"])
+                 + np.abs(mode.c_c / a * ys[_VC] / k) + np.abs(mode.c_b / a * ys[_VB] / k)
+                 + 4.0 / 3.0 * w_g * np.abs(ys[_T0 + 1]) / k)
+        return photons / total
 
     scale = (abs(float(phi_i)) if constrained
              else max(abs(float(initial[0])), abs(float(initial[1])), 1e-300))
 
-    def run(rhs, a0, a1, y0, method, events=None, jac=None):
+    def run(rhs, a0, a1, y0, method, jac=None):
         options = dict(jac=jac) if jac is not None else {}
         tol = rtol if jac is None or rtol_stiff is None else rtol_stiff
         sol = solve_ivp(rhs, (math.log(a0), math.log(a1)), y0, method=method,
-                        rtol=tol, atol=atol * scale, dense_output=True, events=events,
+                        rtol=tol, atol=atol * scale, dense_output=True,
                         **options)
         if not sol.success:
             raise RuntimeError(f"the transition failed at k={k}: {sol.message}")
@@ -551,30 +552,30 @@ def solve_transition(
     # explicit: the same rows, and only the integrator changes.
     a_explicit = _stiff_until(mode, kp_at, a_switch, min(a_read_end, a_end))
     a, a_exit = a_switch, 1.0
-    segments = [(a_explicit, None, True), (min(a_read_end, a_end), None, False)]
-    if constrained:
-        segments.append((a_end, exit_event, False))
-    for a_stop, events, stiff in segments:
+    for a_stop, stiff in ((a_explicit, True), (min(a_read_end, a_end), False)):
         if a >= a_stop:
             continue
-        if events is not None and exit_event(math.log(a), state) <= 0.0:
-            # Already below step 2's criterion when the reading ends: the
-            # photons leave here. An event fires on a crossing, and there is
-            # none to cross.
-            a_exit = a
-            break
         if stiff:
             sol = run(hier_rhs, a, a_stop, state, "Radau", jac=hier_jac)
         else:
-            sol = run(hier_rhs, a, a_stop, state, "DOP853", events=events)
-        # The end reached: a_stop itself unless an event stopped the run, so
-        # that exp(log(a)) cannot leave a sliver for the next phase.
-        a_reached = math.exp(float(sol.t[-1])) if sol.status == 1 else a_stop
-        pieces.append(("hierarchy", a, a_reached, sol))
-        state, a = sol.y[:, -1], a_reached
-        if sol.status == 1:
-            a_exit = a
-            break
+            sol = run(hier_rhs, a, a_stop, state, "DOP853")
+        pieces.append(("hierarchy", a, a_stop, sol))
+        state, a = sol.y[:, -1], a_stop
+    if constrained and a < a_end:
+        # Past the read end the photons are in the constraints alone, and leave
+        # them where their share's mean over a period falls below the fraction.
+        runs, x_exit = integrate_to_exit(
+            [(hier_rhs, math.log(a_end))], math.log(a), state, share=share,
+            eta_of_x=lambda x: float(background.eta_of_a(math.exp(x))),
+            x_of_eta=lambda e: np.log(np.minimum(np.asarray(a_of(e), dtype=float), 1.0)),
+            k=k, fraction=exit_fraction, rtol=rtol, atol=atol * scale)
+        for _, _, x1, sol in runs:
+            pieces.append(("hierarchy", a, a_end if x_exit is None else math.exp(x1), sol))
+            state = sol.y[:, -1]
+        if x_exit is None:
+            a = a_end
+        else:
+            a = a_exit = math.exp(x_exit)
     if a < a_end:
         if not constrained:
             a_exit = a        # the photons are dropped where they stop being read

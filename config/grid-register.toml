@@ -94,6 +94,17 @@ that tests assembly algebra --- and is exactly why **S4c** says it cannot
 stand in for an external comparison."""
 
 [[grid]]
+key = "functions/spectra/photon_exit.py::j"
+what = "the samples of the photons' share, SAMPLES_PER_PERIOD = 64 per period 2 pi/k"
+status = "measured"
+note = """The trapezoid rule for the share's mean over the coming period, which
+decides where the photons leave the constraints (T-217), on a grid uniform in
+eta from where the exit opens. Measured on PLANCK_MODEL's solved potential
+against 128 per period: the exit moves by at most 5e-6 in eta and the
+three-slot transfer by at most 7e-10 of the mode's maximum, at k = 30, 400,
+900, 910 and 1400; 32 per period moves them by 2e-5 and 2e-9."""
+
+[[grid]]
 key = "functions/spectra/pipeline.py::mode_eta"
 what = "one acoustic mode's own integration grid, from its derived start"
 status = "derived"
