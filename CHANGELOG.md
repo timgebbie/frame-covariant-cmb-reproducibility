@@ -5,6 +5,27 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.1 in preparation
 
+### Supplement v1.5.5: the patch registered, and the sequence after v1.5.0
+
+- **`sec:release-v151`, new: v1.5.1 registered before it is built.** The
+  photons' exit from the potential's constraints must not depend on where in
+  an oscillation it falls (T-217). The score: the exit epoch continuous in $k$
+  on F9's grid; against a run keeping the photons in the constraints to
+  $\eta_0$, the transfer's change below the tolerance the exit criterion
+  states, on a sample including $k=850$ to $920$; the transfer identity scored
+  at $k=900$ beside $910$; every gate of v1.5.0 keeping its verdict, and every
+  quoted number the regeneration moves named, before and after, and evidenced
+  again. A verdict that changes makes the correction not a patch.
+- **The *Future situation* states the sequence after v1.5.0** as the README
+  does: the patch first; v1.6.0's test under three rules and the route the PI
+  accepted; v1.7.0, v1.8.0 the neutrinos, v1.9.0 reionisation, v1.10.0 only if
+  still needed; calibration in a separate repository; the v2 and v3 lines.
+  The sentence designating v2.0.0 for the almost-EGS bounds is replaced: the
+  v2 line now takes the trace-free model first.
+- **The *Current situation* and `sec:release-v150`** state v1.5.0 as released
+  on 9 December, and the exit's jump as the patch's to remove. No equation's
+  content changes.
+
 ### Opening v1.5.1-dev, and the sequence after v1.5.0
 
 - **v1.5.1-dev opens as a patch** (`scripts/bump_release.py --open 1.5.1`),

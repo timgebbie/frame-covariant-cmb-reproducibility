@@ -1,5 +1,27 @@
 % Computational supplement to the associated paper.
 %
+% v1.5.5, 2026-12-09.  The v1.5.1-dev line's first edition (P1-T): the patch
+%   registered before it is built, and the sequence after v1.5.0 as the PI
+%   accepted it on 9 December.  No equation's content changes.
+%   - sec:release-v151, new: v1.5.1 is a patch.  The photons' exit from the
+%     potential's constraints must not depend on where in an oscillation it
+%     falls (T-217).  Its score: the exit epoch continuous in k on F9's grid;
+%     against a run keeping the photons to eta_0, the transfer's change below
+%     the exit's stated tolerance on a sample including k = 850 to 920; the
+%     transfer identity scored at k = 900 beside 910; every v1.5.0 gate keeping
+%     its verdict, each moved number named and evidenced again.  A verdict
+%     that changes makes it not a patch.
+%   - Future situation: the patch first, so that v1.6.0 with its new terms
+%     off returns a tagged release; v1.6.0's test under three rules (a
+%     difference at a fixed treatment of polarisation, fbar_2 = 1/10 and 1/4;
+%     the null, quartic in Phi and equal to standard lensing; the deflection
+%     counted once) and the route the PI accepted (the deflection as a
+%     remapping, the bounded remainder in the hierarchy, the seamless route as
+%     a control on a reduced range of ell); then v1.7.0, v1.8.0 the
+%     neutrinos, v1.9.0 reionisation, the calibration repository, the v2 and
+%     v3 lines.
+%   - Current situation and sec:release-v150: v1.5.0 released on 9 December.
+%
 % v1.5.4, 2026-12-08.  v1.5.0's registration restated and scored (P1-T), the
 %   edition the v1.5.0 release carries.
 %   - The restatement of 2 December, made before any record of v1.5.0 was
@@ -662,8 +684,8 @@
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.5.4 --- 8 December 2026\\
-  Paper~1 verification ledger and chapter layout; computational v1.5.0}
+\date{Supplement v1.5.5 --- 9 December 2026\\
+  Paper~1 verification ledger and chapter layout; computational v1.5.1-dev}
 
 \begin{document}
 \maketitle
@@ -794,8 +816,9 @@ are deliberately distinct.}
 \section{Current situation}
 \label{sec:current-situation}
 
-\texttt{v1.4.0} was tagged on 25 November 2026, and this supplement documents
-\texttt{v1.5.0}. The released Python reconstruction has progressed from
+\texttt{v1.5.0} was tagged on 9 December 2026, and this supplement documents
+it; the \texttt{v1.5.1-dev} line is open for a patch, registered in
+\S\ref{sec:release-v151}. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
@@ -1424,15 +1447,76 @@ Paper~1 computes no polarisation, and the polarised feedback is measured
 beside it as a registered sensitivity. Carried through the transition, the
 hierarchy diffuses the photons itself, so A-5 removes the diffusion factor
 from the released path; T-21's scale survives as the envelope the hierarchy
-is scored against while tight coupling holds. \texttt{v1.6.0} then restores
-the nonlinear shear terms retained in the exact $1+3$ hierarchy but absent
-from the linear oscillator,
-with the intended endpoint being an implementation of the
-full \emph{in-scope} physics introduced in Paper~1, using antecedent
-equations subject to the corrections documented here;
-\texttt{v2.0.0} is designated for almost-EGS bounds. These are
-\emph{planned physical stages}, not results claimed by the current
-supplement. The scheduling rule is physical: an envelope correction is
+is scored against while tight coupling holds. v1.5.0 was released on
+9 December 2026 (\S\ref{sec:release-v150}). A patch, \texttt{v1.5.1}, comes
+first: the photons' exit from the constraints made independent of where in an
+oscillation it falls (T-217), registered in \S\ref{sec:release-v151}, so that
+v1.6.0, with its new terms switched off, returns a tagged release.
+
+\texttt{v1.6.0} restores the nonlinear shear terms retained in the exact $1+3$
+hierarchy but absent from the linear oscillator, with the intended endpoint
+being an implementation of the full \emph{in-scope} physics introduced in
+Paper~1, using antecedent equations subject to the corrections documented
+here. $\tfrac25\mathrm D^c\tau_{ac}$ returns to the dipole equation, and
+$\sigma_{ab}$ enters the oscillator through the tight-coupling quadrupole of
+\eqref{eq:a5-tight}, whose bracket $\sigma_{ab}+\mathrm D_{\langle
+a}v^B_{b\rangle}$ is frame-invariant. Its test is registered in an edition of
+its own before any of it is built, under three rules. First, its effect is
+measured as a difference against its predecessor at a fixed treatment of
+polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$, so that the
+coupled polarisation of Part~B cannot later invalidate it. Second, the null
+is registered with the term: the nonlinear coupling is the route the $1+3$
+hierarchy gives to an effect the standard treatment obtains by remapping, and
+its contribution to $C_\ell$ is quartic in $\Phi$ and equals standard
+lensing; a residual beyond that is a finding to be adjudicated, not a result.
+Third, the deflection is counted once. The coupling's coefficients grow with
+rank, and the part of the angular operator that grows is the deflection
+itself, the remainder staying bounded: the polarised hierarchy's weakly
+nonlinear angular operator shows this for the screen tensor, and the
+intensity hierarchy is that operator's trace. The route the PI accepted on
+9 December therefore divides the computation. The deflection is taken as a
+remapping, the bounded remainder is carried in the hierarchy, and the
+seamless route, everything in the hierarchy, is kept as a control on a
+reduced range of $\ell$, where it converges. That keeps Paper~1's claim, one
+derivation with its frame covariance exhibited, without making the
+production computation depend on the hierarchy's convergence at high $\ell$.
+That the hierarchy and the remapping do not count the deflection twice is a
+registered test; how the route is built is the implementation's.
+
+After v1.6.0 the sequence divides by scope, as the PI accepted it on
+9 December. Part~A is the temperature spectrum, Part~B the coupled
+temperature and polarisation. \texttt{v1.7.0} asks whether the second-order
+sky is the same on every background: v1.6.0 through the full chain on the
+three models, the quartic contribution measured against its analytic size,
+and the seamless route converged on its reduced range. Neutrinos and
+reionisation then enter as Part~A physics before any calibration, since the
+temperature baseline carries $N_{\rm eff}=0$ and no reionisation.
+\texttt{v1.8.0} puts the neutrinos back, massless at $N_{\rm eff}=3.044$: a
+second, collisionless species with its own brightness hierarchy, whose
+quadrupole is an anisotropic stress entering the shear and the electric part
+of the Weyl tensor, and whose density moves matter--radiation equality and
+with it the early physics every later release is scored on, so it comes
+first. A mass, if calibration needs one, is a later term of its own.
+\texttt{v1.9.0} puts back reionisation, a second epoch of the visibility
+through the Thomson term the hierarchy already carries; for the temperature
+spectrum it is mostly a suppression degenerate with the amplitude.
+\texttt{v1.10.0}, only if it is still needed, asks whether Part~A is ready to
+be calibrated: performance work, the physics unchanged bit for bit.
+Calibration against measured spectra is planned in a separate repository,
+from a released Part~A tag, with an emulator rather than sampling of the
+solver, and nothing returns from it to this repository without a
+registration here. The \texttt{v2} line takes the trace-free model as a
+register entry, which in its minimal form computes as $\Lambda$CDM, with
+$\Lambda$ entering as a constant of integration, and is checked against it
+for equivalence; a residual closure enters only once one is accepted, on
+v1.6.0's second-order terms. It then takes the almost-EGS bounds,
+conditional estimates from the first three brightness multipoles built on
+the hierarchy the bundle already solves, after their conventions are
+crosswalked to those used here. The \texttt{v3} line is Part~B, from the
+screen-projected hierarchy: its temperature spectrum reproduces Part~A's
+exactly with polarisation generation switched off, and Part~A's artefacts are
+never relabelled as polarised. These are \emph{planned physical stages}, not
+results claimed by the current supplement. The scheduling rule is physical: an envelope correction is
 not advanced while the source assembly it depends on remains disputed.
 
 \paragraph{Source-resolved lensing.} Source-resolved lensing is a separate
@@ -7722,8 +7806,8 @@ v1.5.0 does not establish the physical spectrum. The bundle's radiation is
 photons alone, as in the CAMB and CLASS runs it is compared with
 ($N_{\rm eff}=0$). The released feedback is unpolarised, and the heights are
 gated nowhere. The photons' exit from the constraints jumps in $k$ by about
-$10^{-4}$ of a mode's transfer (T-217), which a criterion ruled for the next
-regeneration removes. On Einstein--de~Sitter the minimum between the two
+$10^{-4}$ of a mode's transfer (T-217), which the patch v1.5.1 is to remove
+(\S\ref{sec:release-v151}). On Einstein--de~Sitter the minimum between the two
 maxima no longer meets the shared prominence rule (\S\ref{sec:w-form}). The
 late integrated term on \texttt{PLANCK\_MODEL} is measured, $20\%$ of today's
 $C_2$ (F11), and no registration scores it.
@@ -7741,6 +7825,42 @@ the \emph{planned endpoint}, not a claim that v1.6.0 has been
 implemented, that all components have been independently
 certified, or that Paper~1 computes out-of-scope tensor amplitudes
 or polarisation.
+
+\subsection{v1.5.1: the photons' exit, registered}
+\label{sec:release-v151}
+v1.5.1 is a patch. It puts no term back and makes no new claim: it corrects
+one property of v1.5.0's computation, and its test is registered here before
+it is built, as each release's is. On v1.5.0 the solved potential drops the
+photons from its constraints at an epoch that depends on where in an
+oscillation its threshold is met. Between $k\simeq899$ and $901$ the
+threshold is grazed, and the exit falls at $\eta=0.113$ or near $0.22$ by the
+last bit, which moves the transfer by $1.2\times10^{-4}$ of its maximum
+(T-217); v1.5.0 scores its transfer identity at $k=910$ rather than $900$ for
+that reason (\S\ref{sec:a5-scored}).
+
+\emph{The requirement.} Whether the photons are dropped at a given $\eta$ must
+not depend on where in an oscillation that $\eta$ falls. One implementation is
+a look-ahead of one period, $2\pi/k$; the choice is the implementation's.
+
+\emph{The score.} (i) The exit epoch is continuous in $k$ on F9's grid.
+(ii) On a sample of modes that includes $k=850$ to $920$, the transfer's
+change against a run that keeps the photons in the constraints to $\eta_0$
+stays below the tolerance the exit criterion states. (iii) The transfer
+identity is scored at $k=900$ beside $910$, since the exit there is then well
+conditioned. (iv) Every gate of v1.5.0 keeps its verdict, and every number
+this supplement quotes that the regeneration moves is named, with its value
+before and after, and evidenced again.
+
+\emph{What fails it.} A gate whose verdict changes means the correction is not
+a patch, since a correction that moves the accepted baseline is a minor
+release. It then becomes the first change of the v1.6.0 line, and v1.6.0's
+containment gate records it as an exception.
+
+\emph{Why before v1.6.0.} Each release is scored against the one before it,
+and \emph{(k)} required v1.5.0 to contain its predecessor. v1.6.0 is held to
+the same: with its new terms switched off, it returns its predecessor. With
+the exit corrected in a tagged release first, that comparison is bit for bit
+against a release anyone can fetch, and it carries no exception for the exit.
 
 % The open-questions table, 2026-10-24.
 
