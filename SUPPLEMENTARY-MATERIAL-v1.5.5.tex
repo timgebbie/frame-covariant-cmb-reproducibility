@@ -18,8 +18,10 @@
 %     counted once) and the route the PI accepted (the deflection as a
 %     remapping, the bounded remainder in the hierarchy, the seamless route as
 %     a control on a reduced range of ell); then v1.7.0, v1.8.0 the
-%     neutrinos, v1.9.0 reionisation, the calibration repository, the v2 and
-%     v3 lines.
+%     neutrinos, v1.9.0 reionisation, v1.10.0 the polarised return to the
+%     temperature at its effective coefficient (fbar_2 = 1/4) as a labelled
+%     configuration beside the unpolarised reference, v1.11.0 only if
+%     needed, the calibration repository, the v2 and v3 lines.
 %   - Current situation and sec:release-v150: v1.5.0 released on 9 December.
 %
 % v1.5.4, 2026-12-08.  v1.5.0's registration restated and scored (P1-T), the
@@ -1500,12 +1502,19 @@ first. A mass, if calibration needs one, is a later term of its own.
 \texttt{v1.9.0} puts back reionisation, a second epoch of the visibility
 through the Thomson term the hierarchy already carries; for the temperature
 spectrum it is mostly a suppression degenerate with the amplitude.
-\texttt{v1.10.0}, only if it is still needed, asks whether Part~A is ready to
-be calibrated: performance work, the physics unchanged bit for bit.
-Calibration against measured spectra is planned in a separate repository,
-from a released Part~A tag, with an emulator rather than sampling of the
-solver, and nothing returns from it to this repository without a
-registration here. The \texttt{v2} line takes the trace-free model as a
+\texttt{v1.10.0} releases Thomson scattering's polarised return to the
+temperature at its effective coefficient, $\bar f_2=\tfrac14$, as a labelled
+configuration beside the unpolarised reference, $\tfrac1{10}$. It computes the
+temperature alone, with no polarised hierarchy, so it stays in Part~A. The
+coefficient is exact only in the leading relaxation limit, and Part~B
+measures its error; until then the gap between the two configurations is a
+stated limit of any calibration. \texttt{v1.11.0}, only if it is still needed,
+asks whether Part~A is ready to be calibrated: performance work, the physics
+unchanged bit for bit. Calibration against measured spectra is planned in a
+separate repository, from a released Part~A tag, with an emulator rather than
+sampling of the solver. It is temperature only, so an outside prior on the
+reionisation optical depth is a labelled sensitivity, and nothing returns from
+it to this repository without a registration here. The \texttt{v2} line takes the trace-free model as a
 register entry, which in its minimal form computes as $\Lambda$CDM, with
 $\Lambda$ entering as a constant of integration, and is checked against it
 for equivalence; a residual closure enters only once one is accepted, on
@@ -1513,9 +1522,10 @@ v1.6.0's second-order terms. It then takes the almost-EGS bounds,
 conditional estimates from the first three brightness multipoles built on
 the hierarchy the bundle already solves, after their conventions are
 crosswalked to those used here. The \texttt{v3} line is Part~B, from the
-screen-projected hierarchy: its temperature spectrum reproduces Part~A's
-exactly with polarisation generation switched off, and Part~A's artefacts are
-never relabelled as polarised. These are \emph{planned physical stages}, not
+screen-projected hierarchy. With polarisation generation switched off its
+temperature spectrum reproduces Part~A's unpolarised configuration exactly;
+switched on, it measures the error of v1.10.0's effective coefficient.
+Part~A's artefacts are never relabelled as polarised. These are \emph{planned physical stages}, not
 results claimed by the current supplement. The scheduling rule is physical: an envelope correction is
 not advanced while the source assembly it depends on remains disputed.
 

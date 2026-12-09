@@ -18,8 +18,10 @@ All notable changes to this bundle are recorded here. The version policy is in
   again. A verdict that changes makes the correction not a patch.
 - **The *Future situation* states the sequence after v1.5.0** as the README
   does: the patch first; v1.6.0's test under three rules and the route the PI
-  accepted; v1.7.0, v1.8.0 the neutrinos, v1.9.0 reionisation, v1.10.0 only if
-  still needed; calibration in a separate repository; the v2 and v3 lines.
+  accepted; v1.7.0, v1.8.0 the neutrinos, v1.9.0 reionisation, v1.10.0 the
+  polarised return at its effective coefficient as a labelled configuration,
+  v1.11.0 only if still needed; calibration in a separate repository; the v2
+  and v3 lines.
   The sentence designating v2.0.0 for the almost-EGS bounds is replaced: the
   v2 line now takes the trace-free model first.
 - **The *Current situation* and `sec:release-v150`** state v1.5.0 as released
@@ -43,8 +45,11 @@ All notable changes to this bundle are recorded here. The version policy is in
   taken as a remapping, the bounded remainder carried in the hierarchy, and
   the seamless route kept as a control on a reduced range of $\ell$. After it:
   v1.7.0 on every background; v1.8.0, the neutrinos, and v1.9.0, reionisation,
-  as Part A physics before any calibration; v1.10.0 only if still needed;
-  calibration in a separate repository, with an emulator; the v2 line, the
+  as Part A physics before any calibration; v1.10.0, the polarised return to
+  the temperature at its effective coefficient, $\bar f_2=\tfrac14$, as a
+  labelled configuration beside the unpolarised reference; v1.11.0 only if
+  still needed; calibration in a separate repository, temperature only, with
+  an emulator; the v2 line, the
   trace-free model as a register entry and the almost-EGS bounds; the v3 line,
   Part B.
 
