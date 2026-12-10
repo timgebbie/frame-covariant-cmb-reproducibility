@@ -13591,3 +13591,21 @@ its children's path reads an `.npz` into memory before loading it, the same
 bytes with no handle left open. The scripts are corrected, `with np.load(cache)
 as held:`, at the next regeneration: a change to a script changes the stamp of
 what it made, so correcting them now would discard v1.5.1's regeneration.
+
+## T-221 — The release status never showed v1.5.1: the generator's list of releases was typed
+
+Raised 2026-12-10, in v1.5.1's release commit. `scripts/make_release_status.py`
+rendered its sections from a typed tuple of releases, and the tuple stopped at
+v1.5.0 and v1.6.0. v1.5.1's row was declared at R in `a51e964` and went to S
+in the release commit, and `provenance/RELEASE-STATUS-v1.md` showed neither:
+the generator counted the row ("30 at S") and printed no section for it.
+`tests/test_readme_artefacts.py` would have failed the release tree, since the
+README says "Released as v1.5.1" and the status carried no shipped artefact
+for it, and that is how it was found. It is T-87's class a third time: v1.3.0
+was missing from the tuple until 2026-10-20 and v1.4.0 until 2026-11-24, and
+each time the tuple was extended. This time the tuple is gone. The releases
+are read from the register they render, every release an artefact or a gate
+names, in version order (`releases()`), and `tests/test_release_status.py`
+holds three things: every release an artefact names has a section, the order
+is by version and not by string (v1.10.0 after v1.9.0, which the sequence
+reaches), and the committed file is the one the register renders.

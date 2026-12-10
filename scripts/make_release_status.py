@@ -407,7 +407,10 @@ ARTEFACTS: list[Artefact] = [
                   "at k = 300, 600 and 1000"),
 
     # ---- v1.5.1: the patch (the PI, 9 December), registered in sec:release-v151 ----
-    Artefact("the photons' exit decided over a period, not at an instant", "R", "v1.5.1",
+    # Promoted R -> S by the release commit (10 December 2026): built in the
+    # tree before it (a51e964), every stamped artefact regenerated under it
+    # (1834d70), and scored as registered by supplement v1.5.6 (149b013).
+    Artefact("the photons' exit decided over a period, not at an instant", "S", "v1.5.1",
              module="functions.spectra.photon_exit",
              objects=("integrate_to_exit", "PHOTON_EXIT_FRACTION", "EXIT_TOLERANCE"),
              script="scripts/diagnostic_d48_the_photons_exit.py",
@@ -422,7 +425,12 @@ ARTEFACTS: list[Artefact] = [
                   "kept to eta_0 the transfer moves by at most 1.6e-5 of its "
                   "maximum, where v1.5.0's instant moved it by 2.0e-4; gate (k) "
                   "scores k = 900 beside 910 on a record made again on the "
-                  "step-2 tree with this exit"),
+                  "step-2 tree with this exit. The registered test passes "
+                  "(D48): (i-a), the exit moved by at most 5.0e-11 under "
+                  "tolerances, 1.4e-11 under steps and 1.7e-5 under 128 "
+                  "samples; (i-b), 51 and 3 places, as registered; (ii), "
+                  "1.65e-5 and 1.41e-6 against 1e-4; (iii); (iv), no verdict "
+                  "changed"),
 
     # ---- v1.6.0: the second order in the shear (moved 25 November) --------
     Artefact("the quartic contribution and the nonlinear couplings", "P", "v1.6.0",
@@ -446,8 +454,9 @@ GATES: dict[str, tuple[str, ...]] = {
     "v1.5.0": ("none. The registered test of sec:a5-construction passes: "
                "(e), (f), (g1) and (h) to (m), (i) as restated, on F9, D46 "
                "and D47",),
-    "v1.5.1": ("none beyond its own registered test, sec:release-v151: "
-               "(i) to (iv), with every gate of v1.5.0 keeping its verdict",),
+    "v1.5.1": ("none. The registered test of sec:release-v151 passes: "
+               "(i) as restated, (ii) to (iv), on D48, D46 and D47, with "
+               "every gate of v1.5.0 keeping its verdict",),
     "v1.6.0": ("Paper 1 (S2)", "v1.2.0, because a correction can only be read "
                "where the thing it corrects is already right",
                "v1.5.1, the A-5 baseline with the exit corrected, that the "
@@ -520,6 +529,15 @@ def verify(artefacts: list[Artefact]) -> list[str]:
     return failures
 
 
+def _version_key(release: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in release.lstrip("v").split("."))
+
+
+def releases(artefacts: list[Artefact]) -> list[str]:
+    """Every release an artefact or a gate names, in version order (T-221)."""
+    return sorted({a.release for a in artefacts} | set(GATES), key=_version_key)
+
+
 def render(artefacts: list[Artefact]) -> str:
     lines = [
         "# Release status — where every artefact is on the ladder",
@@ -544,8 +562,11 @@ def render(artefacts: list[Artefact]) -> str:
     # that cannot emit a release is a register that silently omits it.
     # **v1.4.0 was missing from this tuple until 2026-11-24**, T-87's class
     # again: F11 was declared at v1.4.0 and the generated file never showed it.
-    for release in ("v1.0.0", "v1.1.0", "v1.2.0", "v1.3.0", "v1.4.0", "v1.5.0",
-                    "v1.6.0"):
+    # **v1.5.1 was missing from it until its release commit (T-221)**, the
+    # third time: its row went to R and then S and the file showed neither.
+    # So the tuple is gone. The releases are read from the register they
+    # render, every release an artefact or a gate names, in version order.
+    for release in releases(artefacts):
         here = [a for a in artefacts if a.release == release]
         if not here:
             continue

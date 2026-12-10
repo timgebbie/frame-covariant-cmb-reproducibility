@@ -81,6 +81,14 @@ harness entry is missing fails the script instead of appearing here.
 | **S** | A-5, the tight-coupling transition: slip and a growing quadrupole | `functions.spectra.transition`; `scripts/diagnostic_d47_the_transition.py`; `test_the_predecessor_returns_the_step_before_it`; `test_one_transfer_in_both_frames_under_a5`; `test_a5_reads_the_photons_and_the_baryons_and_applies_no_factor`; `test_the_energy_constraint_closes_at_last_scattering`; `test_the_stress_constraint_before_decoupling`; `test_the_switch_falls_where_it_is_registered`; step 3: the photons through the end of tight coupling on their own hierarchy in (F.1)'s tau_l, Thomson at fbar_2 = 1/10 and the baryons' drag, from first-order tight coupling to 1 - W <= 1e-4; the line of sight reads them with a fourth slot and no diffusion factor (sec:a5-construction). The registered test passes: (e); (f), the first maximum at 206.0 against 206 +- 6; (g1); (h) to (m), (i) as restated. The heights are recorded, not gated: within 4.8% of CAMB's at the three maxima |
 | **S** | T-21's k_D at the baryon loading, the envelope A-5 is scored against | `functions.spectra.decoupling`; `scripts/diagnostic_d47_the_transition.py`; `test_the_hierarchy_damps_at_t21s_rate_where_tight_coupling_holds`; `test_the_envelope_is_the_restated_one`; the released path applies no factor; T-21's rate, integrated from the start (T-209), is the envelope gate (i) scores the hierarchy against, to 1.7%, 0.75% and 0.55% of the exponent at k = 300, 600 and 1000 |
 
+## v1.5.1 — 1×S
+
+- **Gate:** none. The registered test of sec:release-v151 passes: (i) as restated, (ii) to (iv), on D48, D46 and D47, with every gate of v1.5.0 keeping its verdict
+
+| | artefact | evidence |
+|---|---|---|
+| **S** | the photons' exit decided over a period, not at an instant | `functions.spectra.photon_exit`; `scripts/diagnostic_d48_the_photons_exit.py`; `test_the_exit_moves_smoothly_where_it_fell_by_the_last_bit`; `test_the_exit_costs_the_transfer_less_than_the_tolerance`; `test_the_exit_at_900_is_no_longer_decided_by_the_last_bit`; `test_the_predecessor_returns_the_step_before_it`; `test_jumps_are_found_and_neighbouring_jumps_are_both_found`; T-217, T-219: the photons leave the constraints where their share's mean over the coming period 2 pi/k falls below 1e-4, in radiation_era and transition alike. Against the photons kept to eta_0 the transfer moves by at most 1.6e-5 of its maximum, where v1.5.0's instant moved it by 2.0e-4; gate (k) scores k = 900 beside 910 on a record made again on the step-2 tree with this exit. The registered test passes (D48): (i-a), the exit moved by at most 5.0e-11 under tolerances, 1.4e-11 under steps and 1.7e-5 under 128 samples; (i-b), 51 and 3 places, as registered; (ii), 1.65e-5 and 1.41e-6 against 1e-4; (iii); (iv), no verdict changed |
+
 ## v1.6.0 — 2×P
 
 - **Gate:** Paper 1 (S2)

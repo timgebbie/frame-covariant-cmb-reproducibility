@@ -3,7 +3,36 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
-## [Unreleased] — v1.5.1 in preparation
+## [1.5.1] — 2026-12-10
+
+### The release commit
+
+- **The release status promotes v1.5.1's row from R to S**, with its module,
+  its tests and its harness entry verified: the exit decided over a period
+  (`functions/spectra/photon_exit.py`, D48). The registered test of
+  `sec:release-v151` passes as supplement v1.5.6 scores it: (i) as restated,
+  (i-a) and (i-b); (ii); (iii); (iv). 30 artefacts at S.
+- **The status shows v1.5.1 (T-221).** `scripts/make_release_status.py`
+  rendered its sections from a typed tuple that stopped at v1.5.0, so v1.5.1's
+  row, at R and then S, never appeared in `provenance/RELEASE-STATUS-v1.md`;
+  T-87's class a third time. The releases are now read from the register,
+  in version order, and `tests/test_release_status.py` holds the file to it.
+- **The labels**, by `scripts/bump_release.py --to 1.5.1`: the README's
+  header, *Current situation*, "Released as", the three tag checks and the
+  release-sequence cell; the supplement's computational label (v1.5.6 keeps
+  its edition); `CITATION.cff`'s version and date; this heading. "Last
+  release" carries v1.5.1's date and v1.5.0's descriptor, and the README's
+  one prose "v1.5.1-dev" reads v1.5.1.
+- **This changelog, corrected in two places.** Supplement v1.5.6's line gave
+  D45's five slots against three as "4.00 to 4.05" in a list of values before
+  and after; the pairs are 4.02 to 4.05 on ΛCDM and 4.00 to 4.02 on Planck, in
+  the band $k=2$ to 100. The regeneration's section said D44 and D45 "move at
+  rounding"; three of their quoted numbers moved in the last digit, and the
+  section now names them and D46's contrast to the stress.
+- **D48's header quotes gate *(l)* at v1.5.0's $1.7\times10^{-8}$**; D47
+  reads $1.79\times10^{-8}$. The header is in the script D48's stamp covers,
+  so the correction waits for the next regeneration rather than costing one.
+- `RELEASE-NOTES-v1.5.1.md`.
 
 ### Supplement v1.5.6: v1.5.1 scored
 
@@ -32,9 +61,9 @@ All notable changes to this bundle are recorded here. The version policy is in
   stand:** gate *(l)*, $1.7\times10^{-8}$ to $1.8\times10^{-8}$
   ($1.74\times10^{-8}$ to $1.79\times10^{-8}$); D44's rank-zero frame shift on
   ΛCDM, $1.8\times10^{-14}$ to $1.9\times10^{-14}$; D44's *(b)*,
-  $4.1\times10^{-16}$ to $4.3\times10^{-16}$; D45's five slots against three,
-  4.00 to 4.05 on ΛCDM and 4.00 to 4.02 on Planck. F9, F10 and F11 move at no
-  printed figure.
+  $4.1\times10^{-16}$ to $4.3\times10^{-16}$; D45's five slots against three
+  in the band $k=2$ to 100, 4.02 to 4.05 on ΛCDM and 4.00 to 4.02 on Planck.
+  F9, F10 and F11 move at no printed figure.
 - **D45's two paragraphs restated against its report**, for numbers that were
   stale before the regeneration: the sum-back falls by 3.99 to 4.01, and by
   4.55 to 4.60 in one Newtonian-frame form above $k=400$; under the halving
@@ -106,7 +135,11 @@ All notable changes to this bundle are recorded here. The version policy is in
   $1.77\times10^{-7}\to1.49\times10^{-7}$ of the maximum; its frame gap,
   $2.52\times10^{-15}\to1.86\times10^{-15}$. D47's gate *(l)*: $\ell_{\max}$
   doubled $1.74\times10^{-8}\to1.79\times10^{-8}$, the read end
-  $3.20\times10^{-5}\to3.19\times10^{-5}$. D44 and D45 move at rounding.
+  $3.20\times10^{-5}\to3.19\times10^{-5}$. D46's energy constraint at the
+  exit with $\Phi_A=-\Phi_H$, the contrast to the stress, at most
+  $4.0\times10^{-4}\to5.7\times10^{-4}$ ($k=4.0$). D44 and D45 move in the
+  last digit they are quoted to, at the three numbers supplement v1.5.6
+  restates beside gate *(l)*.
 - **F9 to F11 read as before** at every printed figure: under A-5 the
   photons leave at the read end above $k\simeq400$ under either criterion, and
   below it the transfer moves by under $10^{-6}$ of its maximum.
