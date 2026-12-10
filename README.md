@@ -1,19 +1,26 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.5.1** — a patch to v1.5.0: the photons' exit from the
-potential's constraints made independent of where in an oscillation it falls
-(T-217). On v1.5.0 the exit near $k\simeq900$ grazes its threshold and falls
-at $\eta=0.113$ or near $0.22$ by the last bit, which moves the transfer by
-$1.2\times10^{-4}$ of its maximum, and v1.5.0's gates are scored at $k=910$
-for that reason. The patch puts no term back and makes no new claim: the
-spectra are regenerated, every number they move is named and re-evidenced,
-and no gate's verdict may change, or the correction is not a patch. It comes
-before v1.6.0 so that v1.6.0, with its new terms switched off, reproduces a
-tagged release. Supplement v1.5.5 registered its test before it was built,
-and v1.5.6 scores it: every registered score holds, and no gate's verdict
-changed.
-**Last release: v1.5.1** — 10 December 2026. The previous release, v1.5.0
-(tagged 2026-12-09), was the tight-coupling transition (A-5): the photons
+Version: **v1.6.0-dev** — the second order in the shear, the release this
+repository is named for. The antecedent drops the shear's coupling to the
+radiation as a product of two first-order quantities (its §5.5); v1.6.0
+keeps it. $\tfrac25\mathrm D^c\tau_{ac}$ returns to the dipole equation, and
+$\sigma_{ab}$ enters the oscillator through the tight-coupling quadrupole,
+whose bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$ is
+frame-invariant. Its effect is measured as a difference against v1.5.1 at a
+fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and
+$\tfrac14$, so that polarisation, when it comes, cannot invalidate it. The
+null is registered with it: the nonlinear coupling is the $1+3$ hierarchy's
+route to lensing, and its contribution to $C_\ell$ is quartic in $\Phi$ and
+equals standard lensing; a residual beyond that is a finding to adjudicate,
+not a result. The deflection is counted once: taken as a remapping, with the
+bounded remainder carried in the hierarchy and the seamless route kept as a
+control. The supplement registers the test before any of it is built.
+**Last release: v1.5.1** — 10 December 2026: a patch to v1.5.0. The
+photons' exit from the potential's constraints is decided over a period, so
+that it no longer depends on where in an oscillation it falls (T-217); every
+registered score holds, and no gate's verdict changed (supplement v1.5.6).
+The release before it, v1.5.0 (tagged 2026-12-09), was the tight-coupling
+transition (A-5): the photons
 carried through the end of tight coupling on their own hierarchy, with
 Thomson scattering's unpolarised feedback and no diffusion factor; helium
 entered the recombination on every background, and `LCDM_MODEL` carried its
@@ -626,7 +633,7 @@ correction moves, and changes no gate's verdict.
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | D10, F11 · released |
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
-| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$, through the tight-coupling quadrupole's frame-invariant bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$; the effect measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · planned |
+| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$, through the tight-coupling quadrupole's frame-invariant bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$; the effect measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · **current** |
 
 v1.6.0 is the release the repository is named for. §5.5 of the antecedent
 drops the shear coupling from the oscillator at $\mathcal O(t_c\varepsilon)$
@@ -709,7 +716,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.5.1
+## Current situation: v1.6.0-dev
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -906,10 +913,10 @@ public and why v1.5.0 and v1.6.0 are not on the critical path for Paper 1.
 
 ## Future situation
 
-v1.5.1 comes first, a patch: the photons' exit from the constraints made
-independent of where in an oscillation it falls (T-217), so that v1.6.0, with
-its new terms switched off, reproduces a tagged release. v1.6.0 is then the
-next row of the release sequence: the second order in the shear, the release
+v1.5.1, a patch released on 10 December, made the photons' exit from the
+constraints independent of where in an oscillation it falls (T-217), so that
+v1.6.0, with its new terms switched off, reproduces a tagged release. v1.6.0
+is the next row of the release sequence: the second order in the shear, the release
 this repository is named for. The PI split it from A-5 on 25 November, as he
 split A-3 from A-5 for v1.4.0: the shear enters the oscillator through the
 quadrupole that tight coupling suppresses, so the shear terms are scored
@@ -1070,7 +1077,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.5.1; this tree is v1.5.1.** Every artefact carries a
+**Released as v1.5.1; this tree is v1.6.0-dev.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails

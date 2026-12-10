@@ -3,6 +3,18 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
+## [Unreleased] — v1.6.0 in preparation
+
+### Opening v1.6.0-dev
+
+- **v1.6.0-dev opens** (`scripts/bump_release.py --open 1.6.0`) on v1.5.1's
+  tag: the three README labels, the release sequence's v1.6.0 row marked
+  current, and this section. The header describes v1.6.0, the second order in
+  the shear, measured as a difference against v1.5.1 at a fixed treatment of
+  polarisation, with the null and the deflection counted once; `Last release:`
+  describes v1.5.1 (the T-16 class: the script flips the version token, not the
+  prose beside it).
+
 ## [1.5.1] — 2026-12-10
 
 ### The release commit
