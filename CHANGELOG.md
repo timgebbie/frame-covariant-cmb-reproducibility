@@ -5,6 +5,31 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.1: the split, a pure move
+
+- **The single file becomes `supplementary-materials/main.tex` and 35
+  pieces**, each a contiguous part of v1.6.0's file cut at a section
+  boundary: `common/` (the front matter, the AI-use disclosure, the
+  references), `part-I-purpose/`, `part-II-physics/` (`scope/`, `chain/`,
+  `a-temperature/` for A-3 and A-5, `discussion/`), `appendices/` and
+  `part-III-evidence/`. The master carries the comments, the preamble and the
+  title page, and inputs the pieces in reading order; only it inputs prose,
+  and every path is read from the root, under the guards of `438740e`.
+- **The move is checked as a move.** The pieces concatenate to v1.6.0's body
+  byte for byte; `scripts/_supplement.supplement_text` inlines them back to
+  it; and the rendered text, by `pdftotext`, differs from v1.6.0's in the
+  edition label alone, at the same 142 pages, so every label and reference
+  holds. No content changes.
+- **The rendering is `SUPPLEMENTARY-MATERIAL-v1.6.1.pdf` at the root**, and
+  the single file v1.6.0 leaves the tree; the tag of each release freezes the
+  source it carries. `SUPPLEMENTARY-MATERIAL-v1.2.0.tex` stays as history.
+- **Conformity F and G read the whole document** through
+  `scripts/_supplement.py` in either layout, where they had read the highest
+  root `SUPPLEMENTARY-MATERIAL-v*.tex`, which after the move would have been
+  the history file.
+- **The README** points at the master and the root PDF, and its suffix
+  paragraph says what S36 now freezes.
+
 ### Paper 1's v1.2.5 source, frozen (the PI, 12 to 15 December)
 
 - **`source/source-v1.2.5/`**: Paper 1 at its v5 arXiv freeze, the source

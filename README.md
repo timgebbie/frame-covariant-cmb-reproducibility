@@ -28,11 +28,12 @@ photons. Every registered gate held: on Planck the first maximum lay at
 206.0, and the heights, recorded and not gated, stood within 4.8% of CAMB's
 at the maxima.
 
-Supplement: **v1.6.0** — `SUPPLEMENTARY-MATERIAL-v1.6.0.tex`. The supplement
-has its own version line. An edition records the state of the documentation
-and does not assert that the computational release above has advanced, so
-`scripts/_versions.py` reads the supplement's name from this line and never
-from the computational one.
+Supplement: **v1.6.1** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.6.1.pdf`. The supplement has its own version line.
+An edition records the state of the documentation and does not assert that
+the computational release above has advanced. The edition is stated on the
+supplement's title page, where `scripts/_versions.py` reads it, and this line
+is held to it.
 
 Supplementary code and materials for: Tim Gebbie, *"Frame covariance of CMBR
 lensing in the exact $1+3$ covariant radiation hierarchy"* (Paper 1),
@@ -48,12 +49,17 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.6.0.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.6.0.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.6.1.pdf](SUPPLEMENTARY-MATERIAL-v1.6.1.pdf)
 
-Its source, `SUPPLEMENTARY-MATERIAL-v1.6.0.tex`, is one file in the
-repository root, and `scripts/build_supplement.py` builds it with `pdflatex`
-alone: the prose carries no `\input`, the bibliography is inline, and the only
-external files are the generated assets in `tables/`, `tikz/` and `figures/`.
+Its source is `supplementary-materials/main.tex`, which carries the preamble
+and the title page and inputs the document's pieces in reading order: the
+front matter, the AI-use disclosure and the references in `common/`; Part I in
+`part-I-purpose/`; Part II in `part-II-physics/`, as its scope, the chain, the
+temperature derivations of A-3 and A-5 (`a-temperature/`) and the discussion;
+the appendices in `appendices/`; and Part III in `part-III-evidence/`. Only
+the master inputs prose, every path is read from the repository root, and
+`scripts/build_supplement.py` builds it there with `pdflatex` alone; the only
+other inputs are the generated assets in `tables/`, `tikz/` and `figures/`.
 It carries the scope, the theory-to-computation map, the acceptance spine, the
 conventions and translations tables and the derivation behind each step of the
 chain below; its appendices, after the references, carry the derivations off
@@ -1014,7 +1020,7 @@ reference/               External reference spectra the figures draw as context
 source/source-v1.1.6/    Paper 1 (arXiv v4), frozen 2 November 2026, with its algebra check
 source/source-v1.2.5/    Paper 1 (arXiv v5), frozen 13 December 2026, with its checks and results
 provenance/              Theory-to-code traceability and the corrections record
-supplementary-materials/ Compiled computational supplement
+supplementary-materials/ The computational supplement's source: main.tex and its pieces
 ```
 
 The [original edition](source/source-v1.1.6/) and the [revised edition](source/source-v1.2.5/)
@@ -1035,16 +1041,17 @@ last regenerated them: F6 and F8 carry `-v1.1.0`, the figures specified at
 v1.0.0 keep theirs, and `tables/equations-v1.0.0.tex` keeps its suffix through
 every regeneration. The supplement carries the release it belongs to (decision
 S36, amended at v1.3.14 to follow the house exemplar,
-`github.com/timgebbie/correlation-emergence-reproducibility`). Each release
-freezes its own `SUPPLEMENTARY-MATERIAL-vX.Y.Z.tex` in the root and the
-previous ones are kept beside it, as one `RELEASE-NOTES-vX.Y.Z.md` is kept per
-release; an edition between releases replaces its predecessor, which is why
-`SUPPLEMENTARY-MATERIAL-v1.2.0.tex` is in the tree and the v1.3.x editions
-before this one are not. The build output is not kept: there is one
-`supplementary-materials/SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf` in the tree at any
-time, named for the source the build is pointed at, because the rendering of
-record for an earlier release is its release asset and its archived DOI. The
-document is a single file, with the figure pages inline.
+`github.com/timgebbie/correlation-emergence-reproducibility`, and again at
+supplement v1.6.1, when the single file was split). An edition states its
+number on the supplement's title page, and the tag of each release freezes the
+source tree it carries; `SUPPLEMENTARY-MATERIAL-v1.2.0.tex`, the one frozen
+root source kept from before, is history and is not read. There is one
+rendering in the tree at any time, `SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf` at the
+root, named for the edition the master states, because the rendering of record
+for an earlier release is its release asset and its archived DOI. Until
+supplement v1.6.1 the document was a single file at the root; it is now
+`supplementary-materials/main.tex` and the pieces it inputs, each a
+contiguous part of that file, cut at a section boundary.
 `scripts/check_release_hygiene.py` is the gate, and T-50 is what happens
 without it. Public tags and their release assets do not change.
 
@@ -1154,7 +1161,7 @@ content. The full history is in `CHANGELOG.md`; the decisions behind it are in
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried three documents, `v2` the legacy 1999 work, `v3` the correction and `v4` this paper |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.0.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.6.0.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.1.pdf](SUPPLEMENTARY-MATERIAL-v1.6.1.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Associated antecedent** | Gebbie, T.; Dunsby, P. K. S.; Ellis, G. F. R. (2000). *1+3 covariant cosmic microwave background anisotropies II: the almost-Friedmann–Lemaître model*. Annals of Physics **282**, 321–394. [doi:10.1006/aphy.2000.6034](https://doi.org/10.1006/aphy.2000.6034) |

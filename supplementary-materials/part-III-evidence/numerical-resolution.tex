@@ -1,0 +1,49 @@
+\section{Numerical resolution and reproducibility}
+The hierarchy is integrated with an explicit Runge--Kutta method of order~8
+(\texttt{DOP853}) at relative tolerance $10^{-10}$ and absolute tolerance
+$10^{-12}$, truncated at $\ell_{\max}=80$ with comparisons restricted to
+$\ell\le25$ so that reflection from the truncation does not contaminate them.
+The acceptance threshold used in the figures, $10^{-11}$, sits an order above the
+integrator floor.
+
+The release route is
+\begin{verbatim}
+python scripts/run_all.py --strict
+\end{verbatim}
+which regenerates every output, figure and table, recomputes the SHA-256
+manifests, and reports any artefact that differs from the recorded hash.
+
+Three manifests serve distinct purposes; the release fingerprint is binding.
+\texttt{PORTABLE-\allowbreak{}MANIFEST-\allowbreak{}SHA256.txt} is the release fingerprint: it
+excludes the renderings, everything under \texttt{figures/} and
+\texttt{supplementary-\allowbreak{}materials/} and every \texttt{.png} and \texttt{.pdf},
+and canonicalises numeric output to nine significant figures, so a machine that
+did not generate the artefacts can still satisfy it. A mismatch there is
+release-blocking. \texttt{FILE-\allowbreak{}MANIFEST-\allowbreak{}SHA256.txt} is then a
+within-machine drift check, reported by artefact class, where only an
+\texttt{exact}-class mismatch blocks.
+\texttt{IMMUTABLE-\allowbreak{}MANIFEST-\allowbreak{}SHA256.txt} covers frozen reference material, where
+any change is release-blocking. The corrections record is append-guarded rather
+than frozen, because it must take new findings: appending is permitted and
+rewriting recorded bytes is not.
+
+\paragraph{The nine PNGs.} Nine PNGs always report as drifted. Every
+\texttt{.png} written into a working copy through the Claude desktop bridge
+gains a 5\,770-byte \texttt{caBX} provenance chunk, inserted immediately
+after \texttt{IHDR} by that application and not by anything in this bundle.
+The pixels are bit-identical, \texttt{IHDR}, \texttt{pHYs} and every
+\texttt{IDAT} chunk matching exactly, and
+the \texttt{.pdf} of the same figure round-trips byte-for-byte, as does every
+\texttt{.csv} and every source file. These nine therefore sit in the
+\texttt{rendered} class, are reported and do not block, which is the rule
+finding~T-15 wrote for a different cause with the same shape: fonts,
+freetype and \TeX~Live versions, where a PNG that differs in hinting carries
+no scientific difference. The PDF is the authoritative artefact of every
+figure in this bundle, and the PNG is a convenience copy (finding T-36). The
+drift is explained here rather than silenced by
+canonicalising PNGs, because a manifest that stopped reporting a class of change
+for tidiness would stop reporting real ones too.
+
+Weights are carried as exact rationals rather than floating-point numbers
+wherever a sign or an $\ell$-weight is asserted.
+

@@ -1,0 +1,159 @@
+\section{Implications}
+\label{sec:implications}
+
+\subsection{Coupling growth against the Rees--Sciama bound}
+\label{sec:implications-rs}
+
+\citet{Seljak1996} places the Rees--Sciama contribution at
+\(\Delta T/T\sim10^{-7}\)--\(10^{-6}\), peaking at \(\ell\sim100\)--\(300\),
+at least an order of magnitude below the COBE-normalised primary signal, and
+dominant only near \(\ell\approx5000\). The basis is N-body simulation
+combined with second-order perturbation theory rather than a scaling argument
+alone. \citet{Sanz1996} reach a compatible bound by second-order perturbation
+theory in open and flat models, putting the secondary contribution at
+\(0.1\)--\(10\%\) of the radiation power spectrum in a flat universe,
+depending on reionisation history and normalisation.
+
+The exact hierarchy carries couplings explicitly linear in \(\ell\). Read
+directly as power, they would grow where those bounds say the secondary
+contribution does not, and the apparent conflict is what
+\S\ref{sec:spectrum} resolves.
+
+\paragraph{The remapping operator.} The couplings are a remapping operator,
+and the response enters at fourth order. Expanding the lensed spectrum in the
+deflection amplitude
+\(L\), with \(C_0\), \(C_1\) and \(C_2\) the unlensed spectrum and its first
+two derivatives, the flat-sky average of the order-\(L^2\) coefficient is
+\(\tfrac12\ell^2C_0\). The deflection response does not enter there: what
+survives at \(L^2\) is the unlensed spectrum carried through the kernel, not a
+new term. \(C_1\) and \(C_2\) first appear at order \(L^4\), where the
+residual is
+
+\begin{equation}
+  \tfrac{3}{16}\,\ell^2C_2+\tfrac{17}{16}\,\ell\,C_1+C_0 ,
+  \label{eq:quartic-residual}
+\end{equation}
+
+\noindent
+which for a power-law spectrum of index \(\nu\) factorises as
+\((\nu-2)(3\nu-8)/16\) and vanishes at \(\nu=2\) and \(\nu=8/3\). Both
+statements are asserted in \path{source/source-v1.1.6/independent_checks_v1.1.6.py},
+section~H, in exact rationals.
+
+\paragraph{The deflection response.} What cancels is the deflection response,
+and variance conservation is not established. The cancellation establishes
+that the linear source does not produce a term growing as \(\ell^2\) beyond
+the unlensed spectrum, which is what the coupling question asks. It does not
+establish that the remapping conserves the total variance. The gain-and-loss
+comparison that appeared to establish conservation was withdrawn on
+2026-10-21 as a tautology, since it compared \(AB/2\) against \((B/2)A\), and
+the instrument now carries the record in its place: ``quartic scaling alone
+proves neither conservation nor redistribution''. Conservation needs the lensed spectrum's full second moment including the
+linear--quadratic cross term, which is not computed in this bundle.
+
+\subsection{The lensing efficiency kernel of a secondary source}
+\label{sec:implications-kernel}
+
+A single remapping of the whole sky carries one efficiency kernel,
+\(W(\chi;\chi_*)=1-\chi/\chi_*\), the kernel appropriate to a source at last
+scattering \citep{LewisChallinor2006}. A secondary anisotropy generated at
+\(\chi_s<\chi_*\), whether integrated Sachs--Wolfe, Rees--Sciama or Doppler,
+is lensed only by the matter between the observer and \(\chi_s\), so its
+kernel
+is \(W(\chi;\chi_s)=1-\chi/\chi_s\).
+
+The ratio of the two is not a constant:
+
+\begin{equation}
+  \frac{W(\chi;\chi_*)}{W(\chi;\chi_s)}
+  =\frac{\chi_s(\chi-\chi_*)}{\chi_*(\chi-\chi_s)} ,
+  \label{eq:kernel-ratio}
+\end{equation}
+
+\noindent
+which depends on \(\chi\). Two reductions of it are well defined. At the peak
+of the efficiency \(\chi(1-\chi/\chi_s)\), which is \(\chi=\chi_s/2\),
+\eqref{eq:kernel-ratio} is exactly \(2-\chi_s/\chi_*\). Weighted along the ray
+by that same efficiency and integrated over \([0,\chi_s]\), it is
+\(3-2\chi_s/\chi_*\).
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r@{}}
+\toprule
+\textbf{source distance} & \textbf{at the efficiency peak} & \textbf{integrated along the ray} \\
+\midrule
+\(\chi_s=\chi_*/2\)     & \(1.50\) & \(2.00\) \\
+\(\chi_s=\chi_*/3\)     & \(1.67\) & \(2.33\) \\
+\(\chi_s\to0\)          & \(2.00\) & \(3.00\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+So a secondary generated halfway to last scattering is over-weighted by
+\(50\%\) at the peak of its own efficiency and by a factor of two when the
+weighting is carried along the ray. The two figures are not independent, and
+their ratio is exact: writing \(x\equiv\chi_s/\chi_*\), the ray-integrated
+over-weighting \(3-2x\) exceeds the peak over-weighting \(2-x\) by
+\((3-2x)/(2-x)\), which is unity at \(x=1\), \(4/3\) at \(x=\tfrac12\), and
+rises to \(3/2\) as \(x\to0\). Quoting the peak ratio therefore understates
+the over-weighting, and understates it by no more than \(3/2\) however near
+the source lies.
+
+\paragraph{The kernels, not a solver.} This is a statement about the kernels
+and not about any solver. \eqref{eq:kernel-ratio} follows from the two
+definitions and nothing else. Whether a particular Einstein--Boltzmann code inserts the single kernel
+is a property of that code's implementation, and this bundle does not score
+it: criterion~5b compares against CAMB and CLASS at the level of the spectrum
+and does not port either. The bearing is on cross-correlations where a
+secondary is lensed and the lensing weight is carried explicitly, integrated
+Sachs--Wolfe to lensing cross-power and lensing tomography, rather than on
+the primary acoustic peaks, where \(\chi_s=\chi_*\) and
+\eqref{eq:kernel-ratio} is unity.
+
+\subsection{The covariant route}
+\label{sec:implications-novelty}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}XX@{}}
+\toprule
+& \textbf{what it supplies} & \textbf{what it does not claim} \\
+\midrule
+Lensing inside the hierarchy
+& The deflection is obtained within the non-truncated \(1+3\) covariant
+  Boltzmann hierarchy rather than imported as an external remapping
+  \citep{LewisChallinor2006} or derived in second-order cosmological
+  perturbation theory \citep{BenekeFidler2010,Pettinari2013}.
+& Priority. The claim is that the route differs from the three named above,
+  not that no other covariant derivation exists. \\[3pt]
+The second half of the deflection
+& The kinematic couplings supply \(2GM/b\). The remaining \(2GM/b\), which
+  completes the Einstein value \(4GM/b\), is carried by the perturbed
+  connection inside the free-streaming operator \(e^a\mathrm{D}_a\Pi\) rather
+  than being absent.
+& That the split is new. What is supplied is the location of the second half
+  in this formulation. \\[3pt]
+Frame covariance without second-order gauge machinery
+& Stewart--Walker invariance holds at the background level and the threading
+  change is an exact pointwise relabelling of direction phase space, so no
+  second-order gauge-invariant variable is constructed and no coordinate gauge
+  is changed \citep{BruniEtAl1997}.
+& That the metric route is wrong. The two are different routes to the same
+  invariants; this one has fewer constructions in it. \\[3pt]
+Deflection and aberration as one operator
+& The bulk gravitational deflection and the observer's local kinematic
+  aberration are the same operator evaluated at different points along the
+  ray.
+& A measurement. The observer-end evaluation is the aberration dipole
+  convention and is not fitted here. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Rows one, two and four are statements about the derivation in Paper~1 and are
+carried by it. Row three is gated in this bundle: \path{tests/frame/c1} scores
+the threading invariant equal in both threadings, independent of \(k\) and
+\(\eta\), and \path{tests/frame/c4} and \path{c5} score the matching
+coefficients the invariance forces.
+

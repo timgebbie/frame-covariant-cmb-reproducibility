@@ -1,0 +1,656 @@
+% === BEGIN exact source expansion: supplementary-materials/section-first-peak-v1.3.15.tex ===
+% ---------------------------------------------------------------------------
+% THE FIRST ACOUSTIC PEAK, PREDICTED.
+%
+% Written 2026-10-25 by the Paper 1 stream, at the PI's direction: confirm the
+% analytic peak position first, derive it in the covariant setting, then state
+% the boundary requirements, and only then compare with what the numerics do.
+%
+% Placement: immediately after the acoustic oscillator section and before free
+% streaming. It uses the oscillator's result and states what the projection
+% must do with it; the assembly sections then say why this bundle does not.
+%
+% Evidence categories are named per row. The sound speed is ANALYSIS (index
+% algebra from (152)-(153), residual zero). The projection budget is a
+% DEMONSTRATION with its configuration stated. The four configurations are
+% TESTS, measured in this bundle.
+% ---------------------------------------------------------------------------
+\section{The first acoustic peak, predicted}
+\label{sec:first-peak}
+
+The peak position is analytically known, and knowing it turns a displacement
+into a budget with named contributors and closes two candidate mechanisms.
+Since 4 November F9 draws the
+assembly of \eqref{eq:assembly-invariant}, and v1.3.0 releases it: its first
+maximum on \texttt{PLANCK\_MODEL} is at $\ell=188.5$, $0.7067\,\ell_A$
+(\S\ref{sec:w-form}). The readings in this section are of (102), the
+antecedent's assembly, unless they say otherwise, and where this document
+says ``released'' of $\ell=266.6$ it means (102) as built, the configuration
+of every measurement made before 4 November.
+
+% ===========================================================================
+\subsection{The sound speed}
+
+\emph{Annals~II}~(152) and (153) are the covariant acoustic pair, the
+second as the $1+3$ equations give it, without its printed $-\mathcal H\Phi_A$
+(\S\ref{sec:oscillator}):
+\begin{align}
+  \tilde\tau_1'&=-\frac{R'}{1+R}\,\tilde\tau_1-\frac{k}{1+R}\,\delta\tilde T-k\Phi_A,
+    \tag{152}\label{eq:152-peak}\\
+  \delta\tilde T'&=-\Phi_H'+\frac k3\,\tilde\tau_1 .
+    \label{eq:153-peak}
+\end{align}
+
+The sound speed is the antecedent's own, derived and not assumed. Eliminating
+$\tilde\tau_1$ between the pair, \eqref{eq:153-peak} gives
+$\tilde\tau_1=\frac3k\big(\delta\tilde T'+\Phi_H'\big)$;
+substituting into \eqref{eq:152-peak} and multiplying by $k/3$ returns
+\begin{equation}
+  \delta\tilde T''+\frac{R'}{1+R}\,\delta\tilde T'+k^2c_s^2\,\delta\tilde T
+  \;=\;-\frac{k^2}{3}\Phi_A-\mathcal F,
+  \qquad
+  \boxed{\;c_s^2=\frac{1}{3(1+R)}\;}
+  \label{eq:covariant-oscillator}
+\end{equation}
+with $\mathcal F=\Phi_H''+R'\Phi_H'/(1+R)$ the forcing carried by the
+potentials, which is (154)'s. These are the standard sound speed and
+the standard baryon-drag coefficient $R'/(1+R)$, with nothing imported. The
+coefficient of $\delta\tilde T$ in the eliminated equation is
+$k^2/[3(1+R)]$ exactly; the residual of the elimination is zero symbolically.
+This is analysis in the sense the acceptance spine uses the word, and it is
+the one step in this section that needs no measurement.
+
+The sound horizon and the angular scale follow:
+\begin{equation}
+  r_s(\eta_*)=\int_0^{\eta_*}\!c_s\,\mathrm d\eta,
+  \qquad
+  r_\theta=\eta_0-\eta_*,
+  \qquad
+  \ell_A\equiv\frac{\pi r_\theta}{r_s(\eta_*)} .
+  \label{eq:ell-A}
+\end{equation}
+In the undriven, undamped limit \eqref{eq:covariant-oscillator} has
+$\delta\tilde T\propto\cos\!\big(kr_s\big)$, whose extrema are at
+$kr_s=m\pi$. That the oscillator does this is measured, not assumed:
+$(\delta\tilde T+\Phi_A)(\eta_*)$ tracks $\cos(kr_s)$ in exact phase and
+period, with a contrast better than the antecedent's own closed form~(181),
+and the period is right to $0.5\%$ (\S\ref{sec:oscillator}).
+
+% ===========================================================================
+\subsection{The first peak and $\ell_A$}
+
+$\ell_1\neq\ell_A$, and the difference is not all physics. Reading
+$kr_s=\pi$ as $\ell=\ell_A$ converts a statement about the source into a
+statement about the multipole, and the step is wrong. The observable is
+\begin{equation}
+  C_\ell=\frac2\pi\int\frac{\mathrm dk}{k}\,\big[k^3P_\Phi(k)\big]
+         \big|S(k)\,j_\ell(kr_\theta)\big|^2 ,
+  \label{eq:peak-projection}
+\end{equation}
+and $k$ is integrated. Write the displacement as
+\begin{equation}
+  \ell_1=\ell_A\,(1-\varphi_1),\qquad\text{so}\qquad
+  \varphi_1\equiv1-\frac{\ell_1}{\ell_A},
+  \label{eq:phi-definition}
+\end{equation}
+which is the first row of the standard peak parametrisation and is the form in
+which Hu \& Sugiyama, this bundle's declared analytic comparator
+(decision~S37), organise the same quantity.
+
+\paragraph{The projection's share.} The projection alone supplies a
+$\varphi_1$, and it is not small. \eqref{eq:peak-projection} evaluated on an \emph{undriven} monopole
+$S=\cos(kr_s)\,e^{-(k/k_D)^2}$, at this bundle's own diffusion scale
+$k_D=754.6$, with $n_s=1$ and $D_\ell=\ell(\ell+1)C_\ell/2\pi$:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r@{}}
+\toprule
+\textbf{undriven source} & $\ell_1/\ell_A$ & $\varphi_1$ \\
+\midrule
+$\cos(kr_s)$, $R=0$ & $0.8524$ & $+0.1476$ \\
+$(1+R)^{-1/4}\cos(kr_s)-R$, $R=0.3$ & $0.8303$ & $+0.1697$ \\
+$(1+R)^{-1/4}\cos(kr_s)-R$, $R=0.6$ & $0.8083$ & $+0.1917$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+So roughly $0.15$ of $\varphi_1$ is the projection and is present in any
+assembly whatsoever. It is the $\mathrm dk/k$ measure, the $\ell(\ell+1)$
+weighting and the kernel's own structure, and no physics is responsible for
+it. This row is a demonstration and its configuration is stated so that it can
+be re-run; it is not a gate and nothing is scored against it.
+
+% ===========================================================================
+\subsection{The budget}
+
+The budget is a total, and the split inside it does not survive. Against
+$\ell_A=266.750$ for \texttt{PLANCK\_MODEL}, that day's value ($266.72$ on the
+release tree, with the background's photon density, T-201), four configurations are
+measured in this bundle. The $\ell_1$ column is the measurement; the two
+columns right of it are that column divided by $\ell_A$. 31 October 2026 is
+the first date on which the two carry the same repair:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r@{}}
+\toprule
+\textbf{configuration} & $\ell_1$ & $\ell_1/\ell_A$ & $\varphi_1$ \\
+\midrule
+(102) as built & $266.6$ & $0.9994$ & $+0.0006$ \\
+full boundary at released $\kappa''$, CDM frame, A-3 absent & $236.6$ & $0.8870$ &
+  $+0.1130$ \\
+matched CAMB/CLASS, $N_{\rm eff}=0$ \emph{(external)} & $206.0$ & $0.7723$ &
+  $+0.2277$ \\
+D24, $\kappa''$-suppressed & $172.75$ & $0.6476$ & $+0.3524$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+v1.3.0 releases a fifth configuration, the frame-invariant assembly, whose first
+maximum is at $188.5$, $0.7067\,\ell_A$, $\varphi_1=+0.2933$, below the matched
+value; the budget below was set up on (102) and is read on it. Every entry is a
+measurement and every entry stands. Three things have to be
+said before a difference between two of them is read as a physical
+displacement, and together they withdraw the reading this subsection carried
+in editions before v1.3.20.
+
+\paragraph{The denominator.} It was superseded on 21 October and nothing
+propagated it, which is why this table changed on 31 October 2026.
+$\ell_A=272.177$ was the committed value in \texttt{diagnostics/\allowbreak{}d4-\allowbreak{}%
+monopole-\allowbreak{}v1.3.0.txt}. On the same day \texttt{f887301} set
+\texttt{RECOMBINATION\_H} to \texttt{corrected},
+and D20 measured that afternoon what the ruling moves: $\ell_A$ falls
+to $266.750$, with $r_\theta$ going $3.128965\to3.127382$. Both manifests
+covered the artefact throughout and both passed. That is the defect, not a
+mitigation: a manifest hashes bytes, so it certifies that a generated
+file has not been edited and is silent on whether its generator would still
+produce it. That is the defect class of a figure carrying a label older than
+the tree it was drawn from, and it is T-181.
+
+\paragraph{The published ratio.} It divided a post-repair numerator by a
+pre-repair denominator. $\ell_1=266.6$ was re-run on 21 October \emph{after}
+the scattering-rate correction (T-109), so the numerator already
+carried the repair that moved $\ell_A$ and the denominator did not. The
+$0.9795$ printed in editions before that date therefore compared two epochs.
+Same-epoch the ratio is $266.6/266.750=0.9994$, and $266.6/266.7341=0.9995$ on
+the coarser recombination grid, so the reading below holds on either grid.
+
+\paragraph{The released first peak.} $\ell_A$ is the multipole at which
+$kr_s=\pi$ projects: the first extremum of an undriven, delta-deposited,
+unsmoothed monopole. The released configuration lands on it to six parts in
+ten thousand, inside any peak-estimator width, so the two are not separated,
+while the matched external spectrum sits $23\%$ below it. Editions to
+2 November read this as the released assembly supplying the undriven
+projection of $\cos(kr_s)$ and neither the radiation-driving phase shift nor
+the finite-width projection phase that together carry a matched spectrum to
+$0.7723$, and found the same conclusion in \S\ref{sec:oscillator}, where a
+criterion asking for exact $\cos(kr_s)$ accepts an undriven oscillator and
+rejects a driven one.
+
+Read with \S\ref{sec:w-form}, the oscillator's evidence stands and the
+spectrum's does not. The oscillator concerns the source, which tracks
+$\cos(kr_s)$ in exact phase as an undriven oscillator must, and
+\S\ref{sec:w-form} leaves that untouched. In the frame the released figure is
+drawn in, however, the spectrum's single maximum is the envelope of a term
+carrying the frame velocity, $\kappa'\hat v_B$ in the Sachs--Wolfe slot and
+$\mathcal V\kappa''\hat v_B$ in the bulk, with $\hat v_B$ separated from the
+$C_2$ that cancels its frame dependence, and not a projected extremum of the
+source. So $0.9994\,\ell_A$ is a measured position without a mechanism behind
+it, and its closeness to $\ell_A$ is no longer evidence that the released
+assembly projects the undriven $\cos(kr_s)$. The phases tabulated below are
+measured positions and stay as measurements; reading them as phases of one
+oscillation needs an assembly that carries the oscillation into the spectrum.
+
+\paragraph{One acoustic scale.} Every ratio in this document is quoted
+against one acoustic scale. Editions between 31 October and 2 November
+restated the sites that \emph{named} the denominator and left the rest to a
+stated multiplier, $\times\,1.020346$, and that was wrong in print rather than
+in principle:
+the released first peak then read $0.9994\,\ell_A$ in the budget table and
+$0.979$ in \S\ref{sec:frame-discrepancy}, which is one quantity carrying two
+values in one document. A reader does not carry a multiplier across fourteen
+hundred lines, and a document that asks them to has moved the defect rather
+than repaired it. Every site is restated:
+$0.979,0.980\to0.9994$, $0.869\to0.8870$, $0.757\to0.7723$,
+$0.635\to0.6476$, $0.277\to0.2826$, together with the quantities derived from
+them. The multipoles themselves do not move. A ratio derived in units of
+$\ell_A$ is invariant and is absent from that list: the
+undriven projection's $0.852\,\ell_A$ is a calculation rather than a
+measurement over a denominator, which is why the two arguments comparing a
+measured ratio \emph{against} $0.852$ do move, and are corrected where they
+stand. The durable repair
+is to print the multipole and normalise from the generated table, in the
+code that writes the table rather than here.
+
+\paragraph{The second row.} It is the configuration that fails the frame
+test by a factor of three, the same configuration \S\ref{sec:frame-discrepancy}
+examines under \texttt{slot\_weight\_split} with the two boundary controls,
+where it puts the CDM peak at $0.8870\,\ell_A$ and the Newtonian peak at
+$0.2826\,\ell_A$. Those two threadings have equal multipoles at every
+$\ell\ge2$ to first order in $v$, so a configuration separating them by $3.1$
+has not produced a peak position: it has produced two, and the section that
+measures this says of it that it is not a repair and that nothing following it
+is a result. A number with that provenance cannot be the midpoint of a budget,
+because the budget's arithmetic requires it to be a single frame-independent
+$\ell_1$.
+
+\paragraph{From the second row to the third.} The step is not a measurement
+of driving. The third row is the external comparator, as its label says, and
+A-3 is not wired into \texttt{solve\_acoustic}, as this section states
+below. No configuration of this bundle with the
+radiation-era driving supplied has been run, so the interval $236.6\to206.0$
+is not a displacement this bundle produced. It is the residual between a
+configuration of this bundle and a spectrum from another code, and naming it
+\emph{the driving} assigns the whole of that residual to one named absentee
+with nothing excluding the others. \S\ref{sec:frame-discrepancy} states the
+general form of that objection against this very number, and it applies to
+the budget as much as to the agreement it was raised about.
+
+\paragraph{A total, not a decomposition.} The four rows support a total and
+do not support a decomposition of it. The released configuration sits
+$60.6$ multipoles above the matched comparator, $\varphi_1=+0.2271$ against
+$+0.0006$, and that total is a comparison between two endpoints that are each
+what they claim to be. Its decomposition is not established. The two
+differences $+0.1124$ and $+0.1147$ are arithmetic on the column above and
+remain arithmetic; their near-equality is a property of where the middle row
+happens to fall and is not evidence that two mechanisms of equal size are at
+work, because the middle row is not a peak position and the second difference
+is not a mechanism. Editions before v1.3.20 read the near-equality as a
+finding and said the two halves agree to $2.0\%$ of their mean with neither
+tuned. That reading is withdrawn here. The arithmetic was never in question
+and is unchanged.
+
+\paragraph{The closed-form projection.} It stands, and what it corroborated
+does not. The demonstration above, run at this bundle's own $k_D$ with nothing
+fitted, puts an undriven monopole's first peak at $\ell_1=232$, which is
+$0.852\,\ell_A$. That is a calculation and not a run, so nothing withdrawn
+above touches it. What it was previously said to confirm --- the second row's
+$236.6$, to $1.9\%$ --- is a number this subsection no longer reads as a peak
+position, so the corroboration is withdrawn with it. What survives is the
+comparison that does not need the middle row: the released configuration sits
+at $0.9994\,\ell_A$ against the $0.852\,\ell_A$ a projection alone supplies, so
+the released peak is some $17\%$ further out than an undriven monopole
+projects. That comparison is of the released assembly, whose maximum
+\S\ref{sec:oscillator} and the paragraph on the released first peak above no
+longer read as a projected extremum; the frame-invariant assembly, undriven,
+puts it at $0.71\,\ell_A$, below the projection's $0.852$, and driven through
+the radiation era at $0.770\,\ell_A$ (\S\ref{sec:a3-construction}), and
+through the tight-coupling transition at $0.768\,\ell_A$ of v1.5.0's $\ell_A$
+(\S\ref{sec:a5-scored}).
+
+% ===========================================================================
+\subsection{Two closed candidates}
+
+\paragraph{The displacement, undecomposed.} This document does not decompose
+the peak's displacement. Removing the $\kappa'\kappa''\hat v_B$
+artefact moves $\ell_1$ down and the released configuration sits above the
+matched comparator, so the artefact is one contribution and its sign is
+settled. Its size is not separable from the rest by the rows above, for the
+three reasons just given, and no second contribution of comparable size has
+been measured in this bundle at all. Editions before v1.3.20 stated that the
+displacement came in two equal parts and that a repair addressing one of them
+would overshoot or undershoot by half the distance. That statement is
+withdrawn: it required the middle row to be a peak position and the interval
+above it to be a mechanism, and neither holds.
+
+\paragraph{The $j_\ell'$ slot.} It is not a peak repair. Restoring the
+Doppler term at its own kernel --- discrepancy B-17~(iv),
+derived in \S\ref{sec:w-form} --- moves $\varphi_1$ by $\mathbf{-0.015}$ at
+full amplitude, and \emph{in the wrong direction}. It fills troughs and adds
+power below the peak, which is what its $\ell$-leverage already said: at fixed
+$x$ the $\ell$ maximising $|j_\ell'|$ sits about $37\%$ below the one
+maximising $|j_\ell|$. B-17~(iv) remains a correctness defect and is
+withdrawn as a peak mechanism.
+
+\paragraph{The late integrated Sachs--Wolfe weight.} It is not a peak repair
+either, and that is measured. Carrying the bulk at $W$ rather than
+$\mathcal V\mathcal D$ --- the (98) branch --- moves the late share from
+$0.0000$ to $10^{-4}$ and does not move the peak at all. The
+prediction that it would not was stated before the run.
+
+% ===========================================================================
+\subsection{The boundary requirement}
+
+Two of the three candidate carriers of the missing displacement are closed by
+the rows above. What remains enters through the potential, and the potential
+enters the line of sight in three places. The oscillator
+\eqref{eq:covariant-oscillator} must be integrated \emph{through the radiation
+era}, where $\Phi$ decays inside the sound horizon and forces
+$\mathcal F\neq0$ resonantly, rather than started from a matter-era initial
+condition in which $\Phi$ is already constant; and the same decaying $\Phi$
+enters the Sachs--Wolfe slot's $\Phi_A(\eta_*)$ and the integrated slot's
+$\Phi_A'-\Phi_H'$, the early integrated Sachs--Wolfe term. Editions to
+3 November placed the whole of the driving in the boundary value
+$(\delta\tilde T+\Phi_A)(\eta_*)$ and none of it in the line-of-sight
+integral, as one half of a two-part budget; the halves are withdrawn above,
+and the integrated slot carries the potential's decay as the boundary does.
+
+That is approximation A-3. It is derived in closed form in this
+bundle as $\Phi=3\Phi_i\,j_1(x)/x$ with $x=k\eta/\sqrt3$
+(\eqref{eq:radiation-potential}) and gated by
+\texttt{tests/test\_radiation\_potential.py}. v1.3.0 is released without it.
+v1.4.0 does not wire the closed form in. It solves the potential through the
+radiation era (\S\ref{sec:a3-construction}), and the closed form stays a
+diagnostic and a check. The tight-coupling transition and the slip and
+quadrupole terms of A-5 move to v1.5.0, which builds them
+(\S\ref{sec:a5-construction}).
+
+\paragraph{The registered test.} On 4 November the v1.4.0 run was registered
+on the frame-invariant assembly \eqref{eq:assembly-invariant}, before any of
+that work began. It follows the sum-back of \S\ref{sec:w-form}, so that the
+slots are read through an evaluation independent of them. Wired means that the radiation-era
+$\Phi$ enters every place $\Phi$ enters: the oscillator's forcing and so the
+boundary value, the Sachs--Wolfe slot and the integrated slot. Wiring it into
+the oscillator alone would leave the slots built from two different
+potentials, which is not a test of A-3. Registered: \emph{(e)} on
+\texttt{PLANCK\_MODEL} the Newtonian and CDM spectra coincide below
+$10^{-12}$; \emph{(f)} on \texttt{PLANCK\_MODEL} the first maximum of $D_\ell$
+lands at $206\pm6$, where CAMB and CLASS put it, and at least one interior
+minimum appears between $\ell=300$ and $900$ by the shared prominence rule;
+\emph{(g)} on every background with $\Omega_r=0$ the spectrum does not move,
+its largest relative change below $10^{-10}$. Einstein--de~Sitter is the null
+control, since A-3 cannot act where there is no radiation era, and it is what
+distinguishes a driving mechanism from a fit. If \emph{(e)} and \emph{(g)}
+hold and \emph{(f)} fails, the radiation era is not the whole remainder, and
+the candidates are A-5, the cancellation among the slots on
+\texttt{PLANCK\_MODEL} (\S\ref{sec:w-form}) and whatever the sum-back finds;
+if \emph{(g)} fails, the wiring touches more than the radiation era, an
+implementation defect to be read before anything else.
+
+One feature of \emph{(f)} decides how it reads. D45 places the undriven
+assembly's first maximum on \texttt{PLANCK\_MODEL}, by the shared prominence
+rule, at $\ell=225$ from the Sachs--Wolfe slot alone, at $210$ with the Doppler
+slot and at $195$ with the integrated slot, whose early integrated
+Sachs--Wolfe term is in phase at $\ell=100$--$300$; F9's estimator puts the
+total at $188.5$. The slots move the maximum down, as driving does, and it
+already sits below the matched $206$. A-3 changes the potential in the
+boundary value and in the integrated slot together, so \emph{(f)} registers
+the full linear physics rather than A-3 in isolation, and a miss is
+informative either way. v1.3.30 read the opposite, that only the integrated
+and Doppler slots could move the maximum, and up; D45 measures the slots
+moving it down. The test registered before 4 November, on (102) with the artefact
+suppressed and the CDM and Newtonian peaks required to land at $206\pm6$
+together, is superseded by this one: (102) does not meet
+\eqref{eq:frame-conditions}, so its peaks could not land together, and the
+assembly that does is the one registered here.
+
+\paragraph{The radiation-era construction.}
+\label{sec:a3-construction}
+The radiation era is wired by solving the potential, not by supplying it. The
+CDM and the photon--baryon fluid are integrated with $\Phi$ from one start deep
+in the radiation era, so that one $\Phi(k,\eta)$ enters the oscillator's
+forcing, the Sachs--Wolfe slot and the integrated slot. The alternative,
+\eqref{eq:radiation-potential} joined to $D/a$ through equality by the
+super-horizon factor, interpolates exactly where the modes that set the first
+peak enter the sound horizon. The solved potential carries its own transfer,
+so Bond and Efstathiou's (J.5) is not applied to it; its late-time
+$\Phi(k)/\Phi(k\to0)$ against (J.5) at the same shape parameter is recorded,
+not gated. Three features of the solve were fixed before it was built.
+
+The start and the initial condition are one rule for every mode. The start
+$\eta_i$ lies deep in the radiation era and outside the horizon for every $k$
+the spectrum uses, $a_i\le10^{-3}a_{\rm eq}$ and $k_{\max}\eta_i\le10^{-2}$,
+and the state there is the adiabatic growing mode. In this bundle's
+Newtonian-frame variables, with $\Phi_H=-\Phi_A$ and the velocity sign of
+(152), it is
+\begin{equation}
+  \Phi_A=\Phi_i,\qquad \delta T=-\tfrac12\Phi_i,\qquad
+  \delta_c=\delta_b=-\tfrac32\Phi_i,\qquad
+  \tau_1=v_b=v_c=-\tfrac12\,k\eta_i\,\Phi_i ,
+  \label{eq:radiation-ic}
+\end{equation}
+to order $(k\eta_i)^2$ and $a_i/a_{\rm eq}$. Here $\Phi_i$ is the primordial
+potential, $\tfrac{10}9$ of the matter-era value at $k\to0$ to which the
+released potential is normalised; $\delta_c$ and $\delta_b$ are the CDM and
+baryon density contrasts and $v_c$ and $v_b$ their velocities, all in the
+Newtonian frame. The velocity follows from (152) with $R\to0$,
+$\tau_1'=-k(\delta T+\Phi_A)=-\tfrac12k\Phi_i$. On a background with
+$\Omega_r=0$ the same rule gives the matter-era mode, $\delta T=-\tfrac23\Phi_A$,
+$\delta_c=\delta_b=-2\Phi_A$ and $\tau_1=v_b=v_c=-\tfrac13k\eta_i\Phi_A$. No mode
+then starts after its potential has begun to decay, so T-192 has no band to act
+on. Carrying a super-horizon solution to each mode's own start instead would
+need the same history of every species and add an approximation where $kr_s$
+reaches $\varepsilon$.
+
+These expressions are the growing mode's leading order, and the solve does
+not start from them as they stand. It starts from the growing mode placed on
+both constraints: $\Phi_A$ and $\Phi_A'$ from the two-fluid solution of
+\citet{KodamaSasaki1984}, $v$ from \eqref{eq:momentum-constraint}, and
+$\delta T$ from the energy constraint below, with $\delta_c=\delta_b=3\delta T$.
+Integrated through \eqref{eq:momentum-constraint}, the leading-order
+expressions leave $\Phi(\eta_*)$ at $0.9853\,\Phi_i$ on \texttt{PLANCK\_MODEL}
+at every $\eta_i$, against $0.9254$ (T-194): their error of order
+$a_i/a_{\rm eq}$ violates the energy constraint, and outside the horizon the
+violation grows as $\eta$.
+
+The potential is integrated from the momentum constraint,
+\begin{equation}
+  \Phi_H'=\mathcal H\Phi_A
+  +\frac{3\mathcal H^2}{2k}\sum_i\Omega_i(a)\,(1+w_i)\,v_i ,
+  \label{eq:momentum-constraint}
+\end{equation}
+summed over the species the background carries, with $\Omega_i(a)$ the share
+of species $i$ in the critical density at $a$, $w_i$ its equation of state and
+$v_i$ its velocity in the Newtonian frame. The energy constraint,
+$k^2\Phi_H=\tfrac32\mathcal H^2\sum_i\Omega_i(a)\,\Delta_i$ with
+$\Delta_i=\delta_i-3\mathcal H(1+w_i)v_i/k$ the comoving density contrast, is
+the evolution's check and not its source: outside the horizon $\Delta_i$ is of
+order $(k\eta)^2\Phi$, so as a source it would turn an error of order
+$(k\eta_i)^2$ into an error of order one in $\Phi$. At the start it is a
+condition, and the one that fixes $\delta T$.
+\eqref{eq:radiation-ic} satisfies \eqref{eq:momentum-constraint} at leading
+order, in the radiation era $\Phi_H'=\Phi_i/\eta-\Phi_i/\eta=0$, and that order
+is not enough for the start (T-194).
+
+The photons stay in the constraint after decoupling. On
+\texttt{PLANCK\_MODEL} they are $15.8\%$ of the density at $\eta_*$, where
+$a_*/a_{\rm eq}=5.33$ by this bundle's recombination, and outside the horizon
+their perturbation is adiabatic, $\delta_\gamma=\tfrac43\delta_c$. The
+super-horizon potential has then fallen to $0.9254$ of its radiation-era value,
+by the two-fluid solution of \citet{KodamaSasaki1984}, which an integration of
+the potential's own equation reproduces to $10^{-6}$, and it falls by $2.7\%$
+more to matter domination;
+$D/a$ from \eqref{eq:growth}, which treats the radiation as smooth, falls by
+$11\%$ over the same interval. Handing $\Phi$ over to $D/a$ at the start of the
+line-of-sight grid would therefore put the as-built error back into every
+mode outside the horizon at $\eta_*$. The photons are carried by the hierarchy,
+with the gravitational sources of ranks zero and one that
+\eqref{eq:transport-exact} gives them, until their term in
+\eqref{eq:momentum-constraint} falls below a stated fraction of the sum; the
+free-streaming continuation the bundle carries as a control has no
+gravitational source, and the tight-coupling pair held from $6\eta_*$ is not the photons
+after decoupling. Leaving the pair at decoupling is the least of approximation
+A-5, and the slip, the growing quadrupole and the polarization refine that
+transition and are scored after it (\S\ref{sec:a5-construction}). The CDM and the baryons, pressureless once
+the baryons are released, are carried to $\eta_0$. After $\eta_*$ the
+free-streaming photons carry anisotropic stress, and the construction closes
+$\Phi_A$ with it.
+
+\paragraph{The anisotropic stress.} The coefficient follows from three $1+3$
+relations. \emph{Annals~II} defines the potentials by the electric Weyl
+tensor and the anisotropic stress,
+$E_{ab}-\tfrac12\pi_{ab}\approx\mathrm D_{\langle a}\mathrm D_{b\rangle}\Phi_A$
+and
+$E_{ab}+\tfrac12\pi_{ab}\approx-\mathrm D_{\langle a}\mathrm D_{b\rangle}\Phi_H$
+(Paper~1, Table~III, row C2.5), with $8\pi G=1$, so that
+\begin{equation}
+  \pi_{ab}\approx-\mathrm D_{\langle a}\mathrm D_{b\rangle}(\Phi_A+\Phi_H) ,
+  \label{eq:stress-potentials}
+\end{equation}
+and $\Phi_H=-\Phi_A$ is exact wherever nothing carries anisotropic stress. Of
+the species this bundle carries only the photons do: the CDM is pressureless,
+the baryons are a perfect fluid, and no background carries neutrinos. The
+photons' stress is the quadrupole of their brightness,
+$\pi^\gamma_{ab}=\tfrac{8\pi}{15}\Pi_{ab}$, and to first order in the
+anisotropy $\tau_{A_\ell}\simeq(\pi/\rho_\gamma)\Pi_{A_\ell}$
+\citep{MaartensGebbieEllis1999}, as Paper~1 restates both, so
+\begin{equation}
+  \pi^\gamma_{ab}\simeq\tfrac8{15}\,\rho_\gamma\,\tau_{ab} .
+  \label{eq:photon-stress}
+\end{equation}
+In modes Paper~1 writes a scalar by the coefficient of its gradient,
+$\mathrm D_aX=(k/a)XQ_a$, and with \emph{Annals~I}'s
+$Q_{A_\ell}=(-k/a)^{-\ell}\mathrm D_{\langle A_\ell\rangle}Q$ that coefficient
+is minus the scalar's own, so that
+$\mathrm D_{\langle a}\mathrm D_{b\rangle}X=-(k/a)^2XQ_{ab}$, with
+$\tau_{ab}=\tau_2Q_{ab}$ on the same harmonic; \emph{Annals~II}'s dust case,
+$E_{ab}=(k/a)^2\Phi_HQ_{ab}$ with $\Phi_A=-\Phi_H$, is this rule applied. With
+$\rho_\gamma=3H^2\Omega_\gamma(a)$, \eqref{eq:stress-potentials} and
+\eqref{eq:photon-stress} give
+\begin{equation}
+  k^2(\Phi_A+\Phi_H)=\tfrac85\,\mathcal H^2\,\Omega_\gamma(a)\,\tau_2 ,
+  \label{eq:stress-constraint}
+\end{equation}
+with $k$ comoving. The sign belongs to the harmonic phase. In this phase the
+free-streaming rows are those of (F.1),
+$\tau_2'=k\tau_1-\tfrac9{35}k\tau_3$ and
+$\tau_1'=-k(\delta T+\Phi_A)-\tfrac4{15}k\tau_2$, and the monopole (F.1)
+carries is $-\delta T$: (F.1) at $\ell=0$ reads $\tau_0'=-\tfrac k3\tau_1$
+where $\delta T'$ in \eqref{eq:pair-conformal} carries $+\tfrac k3\tau_1$,
+because $\delta T$ is the coefficient of the gradient of $\ln T$ and (F.1)'s
+$\tau_0$ the coefficient of $\ln T$ itself. The dipole is one object in both.
+\emph{Annals~II} sets $\tau_a=\tau_1Q_a$ and
+$\mathrm D_a\ln T=(k/a)\,\delta T\,Q_a$ on \emph{Annals~I}'s harmonics and uses
+$\mathrm D^bQ_{ab}=-\tfrac23(ak)^{-1}(-k^2+3K)Q_a$, which holds for
+$Q_a=-(a/k)\mathrm D_aQ$ and fails for its negative. The pair's multipoles
+are therefore $(-1)^{\ell+1}$ times those of (F.1), and the overall sign is
+fixed by the harmonics, not chosen. The control continuation,
+\texttt{TAU\_CONTINUATION="free\_stream"}, reverses the dipole at the
+hand-over instead of the monopole (T-195). Its hierarchy carries no source
+and returns only $\delta T$ and $\tau_1$, so it returns them correctly, but
+it carries every rank of (F.1) with the opposite sign, and a source added to
+it, or a $\tau_2$ read from it, would inherit that sign. A hierarchy carried
+in the other phase reverses $\tau_2$, and with it the sign of
+\eqref{eq:stress-constraint}.
+At the hand-over from the pair to the hierarchy the monopole is therefore
+$-\delta T$, or the hierarchy is carried in the pair's phase at every rank;
+taking $\delta T$ as the monopole of (F.1) starts rank zero and rank one in
+opposite phase.
+
+Before decoupling Thomson scattering holds $\tau_2$ at order $k/\kappa'$ of
+the dipole, so outside the horizon $\Phi_A+\Phi_H$ is of order
+$\Omega_\gamma\mathcal H/\kappa'$ of $\Phi_A$ and $\Phi_H=-\Phi_A$ holds to
+that order. After $\eta_*$ the photons free-stream and build $\tau_2$ from the
+dipole. Outside the horizon, in a matter era with $\Phi_A$ constant,
+$\tau_1=-\tfrac13k\eta\Phi_A$, so $\tau_2=-\tfrac16k^2(\eta^2-\eta_*^2)\Phi_A$
+and \eqref{eq:stress-constraint} gives
+\begin{equation}
+  \frac{\Phi_A+\Phi_H}{\Phi_A}
+  =-\tfrac4{15}\,\mathcal H^2\Omega_\gamma\,(\eta^2-\eta_*^2)
+  =-\tfrac{16}{15}\,\Omega_\gamma(\eta_*)\,\frac{\eta_*^2}{\eta^2}
+   \Big(1-\frac{\eta_*^2}{\eta^2}\Big),
+  \label{eq:stress-superhorizon}
+\end{equation}
+largest in magnitude at $\eta=\sqrt2\,\eta_*$, where it is
+$-\tfrac4{15}\Omega_\gamma(\eta_*)$. The ratio is of two scalars, so it does
+not depend on the harmonic phase, and its sign is the covariant one: with the
+photons' dipole falling with the matter, $\tau_{ab}'=-a\mathrm D_{\langle
+a}\tau_{b\rangle}$ grows along $\mathrm D_{\langle a}\mathrm D_{b\rangle}\Phi_A$,
+and \eqref{eq:stress-potentials} then makes $\Phi_H$ the larger potential in
+magnitude. On \texttt{PLANCK\_MODEL}, where $\Omega_\gamma(\eta_*)=0.158$, an
+integration on the matter and radiation background with the potential of
+\citet{KodamaSasaki1984} gives $-0.042$ at $\eta=1.6\,\eta_*$ and $-0.004$ by
+$10\,\eta_*$, and it recovers \eqref{eq:stress-superhorizon} when last
+scattering lies deep in the matter era
+(\texttt{tests/frame/c14\_\allowbreak{}photon\_\allowbreak{}anisotropic\_\allowbreak{}stress.py}).
+
+The construction closes $\Phi_A$ with \eqref{eq:stress-constraint} rather than
+with $\Phi_A=-\Phi_H$, which is its value at $\tau_2=0$; the hierarchy that
+keeps the photons in \eqref{eq:momentum-constraint} carries $\tau_2$ already.
+The numbers registered below for the second step do not move at $k\to0$. At
+$\eta_*$ the photons are tightly coupled, and the stress enters the
+integrated slot as $(\Phi_A+\Phi_H)'$, whose integral along the path vanishes
+outside the horizon because $\Phi_A+\Phi_H$ is zero at both ends.
+
+\paragraph{The registered test, restated.} On 11 November, before any part of
+the construction was built, \emph{(g)} is restated, because as registered it
+would fail for reasons that are not the radiation era. On both backgrounds
+with $\Omega_r=0$ the released potential carries (J.5), which encodes a
+radiation era those backgrounds do not have, and baryons tied to the photons
+do not cluster before decoupling, so the solved $\Phi$ there is neither the
+released potential nor $D/a$. \emph{(g)} becomes two statements. \emph{(g1)}
+On every background with $\Omega_r=0$, with the baryons in the constraint taken
+as pressureless matter, the solved $\Phi$ equals $D/a$ from \eqref{eq:growth},
+the released potential without (J.5), to $10^{-10}$: a null control on the
+solve. \emph{(g2)} Those backgrounds keep the released potential, the
+antecedent's model, so the wiring cannot move them, and their spectra move
+only by the new start, which is measured before anything else. The build is
+scored in three steps, each against the one before: the start alone, on the
+released potential, recorded on every background, with the Sachs--Wolfe source
+on \texttt{PLANCK\_MODEL} smooth in $k$ across $2.7<k<5.4$; the solved
+potential with the baryons as pressureless matter in the constraint, scored by
+\emph{(e)}, \emph{(g1)} and \emph{(g2)}; and the baryons' own term in the
+constraint, after which \emph{(f)} is scored as registered on 4 November.
+Registered for the second step, on \texttt{PLANCK\_MODEL} as $k\to0$: the
+Sachs--Wolfe source at last scattering is
+$2\Phi_A(\eta_*)-\tfrac32\Phi_i=0.379\,\Phi_A(\eta_*)$, against
+$\tfrac13\Phi_A(\eta_*)$ for last scattering deep in the matter era and $0.187$
+against $0.310$ as built, and the integrated slot carries
+$2[\tfrac9{10}\Phi_i-\Phi_A(\eta_*)]=-0.055\,\Phi_A(\eta_*)$ from the radiation
+era, with the late term of $\Lambda$ beside it. Halving $\eta_i$ moves no
+$D_\ell$ by more than $10^{-4}$ of its maximum. The first step is on the
+main line: the Sachs--Wolfe source on \texttt{PLANCK\_MODEL} is smooth across
+the band, $0.3510$ to $0.3508$ at $k=2.7$--$2.8$, and the backgrounds with
+$\Omega_r=0$ moved by their start alone, whose dipole the earlier rule set to
+zero rather than to the growing mode (T-193). \emph{(g2)} for the second and
+third steps is therefore measured against the first. Registered with them, outside
+the horizon after $\eta_*$ on \texttt{PLANCK\_MODEL}:
+$(\Phi_A+\Phi_H)/\Phi_A$ is negative throughout and reaches $-0.042$ near
+$1.6\,\eta_*$, the value and the place each to within $20\%$, which is the
+allowance for the estimate's instantaneous decoupling. The second step is on
+the main line as well (D46). It carries the photons in the pair's phase at
+every rank, so \eqref{eq:stress-constraint} enters with the opposite sign, and
+it meets each registration, as the record made when it was built reads:
+$\Phi(\eta_*)=0.92539\,\Phi_i$, the two-fluid value
+to $3\times10^{-10}$; the Sachs--Wolfe source at $k\to0$ is
+$0.37906\,\Phi_A(\eta_*)$ (both on the hydrogen-only recombination they were
+registered on, and scored there; with v1.5.0's helium they read $0.92553$ and
+$0.37931$, recorded beside them); the integrated term from the radiation era is
+$-0.05473\,\Phi_A(\eta_*)$ on the $\Lambda$-free twin of
+\texttt{PLANCK\_MODEL}, where the formula gives $-0.05487$, the difference
+being the photons' free streaming after $\eta_*$; \emph{(e)} holds to
+$3.2\times10^{-15}$, \emph{(g1)} to $2.6\times10^{-11}$ and \emph{(g2)} bit for
+bit; halving $\eta_i$ moves $D_\ell$ by $4.0\times10^{-7}$ of its maximum; and
+$(\Phi_A+\Phi_H)/\Phi_A$ reaches $-0.0432$ at $1.63\,\eta_*$. The dipole after
+$\eta_*$ approaches $-\tfrac13k\eta\Phi_A$ as the radiation's share falls, at
+$1.154$ of it at $3\,\eta_*$, $1.057$ at $10\,\eta_*$ and $1.024$ at
+$30\,\eta_*$, where a hand-over in mixed phase would run it at about five
+times that rate. With the stress the
+energy constraint closes to $10^{-11}$ as $R\to0$, and with $\Phi_A=-\Phi_H$ it
+fails at $2$ to $4\times10^{-4}$.
+
+The third step adds the baryons' own term to the constraint and is on the main
+line (D46, F9). It meets the registration: \emph{(e)} holds to
+$8\times10^{-15}$ on F9 at every multipole, \emph{(g1)} to
+$2.6\times10^{-11}$ and \emph{(g2)} bit for bit; the first maximum of $D_\ell$
+on \texttt{PLANCK\_MODEL} is at $205.5=0.770\,\ell_A$, inside the registered
+$206\pm6$, and by the shared prominence rule the maxima are at $\ell=210$,
+$480$ and $720$ with the first interior minimum at $360$, CAMB's maxima and
+CAMB's first interior minimum falling on the same grid. \emph{(f)} is met on
+both of its features. With the baryons' term in it the energy constraint,
+which is never integrated, closes to $3.5\times10^{-10}$ of its terms at
+$\eta_*$ at every $k$, against up to $3\%$ at the second step; halving
+$\eta_i$ moves no $D_\ell$ by more than $1.3\times10^{-5}$ of its maximum,
+against the registered $10^{-4}$; replacing \eqref{eq:stress-constraint} by
+$\Phi_A=-\Phi_H$ moves $D_\ell$ by $1.3\%$; and $(\Phi_A+\Phi_H)/\Phi_A$ still
+reaches $-0.0432$ at $1.63\,\eta_*$. The heights are recorded and not scored:
+relative to $\ell=30$ they lie within $6.4\%$ of CAMB at the three maxima and
+$6.2\%$ rms over $30\le\ell\le990$, $15\%$ low at $\ell=840$ in the damping
+tail, and within $1.8\%$ of CAMB's shape below $\ell\simeq30$.
+
+\paragraph{An Einstein--de~Sitter number not yet reconciled.} The released
+Einstein--de~Sitter first peak is reported at $\ell_1=220$ against
+$\ell_A=192.7$, which is $1.142\,\ell_A$: above $\ell_A$ rather than below
+it, and inconsistent with both the undriven prediction ($0.852\,\ell_A$) and
+the \texttt{PLANCK\_MODEL} released ratio ($0.9994$). Either $\ell_A=192.7$ is
+being read against a different model --- the \texttt{CDM}/\texttt{CDM\_MODEL}
+identifier collision, finding T-134 --- or the two peaks are located by
+different estimators. D44 uses $\ell_A=190.6$ on Einstein--de~Sitter, so the
+two values of $\ell_A$ this document carries for that background are to be
+reconciled with it. Nothing in this section rests on either.
+% === END source expansion: supplementary-materials/section-first-peak-v1.3.15.tex ===
+
+
+
+

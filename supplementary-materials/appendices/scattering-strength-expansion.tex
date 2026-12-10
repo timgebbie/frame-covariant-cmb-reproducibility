@@ -1,0 +1,216 @@
+% ===========================================================================
+% Appendices, after the references (author's style profile v2.0, v1.6 order;
+% PI, 11 November 2026).  Labels are unchanged, so every reference holds.
+% ===========================================================================
+\clearpage
+\appendix
+
+% The scattering-strength expansion. SELF-CONTAINED and movable: this
+% line and tables/scattering-expansion-v1.3.0.tex are the whole of it,
+% so relocating it to Paper 2 is a file move. Decision S42.
+
+% === BEGIN exact v1.3.0 source expansion: supplementary-materials/appendix-scattering-expansion-v1.3.0.tex ===
+% ---------------------------------------------------------------------------
+% The scattering-strength expansion, re-derived.
+%
+% SELF-CONTAINED BY DESIGN. This file inputs one generated table and defines
+% nothing; it can be moved into Paper 2 by moving two files, this and
+% tables/scattering-expansion-v1.3.0.tex. Decision S42.
+% ---------------------------------------------------------------------------
+\section{The scattering-strength expansion}
+\label{sec:scattering-expansion}
+
+\emph{Annals~II} Appendix~C writes the almost-Friedmann--Lema\^{\i}tre
+integrated Boltzmann equation for Thomson scattering as
+\begin{equation}
+  \mathcal B+\dot\tau+e^a\mathrm D_a\tau \;\simeq\; t_c^{-1}\big[v^ae_a-\tau\big],
+  \label{eq:ibe-thomson}
+\end{equation}
+inverts it, and approximates the result \emph{``systematically \dots in terms
+of the smallness parameter $t_c$''} by the recursion
+\begin{equation}
+  \tau_{(n)} \;\simeq\; v^ae_a-t_c\Big[\mathcal B+\dot\tau_{(n-1)}
+  +e^a\mathrm D_a\tau_{(n-1)}\Big],
+  \label{eq:appc-recursion}
+\end{equation}
+printing $\tau_{(0)}$, $\tau_{(1)}$ and $\tau_{(2)}$. Section~5.5.3,
+\emph{Expansion in Thompson Scattering Time}, states that the scheme carries
+\emph{``terms up to $\mathcal O(t_c^3)$''}, so the ceiling is the antecedent's
+and the printed orders stop one short of it.
+
+\subsection{The closed form}
+
+The recursion is geometric. Write $\mathcal D\equiv\partial_t+e^a\mathrm D_a$
+for the derivative along the photon path, the pair of terms
+\eqref{eq:appc-recursion} applies to $\tau_{(n-1)}$, and $V\equiv v^ae_a$.
+Then
+\eqref{eq:ibe-thomson} reads $\tau=V-t_c(\mathcal B+\mathcal D\tau)$, so
+\begin{equation}
+  \big(1+t_c\mathcal D\big)\tau=V-t_c\mathcal B,
+  \qquad
+  \tau=\big(1+t_c\mathcal D\big)^{-1}\big(V-t_c\mathcal B\big),
+  \label{eq:closed-operator}
+\end{equation}
+and expanding the inverse as a Neumann series in $(-t_c\mathcal D)$ gives a
+closed form at every order:
+\begin{equation}
+  \tau_{(n)}\;=\;V\;+\;\sum_{m=1}^{n}(-1)^m\,t_c^m
+  \Big[\mathcal D^{m}V+\mathcal D^{m-1}\mathcal B\Big].
+  \label{eq:closed-form}
+\end{equation}
+
+This shows that Appendix~C's recursion is not an open-ended
+approximation scheme but a geometric series with an explicit sum, and that
+$\tau_{(1)}$ and $\tau_{(2)}$ as printed are its first two partial sums.
+Equation~\eqref{eq:closed-form} is implemented in
+\texttt{functions/spectra/scattering\_expansion.py} and checked against the
+printed $\tau_{(1)}$ and $\tau_{(2)}$ term for term, with a deliberately
+failing control, in \texttt{tests/test\_scattering\_expansion.py}. The closed
+form was derived from \eqref{eq:appc-recursion} and \emph{then} compared with
+the page, which is the only order in which the comparison carries information.
+
+\paragraph{The scattering time along the path.} The closed form holds
+$t_c$ fixed along the path, and the antecedent's scheme is what fixes it. The
+Neumann series of
+$(1+t_c\mathcal D)^{-1}$ runs in powers of the \emph{operator} $t_c\mathcal D$,
+and $(t_c\mathcal D)^2=t_c(\mathcal Dt_c)\mathcal D+t_c^2\mathcal D^2$.
+Iterating \eqref{eq:appc-recursion} directly returns
+$t_c(\mathcal Dt_c)\mathcal B$ and $t_c(\mathcal Dt_c)(\mathcal DV)$ at second
+order; neither appears in \eqref{eq:closed-form}, which carries scalar powers
+$t_c^m$ against operator powers $\mathcal D^m$. The term counts say whose
+omission it is. \eqref{eq:closed-form} holds $2^m+2^{m-1}$ terms and
+Appendix~C prints three at first order and six at second, which it could not do
+if the $\mathcal Dt_c$ terms were carried. The reconstruction is faithful to
+the page; the scheme on the page sets $\mathcal Dt_c=0$ without saying so.
+
+\paragraph{The dropped term at the visibility peak.} At the peak of the
+visibility the dropped term is the size of the term one order below it. In
+conformal time $t_c=1/\kappa'$, so along the time
+direction $\mathcal Dt_c=-\kappa''/\kappa'^2$. The visibility
+$\mathcal V=\kappa'e^{-\kappa}$ is stationary where
+$\mathcal V'=(\kappa''+\kappa'^2)e^{-\kappa}$ vanishes, and $e^{-\kappa}$ never
+does, so the peak sits exactly at $\kappa''=-\kappa'^2$, measured to
+$7.4\times10^{-15}$ in \texttt{tests/frame/c12\_sampling\_bound.py}. There
+$\mathcal Dt_c=1$, and the dropped $t_c(\mathcal Dt_c)(\mathcal DV)$ is
+$t_c\mathcal DV$, which is the retained first-order term. The second-order
+remainder is the size of the first order at $\eta_\ast$, so the series is not
+asymptotic at the one epoch it is applied to. Two parameters control it and
+only one is small: $t_ck$ for the gradients, and $t_c\mathcal D\ln t_c$ for
+the time derivative, which is unity at the peak whatever $k$ is.
+
+\subsection{Two consequences}
+
+\paragraph{The number of terms.} The term counts are not chosen: $\mathcal D^m$
+expands into a sum
+over words in $\{\partial_t,\;e^a\mathrm D_a\}$, so the $t_c^m$ bracket of
+\eqref{eq:closed-form} holds exactly $2^m+2^{m-1}$ terms. Appendix~C prints
+three at first order and six at second; those are $2+1$ and $4+2$.
+Table~\ref{tab:scattering-expansion} lists every term to
+$\mathcal O(t_c^3)$, generated from the same module rather than transcribed.
+
+\paragraph{The rank reached at order $m$.} Order $m$ sources multipoles up
+to $\ell=m+1$. Each $e^a\mathrm D_a$ carries one direction vector and
+$V=v^ae_a$ carries one
+already, so a word with $g$ gradients seeded by $V$ has $g+1$ factors of
+$e^a$; reduced by Appendix~C's own solid-angle identities, which lower the rank
+two at a time, its highest PSTF part has rank $g+1$. At second order that
+reaches rank three, in the single term
+$e^ce^ae^b\mathrm D_c\mathrm D_av_b$.
+
+Equivalently, for the high-$\ell$ question: each gradient contributes one
+power of $k$, so a term of rank $r$ carries $k^{\,r-1}$. The expansion
+parameter is therefore $t_ck$, the ratio of the mean free path to the
+wavelength, and not $t_c$ alone. The truncation is $\ell$-dependent by
+construction: a cut in rank is a cut in
+$t_ck$, and the order at which the expansion may be stopped falls as $\ell$
+rises.
+
+\subsection{The cost to the oscillator}
+
+The near-tight-coupling set of \S7.1 is introduced \emph{``rewritten to first
+order''} and closes with $\tau^{A_\ell}\simeq0$ for all $\ell>2$. At first
+order the expansion reaches rank two, so the closure costs nothing and the
+antecedent is consistent. What the rank counting fixes is the price of
+going further: second order reaches the octupole and
+$\mathcal O(t_c^3)$ the hexadecapole, and the closure carried with (152) and
+(153) reaches neither.
+
+That is approximation~A-4 of
+\texttt{provenance/SOURCE-APPROXIMATIONS-v1.md} stated as a rank rather than as
+a dropped term. The term the oscillator derivation discards,
+$-\tfrac25 t_c(1+R)^{-1}\mathrm D^b\mathrm D_{\langle a}u^m_{b\rangle}$, is
+dropped because \emph{``the matter shear is already at least first order''} ---
+a cross term of $\mathcal O(t_c\epsilon)$ between \S5.5.1's almost-Friedmann--Lema\^{\i}tre
+ordering and \S5.5.3's scattering-time ordering. \emph{Annals~II}'s
+Appendix~E, after Ellis--Treciokas--Matravers, states what the discarded
+harmonics hold: if any four consecutive ones vanish exactly then
+$\sigma_{ab}=0$ exactly. The truncation and the shear are therefore not
+independent: the residual in the truncated harmonics is where the shear
+lives, and a treatment that sets them to zero has set the shear to zero with
+them.
+
+\subsection{The second order}
+
+Appendix~C's own solid-angle reduction gives the rank decomposition of the
+source,
+\begin{equation}
+  \int_{4\pi}\!\mathrm d\Omega\;O^{A_\ell}\mathcal B\simeq
+  \delta^\ell_0\Big[-\tfrac{4\pi}{3}\mathrm D_a\tau^a\Big]
+  +\delta^\ell_1\Big[\tfrac{4\pi}{3}\big(\tfrac14\mathrm D^{a_1}\ln\rho_R+A^{a_1}\big)\Big]
+  +\delta^\ell_2\Big[\tfrac{8\pi}{15}\sigma^{a_1a_2}\Big],
+  \label{eq:b-ranks}
+\end{equation}
+so $\mathcal B$ carries the shear in its rank-two part. At first order
+$-t_c\mathcal B$ therefore reproduces the quadrupole
+$\tau_{ab}\simeq-\dot\kappa^{-1}[\sigma_{ab}+\mathrm D_{\langle a}v_{b\rangle}^B]$
+of \S7.1, as it must.
+
+At second order the closed form contributes $+t_c^2\,\mathcal D\mathcal B$, and
+through \eqref{eq:b-ranks} that is $\dot\sigma_{ab}$ at rank two and
+$e^c\mathrm D_c\sigma_{ab}$ at rank three. Appendix~G's
+$\dot\sigma_{ab}+2H\sigma_{ab}+E_{ab}\approx0$ then gives
+\begin{equation}
+  \dot\sigma_{ab}=-2H\sigma_{ab}-E_{ab},
+  \label{eq:sigma-dot}
+\end{equation}
+so the electric Weyl tensor enters the radiation quadrupole at second
+order in the scattering time, and does not at first. The second-order
+expansion is not a smaller correction of the same kind: it introduces a
+gravitational tidal driving of the quadrupole that the first-order treatment
+has no term for.
+
+\paragraph{Question Q10.} \emph{Annals~II} flags the regime itself, in a footnote to the sentence about
+removing the radiation quadrupole: \emph{``If there are any anisotropic
+contributions such as anisotropic scattering (in the matter frame) or large
+shear (from gravitational waves) at that time this sort of approximation should
+be considered with care --- such phenomena would break tight-coupling.''} For a
+tensor mode both $\sigma^{(T)}_{ab}$ and $E^{(T)}_{ab}$ oscillate at the
+gravitational-wave frequency, so \eqref{eq:sigma-dot} drives the second-order
+quadrupole oscillatorily on a scale set by the wave and not by the sound
+horizon. Whether that survives projection as a distinguishable \emph{ringing}
+is open; it is recorded as question~Q10 rather than claimed, because
+nothing here computes it.
+
+\paragraph{The $\epsilon^2$ terms.} The expansion cannot produce them:
+\eqref{eq:appc-recursion} is linear in $V$ and $\mathcal B$, so
+\eqref{eq:closed-form} yields terms
+of order $t_c^m\epsilon$ and never $\epsilon^2$. Terms of
+$\mathcal O(\varepsilon^2\ell)$ require the quadratic parts of the Boltzmann
+equation that \S5.5.1's almost-Friedmann--Lema\^{\i}tre linearisation discards,
+and are the subject of a later release rather than of this appendix. The
+high-$\ell$ sensitivity established above is a separate statement and rests on
+$t_ck$, not on $\epsilon^2$.
+
+\input{tables/scattering-expansion-layout-v1.3.5.tex}
+
+\paragraph{Finding B-15.} The fifth term of Appendix~C's $t_c^2$ bracket
+is printed as $e^ce^d\mathrm D_c\dot v_b$, which leaves both $d$ and $b$
+free in a scalar. It is $e^ce^d\mathrm D_c\dot v_d$, the time derivative
+taken first and the gradient outside, forced independently by the four words
+of $\mathcal D^2$, by the bracket's count of six with the other five
+unambiguous, and by the two direction vectors having nothing else to contract
+with. Recorded as B-15; no computed quantity depends on it.
+
+% === END source expansion: supplementary-materials/appendix-scattering-expansion-v1.3.0.tex ===
+
+

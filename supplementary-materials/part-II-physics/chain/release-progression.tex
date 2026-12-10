@@ -1,0 +1,451 @@
+\clearpage
+\section{Release progression}
+The release sequence is governed by the \emph{physics}, as specified in
+the repository README. Two forms of testing must be distinguished. First, the v1.0.0 work established a
+reproducible mathematical and computational verification basis for
+the derivations and claims used by Paper~1, with the free-streaming,
+normalisation, frame and Sachs--Wolfe checks providing specifically
+identified evidence. A test of a source identity is evidence about
+that identity; it is not a claim that the complete lensing and
+aberration system has been implemented or independently certified.
+Second, the subsequent v1.1.0--v1.6.0 physics releases successively
+introduce physical terms into the software. Their acceptance tests
+measure the \emph{implementation} and cannot replace verification
+of the claims of Paper~1.
+
+The release record is retained below, one physical milestone at a
+time, separating what was achieved from what was learned. v1.0.0
+established the independent verification baseline and a first
+free-streaming reconstruction; it did not implement the full physics of
+Paper~1. Paper~1's equations, especially its corrections of its
+antecedents, remain the pivot for interpreting both classes of tests.
+A later solver regression test becomes evidence for a Paper~1 claim
+only when its derivation, assumptions and independence have also been
+checked.
+The claim-facing instruments of \texttt{tests/frame/} are inventoried
+separately in Table~\ref{tab:dev-claim-tests},
+with the superseded C5 result specifically identified.
+
+\subsection{Release sequence by physical objective}
+\begin{itemize}\itemsep2pt
+  \item v1.0.0 established a claim-facing verification baseline for
+        Paper~1, including independent normalisation, phase, frame and
+        free-streaming controls. Its tested implementation was the
+        source-free reconstruction, not the complete nonlinear theory.
+  \item v1.1.0 began the next physical implementation stage, asking
+        \emph{what does the spectrum need that it does
+        not have?} and answered: the visibility width.
+  \item v1.2.0 asked \emph{is the antecedent's own algebra
+        self-consistent when evaluated?} and answered yes, at $10^{-5}$,
+        while finding that the question had been answered three times before
+        without being measured.
+  \item v1.3.0 asked \emph{where does the frame discrepancy come from?}
+        and answered: not the source, not the by-parts bookkeeping, not the
+        projection, but the slot-and-weight assignment of $C_1$
+        (\S\ref{sec:frame-discrepancy}). Its assembly in frame-invariant
+        slots (\S\ref{sec:w-form}) gives one $C_\ell$ in both frames to
+        $4\times10^{-14}$ (D44). At v1.3.0 the acoustic peaks it carried
+        were the undriven oscillator's, odd present and even absent.
+  \item v1.4.0 asked \emph{what drives the oscillator?} and answered: the
+        radiation era. The potential is solved with the CDM, the baryons and
+        the photons from one start deep in the radiation era, the photons'
+        anisotropic stress closing it after decoupling
+        (\S\ref{sec:a3-construction}), and the test registered before the
+        work began passes: on the Planck background the series is in place
+        (\S\ref{sec:release-v140}).
+\end{itemize}
+
+
+\paragraph{Claim-facing Python verification files.}
+Table~\ref{tab:paper1-claim-python} identifies key test files present
+at the \texttt{v1.0.0} repository tag whose \emph{mathematical content}
+can be related to conventions or supporting claims in Paper~1.
+This inventory is deliberately separate from test cases for the
+software implementation. Each row states what was checked, not an
+unrestricted claim of proof, and a mixture of symbolic assertions
+and comparisons against bundle functions is identified as such.
+The independent status of an individual assertion is determined by
+what that assertion actually imports or derives, not by its
+directory name or a passing test report. This is an extensible
+ledger: additional claim-facing files from v1.1.0 or subsequent
+releases must be added only with their exact Paper~1 reference,
+scope, source revision and verification status.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Python tests relevant to claims or conventions in Paper~1,
+distinguished from solver implementation tests. Files in this table
+were checked at the stated repository tag. The last column
+limits the claim supported; it does not rate the physical accuracy of
+a spectrum. The machine-readable ledger records the exact GitHub
+blob hashes.}
+\label{tab:paper1-claim-python}
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}p{0.31\linewidth}X@{}}
+\toprule
+\textbf{Python file and release} & \textbf{Paper~1 link and check} &
+\textbf{Evidence boundary}\\
+\midrule
+\texttt{tests/}\newline\texttt{test\_appendix\_f\_chain.py}\newline(v1.0.0)
+& Table~III C4--C5: PSTF harmonic weights,
+$\beta_\ell$ recurrence, reality and relative sign;
+free-streaming against four antecedent forms
+& Exact symbolic/rational checks and external-form
+comparisons; some assertions also compare against
+bundle harmonics. This does not verify Paper~1's
+nonlinear lensing operator.\\[3pt]
+\texttt{tests/}\newline\texttt{test\_frames.py}\newline(v1.0.0)
+& Paper~1 Eqs.~(8)--(10): frame transformation
+and first-order kinematic relations
+& Symbolic $Hv$ cancellation and negative controls;
+tests import \texttt{functions/frames.py}. A
+first-order frame identity is not the full
+second-order, common-endpoint sky test.\\[3pt]
+\texttt{tests/}\newline\texttt{test\_frames.py}\newline(v1.1.0 extension)
+& Paper~1 Table~III C2.5 and Secs.~II~E, VI:
+additional checks on the Weyl combination, the
+geodesic-frame condition and the first-order dipole shift
+& The later test revision adds exact-algebra assertions,
+but uses the bundle's \texttt{functions/frames.py}.
+These are claim-related controls, not an independent
+nonlinear sky or spectrum certificate.\\[3pt]
+\texttt{tests/}\newline\texttt{test\_angular.py}\newline(v1.0.0)
+& Paper~1 Table~III C5.2--C5.3: harmonic
+normalisation and the mode--covariant spectrum relation
+& Exact-rational normalisation checks plus bundle
+comparison; \emph{linear} $C_\ell$ algebra, not
+Paper~1 Sec.~VII's quartic lensing-power cancellation.\\[3pt]
+\texttt{tests/}\newline\texttt{test\_sachs\_wolfe.py}\newline(v1.0.0)
+& Ordinary Sachs--Wolfe limit used as the linear
+primary-sky input to Paper~1 Sec.~V
+& Direct quadrature checks the antecedent's
+printed Bessel relation; does not test the late
+nonlinear aberration or curvature contribution.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Implementation acceptance tests.}
+Implementation acceptance tests are a separate inventory. The v1.1.0
+Peebles and frame-transformation tests (\texttt{test\_peebles.py} and
+\texttt{test\_frame\_transform.py}) check recombination and implemented
+frame transformations, and do not expand the independent Paper~1 v1.0.0
+certificate. Likewise tests for
+\texttt{coefficients.py}, the line-of-sight pipeline, and the
+spectrum's morphology address the later \emph{physics
+implementation}; they are not entered in
+Table~\ref{tab:paper1-claim-python} merely because they pass.
+New independent Paper~1 checks may be appended to this table in
+v1.1.0 and later as their actual evidence is established.
+The table is not an assertion that every major Paper~1
+theorem has a completed standalone Python proof.
+The original v1.0.0 tests and later extensions are recorded
+at their actual Git tags; importing software-under-test
+never becomes an independent derivation simply because
+the test is mathematically phrased.
+
+\subsection{v1.0.0: the reconstruction}
+Achieved. The free-streaming chain of Appendix~F reproduced against four
+external hierarchies, Hu \& Sugiyama Eq.~(6), Wilson Eq.~(8), Ma \&
+Bertschinger Eqs.~(49)/(50) and Seljak \& Zaldarriaga Eq.~(3d), each read
+from its own paper and integrated as printed, at residuals of
+$10^{-13}$--$10^{-14}$ against a $10^{-11}$ threshold, in two normalisations
+and two phase conventions. The almost-Friedmann--Lemaitre spectrum (186)
+computed from (176) by the mode route and the covariant route, agreeing
+exactly. The Sachs--Wolfe limit recovered at $0.26\%$ against a $5\%$
+criterion. This shows that the reconstruction is faithful to the
+antecedent's own equations, independently of any Boltzmann code, and that the
+harmonic phase convention is fixed by the \emph{definition} of $Q_{A_\ell}$
+rather than adopted.
+
+Learned. A coarsened $\eta$ grid returned a smooth, plausible spectrum that
+was $575\%$ wrong while the two routes agreed to $10^{-16}$ (T-3). Two
+agreeing routes agree about what they share. That is why
+\texttt{required\_n\_eta} exists, why criterion~5b's gate states its shared
+inputs, and why the grid register exists.
+
+\subsection{v1.1.0: recombination}
+Achieved. Peebles' effective three-level atom replacing equilibrium Saha,
+made the default only after being checked standalone against the standard
+ionisation history. Freeze-out at $2.15\times10^{-4}$ against a standard
+$\sim2\times10^{-4}$; the visibility peak moves $z\simeq1300\to1107$ against
+a standard $1080$--$1100$, and the function widens by about $40\%$. The
+frame change made numerical rather than symbolic. The width, not the
+position, is what the spectrum needs: the width sets the Silk damping
+envelope, which is why the acoustic peaks could not be attempted before this
+release.
+
+Learned. \texttt{SAHA} was kept rather than deleted. A known-worse
+alternative that must change the answer is evidence; deleting it would have
+left the improvement asserted rather than measured. The same principle
+appears as the negative control in every criterion that claims one.
+
+\subsection{v1.2.0: the spectrum with structure}
+Achieved. The full linear $C_\ell$: acoustic peaks, a Silk damping tail, the
+complete source assembly, and the integral solution~(102) carried with a
+generic $u^a$ and specialised back. Criterion~5b closed at
+$9.5\times10^{-6}$ against a gate of $10^{-3}$: \emph{Annals~II}'s two
+writings of its own integral solution, (102) specialised and (177)--(179)
+assembled, are the same calculation when evaluated, which the paper recovers
+symbolically and which had not been computed.
+
+Learned, three times, and the lesson is one. First, the tolerance this
+criterion was written against could only be failed: a slow-decoupling
+solution with no polarisation hierarchy cannot meet two full Boltzmann codes,
+and a criterion that can only be failed is not a criterion (S4c). Second,
+the figure $10^{-5}$ that had stood in the record for the two routes'
+agreement was never measured; it came from a fixed grid on which both routes
+were unconverged in the same direction (T-45). Third, the gate written to
+catch all of this printed \texttt{PASS} on a \texttt{nan}, because
+\texttt{nan >= gate} is \texttt{False} (T-44). A gate is not tested by the
+run that passes it.
+
+\subsection{v1.3.0: the structural audit and the frame-invariant assembly}
+Two halves, in the order decision~S37 fixed: the structural audit of the
+code first, the acoustic modes second. The audit produced the generated
+registers this supplement rests on: the grid register, which walks the
+abstract syntax tree and fails when the code holds a discretisation the
+register does not name; the model table, derived from the
+\texttt{Background} objects the code integrates rather than transcribed from
+a parameter sheet; and the theory audit, generated from self-contained
+instruments that import no project code, six at the time and fifteen now.
+
+The acoustic half did not go as planned, and the record says so. It began as
+a search for the missing peaks and became the localisation in
+\S\ref{sec:frame-discrepancy}, because the frame discrepancy was upstream of
+the peak question and admitted a cleaner instrument. Two defects were
+separated that had been one symptom. The frame gap was localised to the
+slot-and-weight assignment of $C_1$ and then removed by the assembly of
+\S\ref{sec:w-form}, which gives one $C_\ell$ in both frames to
+$4\times10^{-14}$ (D44) and sums back to the integral it rearranges (D45).
+At v1.3.0 the peak heights were the undriven oscillator's, odd peaks present
+and even peaks absent, with the first maximum at $0.71\,\ell_A$ on the Planck
+set against the matched $0.7723$, and the plateau on that background was not
+recovered (T-192). With the radiation era solved the series is in place, with
+the first maximum at $0.770\,\ell_A$ and the curve below $\ell\simeq30$
+within $1.8\%$ of CAMB's shape (F9, \S\ref{sec:a3-construction}); through
+the tight-coupling transition, $0.768\,\ell_A$ and $0.07\%$
+(\S\ref{sec:a5-scored}).
+
+v1.3.0 did not bound the envelope approximations A-3, A-5 and the damping
+inputs, which were deferred to v1.4.0 because changing an envelope term
+mid-measurement moves the number being measured for reasons unrelated to it.
+v1.4.0 builds the radiation era, A-3 (\S\ref{sec:release-v140}), and v1.5.0
+A-5 and the damping inputs (\S\ref{sec:release-v150}). No release has
+bounded the accuracy of the source as distinct from the consistency of its
+assembly. The recombination grid moved the primary term by $1.2\%$ and both
+routes of criterion~5b share it, so the criterion cannot see it; that is
+recorded as a stated limit of v1.2.0, and the grid was derived from the
+visibility's own width immediately after the tag (S33).
+
+\subsection{v1.4.0: the radiation era}
+\label{sec:release-v140}
+v1.4.0 solves the potential through the radiation era, approximation A-3, in
+the three steps registered before it was built (\S\ref{sec:a3-construction}).
+Every mode starts deep in the radiation era and outside the horizon, on the
+adiabatic growing mode placed on both constraints. Its potential is integrated
+from the momentum constraint with the CDM, the baryons and the photons, the
+baryons carrying their own term, and after decoupling the photons'
+anisotropic stress closes $\Phi_A$ through \eqref{eq:stress-constraint}. The
+energy constraint is never integrated, and it closes to $3.5\times10^{-10}$ of
+its terms at $\eta_*$ at every $k$.
+
+The test registered on 4 November is met. On \texttt{PLANCK\_MODEL} the two
+frames give one spectrum to $8\times10^{-15}$ at every multipole, which is
+\emph{(e)}. The first maximum lies at $\ell=205.5=0.770\,\ell_A$, inside the
+registered $206\pm6$, with the first interior minimum at $360$, which is
+\emph{(f)}. On the backgrounds without radiation the solve reproduces $D/a$ to
+$2.6\times10^{-11}$, which is \emph{(g1)}, and leaves their spectra unchanged
+bit for bit, which is \emph{(g2)}. On \texttt{PLANCK\_MODEL} the maxima fall at
+$\ell=210$, $480$ and $720$ and the first interior minimum at $360$, where
+CAMB's fall on the same grid, and below $\ell\simeq30$ the curve lies within
+$1.8\%$ of CAMB's shape. F11, the formation surface with the radiation era
+solved, is the release's lead figure.
+
+v1.4.0 does not establish the heights. They are recorded beside \emph{(f)} and
+gated nowhere: within $6.4\%$ of CAMB's at the three maxima, $6.2\%$ rms over
+$30\le\ell\le990$, and $15\%$ low at $\ell=840$ in the damping tail. The line
+of sight still reads the tight-coupling pair, held after $6\,\eta_*$, damping
+enters as a factor on the transfer, and there is no slip, no growing
+quadrupole and no polarisation. That is approximation A-5, which is
+v1.5.0. The diffusion scale is still evaluated at $R=0$
+(T-21), and \texttt{LCDM\_MODEL} still carries no radiation. The bundle's
+radiation is photons alone, as in the CAMB and CLASS runs it is compared
+with, which set $N_{\rm eff}=0$. The late integrated term on the $\Lambda$
+backgrounds is measured, $21\%$ of today's $C_2$ on \texttt{PLANCK\_MODEL}
+(F11) and $0.25$ of it on \texttt{LCDM\_MODEL} (D45), and no registration
+scores it.
+
+\subsection{v1.5.0: the tight-coupling transition}
+\label{sec:release-v150}
+v1.5.0 carries the photons through the end of tight coupling, approximation
+A-5, in the three steps registered before any was built
+(\S\ref{sec:a5-construction}): helium in the recombination on every
+background, \texttt{LCDM\_MODEL}'s radiation, and the transition itself. The
+photons leave the tight-coupling pair at the first of $x=10^{-2}$ and
+$\mathcal H/\kappa'=10^{-2}$ for their own hierarchy, with Thomson
+scattering's term and the baryons' drag. The quadrupole's feedback is
+unpolarised, $\bar f_2=\tfrac1{10}$. The Doppler slot reads the baryons' own
+velocity, and a fourth slot carries the in-scattered quadrupole. The
+hierarchy diffuses the photons itself, so no diffusion factor is applied on
+the released path. Every registered gate holds, and the heights are recorded
+(\S\ref{sec:a5-scored}). On \texttt{PLANCK\_MODEL} the first maximum lies at
+$\ell=206.0=0.768\,\ell_A$, and below $\ell\simeq30$ the curve lies within
+$0.07\%$ of CAMB's shape. The heights stand within $4.8\%$ of CAMB's at the
+three maxima and $3.67\%$ rms over $30\le\ell\le990$; with the polarised
+feedback, which is recorded and not released, they stand at $1.33\%$ rms.
+
+v1.5.0 does not establish the physical spectrum. The bundle's radiation is
+photons alone, as in the CAMB and CLASS runs it is compared with
+($N_{\rm eff}=0$). The released feedback is unpolarised, and the heights are
+gated nowhere. The photons' exit from the constraints jumps in $k$ by about
+$10^{-4}$ of a mode's transfer (T-217), which the patch v1.5.1 removes, as
+scored in \S\ref{sec:release-v151}. On Einstein--de~Sitter the minimum between the two
+maxima no longer meets the shared prominence rule (\S\ref{sec:w-form}). The
+late integrated term on \texttt{PLANCK\_MODEL} is measured, $20\%$ of today's
+$C_2$ (F11), and no registration scores it.
+
+\paragraph{Planned end of the implementation sequence.}
+The physics-facing objective of v1.6.0 is to bring the \emph{full
+in-scope physics introduced in Paper~1} into the implementation:
+the $O(\varepsilon^2\ell)$ kinematic couplings, their frame
+relabelling and lensing/aberration interpretation, after v1.3.0
+closed the linear assembly, v1.4.0 supplied the radiation era and v1.5.0 the
+tight-coupling transition (A-5). Every antecedent
+relation must be used with the corrections and provenance
+qualifications recorded in Paper~1 and this supplement. This is
+the \emph{planned endpoint}, not a claim that v1.6.0 has been
+implemented, that all components have been independently
+certified, or that Paper~1 computes out-of-scope tensor amplitudes
+or polarisation.
+
+\subsection{v1.5.1: the photons' exit, registered}
+\label{sec:release-v151}
+v1.5.1 is a patch. It puts no term back and makes no new claim: it corrects
+one property of v1.5.0's computation, and its test is registered here before
+it is built, as each release's is. On v1.5.0 the solved potential drops the
+photons from its constraints at an epoch that depends on where in an
+oscillation its threshold is met. Between $k\simeq899$ and $901$ the
+threshold is grazed, and the exit falls at $\eta=0.113$ or near $0.22$ by the
+last bit, which moves the transfer by $1.2\times10^{-4}$ of its maximum
+(T-217); v1.5.0 scores its transfer identity at $k=910$ rather than $900$ for
+that reason (\S\ref{sec:a5-scored}).
+
+\emph{The requirement.} Whether the photons are dropped at a given $\eta$ must
+not depend on where in an oscillation that $\eta$ falls. One implementation is
+a look-ahead of one period, $2\pi/k$; the choice is the implementation's.
+
+\emph{The score.} (i) The exit is a property of the mode, not of the
+integration path, and it is scored in two parts. (i-a) On a sample of F9's
+grid that includes every place of (i-b), the exit epoch $\eta_{\rm exit}(k)$ is
+unchanged, to a stated number, when the integrator's relative and absolute
+tolerances are tightened a decade, when its initial and largest steps are
+changed, and when the quadrature that reads the criterion is refined. (i-b)
+Every $k$ at which the exit moves to a later crossing is listed, per path and
+per grid, with its move in $\eta$ and the transfer on either side; the count
+is a gated number, made again at each regeneration, and a change in it is a
+signal. (ii) On a sample of modes that includes $k=850$ to $920$ and every
+place of (i-b), the transfer's change against a run that keeps the photons in
+the constraints to $\eta_0$ stays below the tolerance the exit criterion
+states. (iii) The transfer identity is scored at $k=900$ beside $910$, since
+the exit there is then well conditioned. (iv) Every gate of v1.5.0 keeps its
+verdict, and every number this supplement quotes that the regeneration moves
+is named, with its value before and after, and evidenced again.
+
+\emph{Restated after the build, and why.} Edition v1.5.5 registered (i) as
+\emph{``the exit epoch is continuous in $k$ on F9's grid''}. A finite grid
+cannot hold or fail continuity without a scale, and none was stated. The
+scale the requirement was first written with, no jump between neighbouring
+$k$ larger than one period $2\pi/k$, was dropped when the period moved out of
+the requirement and into the implementation, where it belongs. Restored, that
+scale is failed by the patch as built. The criterion's mean over a period
+removes the fast oscillation T-217 found and keeps a slower modulation, and
+where one of its minima touches the threshold the exit moves to the next
+crossing: at $51$ places on the predecessor's path, by up to $20.3$ periods
+($k=1401.2$), the two largest moves in $\eta$, $0.12$ at $k=485.9$ and
+$528.7$, being $9.3$ and $10.0$ periods; and at three under A-5, by $1.26$,
+$0.99$ and $0.51$ periods. Any rule that thresholds a quantity which is not
+monotonic in $\eta$ has such places. What (i) was registered to catch is
+v1.5.0's defect, an exit that depended on where an integrator step landed;
+(i-a) scores that directly, and (i-b) keeps the places in view. The scale as
+first written stays on the record, failed.
+
+\emph{Scored on v1.5.1's tree.} D48 scores (i) and (ii) on F9's grid of $4481$
+modes, on the predecessor's path, which \emph{(k)} holds, and on A-5's, F9's
+own; its record is \path{diagnostics/d48-the-photons-exit-v1.5.1.txt}. A step
+in the exit between neighbouring modes is a place when it stands off the
+median of the ten steps about it by more than $5\times10^{-3}$ and by more
+than ten times their median deviation. \emph{(i-b)} holds: the predecessor's
+path has $51$ places, the number registered, measured the same on two
+machines, and A-5 has $3$, the number registered, all below $k=330$.
+\emph{(i-a)} holds: at both modes of every place and every hundredth mode,
+$146$ modes on the predecessor's path and $51$ under A-5, the exit moves by at
+most $5.0\times10^{-11}$ and $5.9\times10^{-12}$ when the tolerances are
+tightened and by $1.4\times10^{-11}$ and $9.3\times10^{-14}$ when the steps
+change, against the $10^{-6}$ D48 states, and by $1.7\times10^{-5}$ and
+$7.4\times10^{-6}$ when the quadrature doubles to $128$ samples a period,
+against $2\times10^{-5}$. Under the quadrature ten place modes, nine on the
+predecessor's path and one under A-5, cross at another minimum; they are
+(i-b)'s, as registered. \emph{(ii)} holds: over the $109$ modes of its
+widened sample on the predecessor's path the transfer moves by at most
+$1.65\times10^{-5}$ of its maximum, at $k=710.2$, and over $14$ under A-5 by
+$1.41\times10^{-6}$, against the tolerance $10^{-4}$. Below $k=30$, outside
+the sample, a period runs past $\eta_0$, where the window is cut, and the mean
+of a falling share leaves earlier than the instant did; there the transfer
+moves by up to $3.5\times10^{-5}$, at $k=7.25$, where v1.5.0's exit gave
+$3.0\times10^{-5}$, within the tolerance. (ii)'s sample gains the modes below
+$k=30$ from the next regeneration. \emph{(iii)} holds: at $k=900$ and $910$
+the predecessor returns the transfer identity's record, made again on step
+2's tree with this exit and nothing else, to the last bit at all six points.
+\emph{(iv)} holds: no gate changes its verdict. Four numbers this supplement
+quotes move with the regeneration, and each is restated where it stands: gate
+\emph{(l)}'s doubled $\ell_{\max}$, from $1.74\times10^{-8}$ to
+$1.79\times10^{-8}$, quoted as $1.8\times10^{-8}$ (\S\ref{sec:a5-scored});
+D44's rank-zero frame shift on $\Lambda$CDM, from $1.8\times10^{-14}$ to
+$1.9\times10^{-14}$; D44's \emph{(b)}, from $4.1\times10^{-16}$ to
+$4.3\times10^{-16}$; and D45's five slots against three in the band $k=2$ to
+$100$, from $4.02$ to $4.05$ on $\Lambda$CDM and from $4.00$ to $4.02$ on
+\texttt{PLANCK\_MODEL}. F9, F10 and F11 move at no printed figure. v1.5.1
+passes the test registered for it, and was released on 10 December 2026.
+
+\emph{What fails it.} A gate whose verdict changes means the correction is not
+a patch, since a correction that moves the accepted baseline is a minor
+release. It then becomes the first change of the v1.6.0 line, and v1.6.0's
+containment gate records it as an exception.
+
+\emph{Why before v1.6.0.} Each release is scored against the one before it,
+and \emph{(k)} required v1.5.0 to contain its predecessor. v1.6.0 is held to
+the same: with its new terms switched off, it returns its predecessor. With
+the exit corrected in a tagged release first, that comparison is bit for bit
+against a release anyone can fetch, and it carries no exception for the exit.
+
+\emph{Recorded, not gated: the closure.} The hierarchy is closed at
+$\ell_{\max}=32$ by the free-streaming truncation of Ma and Bertschinger,
+transcribed to the solver's rows $s_\ell$,
+$s_{\ell_{\max}}'=-k\,\tfrac{2\ell_{\max}+1}{\ell_{\max}}\,s_{\ell_{\max}-1}
+-\tfrac{\ell_{\max}+1}{\eta}\,s_{\ell_{\max}}$. It is exact, at every $k\eta$,
+for radiation that has streamed freely since $\eta=0$, $s_\ell\propto
+j_\ell(k\eta)$. Radiation released later, about decoupling, streams as
+$j_\ell\bigl(k(\eta-\eta')\bigr)$, for which the closure's $1/\eta$ is wrong;
+once that radiation's front, $\ell\simeq k(\eta-\eta')$, reaches
+$\ell_{\max}$, the closure returns part of it down the ladder, and the return
+reaches a multipole $\ell$ after $2(\ell_{\max}-\ell)/k$, modulating the low
+multipoles the criterion reads. The test set for this reading was a sweep of
+$\ell_{\max}$ read on the exit epoch: if the places move and their count
+changes, the modulation is the closure's. D48 records it on bands about the
+six places first measured. On the predecessor's path the bands hold $7$, $3$
+and $7$ places at $\ell_{\max}=32$, $48$ and $64$, at other $k$ each time:
+those places are the closure's. Under A-5 they hold $3$, $0$ and $3$, but at
+$\ell_{\max}=64$ the three return with the same moves, $0.028$, $0.021$ and
+$0.010$ in $\eta$, displaced by about $2$ in $k$, which a return whose round
+trip had doubled would not give; whether they are the closure's is not
+settled. Raising $\ell_{\max}$ moves places and does not remove them. Gate
+\emph{(l)}, which doubles $\ell_{\max}$ and moves the transfer by
+$1.8\times10^{-8}$, does not bear on this: the criterion reads the photons'
+share of the momentum budget at $10^{-4}$, and an error in their low
+multipoles at that epoch reaches the transfer only through that share. None
+of it gates v1.5.1, since across every place the transfer stays within (ii)'s
+tolerance. Which closure replaces it, if any, is a question for a later
+release, because any would move numbers; one written for radiation released
+at $\eta_*$ is exact for a single epoch of release only, and the photons are
+released over the visibility's width.
+

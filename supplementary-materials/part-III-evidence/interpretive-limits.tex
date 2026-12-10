@@ -1,0 +1,33 @@
+\section{Interpretive limits}
+This is an analytical reproducibility bundle for the associated paper and its
+supplement. It is not an empirical calibration, not a parameter-estimation
+pipeline, and not a Boltzmann code for general use. No new effect is claimed and
+none is reported.
+
+\emph{Annals~II}'s own \S8.3.2 model is standard CDM --- $h=0.5$,
+$\Omega_B=0.05$, flat and matter dominated --- and the $C_\ell$ it prints there is
+a closed-form Sachs--Wolfe result on large scales with the transfer function set
+to unity. This release goes past that in one respect and one only: it computes
+the spectrum from the hierarchy rather than from the closed form, and it computes
+it for the $\Lambda$CDM model as well, which \emph{Annals~II} does not treat. The
+marginal cost is the expansion law and the late-time integrated term; every other
+ingredient --- recombination, tight coupling, diffusion damping --- is already
+required by the CDM case and is not additional. No new \emph{physics} is
+introduced by $\Lambda$, and none is claimed.
+
+The bundle does not calibrate to observations. It uses external CAMB
+and CLASS reference spectra, as described in the scientific scope and in
+Figure~F9. These comparisons test the reconstruction and do not constitute
+a fit. Parameter estimation and calibration against data remain outside
+this release.
+
+The nonlinear transport term $\delta\tau_{NL}\propto\Phi^2$ is the
+lensing and aberration coupling identified in Paper~1. Its contribution
+to the power is of fourth order in the potential under the statistical
+assumptions used there. Quartic order alone does not establish conservation
+of ensemble variance: that conclusion follows for a statistically homogeneous
+source independent of the deflection, when the complete remapping terms are
+kept (Paper~1, Sec.~VII, especially Eqs.~(88)--(90)). The contribution
+redistributes angular power under those assumptions.
+
+

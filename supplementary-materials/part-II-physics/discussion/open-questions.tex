@@ -1,0 +1,140 @@
+\section{Open questions}
+\label{sec:open-questions}
+
+Each row records a physical question and its acceptance test, with what has
+settled it where something has. The supporting history is in
+\texttt{provenance/OPEN-QUESTIONS-v1.0.0.md}.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{the question} & \textbf{what would settle it} \\
+\midrule
+\textbf{Q5} & Does the full $1+3$ treatment predict excess power at low
+  $\ell$? & A rank-0/2 share that rises at low $\ell$ rather than with it.
+  \textbf{F2}'s third panel measures it: the share is $0.06\%$ at the
+  quadrupole and $0.03\%$ at $\ell=4$ and rises only with $\ell$, which parks
+  the question rather than answering it \\
+\textbf{Q9} & The discretisations are audited; the \emph{physical} ranges are
+  not & A stated validity range per approximation, with the measurement that
+  bounds it \\
+\textbf{Q10} & Does the second-order quadrupole ring for tensor modes? & The
+  second-order source carried at rank two with a tensor initial condition ---
+  recorded as a mechanism, not claimed \\
+\textbf{Q11} & The acoustic source has the right phase and the spectrum does
+  not & Its premise is withdrawn (31 October 2026). That the oscillator tracks
+  $\cos(kr_s)$ in exact phase is what an undriven oscillator must do
+  (\texttt{c10}), so it does not establish that the source phase is right,
+  and the question as posed assumes what it asks \\
+\textbf{Q12} & Two implementations of (102) agree at $k=1$ and diverge above
+  $k=3$ & Superseded. The released line of sight is the assembly of
+  \S\ref{sec:w-form}, derived from the integral term for term, and D45
+  measures that its slots sum back to the integral they rearrange \\
+\textbf{Q13} & Which construction of $(\kappa'\tilde v_B)'$ is right? & Closed
+  by \S\ref{sec:w-form}: the scattering half of $C_1$ is never integrated by
+  parts, so no construction of $(\kappa'\tilde v_B)'$ enters \\
+\textbf{Q14} & Should $C_0$ enter the line-of-sight integrand at all? &
+  Closed. \S\ref{sec:ell-zero-row} settles the $\ell=0$ row as
+  \eqref{eq:c0-ruled}, which meets the first frame condition, and
+  \eqref{eq:assembly-invariant} carries $C_0$ in its integrated slot \\
+\midrule
+\textbf{Q15} & \textbf{What does omitting helium recombination cost?} The
+  recombination history here integrates the hydrogen Peebles equation. Helium
+  recombines earlier and shifts $x_e$, hence $\kappa'$, $\eta_*$, the
+  visibility width and the damping scale. & $\eta_*$ and $k_D$ recomputed with
+  helium, against the percent-level differences the peak comparison turns on.
+  Measured on 26 November: with $Y_p=0.245$ the visibility maximum on
+  \texttt{PLANCK\_MODEL} moves from $z=1079.4$ to $1088.1$ and $k_D(\eta_*)$
+  falls by $4.6\%$, and in CAMB helium moves the heights by $-0.3$ to $-4.9\%$
+  at the three maxima. v1.5.0's first step puts it in
+  (\S\ref{sec:a5-construction}) \\
+\textbf{Q16} & \textbf{Is the tight-coupling source frozen late enough?}
+  $\delta T$ and $\tau_1$ are held at $\eta_{\rm couple}=6\eta_*$, after
+  which no scattering drives the pair, on the condition that the visibility
+  has closed by then. & Superseded for the photons as a source of gravity:
+  the radiation-era construction carries them after decoupling by the
+  hierarchy with its gravitational sources of ranks zero and one
+  (\S\ref{sec:a3-construction}, D46). The line of sight still reads the held
+  pair, in v1.3.0 and in v1.4.0, until A-5,
+  and $\mathcal V(\eta_{\rm couple})/\mathcal V(\eta_*)$ is not measured.
+  A-5 removes the hold from the released path in v1.5.0: the hierarchy is carried until the
+  visibility still to come falls below $10^{-4}$
+  (\S\ref{sec:a5-construction}).
+  T-145 measured the hold. T-147's numbers for releasing it ran on a
+  continuation handed over in reversed relative phase (T-195) and are void
+  as measured \\
+\textbf{Q17} & \textbf{Is the frame-shift coefficient right on the background
+  where it is predicted in closed form?} On Einstein--de~Sitter the shift is
+  constant, \eqref{eq:eds-boost-constant}, so the derivative comparison is
+  zero on both sides and tests nothing there. & Answered by D44's
+  registration \emph{(a)}: with Paper~1's signs the three frame conditions
+  hold at the coefficients on every background, the gravitational one to
+  $4.9\times10^{-16}$ (\S\ref{sec:w-form}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The hold and the peaks.} Q16's hold keeps a pair that no
+scattering drives, so it cannot move a peak. What is held is the
+tight-coupling pair; the line-of-sight integral itself runs to $\eta_0$ on a
+grid whose density is set by the Bessel kernel's own period in $\eta$ and
+gated against aliasing (T-3). A hold that began too early would cut source
+while the visibility was still live, which is a boundary effect and not a
+projection one. After decoupling the photons enter the constraint that sets
+$\Phi$, and there the radiation-era construction carries them by the
+hierarchy and not by the held pair (\S\ref{sec:a3-construction}).
+
+\paragraph{Finding T-67.} T-67 asked whether $(a\mathcal B_1)'$ should carry
+$-a\mathcal H\,\delta T-3a\mathcal H\,\Phi_A$ beyond the terms quoted in
+\S\ref{sec:w-form}. It is refuted by measurement (25 October 2026): the
+terms move $(a\mathcal B_1)'$ by $42\%$ and move both frames identically, so
+they are frame-neutral in the difference and cannot restore frame content to
+a decomposition that lacks it. An earlier form of this paragraph said the
+reduced form was ``unavailable in exactly the regime the low-$\ell$ plateau
+occupies''; that was a costing by magnitude, and it is withdrawn. Every
+statement of $(a\mathcal B_1)'$ in this supplement is the
+expansion-terms-off form and says so at its own site.
+
+\paragraph{The late integrated Sachs--Wolfe term.} The late term is a weight
+question before it is a physics one. The effect is already in the formalism:
+$\Phi'$ enters at rank one through $(a\mathcal B_1)'$, hence through the bulk
+bracket. In any line-of-sight assembly it rides on $W=e^{-\kappa}$, the
+photon accumulating $\int\Phi'$ along the whole path weighted only by the
+probability that it has not scattered, and \eqref{eq:byparts} agrees. (102)
+carries that bracket at $\mathcal V\mathcal D$, and $\mathcal V$ has closed
+by the time the late term acts, so discrepancy~(i) of \S\ref{sec:w-form}
+does not merely insert a spurious $\kappa'$; it removes the late term. This
+is testable on the background axis: $\Phi$ is constant for
+Einstein--de~Sitter ($K=0$ dust, Appendix~G of the antecedent), so that
+background has no late term to lose, while $\Lambda$CDM and
+\texttt{PLANCK\_MODEL} do. Correcting the weight should lift the plateau on
+the latter two and leave Einstein--de~Sitter alone.
+
+The first half of that test is confirmed on (102) as built. The late-time
+share of $C_\ell$, the fraction accumulated after the visibility closes, is
+$0.0000$ in all thirty-six curves: six multipoles, three backgrounds, both
+frames. Einstein--de~Sitter is the control and $0.0000$ is correct there;
+$\Lambda$CDM and \texttt{PLANCK\_MODEL} require $\mathcal O(0.1)$ and return
+the same zero. The accumulation reproduces the released quadrature at
+$1.15\times10^{-12}$, so it is that integral decomposed and not a second
+definition of it. A fault in the accumulation would annihilate late
+deposition on every background including the one where zero is correct, and
+a fault manufacturing it would show on Einstein--de~Sitter; neither
+signature is present.
+
+The second half has run. With the integrated term carried at $W$ in the
+assembly of \S\ref{sec:w-form}, the late share on Einstein--de~Sitter is
+$2.3\times10^{-23}$ (D44, registration \emph{(c)}), which is the control
+holding. The late share at $\ell=2$ on the two $\Lambda$ backgrounds had to be
+non-zero, or discrepancy~(i) was not the mechanism and a second effect shared
+its signature. It is non-zero on both. On \texttt{LCDM\_MODEL}, whose
+potential was constant until $\Lambda$ before v1.5.0 gave it radiation, the
+integrated slot was all late, and D45's slot spectra put the late share of
+$C_2$ at $0.25$: the slot's own $0.36$ with its crosses, $-0.12$ and $+0.01$.
+On \texttt{PLANCK\_MODEL}, with the potential solved, F11 counts $20\%$ of
+today's $C_2$ laid down after the visibility has closed ($21\%$ at v1.4.0). By the discriminator's own test the reading above is
+established.
+
+% === END source expansion: supplementary-materials/questions-open-v1.4.0.tex ===
+
+

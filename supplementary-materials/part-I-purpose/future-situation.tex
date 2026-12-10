@@ -1,0 +1,228 @@
+\section{Future situation}
+\label{sec:future-situation}
+
+\paragraph{Physics-facing development sequence.}
+v1.3.0 resolved the source assembly without relaxing the
+common-physical-endpoint frame test: the three slots are each
+frame-invariant and sum back to the integral they rearrange.
+\texttt{v1.4.0} adds radiation-era driving (A-3). Its lead figure is F11,
+the formation surface with the radiation era solved, and its test, registered
+in \S\ref{sec:first-peak}, is met at the third step
+(\S\ref{sec:a3-construction}). \texttt{v1.5.0} is the tight-coupling
+transition and the slip and quadrupole terms (A-5), with the diffusion scale
+evaluated at the baryon loading the oscillator runs at (T-21) and
+\texttt{LCDM\_MODEL}'s radiation restored. On 26 November the PI put helium
+into the recombination on every background as the release's first step,
+since the CAMB and CLASS spectra the heights are read against carry it, and
+ruled that the physics is gated and the heights recorded;
+\S\ref{sec:a5-construction} registers the three steps, and
+\S\ref{sec:a5-scored} scores them: every registered gate holds. The PI set that scope on
+25 November, as he set A-3 apart from A-5 for v1.4.0: the shear enters the
+oscillator through the quadrupole that tight coupling suppresses, and A-5
+moves the heights against which the shear terms are to be scored. The
+quadrupole's Thomson feedback is unpolarised on the released path, since
+Paper~1 computes no polarisation, and the polarised feedback is measured
+beside it as a registered sensitivity. Carried through the transition, the
+hierarchy diffuses the photons itself, so A-5 removes the diffusion factor
+from the released path; T-21's scale survives as the envelope the hierarchy
+is scored against while tight coupling holds. v1.5.0 was released on
+9 December 2026 (\S\ref{sec:release-v150}), and the patch \texttt{v1.5.1} on
+10 December (\S\ref{sec:release-v151}): the photons' exit from the constraints
+made independent of where in an oscillation it falls (T-217), so that v1.6.0,
+with its new terms switched off, returns a tagged release.
+
+\texttt{v1.6.0} restores the nonlinear shear terms retained in the exact $1+3$
+hierarchy but absent from the linear oscillator, with the intended endpoint
+being an implementation of the full \emph{in-scope} physics introduced in
+Paper~1, using antecedent equations subject to the corrections documented
+here. $\tfrac25\mathrm D^c\tau_{ac}$ returns to the dipole equation, and
+$\sigma_{ab}$ enters the oscillator through the tight-coupling quadrupole of
+\eqref{eq:a5-tight}, whose bracket $\sigma_{ab}+\mathrm D_{\langle
+a}v^B_{b\rangle}$ is frame-invariant. Its test is registered in an edition of
+its own before any of it is built, under three rules. First, its effect is
+measured as a difference against its predecessor at a fixed treatment of
+polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$, so that the
+coupled polarisation of Part~B cannot later invalidate it. Second, the null
+is registered with the term: the nonlinear coupling is the route the $1+3$
+hierarchy gives to an effect the standard treatment obtains by remapping, and
+its contribution to $C_\ell$ is quartic in $\Phi$ and equals standard
+lensing; a residual beyond that is a finding to be adjudicated, not a result.
+Third, the deflection is counted once. The coupling's coefficients grow with
+rank, and the part of the angular operator that grows is the deflection
+itself, the remainder staying bounded: the polarised hierarchy's weakly
+nonlinear angular operator shows this for the screen tensor, and the
+intensity hierarchy is that operator's trace. The route the PI accepted on
+9 December therefore divides the computation. The deflection is taken as a
+remapping, the bounded remainder is carried in the hierarchy, and the
+seamless route, everything in the hierarchy, is kept as a control on a
+reduced range of $\ell$, where it converges. That keeps Paper~1's claim, one
+derivation with its frame covariance exhibited, without making the
+production computation depend on the hierarchy's convergence at high $\ell$.
+That the hierarchy and the remapping do not count the deflection twice is a
+registered test; how the route is built is the implementation's.
+
+After v1.6.0 the sequence divides by scope, as the PI accepted it on
+9 December. Part~A is the temperature spectrum, Part~B the coupled
+temperature and polarisation. \texttt{v1.7.0} asks whether the second-order
+sky is the same on every background: v1.6.0 through the full chain on the
+three models, the quartic contribution measured against its analytic size,
+and the seamless route converged on its reduced range. Neutrinos and
+reionisation then enter as Part~A physics before any calibration, since the
+temperature baseline carries $N_{\rm eff}=0$ and no reionisation.
+\texttt{v1.8.0} puts the neutrinos back, massless at $N_{\rm eff}=3.044$: a
+second, collisionless species with its own brightness hierarchy, whose
+quadrupole is an anisotropic stress entering the shear and the electric part
+of the Weyl tensor, and whose density moves matter--radiation equality and
+with it the early physics every later release is scored on, so it comes
+first. A mass, if calibration needs one, is a later term of its own.
+\texttt{v1.9.0} puts back reionisation, a second epoch of the visibility
+through the Thomson term the hierarchy already carries; for the temperature
+spectrum it is mostly a suppression degenerate with the amplitude.
+\texttt{v1.10.0} releases Thomson scattering's polarised return to the
+temperature at its effective coefficient, $\bar f_2=\tfrac14$, as a labelled
+configuration beside the unpolarised reference, $\tfrac1{10}$. It computes the
+temperature alone, with no polarised hierarchy, so it stays in Part~A. The
+coefficient is exact only in the leading relaxation limit, and Part~B
+measures its error; until then the gap between the two configurations is a
+stated limit of any calibration. \texttt{v1.11.0}, only if it is still needed,
+asks whether Part~A is ready to be calibrated: performance work, the physics
+unchanged bit for bit. Calibration against measured spectra is planned in a
+separate repository, from a released Part~A tag, with an emulator rather than
+sampling of the solver. It is temperature only, so an outside prior on the
+reionisation optical depth is a labelled sensitivity, and nothing returns from
+it to this repository without a registration here. The \texttt{v2} line takes the trace-free model as a
+register entry, which in its minimal form computes as $\Lambda$CDM, with
+$\Lambda$ entering as a constant of integration, and is checked against it
+for equivalence; a residual closure enters only once one is accepted, on
+v1.6.0's second-order terms. It then takes the almost-EGS bounds,
+conditional estimates from the first three brightness multipoles built on
+the hierarchy the bundle already solves, after their conventions are
+crosswalked to those used here. The \texttt{v3} line is Part~B, from the
+screen-projected hierarchy. With polarisation generation switched off its
+temperature spectrum reproduces Part~A's unpolarised configuration exactly;
+switched on, it measures the error of v1.10.0's effective coefficient.
+Part~A's artefacts are never relabelled as polarised. These are \emph{planned physical stages}, not
+results claimed by the current supplement. The scheduling rule is physical: an envelope correction is
+not advanced while the source assembly it depends on remains disputed.
+
+\paragraph{Source-resolved lensing.} Source-resolved lensing is a separate
+line of work and is not scheduled against a version. CAMB and CLASS apply the
+standard CMB lensing transformation to the complete unlensed temperature spectrum using one
+CMB lensing-potential spectrum. This loses the source-distance information of
+late secondary temperature contributions. The numerical bias in specific
+observables remains to be measured. The transformation referred to is the
+published lensed-spectrum method \citep{LewisChallinor2006}; neither code's
+source has been read for this edition, and the statement is about that method
+rather than about an inspected implementation. The kernels are derived at
+\S\ref{sec:implications-kernel} and the assembly-order argument is
+\S\ref{sec:source-distance-lensing}. No version in the sequence above carries
+this work, and it is recorded here so that the line-of-sight assembly is not
+frozen in a form that discards the source distance before anyone has decided
+whether it is wanted.
+
+\paragraph{Order of operations.} The order of operations is part of the
+result, and nothing here shows that its residue is zero. A possible and
+presently unquantified contribution
+to the Hubble tension is that standard low- and high-redshift inference
+pipelines may not preserve the complete observer-defined observable, because a
+physical frame is fixed before free streaming, source projection, lensing and
+higher-order mode coupling have been completed. Four operations are involved
+--- frame specialisation, perturbative truncation, source integration and
+propagation --- and nothing in this document establishes that they commute.
+Where they do not, the order in which a pipeline performs them is part of what
+it reports, and two pipelines agreeing on every parameter can still disagree
+on the observable. Source-resolved lensing is one instance: collapsing the source
+integral before the lensing operation is applied destroys a distinction the
+lensing would otherwise have acted on. No estimate of the residue is offered
+here and none is implied. What is claimed is that the residue is not known to
+be zero, and that a calculation carried along a single physical threading,
+with the order of operations declared, is what would settle it.
+
+\paragraph{Lean certification.} The Lean certification is a separate
+repository and is not yet public. The machine-checked certification of Paper~1 is being prepared at
+\texttt{timgebbie/frame-covariant-cmb-lean}, which is a repository in its own
+right and not a directory of this bundle. It is private as this edition is
+written, so no address is given, nothing in this document cites it, and no
+claim here rests on it. Editions before v1.3.19 described a \texttt{lean/}
+directory inside the v1.3.0 workstream; the sources are not there. The
+certification supplements, and does not replace, the Python instruments or the
+Paper~1-to-antecedent provenance network. Lean is not a separate physics
+milestone and cannot change the repository's version sequence. A claim is
+recorded as machine-certified only after its exact theorem statement,
+hypotheses, compilation and correspondence to Paper~1 have been checked.
+Proposed certificates and unverified pilot accounts confer no certification,
+and a repository a reader cannot open is a proposed certificate.
+
+\paragraph{Final editorial verification.}
+After the scientific and provenance gates, a separate final review of
+this supplement will first assess global cohesion, consistency,
+terminology and flow, then examine each section for directness and
+avoidable repetition. The review will identify proposed stylistic
+adjustments and their precise locations for approval before any changes
+are made. It will not shorten, compress, rederive or silently alter the
+mathematics, physical assumptions, tables, figures or Paper~1 provenance
+network. This is editorial assurance, not a new physics release.
+
+\paragraph{Final deliverables.} After editorial acceptance, the final
+approved document edition will be distributed in two archives
+carrying the same supplementary-document version and identical final
+scientific source. The complete \emph{project bundle} will retain the
+reproducibility evidence, provenance, tests, checksums, accepted baselines,
+comments and gate records needed to audit the work. The separate
+\emph{Overleaf-ready document bundle} will contain only the main
+\LaTeX{} source, its required bibliography and the figure, table, TikZ
+and other files actually used to compile it; no audit, version-governance,
+provenance-register, test, historical recovery or intermediate build files
+will be included. Both are to be built and verified from the same accepted
+version: the thin bundle must compile independently from a clean extraction,
+produce the same scientific document and have matching source and artifact
+hashes for every shared file. This is a distinction between distribution
+purposes, not a change to the repository's physics-facing release policy.
+
+\paragraph{Open scientific dependencies.}
+The unresolved checks are ordered by dependency. The last column says whether
+an item closes by a derivation, by a measurement, or by both.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l c@{}}
+\toprule
+\textbf{open item} & \textbf{what would close it} & \textbf{blocked by} &
+  \textbf{closes by} \\
+\midrule
+carry the late-time sources to the observer under $W$ rather than
+  $\mathcal V\mathcal D$ & the late share at $\ell=2$ becomes $O(0.1)$ on
+  \texttt{PLANCK\_MODEL} and stays exactly $0$ on Einstein--de~Sitter. The
+  assembly of \eqref{eq:assembly-invariant} carries them at $W$, and D44
+  finds $2.3\times10^{-23}$ on Einstein--de~Sitter. On \texttt{PLANCK\_MODEL},
+  with the potential solved, F11 counts $20\%$ of today's $C_2$ laid down
+  after the visibility has closed & --- & measurement \\
+a peak repair that holds the two frames together & CDM and Newtonian peaks
+  within the gap (102) already had, not $3.1\times$ apart. Closed by D44: the
+  three slots give one spectrum in both frames, to $2\times10^{-14}$ & --- &
+  measurement \\
+whether A-3 is the remainder once such a repair exists & wire A-3 in: it must
+  move the peak down and must land short of $0.7723\,\ell_A$. Closed by the
+  third step: the criterion, restated against the assembly of
+  \eqref{eq:assembly-invariant} as \emph{(f)}, is met, the
+  \texttt{PLANCK\_MODEL} maximum moving from $0.71\,\ell_A$ to
+  $0.770\,\ell_A$, short of $0.7723\,\ell_A$, and since v1.5.0 to
+  $0.768\,\ell_A$ with $\ell_A=268.058$, with the first interior minimum
+  at $360$ (D46) & --- & both \\
+whether the $j_\ell'$ counterpart moves the peak & restore that slot alone; it
+  must move the peak down or not at all. The assembly of
+  \eqref{eq:assembly-invariant} carries it, in the Doppler slot & --- &
+  measurement \\
+the rank-one extra term $(\star)$ & two readings exist and this bundle chooses
+  neither & --- & derivation \\
+helium, \textbf{Q15} & measured with CAMB on 26 November: $0.3\%$ at the
+  first maximum and $2.5$ to $4.9\%$ at the second and third, relative to
+  $\ell=30$; v1.5.0's first step puts it in & v1.5.0, step one & measurement \\
+the tight-coupling window, \textbf{Q16} & no window: A-5 carries the photons
+  by the hierarchy until the visibility still to come falls below $10^{-4}$
+  & v1.5.0, A-5 & measurement \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% <<< PART-I ASSERTED
+

@@ -27,6 +27,15 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
+# The supplement is read as LaTeX reads it, through P1-B's readers, so that F
+# and G read the whole document in either layout: the single root file, or the
+# split tree under `supplementary-materials/` whose master is `main.tex`
+# (P1B#66). A root glob would find, after the move, the single file kept as
+# history and gate the past.
+sys.path.insert(0, str(ROOT / 'scripts'))
+from _supplement import supplement_text  # noqa: E402
+from _versions import supplement_source  # noqa: E402
+
 README = ROOT / 'README.md'
 
 FAILED = []
@@ -203,13 +212,17 @@ def check_control():
 # condemned it.  A green F is the absence of the named failure modes, not a
 # verdict on the voice.
 # ---------------------------------------------------------------------------
-def _version(path):
-    """`SUPPLEMENTARY-MATERIAL-v1.4.10.tex` sorts after `v1.4.9`."""
-    m = re.search(r'-v(\d+)\.(\d+)\.(\d+)\.tex$', path.name)
-    return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
-
-
-SUPPLEMENT = sorted(ROOT.glob('SUPPLEMENTARY-MATERIAL-v*.tex'), key=_version)
+def _supplement():
+    """The live supplement as (name, text): the whole document, each prose
+    piece inlined where it is input, in either layout; (None, None) if there is
+    none. The name is the file that states the edition."""
+    try:
+        source = supplement_source(ROOT)
+    except RuntimeError:
+        return None, None
+    if not source.is_file():
+        return None, None
+    return source.relative_to(ROOT).as_posix(), supplement_text(ROOT)
 
 #: Sections the gate does not read, each with its reason.  Meant to shrink.
 EXCLUDED_SECTIONS = {
@@ -341,18 +354,17 @@ def _regions(text):
 
 
 def check_voice():
-    if not SUPPLEMENT:
+    doc_name, text = _supplement()
+    if text is None:
         return report('F  the supplement keeps its own voice', True,
-                      'no SUPPLEMENTARY-MATERIAL-v*.tex in the tree; nothing to gate')
-    tex = SUPPLEMENT[-1]
-    text = tex.read_text(encoding='utf-8')
+                      'no supplement in the tree; nothing to gate')
     regions = _regions(text)
 
     bad = []
     stale = [s for s in EXCLUDED_SECTIONS if s not in regions]
     if stale:
         bad.append('excluded section(s) not found in %s, so the exclusion is '
-                   'stale: %s' % (tex.name, ', '.join(stale)))
+                   'stale: %s' % (doc_name, ', '.join(stale)))
     n_heads = 0
     for name, body in regions.items():
         if name in EXCLUDED_SECTIONS:
@@ -398,7 +410,7 @@ def check_voice():
                    % (len(wrong), '\n         '.join(t[:76] for t in wrong)))
 
     detail = '\n'.join(bad) if bad else ('%s: %d sections, %d headings read'
-                                         % (tex.name, len(regions) - len(EXCLUDED_SECTIONS),
+                                         % (doc_name, len(regions) - len(EXCLUDED_SECTIONS),
                                             n_heads))
     return report('F  the supplement keeps its own voice', not bad, detail)
 
@@ -605,8 +617,9 @@ def _code_files():
 def check_leakage():
     docs = [(p.relative_to(ROOT).as_posix(), strip_code(p.read_text(encoding='utf-8')))
             for p in (README, HERE / 'README.md') if p.exists()]
-    if SUPPLEMENT:
-        docs.append((SUPPLEMENT[-1].name, SUPPLEMENT[-1].read_text(encoding='utf-8')))
+    doc_name, text = _supplement()
+    if text is not None:
+        docs.append((doc_name, text))
     audit = _audit_strings()
     code = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding='utf-8'))
             for p in _code_files()]

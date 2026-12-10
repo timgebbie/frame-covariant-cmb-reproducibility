@@ -1,0 +1,105 @@
+% --------------------------------------------------------------------------
+% v1.3.20, PI insertion.  PI register, not house style: connected prose, no
+% run-in heads, the equations carrying the argument.  The ratio is NOT
+% repeated here; it is derived at sec:implications-kernel and cited.
+\section{Source-Distance Lensing Biases of Secondary CMB Anisotropies}
+\label{sec:source-distance-lensing}
+
+Lensing of the microwave background is ordinarily applied as a single
+remapping of the observed sky, in which the entire unlensed temperature field
+is displaced by the gradient of one lensing potential, and that potential is
+the one appropriate to a source lying on the last-scattering surface
+\citep{LewisChallinor2006}. For the primary anisotropy the construction is
+exact up to the thickness of the visibility, because the primary is generated
+in a shell whose width is small against the distance to it. For anything
+generated after that shell it is not exact, and what is lost is not a small
+correction to the primary calculation but a quantity the primary calculation
+has no slot for. A secondary contribution arising at a comoving distance
+$\chi_s<\chi_*$ --- the late integrated Sachs--Wolfe effect, the Rees--Sciama
+term, the Doppler contribution from reionised gas --- can be deflected only by
+matter lying between the observer and its own source, so the potential that
+lenses it is
+\begin{equation}
+  \psi(\hat n;\chi_s)
+  =-2\int_0^{\chi_s}\!\mathrm d\chi
+    \left(\frac{1}{\chi}-\frac{1}{\chi_s}\right)
+    \Phi_{\rm L}\big(\chi\hat n,\eta_0-\chi\big),
+  \label{eq:psi-source-resolved}
+\end{equation}
+in which $\Phi_{\rm L}$ is the lensing source built from the combination
+$\Phi_A-\Phi_H$ shown frame-invariant in \S\ref{sec:frames-specialisation},
+and the source distance enters the upper limit and the kernel alike. The
+overall normalisation of $\Phi_{\rm L}$ is common to every potential written
+in this section and cancels from the comparison that follows, which is a
+statement about kernels and not about amplitudes.
+
+Writing the same expression with $\chi_*$ in place of $\chi_s$ and subtracting
+isolates exactly what a single-kernel treatment adds to a secondary, and the
+excess separates into two terms of different character:
+\begin{equation}
+  \psi(\hat n;\chi_*)-\psi(\hat n;\chi_s)
+  =-2\left(\frac{1}{\chi_s}-\frac{1}{\chi_*}\right)
+     \int_0^{\chi_s}\!\mathrm d\chi\,\Phi_{\rm L}
+   \;-\;2\int_{\chi_s}^{\chi_*}\!\mathrm d\chi
+     \left(\frac{1}{\chi}-\frac{1}{\chi_*}\right)\Phi_{\rm L}.
+  \label{eq:psi-single-kernel-excess}
+\end{equation}
+The first term re-weights the deflectors that do lie in front of the source,
+and it does so by an amount constant along the ray, the two kernels differing
+by $\chi_s^{-1}-\chi_*^{-1}$ at every $\chi$ in $(0,\chi_s)$. Constant along
+the ray is not constant across the sky: the factor multiplies
+$\int_0^{\chi_s}\Phi_{\rm L}$, which varies with $\hat n$, so this term is a
+rescaled deflection field and not a uniform convergence; it is not degenerate
+with a change in the angular diameter distance to the source and it does not
+drop out of a single map. The second term
+is the whole contribution of an interval in which no deflector can lens this
+source at all, every point of it lying behind the source. Both excess kernels
+are positive throughout their ranges for every $\chi_s<\chi_*$, so a
+single-kernel treatment weights every deflector in front of a secondary more
+heavily than the correct kernel does and then adds a range of deflectors
+behind it; the departure has a definite direction and is not a scatter about
+the right answer. Its size is the ratio obtained in
+\S\ref{sec:implications-kernel}: carried along the ray it is $3-2\chi_s/\chi_*$,
+unity for a source at last scattering and rising to three in the limit of a
+source at the observer. Both terms vanish identically at $\chi_s=\chi_*$,
+which is why the acoustic peaks are untouched by any of this.
+
+The geometry is sector-independent and the kernel above is not.
+\eqref{eq:psi-source-resolved} is a scalar construction: the deflection is the
+gradient of one potential, which is the form the scalar sector takes and is
+the form every expression in this section uses. A vector mode deflects through
+a field whose curl part is non-zero, and the gradient of a scalar represents
+no curl at all, so that contribution is absent from $\psi$ by construction
+rather than by smallness. A tensor mode adds a term from the spatial part of
+the connection, which the potential-gradient picture has no slot for either.
+What carries to those sectors is the geometric statement: a contribution
+generated at $\chi_s$ can be deflected only by matter at $\chi<\chi_s$, so
+its kernel terminates at its own source and a single-kernel treatment
+misweights it in the direction established above. What does not carry is
+\eqref{eq:psi-source-resolved} itself, which would have to be rewritten for
+each sector before any of the sizes quoted here meant anything there. This supplement is scalar throughout and makes no vector or tensor
+claim.
+
+What makes the bias structural rather than a defect of implementation is where
+the source distance is lost. The standard line-of-sight construction, as
+\citet{SeljakZaldarriaga1996} set it out and as the public codes implement it,
+delivers the transfer function as one integral over conformal time against the
+radial kernel, and once that integral has been performed the contributions
+have been summed and the distance at which each was generated is not
+recoverable from the result. The limitation is of that construction and not of
+the line-of-sight method, as the rearrangement below shows.
+The spectrum handed to a lensing convolution is therefore already a sum over
+source distances, and a convolution applied to a sum cannot distinguish its
+terms; a single lensing-potential spectrum is then the only object the
+convolution can be given. Recovering what was lost requires the integrand
+partitioned by source distance before it is squared, together with a lensing
+operation carrying a potential spectrum, or a set of cross-spectra, for each
+partition. That is a rearrangement of the order in which the assembly is
+performed, not a correction applied at the end of it, and it is the same
+non-commutativity between source integration and propagation recorded in
+\S\ref{sec:future-situation}. The bearing is on observables in which a
+secondary and the lensing field are correlated deliberately --- integrated
+Sachs--Wolfe to lensing cross-power, and lensing tomography --- rather than on
+the primary spectrum. Nothing in this release measures the size of the effect
+in any such observable, and nothing in this release is arranged to.
+

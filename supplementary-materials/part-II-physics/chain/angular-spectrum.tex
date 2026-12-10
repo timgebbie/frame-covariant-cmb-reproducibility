@@ -1,0 +1,218 @@
+\section{The angular spectrum}
+\label{sec:spectrum}
+
+The harmonic normalisation cancels from the observable, and the angular
+power spectrum is quadratic in the transfer function; both are checked here.
+
+% ===========================================================================
+\subsection{Two published expressions and their normalisation}
+
+\emph{Annals~II}~\S7.2 prints the observable twice:
+\begin{align}
+  C_\ell&=\frac2\pi\frac{\beta_\ell^2}{(2\ell+1)^2}
+          \int\frac{\mathrm dk}{k}\,k^3\big|\tau_\ell(k,\eta_0)\big|^2,
+          \tag{186}\label{eq:186}\\
+  \big\langle\tau_{A_\ell}\tau^{A_\ell}\big\rangle
+        &=\frac{\beta_\ell}{2\pi^2}\int k^2\,\mathrm dk\,\big|\tau_\ell\big|^2,
+          \qquad
+  C_\ell=\frac{\Delta_\ell}{2\ell+1}\big\langle\tau_{A_\ell}\tau^{A_\ell}\big\rangle,
+  \qquad \Delta_\ell=\frac{4\pi\beta_\ell}{2\ell+1}.
+          \tag{187, 188}\label{eq:187-188}
+\end{align}
+
+The harmonic normalisation cancels, identically. (176) returns
+$T_\ell(k)\equiv\beta_\ell\tau_\ell(\eta_0)/(2\ell+1)=\alpha_\ell^{-1}\tau_\ell$,
+so $\tau_\ell=\alpha_\ell T_\ell$ and \eqref{eq:186} becomes
+\begin{equation}
+  C_\ell=\frac2\pi\underbrace{\frac{\beta_\ell^2\alpha_\ell^2}{(2\ell+1)^2}}_{=\,1}
+         \int \mathrm dk\,k^2\,\big|T_\ell(k)\big|^2\,,
+  \label{eq:cl-reduced}
+\end{equation}
+because $\alpha_\ell=(2\ell+1)/\beta_\ell$. The $\ell$-dependent
+normalisation of the harmonic expansion vanishes from the observable, as it
+must, and the variable in which it vanishes is the one Appendix~F's
+free-streaming solution is bare in (\S\ref{sec:free-streaming}).
+\eqref{eq:187-188} reaches the same~1 by a different path through the same
+weights.
+
+The identity does not establish what it was first taken to establish.
+$\alpha_\ell$ is \emph{defined} as $(2\ell+1)/\beta_\ell$, so the product is
+one for every $\beta_\ell\neq0$: the cancellation is a substitution and is
+insensitive to the value substituted. A wrong $\beta_\ell$ does not have to
+survive it; it passes through untouched, carried in both factors at once.
+
+What the identity does establish is that the observable is independent of the
+harmonic normalisation, and that independence is why the spectrum cannot
+adjudicate the convention. Appendix~F's free-streaming comparison tests it,
+and nothing internal to the spectrum can. The coefficients are formed as exact
+rationals and compared as rationals out to $\ell=2000$ for the separate reason
+T-17 gives: a tautology in $\mathbb Q$ is a range failure in floating point.
+
+\paragraph{Finding T-17.} Written in the obvious order, each factor
+converted to a double and then multiplied, the identity held only while both
+halves were separately representable.
+$\beta_\ell\sim6\times10^{-270}$ at $\ell=900$, so $\beta_\ell^2$ underflows to
+zero while $\alpha_\ell^2$ overflows, and their exact ratio of one came back as
+an overflow for every $\ell\ge508$. The bundle's multipole ceiling was
+$507$, set by a quantity equal to one, with no diagnostic and nothing in the
+physics to suggest it. The rule the weights module already stated,
+``multiply at the point of numerical use, never before a comparison'', is
+the whole of the repair.
+
+\paragraph{The multipole mean square.} The mean square \eqref{eq:187-188}
+carries $\beta_\ell\alpha_\ell^2=(2\ell+1)^2/\beta_\ell$, which leaves the
+double range at $\ell=1008$, where it reaches $10^{308.3}$; the record of T-17
+puts this near $\ell\simeq1500$, and the exact rational says $1008$. The
+quantity is large and not an artefact of how it is written: in a
+normalisation where $\beta_\ell$ is that small, the mean square is that big.
+$C_\ell$ itself stays finite, because the released route combines the weights
+in $\mathbb Q$ before converting and never forms the intermediate at all.
+
+% ===========================================================================
+\subsection{The plotted quantity}
+
+\eqref{eq:186} is a statement about mode coefficients and holds only
+for an almost-Robertson--Walker geometry. \eqref{eq:187-188} is a
+multipole mean square and holds generally. They are numerically
+identical here and conceptually are not interchangeable, and
+\S\ref{sec:hierarchy} is where the two objects are separated.
+
+Every released figure plots the multipole quantity, because it is the only
+one of the two that survives leaving the almost-Robertson--Walker setting,
+which is the setting the nonlinear extension leaves. A reconstruction that
+will be generalised is plotted in the variable that generalises, even where
+the two agree to machine precision.
+
+% ===========================================================================
+\subsection{The quadratic form of $C_\ell$}
+
+Everything upstream of this section is linear in the perturbation, and
+$C_\ell$ is not: it is quadratic in the transfer, and three consequences
+follow, each of which has been misread at least once in this project's
+record.
+
+First, a decomposition of the transfer is not a decomposition of
+$C_\ell$. Splitting $T_\ell$ into rank-0, rank-1 and rank-2 parts gives
+autocorrelations \emph{and} cross terms. Measured (F5): the autos
+together with twice the crosses reproduce $C_\ell$ to $8.8\times10^{-16}$,
+while the autos \emph{alone} are off by $0.19$. The cross terms are not
+a correction to be neglected; they are half the statement.
+
+Second, a frame gap in $C_\ell$ is not a frame gap in the invariant.
+The two frames of (102) as built differ by a median of $89\%$ over
+$2\le\ell\le400$, worst $99.9\%$ (F5, T-59). A frame gap in $C_\ell$ would not
+by itself be a defect, because $C_\ell$ as computed there is built from
+frame-dependent pieces while the invariance (102) is meant to satisfy is a
+statement about the total at fixed $k$, which D6 measures separately. This
+gap is one: an earlier caption of F9 read it as a result, that reading is
+withdrawn (T-101, T-121), and the gap is the third symptom of the bare
+$\kappa'$ carried inside $C_1$. Until F5 was regenerated (T-197) this
+paragraph quoted a median of $15\%$, from a figure drawn before the
+line-of-sight weight and the dipole's normalisation were settled. The
+assembly of \S\ref{sec:w-form} has no such gap, one $C_\ell$ in both frames
+to $2\times10^{-14}$ (D44).
+
+Third, a ratio of two spectra is not a ratio of two amplitudes.
+$D_\ell=\ell(\ell+1)C_\ell/2\pi$ is renormalised at $\ell=30$ in every released
+figure, because neither this bundle nor the external codes fixes the primordial
+amplitude the same way and an amplitude comparison would measure a
+normalisation. Every percentage in this supplement comparing shapes is
+a shape comparison and nothing in it constrains $A_s$.
+
+% ===========================================================================
+\subsection{Criterion 5b and the two route comparisons}
+
+The two route comparisons in this bundle check different things.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{comparison} & \textbf{what differs between the two sides} & \textbf{value} \\
+\midrule
+\eqref{eq:186} against \eqref{eq:187-188} & the \emph{harmonic weight algebra}
+  alone & exact in $\mathbb Q$ to $\ell=2000$ \\
+\textbf{criterion 5b}: (102) against (177)--(179) & the \emph{assembly order}
+  alone --- generic-then-specialised against Newtonian-from-the-start &
+  $2.5\times10^{-6}$ against a $10^{-3}$ bar \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Criterion 5b is the audit half of the release: a symbolic recovery is an
+argument whose arithmetic has not been run. The antecedent writes its
+integral solution twice and says so, \emph{``Later we will explicitly recover
+these equations in the Newtonian frame''}, and at the end of that recovery,
+\emph{``This completes the recovery of the standard integral solution results
+using the $1+3$ CGI approach at linear order''}. The recovery is carried out
+on the page. Evaluating both forms and comparing them had not been done.
+
+\paragraph{The shared inputs.} Both routes are given the same
+background and $\eta$ grid, the same recombination history and therefore the
+same $\kappa'$, visibility and $\eta_*$, the same single acoustic solve, the
+same potentials, the same Bessel table, the same diffusion damping, and the
+same line-of-sight weight, $e^{-\kappa}$, on both sides.
+
+The shared weight is the largest thing 5b does not see. (102) prints
+$\mathcal V=\kappa'e^{-\kappa}$ and (98) prints $e^{-\kappa}$; approximations
+A-1 and A-2 record the difference, and at $C_\ell$ the two weightings differ
+by a factor of eighty across the Sachs--Wolfe plateau for that reason alone.
+Weighting both sides alike removes the one thing the comparison is not
+about, so that what remains is the assembly algebra, and 5b's
+$2.5\times10^{-6}$ therefore says nothing about the weight question of
+\S\ref{sec:w-form}.
+
+\paragraph{External codes.} 5b says nothing about agreement with an external
+code either. CAMB and CLASS are drawn as context and are not a target
+(decision S4c). The distance to them is large and expected, and it is
+itemised by approximation rather than totalled, in the table of
+\S\ref{sec:comparison}; the released
+assembly's distance is F9's, with first maxima at $165.4$, $143.8$ and
+$188.5$ at v1.3.0, $159.6$, $139.9$ and $188.1$ with the radiation era's
+start (T-193), $159.6$, $139.8$ and $205.5$ with it solved (v1.4.0), and
+$153.4$, $204.0$ and $206.0$ with the photons through the transition and
+$\Lambda$CDM's radiation (v1.5.0),
+against the external codes' $206$, and the driving that sets
+the heights is A-3's. A bundle gated on an external code would be measuring that
+code; this one is gated on its own two routes and reports the distance
+separately.
+
+% ===========================================================================
+\subsection{The gates}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{gate} & \textbf{what it tests} & \textbf{what it does not} \\
+\midrule
+rational weights & that \eqref{eq:186}'s and \eqref{eq:187-188}'s prefactors are
+  both exactly~1, as rationals, to $\ell=2000$ &
+  anything about $\tau_\ell$: the weights cancel whatever multiplies them \\
+\textbf{criterion 5b} & that the generic and Newtonian assemblies agree, at
+  $2.5\times10^{-6}$ & the background, the recombination history, the acoustic
+  solve, the Bessel table, the damping, or \emph{the weight} --- every one of
+  them is shared \\
+rank decomposition & that the ranks sum to the total, $4.1\times10^{-16}$ in
+  the CDM frame & that any rank is right \\
+two-route $C_\ell$ difference & reported, now bitwise zero since \textbf{T-17}
+  & it has stopped being a test and is kept as a reported number \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+No gate in this section validates the assembled spectrum. The checks above
+pass, and they pass on (102) as built, whose first acoustic peak sits at
+$0.6476\,\ell_A$ against the matched $0.7723$; the released assembly's first
+maximum sat at $0.71\,\ell_A$ on the Planck set, and with the radiation era
+solved it is at $0.770\,\ell_A$ (F9), and at $0.768\,\ell_A$ through the
+tight-coupling transition (v1.5.0), scored by the registered \emph{(f)} and
+reached by none of these gates. There is no
+contradiction in that, and it is why the table has its third column: every
+one of these gates holds fixed, or is indifferent to, the part that is
+wrong. T-3 is the standing statement
+of why, since a comparison that holds an input fixed cannot check that
+input, and the spectrum is where it bites hardest, because it is the last
+step and inherits every shared input above it.
+
+

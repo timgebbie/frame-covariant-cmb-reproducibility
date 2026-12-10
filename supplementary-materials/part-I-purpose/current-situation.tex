@@ -1,0 +1,613 @@
+% >>> PART-I GENERATED -- do not type in this region
+% (empty until scripts/make_status_tables.py lands tables/status-v1.4.0.tex
+%  and tables/open-v1.4.0.tex; see the Part I specification)
+% <<< PART-I GENERATED
+
+% >>> PART-I ASSERTED -- claim inventory and its frame only
+\section{Current situation}
+\label{sec:current-situation}
+
+\texttt{v1.5.1}, the patch registered and scored in \S\ref{sec:release-v151},
+was tagged on 10 December 2026, and this supplement documents it; the
+\texttt{v1.6.0-dev} line is open (\S\ref{sec:future-situation}). The released Python reconstruction has progressed from
+free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
+scattering visibility in v1.1.0 and the full linear source and
+frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
+in frame-invariant slots in v1.3.0, built from Paper~1's source and summed
+back to the integral it rearranges, to the radiation era in v1.4.0, built
+in three registered steps (\S\ref{sec:a3-construction}), and to the
+tight-coupling transition in v1.5.0, A-5, with helium in the recombination
+and \textsc{lcdm}'s radiation, again in three steps registered before any was
+built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
+second order in the shear is v1.6.0 (\S\ref{sec:future-situation}). The pinned README revision
+this section cites was \texttt{v1.3.0-dev}, with \texttt{v1.2.0} the last
+tagged release named there.
+At v1.3.0 oscillations had been recovered and the physical spectrum had
+\emph{not}: the primary peak placement, the low-$\ell$ plateau and the
+secondary peak structure were unresolved, as the repository's own
+qualification records. In v1.4.0, with the radiation
+era solved, all three are in place on the Planck background: the first
+maximum at $205.5$, inside the registered $206\pm6$; the curve below
+$\ell\simeq30$ within $1.8\%$ of CAMB's shape; and maxima at $\ell=210$,
+$480$ and $720$ with the first interior minimum at $360$, where CAMB's fall
+on the same grid. In v1.5.0, with the photons carried through the transition
+on their own hierarchy, the first maximum lies at $206.0$ against CAMB's
+$206.1$, the curve below $\ell\simeq30$ within $0.07\%$ of CAMB's shape, the
+maxima and the first interior minimum where they were, and the heights within
+$4.8\%$ of CAMB's at the maxima and $3.67\%$ rms over $30\le\ell\le990$
+(\S\ref{sec:a5-scored}). The physical spectrum is still not claimed. The
+heights are recorded and not gated, the bundle's radiation is photons alone,
+and the quadrupole's Thomson feedback on the released path is unpolarised;
+the polarised configuration is recorded beside it, at $1.33\%$ rms. The
+existing Python files verify distinct
+algebraic and numerical steps, rather than certifying every assumption
+or the complete observed sky.
+
+The following table records the principal claims in the order of the
+seven-step calculation. Each is paired with its evidence and the limits of that
+evidence. Claims without a completed test are listed separately in
+\S\ref{sec:asserted-not-gated}. The status terms distinguish analytical
+statements, numerical measurements and unresolved implementation tests.
+
+\input{tables/status-layout-v1.3.4.tex}
+
+\subsection{Verification layers}
+\label{sec:verification-layers}
+
+The checks behind Table~\ref{tab:status} sit at four layers, and the layers
+differ in what kind of physical statement they are able to carry at all. A
+count of checks that pass, taken across layers, is therefore not a statement
+about the spectrum.
+
+A build or portability gate carries no physical claim whatever. It reads a
+build log and a file set and it fails on an undefined reference, a float that
+could not be placed, an overfull box, or a path that cannot be resolved on the
+machine that owns the repository. It exists because a green build that was
+never asked the question will be just as green next time. It settles nothing
+about a sign, a weight or a coefficient, and it is not represented in
+Table~\ref{tab:status} at all.
+
+A check that imports the project's own code can establish that the
+implementation does what the theory says. It cannot establish that the theory
+is right, and it is not independent of what it tests: it inherits the solver's
+conventions, its grids and its normalisations by construction, so a convention
+that is wrong in the code is wrong in the check as well. These are the
+repository's implementation tests. They belong to the physics release
+progression, and the two-frame and spectrum pipelines are still moving within
+them.
+
+An instrument that imports no project code can establish a condition on the
+functional --- a sign, an $\ell$-weight, a matching row, the exactness of an
+integration by parts --- precisely because it builds its own kernel, visibility
+and boost potential and therefore cannot agree with the solver by
+construction. What it cannot establish is anything about the assembled
+spectrum. Each condition is verified in isolation, and a functional that
+satisfies every one of them separately may still be assembled wrongly.
+Table~\ref{tab:status}'s step-six and step-seven rows record exactly that. \S\ref{sec:dev-claim-verification} is this layer.
+
+A manuscript check can establish that a paper states its own results
+correctly: that a column of a table follows from the algebra the paper cites
+for it, that a heading describes the body beneath it, that a cross-reference
+says something true about its target. It cannot establish the result.
+\S\ref{sec:manuscript-verification} is this layer, and it is the only one whose
+object is a document rather than a calculation.
+
+None of the four, in any combination, reaches the observed sky. The sky is the
+subject of Part~II; what is open in it is \S\ref{sec:remaining-problems}; and
+Table~\ref{tab:status} above is the record of which steps of the chain are
+established, which are measured and failing, and what each piece of evidence
+does not reach.
+
+\subsection{Testing the physics}
+\label{sec:dev-claim-verification}
+
+The statements these instruments carry are the steps of the chain
+Table~\ref{tab:status} records, and the correspondence is not one instrument to
+one step. Steps one to three are settled by inspection and index algebra and
+have no instrument in this directory at all. Step four's first row is gated
+by the oscillator's peak spacing and step five by \textbf{G1} against four
+external hierarchies, both of them repository diagnostics rather than frame
+checks. Two rows of Table~\ref{tab:status} name an instrument from the set
+below. In step four's second row, the radiation era, \textbf{c14} carries the
+photons' anisotropic stress, with which the construction of
+\S\ref{sec:a3-construction} closes $\Phi_A$. In step six \textbf{c3} measures
+that (102) is not the exact integration by parts of its own integral. What
+eight of the remaining thirteen establish sits beneath the table rather than in
+it: the conditions the matching coefficients must satisfy for the frame law
+to hold, which are prior to every row and are the reason a failing row can be
+localised at all. The other five bear on rows without being named in them.
+\textbf{c10} scores the phase that step four's first row says it does not
+establish, and finds that a criterion of exact phase accepts the undriven
+oscillator and rejects the driven one; \textbf{c11} extends \textbf{c9}'s
+admissibility condition to a by-parts taken against the kernel; \textbf{c12}
+states the rate at which a grid must sample the visibility, which every row
+that reads a spectrum relies on; \textbf{c13} carries the endpoint map and
+the late support of the integrated term, on which the frame comparison of
+\S\ref{sec:los-conformity-v138} rests; and \textbf{c15} derives the
+oscillator's temperature row, on which both of step four's rows rest, and
+finds the antecedent's (153) carrying a term the $1+3$ equations do not. The inventory below should be read in that light, and not as a count of
+certified steps.
+
+The source tree also contains independent, claim-facing Python
+instruments that the \texttt{v1.0.0}, \texttt{v1.1.0} and \texttt{v1.2.0}
+tags do not: \textbf{c1} to \textbf{c12} entered with \texttt{v1.3.0}, and
+\textbf{c13} to \textbf{c15} with \texttt{v1.4.0}. They are part of the
+repository's verification, not a future Lean deliverable and not an increment
+in the physics-release sequence. The fifteen instruments in \texttt{tests/frame/} use
+self-contained kernel, visibility and frame constructions rather than
+importing the spectral solver, and \path{tests/frame/run_all.py} invokes each
+in an isolated subprocess under \texttt{-I}.
+\path{tests/test_frame_checks.py}, which is the bundle's own harness, gates
+all fifteen: it discovers them from the directory rather than from a list,
+since 27 October (finding T-155), so an instrument is gated the day it lands.
+Editions v1.3.18 to v1.3.25 said it invoked seven and left \texttt{c8} through
+\texttt{c11} ungated: true when written on the morning of 27 October, and
+stale from the repair that afternoon. The file\textendash{}to\textendash{}claim
+mapping below is an inspected \emph{source inventory}; this document
+has not rerun the pinned repository suite as part of this editorial gate.
+
+\begingroup\footnotesize
+\setlength\LTleft{0pt}\setlength\LTright{\fill}\setlength\LTcapwidth{\textwidth}
+\begin{longtable}{@{}p{0.16\textwidth}p{0.36\textwidth}p{0.39\textwidth}@{}}
+\caption{Claim-facing Python checks in \texttt{tests/frame/}: \textbf{c1}
+to \textbf{c12} since \texttt{v1.3.0}, \textbf{c13} to \textbf{c15} since
+\texttt{v1.4.0}.
+The inventory is distinct from software implementation tests. The
+status is what the source asserts or refutes, not independent
+certification of Paper~1 or of the observed spectrum.}\label{tab:dev-claim-tests}\\
+\toprule
+\textbf{Python file} & \textbf{Scope and Paper~1 connection}
+& \textbf{Critical qualification}\\\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table \thetable{} continued: Paper~1 verification}}\\
+\toprule
+\textbf{Python file} & \textbf{Scope and Paper~1 connection}
+& \textbf{Critical qualification}\\\midrule
+\endhead
+\bottomrule\endfoot
+\texttt{c1\_identity.py} & First-order threading identity and
+Sachs--Wolfe combination; Paper~1's frame transformation (Secs.~II, VI)
+& Synthetic Einstein--de Sitter potential model; does not establish the full-sky, all-rank nonlinear claim.\\[3pt]
+\texttt{c2\_weight.py} & Rank-two \(k^{-2}\) weight and
+integration-by-parts boundary pair; line-of-sight provenance
+& Analytic and quadrature control on the stated kernels; not a spectrum calculation.\\[3pt]
+\texttt{c3\_byparts.py} & Exact weighted bulk-source product rule and
+comparison with the printed \emph{Annals II} expression
+& Detects and pins discrepancies in antecedent algebra; defects are not solver repairs.\\[3pt]
+\texttt{c4\_rank\_slot.py} & Conditional rank-two matching coefficients
+required under frame transformation; Paper~1's common-endpoint condition
+& A residual Thomson term is outside the simplified functional; no blanket invariance claim.\\[3pt]
+\texttt{c5\_monopole.py} & Monopole matching and dipole-shift comparison;
+$\gamma=0$ is the first frame condition
+& T-107 superseded its conclusion on 21 October; read with
+\eqref{eq:paper1-source} its original reading stands again, since the
+restored row is the one Paper~1's source requires once the rank-one sign is
+corrected (\S\ref{sec:ell-zero-row}). The measurements are retained
+throughout.\\[3pt]
+\texttt{c6\_thomson.py} & Thomson contribution carried with visibility;
+differentiation of a coefficient versus its weight
+& Distinguishes the exact identity \(W\kappa'=\mathcal V\)
+from the erroneous \emph{extra} derivative; no new weighting is assumed.\\[3pt]
+\texttt{c7\_\allowbreak{}kappa\_\allowbreak{}ledger.py} & Integrating-factor and opacity ledger
+for the line-of-sight source
+& Separates \(W\)-weighted gravity and \(\mathcal V\)-weighted
+scattering; distinguishes legitimate from spurious opacity-rate terms.\\[3pt]
+\texttt{c8\_\allowbreak{}rank0\_\allowbreak{}partner.py} & Complete rank-zero integrand
+partner in the collapsed bracket; since 4 November, C8h--C8k score the four
+configurations of \eqref{eq:paper1-source} against all three frame conditions
+& Its zero for the row without $a\mathcal B_0$ is two errors compensating, and
+the configuration satisfying all three conditions does not vanish in its
+partition (\S\ref{sec:ell-zero-row}); does not itself demonstrate the correct
+spectrum.\\[3pt]
+\texttt{c9\_\allowbreak{}byparts\_\allowbreak{}admissibility.py} & Added 2026-10-26. The
+condition under which the integration by parts of C6 is admissible at all.
+\(W'C_1\) and \(WC_1'\) sum to the total derivative
+\(\mathrm d(\mathcal V\hat v_B)/\mathrm d\eta\); (102) carries
+\(\mathcal VC_1'\) in place of \(WC_1'\), larger by exactly \(\kappa'\),
+and drops \(W'C_1\). The split assembly --- gravitational half by-parted,
+scattering half left at \(K'\) --- reproduces the ancestor
+& \textbf{Companion to C6, not a replacement}. C6 measures the frame
+obstruction the bundling in (90) creates, C9 the \(\kappa''\) artefact that
+\emph{differentiating} it creates, and the remedy is the same in both. It does
+\emph{not} reinstate the rule C7 withdrew at T-113/S48: a coefficient may hold
+a rate; it may not be differentiated while it does. The two pieces do
+\emph{not} cancel pointwise --- the measured ratio of either to their sum is
+\(\simeq8\) --- and the sum is bounded because it is a total derivative.\\[3pt]
+\texttt{c10\_\allowbreak{}oscillator\_\allowbreak{}phase.py} & Added 2026-10-26. The acceptance
+criterion for the acoustic step, scored against the driving it was meant to
+gate. Eliminating \(\tilde\tau_1\) between \emph{Annals~II} (152) and (153)
+returns the oscillator with \(c_s^2=1/[3(1+R)]\) exactly and the standard
+baryon-drag coefficient. With \(\Phi\) constant the boundary value
+\((\delta\tilde T+\Phi_A)(\eta_*)\) is a pure cosine of amplitude \(\Phi/3\)
+and its phase is zero; with \(\Phi\) time-dependent the phase is non-zero
+& A criterion asking that the oscillator track \(\cos(kr_s)\) in exact phase
+\emph{accepts} the undriven solution and \emph{rejects} the driven one, so the
+step that should have caught \textbf{A-3} certifies its absence. The decaying
+potential here is \emph{not} a model of the radiation era: it falls at
+\(x=k\eta/\sqrt3\), so the measured phase falls as \(1/k\) where the real decay
+is tied to equality. What is established is the mechanism and its sign, not the
+magnitude in this bundle.\\[3pt]
+\texttt{c11\_\allowbreak{}kernel\_\allowbreak{}partner.py} & Added 2026-10-26. A by-parts taken against
+the kernel has three terms, not two:
+\(\mathrm d(WCK)/\mathrm d\eta=\mathcal VCK+WC'K+WCK'\), whose integral is a
+pure boundary term. The boundary at \(\eta_0\) is exactly zero for
+\(\ell\ge1\) because \(j_\ell(0)=0\), and the boundary at \(\eta_i\) is
+bounded by \(e^{-\kappa}(\eta_i)\), so
+\(\int WC'K=-\int\mathcal VCK-\int WCK'\) to \(5.4\times10^{-8}\) across
+\(2\le\ell\le600\)
+& \textbf{Generalises C9, which holds the kernel fixed.} The Sachs--Wolfe term
+\(\mathcal VCK\) places \(5.5\times10^{-7}\) of its mass outside the
+visibility; the differentiated term \(WC'K\) places \(0.75\) to \(0.99\) of its
+mass outside it. Keeping \(WC'K\) without its \(WCK'\) partner replaces a
+recombination-confined source with one that accumulates to today, and the
+discarded partner is \(2.7\) to \(1.9\times10^3\) times the Sachs--Wolfe term
+it leaves behind. A constant \(\Phi\) does not exempt this, which is why the
+Einstein--de~Sitter null is the control that sees it. The monopole is a
+stand-in and the late fractions state where the terms live in \(\eta\), not
+their amplitude in this bundle.\\[3pt]
+\texttt{c12\_\allowbreak{}sampling\_\allowbreak{}bound.py} & Added 2026-10-29.
+The rate at which a grid must sample the visibility. Because
+\(\mathcal V'=(\kappa''+\kappa'^2)e^{-\kappa}\), the peak of \(\mathcal V\)
+sits where \(\kappa''=-\kappa'^2\), so there the scale height of the Thomson
+rate and the optical-depth e-fold are the same number, and the width follows
+from \(\kappa'(\eta_\ast)\). The kernel is band-limited, \(|\omega|\le k\) for
+every \(\ell\), so the band edge and the recombination rate add rather than
+one flooring the other. The binding statement is on accumulating \(\kappa\)
+from \(\kappa'\): \(h\kappa'(\eta_\ast)\le\sqrt{12\epsilon}\) on the grid
+\(\kappa\) is built on, \(21.5\) samples across the full width at half
+maximum at one part in a thousand, and imposed locally it integrates to
+\(N=12k_{\max}L/\pi+\kappa(\eta_i)/\sqrt{12\epsilon}\)
+& \textbf{A rule for building a grid; no project code is imported.} The
+prefactor is demonstrated on a history built in the file, whose optical depth
+is a closed form, so the reference for \(\int\mathcal V\,\mathrm d\eta\) is
+exact rather than another quadrature. The constant \(1/12\) is
+Euler--Maclaurin's, asserted and not fitted; the constant relating the full
+width to \(1/\kappa'(\eta_\ast)\) depends on the profile at the four-per-cent
+level and is reported, not asserted. Its first version, withdrawn 2026-10-28,
+laid its grid over the window it meant to undersample and so could not fail;
+the bound is now evaluated at a grid chosen from it to fail and at one chosen
+to meet it, and the check fails if the bound does not tell them apart.\\[3pt]
+\texttt{c13\_\allowbreak{}endpoint\_\allowbreak{}and\_\allowbreak{}late\_\allowbreak{}support.py} & Added 2026-11-11.
+The three synthetic controls of \S\ref{sec:los-conformity-v138}, which
+earlier editions cited to scripts outside the tree. The opacity ledger:
+\(WC_1^{\rm T}=-\mathcal V\hat v_B\) is an identity, and
+\(\mathcal VC_1^{\rm T}\) is not a rescaling of it on a history whose rate is
+not constant. The endpoint map: a boost and its inverse return a directional
+temperature to \(5.6\times10^{-16}\), and the untransformed dipole and
+quadrupole differ by the amounts the generator
+\((1-\mu^2)\partial_\mu T-\mu T\) predicts. The late support: with the
+optical depth integrated towards the observer, \(W'=\mathcal V\), and a
+potential that moves after the rate has vanished reaches \(\int Wg\) in full
+and \(\int\mathcal Vg\) not at all, while the same step inside the
+scattering window is seen by \(\mathcal V\)
+& Identities on histories built in the file, not measurements of the bundle.
+The temperature and the potential are chosen test functions, so the numbers
+state where the terms live in \(\eta\) and how two frames' raw multipoles
+differ, not any amplitude in this bundle. The frame comparison it supports
+is the one D44 makes, with both frames' coefficients from one solve.\\[3pt]
+\texttt{c14\_\allowbreak{}photon\_\allowbreak{}anisotropic\_\allowbreak{}stress.py} & Added 2026-11-11.
+The constraint \eqref{eq:stress-constraint} with which the radiation-era
+construction closes \(\Phi_A\), term by term: the moment
+\(\pi_{ab}=\tfrac{8\pi}{15}\Pi_{ab}\) and the linearised
+\(\pi_{ab}=\tfrac8{15}\rho_\gamma\tau_{ab}\) by quadrature on the sphere; the
+mode rule \(\mathrm D_{\langle a}\mathrm D_{b\rangle}X=-(k/a)^2XQ_{ab}\), the
+phase of (F.1) and its monopole \(-\delta T\), and the harmonics
+\emph{Annals~II} puts the pair on, on which its multipoles are
+\((-1)^{\ell+1}\) times those of (F.1), symbolically on a plane wave;
+and the size of \(\Phi_A+\Phi_H\) outside the horizon after decoupling,
+\(-\tfrac4{15}\Omega_\gamma(\eta_*)\) at \(\sqrt2\,\eta_*\) in a matter era
+and \(-0.042\) near \(1.6\,\eta_*\) on \texttt{PLANCK\_MODEL}
+& The size is an estimate, with decoupling instantaneous and the potential of
+\citet{KodamaSasaki1984}; the build measures it. A hierarchy's phase paired
+with the constraint's sign is the negative control: the other phase gives
+the other sign.\\[3pt]
+\texttt{c15\_\allowbreak{}temperature\_\allowbreak{}row.py} & Added 2026-11-24.
+The temperature row of the acoustic pair from the $1+3$ equations: (147) as
+the photons' energy equation through the commutator of $u^a\nabla_a$ with
+$\mathrm D_a$; \eqref{eq:expansion-gradient} from the shear-free frame's
+$E_{ab}$ equation and $(0\alpha)$ constraint; the row
+$\delta T'=-\Phi_H'+\tfrac k3\tau_1$, with the printed (153) and the dropped
+commutator as negative controls; the adiabatic condition outside the horizon,
+constant under the row and drifting as $-2\Phi_A\ln\eta$ under (153) as
+printed
+& The derivation is linear and in the shear-free frame. The metric's normal
+observers give the same expansion gradient and are carried as a comparator,
+not as the derivation.\\
+\end{longtable}
+\endgroup
+
+The group is executed by \path{tests/frame/run_all.py} and
+integrated into the repository test harness by
+\texttt{tests/test\_frame\_checks.py}; the generated
+\path{docs/THEORY-AUDIT.md} is produced by
+\path{tests/frame/gen_theory_audit.py} from their reported evidence.
+A harness or generated report is \emph{not} an additional independent
+proof. In particular, the history recorded inside C5 and C8, a conclusion
+withdrawn on 21 October and restored on 4 November, must travel with any
+claim about how many checks pass. Implementation tests,
+including the evolving two-frame and spectrum pipelines, remain part
+of the \emph{physics} release progression rather than this
+inventory.
+
+
+\subsection{Verifying the manuscripts}
+\label{sec:manuscript-verification}
+
+A paper can be wrong in two ways that no check of the reconstruction
+reaches, because the reconstruction and the manuscript are independent accounts
+of the same physics and neither is evidence about the other. Its algebra can be
+wrong where the bundle's is right. And its algebra can be correct while the
+document misstates it: a heading attached to the wrong body,
+a label absent so that every later reference to a section drifts to the
+subsection whose title happens to describe that content, a sentence that ends
+by telling the reader an independent derivation shares no step with itself. On
+2026-10-16 the submitted version of Paper~1 was found to carry all three, with
+Sec.~V~C holding no label at all. A heading is not a
+\TeX{} error, a reference, a float or a box, so the build gate of the layer
+above was blind to every part of it; and re-reading does not catch it either,
+because a reader who already knows what a paragraph says stops reading the
+heading above it.
+
+Each paper in this project therefore carries two standalone checks of its
+own, one for each failure, and their object is that paper and no other.
+Paper~1's are \path{paper/checks/independent_checks_v1.1.6.py} for the algebra
+and \path{paper/checks/coherence_gate.py} for the structure. Paper~2 is
+expected to carry its pair, written to the same scope rather than extended to
+cover both papers.
+
+\paragraph{The algebra check.} The algebra check is carried in this
+bundle, and the structure check is not. Naming a file at a path only the
+authors can reach is a public statement about an artefact the public cannot
+run, so the algebra check is mirrored here, byte-identical, at
+\path{source/source-v1.1.6/independent_checks_v1.1.6.py}, where
+\texttt{IMMUTABLE-\allowbreak{}MANIFEST-\allowbreak{}SHA256.txt} records its digest and a change to it
+is a release-blocking event rather than a routine update. The version in its
+name makes that safe: it is the oracle for one frozen paper edition, so a
+later edition brings its own file rather than altering this one.
+It imports only the standard library, \texttt{numpy} and \texttt{sympy},
+writes its verdicts beside itself and reads nothing, so it runs from a clone
+of this repository alone. The structure check is not mirrored. It gates the
+manuscript build, asking whether a build log, a \texttt{.bbl} and a
+\texttt{.bib} exist and whether every heading carries a label, and this
+bundle holds no manuscript, so here it could only fail.
+
+\paragraph{The frozen edition.} The edition the check is an oracle for is
+carried beside it, in one directory named for that edition.
+\path{source/source-v1.1.6/TG-FrameCovariantCMBR-v1.1.6-arxiv.zip} is the
+arXiv source bundle for \texttt{v1.1.6-arxiv}, byte-identical to the submitted
+archive and carrying the \texttt{.tex}, the \texttt{.bib}, the \texttt{.bbl}
+and the three figure sources it builds from. The check and the edition it
+checks sit together in \path{source/source-v1.1.6/}, where
+\texttt{IMMUTABLE-\allowbreak{}MANIFEST-\allowbreak{}SHA256.txt} records both
+digests. The freeze recorded here is the arXiv freeze and not acceptance: an
+accepted manuscript, or a second paper, arrives as a
+directory of its own and never alters this one, and the version in each name
+is what makes an immutable prefix safe. The edition of 2 November carried the
+two files in separate directories, \path{source-v1/} and \path{source-v2/};
+they were moved together on 3 November.
+
+\paragraph{Contents of the algebra check.}
+\path{independent_checks_v1.1.6.py} takes Paper~1's coefficients and identities
+and re-establishes them in sympy from constructions of its own, rather than
+reading them back from the paper. Most of what it does is angular algebra: the
+non-aligned Cartesian PSTF identities of Eqs.~(27)--(29) to rank six, evaluated
+off any symmetry axis and with no spatial harmonics anywhere in the
+construction; the $\Lambda$ recursion and the aligned generators to rank
+fourteen; the residuals of Eqs.~(83)--(85) with their $\ell\to\infty$ weights;
+and the harmonic normalisations, the orthogonality relation and the $2\ell+1$
+dimension of the symmetric trace-free projector. Beneath that sit 1485 exact
+rational comparisons of five coefficient identities at every rank from
+$\ell=4$ to $\ell=300$, in \texttt{Fraction} arithmetic rather than in floating
+point.
+
+The physical steps are fewer and each stands alone. The boost generator is
+decomposed from the kinematics and the $+Hv$ acceleration term derived from the
+expansion of $\nabla_bu_a$, which is the coefficient the frame law turns on.
+The conformal normalisation cancellation and the Gauss step (65)$\to$(66) are
+carried through; so is the growth factor (49)$\to$(50) and the two efficiency
+figures; and the quartic power expansion of Appendix~C is reproduced in a
+flat-sky average whose convention the file now asserts, because the same symbol
+carries the three-dimensional polar cosine three sections earlier.
+
+Section~A can fail on the physics rather than on the bookkeeping. This is
+because Section~A's general-rank energy integration by parts is scored against
+a direct integral arbiter evaluated at $\ell=2,4,9$ --- an explicit integration
+that does not use the symbolic rule it is testing. Sections~B and~I cannot.
+Table~I's coefficients are transcribed from the paper, so Section~B establishes
+that the table is internally consistent under the $4+\text{rank}$ rule and does
+not derive it; and Section~I is four counterexamples and qualifications, which
+bound the reading of a result rather than verify one.
+
+The check does not report all of that as one number. Its verdicts are of
+four kinds and are counted apart, which they were not before 21 October:
+
+\begingroup\footnotesize
+\setlength\LTleft{0pt}\setlength\LTright{\fill}\setlength\LTcapwidth{\textwidth}
+\begin{longtable}{@{}p{0.20\textwidth}r>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\caption{Verdict classes in \texttt{independent\_checks\_v1.1.6.py}, run
+2026-10-26 under sympy 1.14.0 and Python 3.11.15, exit~0.}\label{tab:independent-checks}\\
+\toprule
+\textbf{Verdict} & \textbf{n} & \textbf{What it means}\\\midrule
+\endfirsthead
+\toprule
+\textbf{Verdict} & \textbf{n} & \textbf{What it means}\\\midrule
+\endhead
+\bottomrule\endfoot
+\textsc{pass} & 187 & an identity re-derived here and found to hold, residual
+exactly zero in sympy or in exact rational arithmetic\\[3pt]
+\textsc{failed as required} & 3 & a deliberately wrong expectation that the
+suite must reject. Without these nothing would demonstrate that the comparison
+can fail at all, and a suite with no failing control cannot distinguish
+\emph{every identity holds} from \emph{the comparison is vacuous}\\[3pt]
+\textsc{finding} & 1 & a discrepancy against the paper. Not a pass, and not a
+note\\[3pt]
+\textsc{recorded} & 8 & a statement the file carries but does not verify ---
+a qualification, a counterexample, or a summary of comparisons made
+elsewhere in it\\[3pt]
+\midrule
+total records & 199 & \emph{of which 187 are verified checks.} The file
+reported all 199 as passes until 2026-10-21; a recorded statement is not a
+verified check, and reporting both as \textsc{pass} overstates what ran\\
+\end{longtable}
+\endgroup
+
+\paragraph{Open finding: Figure~3's signed residual.} The signed residual
+(83)$-$(84)$-$(85) tends to $-1/(2\ell^2)$. If Figure~3 or its caption prints
+$+1/(2\ell^2)$ as the signed value rather than as the magnitude, that is a
+discrepancy against the paper. Sec.~6.3's text states $O(\ell^{-2})$ without a
+sign, so the text is unaffected. The figure itself has not been checked.
+
+\paragraph{Withdrawn 2026-10-21: the variance-conservation check.} It read
+$A\!\cdot\!B/2=(B/2)\!\cdot\!A$, which is commutativity of multiplication and
+cannot fail. Conservation requires the lensed spectrum's full second moment,
+including the linear--quadratic cross term, which this file does not compute.
+
+\paragraph{The structure check.} The structure check reads the document
+rather than the algebra. \path{paper/checks/coherence_gate.py} reads the \LaTeX{}
+source only and makes no claim about the rendered page. It tests two things:
+that every heading's own words appear somewhere in the body beneath it, and
+that every locating cross-reference --- one whose sentence carries a verb such
+as \emph{derived}, \emph{obtained}, \emph{stated} or \emph{settled} --- names
+the section that actually carries what the sentence claims for it. Exemptions
+are declared in the file with a reason, never passed silently, so a heading
+that legitimately does not repeat its own words is visible as a decision rather
+than as a gap.
+
+\paragraph{Qualification of the structure check.} The file was
+written on 2026-10-16 and then placed in a directory the Paper~1 repository's
+\texttt{.gitignore} excludes, where it remained until 2026-10-26. It was never
+committed, never reached the public repository, and no stage of the build
+script called it. Run on placement against both frozen sources --- the arXiv
+line at \texttt{v1.1.6}, 47~headings, and the submitted version at
+\texttt{v1.4.4}, 46~headings --- it reports no failures on
+either. Every heading carries a label, no heading has every word absent from
+its body, no section refers to itself, and every locating claim names the right
+section. The defect it was written for was therefore repaired before the
+freeze. That is a retrospective reading of a frozen document and not a gate
+that stood over it while it was being written, and the distinction must travel
+with the result. Three warnings are
+raised on each line, identically. Twelve labels echo their own headings and
+eighteen section labels are never referenced, both cosmetic. Two headings each
+carry two section labels --- \texttt{sec:hierarchy} with
+\texttt{sec:formulation}, and \texttt{sec:content} with \texttt{sec:physics}
+--- which is the ambiguity the 2026-10-16 defect exploited, is present in both
+frozen lines, and belongs in the Paper~1 revision queue rather than in any
+change to a frozen manuscript.
+
+
+\subsection{Remaining problems}
+\label{sec:remaining-problems}
+
+Two kinds of thing are open, and they are recorded together because they fail
+in the same place. The first is a physical question with an instrument pointed
+at it and an answer that does not satisfy it. The second is a claim with no
+instrument at all. Neither belongs in Table~\ref{tab:status}, which pairs a
+claim with its evidence and has no row shape for a claim whose evidence does
+not exist.
+
+\paragraph{Late-time weighting and the low-$\ell$ spectrum.}
+The late-time share diagnostic is $0.0000$ on the Einstein--de~Sitter and
+\texttt{PLANCK\_MODEL} backgrounds. Einstein--de~Sitter is a null control
+for the \emph{late} integrated Sachs--Wolfe (ISW) term when its potential is
+constant. In the antecedent's assembly (102) the line-of-sight bracket is
+weighted by $\mathcal V\mathcal D$, and since $\mathcal V$ vanishes after
+recombination it suppresses the late-time gravitational contribution; the
+assembly v1.3.0 releases carries it under $W$ instead. The
+benchmark expectation of order $0.1$ recorded in the original diagnostic is
+model- and diagnostic-dependent; it is not a consequence of frame covariance.
+
+The distinction between the source and the power spectrum matters. The
+integrating factor in \eqref{eq:w-form} gives
+\begin{equation}
+ W=e^{-\kappa},\qquad W'=\kappa'W=\mathcal V,\qquad
+ W(\eta_0)=1,\qquad \mathcal V(\eta_0)\simeq0 .
+ \label{eq:status-weights}
+\end{equation}
+Thus a late-time gravitational term carried with $W$ can survive after
+visibility has closed, whereas the same term carried with $\mathcal V$
+vanishes in that limit. This explains the absence of the \emph{late ISW}
+contribution in (102). It does not, by itself, explain the missing ordinary
+Sachs--Wolfe plateau: a matter-dominated
+Einstein--de~Sitter model has the ordinary plateau without a late ISW effect
+\citep{SachsWolfe1967,GebbieDunsbyEllis2000}.
+
+Finally, $C_\ell$ is quadratic in the temperature transfer. When the
+transfer is separated into ordinary and integrated contributions, their
+cross term remains:
+\begin{equation}
+ |\tau_\ell^{\rm SW}+\tau_\ell^{\rm ISW}|^2
+ =|\tau_\ell^{\rm SW}|^2
+  +2\operatorname{Re}\!\left(\tau_\ell^{\rm SW}
+             \tau_\ell^{{\rm ISW}*}\right)
+  +|\tau_\ell^{\rm ISW}|^2 .
+ \label{eq:status-cross-term}
+\end{equation}
+An accumulation fraction for a line-of-sight \emph{amplitude} is therefore
+not, without further definition, a fraction of $C_\ell$. Approximation A-1 is
+established as (102)'s missing late-time weight. The assembly of
+\eqref{eq:assembly-invariant} carries the gravitational content at $W$, and
+D45 measures its slots directly (\S\ref{sec:w-form}): on
+\texttt{LCDM\_MODEL}, until v1.5.0 gave its background radiation, the
+Sachs--Wolfe source at last scattering was $\Phi_A/3$ to three figures and
+the integrated slot carried the late $2\Delta\Phi$. On \texttt{PLANCK\_MODEL} the released
+potential gave a Sachs--Wolfe source of $0.187$ against $\Phi_A/3=0.310$,
+because the radiation era was half present, so the plateau there was A-3's
+and not a v1.3.0 claim. With the radiation era solved the source is the
+registered $0.379\,\Phi_A(\eta_*)$, and the curve below $\ell\simeq30$ lies
+within $1.8\%$ of CAMB's shape (\S\ref{sec:a3-construction}), and within
+$0.07\%$ since v1.5.0 (\S\ref{sec:a5-scored}).
+
+
+\paragraph{Asserted, not gated.}
+\label{sec:asserted-not-gated}
+This list is the half of \emph{every gate has a claim and every claim has a
+gate} that a gate-driven generator cannot supply, because it enumerates
+precisely the claims no gate reaches. It is MIL-STD-498's rule that a
+requirement which cannot be verified is not a requirement: a statement that
+cannot be scored does not become established by being repeated, and it is
+recorded here, with the reason, rather than in the table above.
+
+
+The following statements are not independently established by a completed
+acceptance test. They remain in the scientific record, with the qualification
+or measurement required to resolve them.
+
+\begin{itemize}\itemsep2pt
+\item That the solution computed here is exact. It is not claimed. The
+  approximations entering after the transport equation are named --- the
+  scattering-time expansion, A-1, A-3, A-5, the
+  diffusion treatment --- and \S\ref{sec:open-questions} carries what is not
+  costed.
+\item The rank-one extra term $(\star)=-H\mathrm D_{\langle
+  a}\tilde{\mathrm D}_{b\rangle}\ln T$: two readings, and this bundle chooses
+  neither.
+\item The heights of the acoustic series on the Planck background. The
+  displacement of the first maximum and the missing even peaks were the
+  radiation era's: with the potential solved through it
+  (\S\ref{sec:a3-construction}) the first maximum is at
+  $206.0=0.768\,\ell_A$ since v1.5.0 ($205.5$ at v1.4.0), inside the
+  registered $206\pm6$, and the series is
+  in place, with maxima at $\ell=210$, $480$ and $720$ on D46's grid and the
+  first interior minimum at $360$, where CAMB's maxima and CAMB's first
+  interior minimum fall too. \emph{(f)} is scored on the first maximum and
+  the interior minimum and on nothing else. The heights are recorded beside
+  them and gated nowhere: relative to $\ell=30$ they lie within $4.8\%$ of
+  CAMB at the three maxima and $3.67\%$ rms over $30\le\ell\le990$, and
+  $3.3\%$ high at $\ell=840$, with the photons carried through the transition
+  and no damping factor applied (\S\ref{sec:a5-scored}). A-3 was ruled out for
+  (102)'s $\kappa''$-suppressed configuration, a property of that
+  configuration and not of the project. On Einstein--de~Sitter the
+  assembly of \eqref{eq:assembly-invariant} keeps its two maxima, and since
+  v1.5.0 the minimum between them falls under the shared rule's threshold, so
+  registration \emph{(d)} is not met there as scored (D44,
+  \S\ref{sec:w-form}).
+\item The overall low-$\ell$ plateau shape and the secondary peaks have no morphology gate. Two of the
+  three morphology failures are presently diagnosed from the spectrum figure.
+  The late-share diagnostic addresses one physical contribution, not the
+  plateau morphology as a whole.
+\item Six is a modelling choice. $\eta_{\rm couple}=\min(\eta_0,
+  6\eta_*)$ is not derived and is not claimed to be; Q16 is what would
+  close it. Since v1.5.0 A-5 removes the hold from the released path, which
+  reads the hierarchy until $1-W\le10^{-4}$ (\S\ref{sec:a5-construction}).
+\end{itemize}
+

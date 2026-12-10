@@ -1,0 +1,237 @@
+% ===========================================================================
+\section{The integration by parts in (102)}
+\label{sec:assembly-rederived}
+
+Three findings were first carried as three: the plateau of (102)'s spectrum
+standing on a scattering rate (T-101), a bulk term $1.8\times10^5$ times the
+physical Doppler source (T-94), and the $j_\ell'$ slot standing empty
+(B-17~(iv)). They are one operation, an integration by parts applied to a
+coefficient that holds the scattering rate, and this section derives that.
+
+% ===========================================================================
+\subsection{Conventions}
+
+Write $W(\eta)=e^{-\kappa}$ for the opacity weight and
+\begin{equation}
+  \mathcal V\equiv\big|W'\big|,\qquad \int\mathcal V\,\mathrm d\eta=1 ,
+  \label{eq:visibility-normalised}
+\end{equation}
+the visibility, which is a normalised probability density. Everything below is
+written in $W$ and its derivatives, so the sign the bundle gives $\kappa'$,
+fixed in \texttt{functions/spectra/decoupling.py}, changes none of its
+structure. The free-streaming kernel is $K(\eta)=j_\ell\big(k(\eta_0-\eta)\big)$,
+and the only two kernel identities needed are
+\begin{equation}
+  K'=-k\,j_\ell'\big(k(\eta_0-\eta)\big),
+  \qquad
+  K''=+k^2\,j_\ell''\big(k(\eta_0-\eta)\big).
+  \label{eq:kernel-derivatives}
+\end{equation}
+A derivative on the kernel is a Bessel derivative. A derivative on a
+coefficient differentiates whatever the coefficient contains, a scattering
+rate included, and the rest of this section follows from that distinction.
+
+% ===========================================================================
+\subsection{The integrating-factor form}
+
+The hierarchy's integrating-factor solution is
+\begin{equation}
+  \tau(\eta_0)=\int\!\mathrm d\eta\;W\big[\,C_0K+C_1K'+C_2K''\,\big],
+  \label{eq:ancestor}
+\end{equation}
+with \eqref{eq:kernel-derivatives} placing rank~0 at $j_\ell$, rank~1 at
+$j_\ell'$ and rank~2 at $j_\ell''$. In this form no coefficient is
+differentiated, and $\kappa''$ cannot arise.
+
+It does not display the Sachs--Wolfe term, which is why an integration by
+parts is taken. In the $1+3$ formulation the rank-one source is a gradient,
+$\mathcal B_a=\mathrm D_a\ln T+A_a$, so $a\mathcal B_1=k(\delta\tilde T+\Phi_A)$
+and (90) returns
+\begin{equation}
+  -C_1=\frac1k\big(a\mathcal B_1+\kappa'v_B\big)
+      =(\delta\tilde T+\Phi_A)+\kappa'\hat v_B .
+  \label{eq:c1-ninety}
+\end{equation}
+The Sachs--Wolfe combination sits at $K'$, not at $K$, because covariantly it
+enters as the gradient of the temperature plus the acceleration. Integrating
+by parts moves it to $K$:
+\begin{equation}
+  \int\! W C_1K'\,\mathrm d\eta=\Big[W C_1K\Big]-\int\!\big(WC_1\big)'K\,\mathrm d\eta .
+  \label{eq:byparts-rank1}
+\end{equation}
+The boundary term is the Sachs--Wolfe term at $j_\ell$, which is what (102)'s
+``two boundary terms and one integrated term'' are. That structure is correct,
+and the integration by parts is required rather than in error.
+
+% ===========================================================================
+\subsection{The two halves of $C_1$}
+
+\eqref{eq:c1-ninety} carries two objects of different kinds, and they behave
+differently under \eqref{eq:byparts-rank1}.
+
+\paragraph{The gravitational half.} With $C_1^{\rm grav}=-(\delta\tilde
+T+\Phi_A)$,
+\begin{equation}
+  -\big(WC_1^{\rm grav}\big)'
+   =\underbrace{W'\,(\delta\tilde T+\Phi_A)}_{\text{at }\mathcal V}
+   \;+\;\underbrace{W\,(\delta\tilde T+\Phi_A)'}_{\text{at }W}.
+  \label{eq:grav-half}
+\end{equation}
+The integrated Sachs--Wolfe channel arrives at $W$, carried in
+$(\delta\tilde T+\Phi_A)'\supset\Phi_A'$; the exact integration by parts
+produces it, and nothing has to be added for it.
+
+\paragraph{The scattering half.} With $C_1^{\rm scatt}=-\kappa'\hat v_B$, the
+weighted coefficient has the magnitude and the kernel of the standard Doppler
+source:
+\begin{equation}
+  W C_1^{\rm scatt}=-\,\mathcal V\,\hat v_B
+  \qquad\text{(up to the sign convention), with }\int\mathcal V=1 .
+  \label{eq:doppler-source}
+\end{equation}
+It is bounded and normalised, and its derivative is a total derivative that
+integrates to a boundary difference.
+
+Bounded is not the same as harmless. The instrument c6 measures the frame
+obstruction that bundling the Thomson term into $C_1$ creates. Under a boost
+$\Delta v_B=-v$ the bundled $C_1$ shifts by $-\dot s+\kappa's$, so the Thomson
+piece lands in the same $\alpha C_1K'$ slot as the gravitational piece and the
+$K'$ coefficient becomes $2\alpha\mathcal V$, which no $(\alpha,\beta,\gamma)$
+can cancel. Carried as its own undifferentiated term, the coefficient is free,
+invariance fixes it at $c=\alpha$, and the residual goes to machine zero. c6
+measures the frame obstruction of the bundling and this section the
+$\kappa''$ artefact that differentiating it creates, and the remedy is the
+same for both.
+
+Split \eqref{eq:byparts-rank1}'s bulk on this half, and the two pieces are,
+verified symbolically:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{piece} & \textbf{coefficient of $\kappa''$} &
+  \textbf{coefficient of $\kappa'^2$} & \textbf{what it is} \\
+\midrule
+$W'\,C_1^{\rm scatt}$ & $0$ & $+\hat v_Be^{-\kappa}$ &
+  the partner, from differentiating the weight \\
+$W\,C_1^{\rm scatt\prime}$ & $-\hat v_Be^{-\kappa}$ & $0$ &
+  from differentiating the coefficient \\
+\midrule
+$\big(WC_1^{\rm scatt}\big)'$, exact & $-\hat v_Be^{-\kappa}$ &
+  $+\hat v_Be^{-\kappa}$ &
+  the two halves of
+  $\mathrm d(-\mathcal V\hat v_B)/\mathrm d\eta$: their coefficients are
+  equal and opposite, so the sum goes as $\kappa'^2-\kappa''$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+The sum is bounded because it is a total derivative, not because its two
+terms cancel pointwise; the statement that they are ``individually enormous
+and they cancel'' is withdrawn. The gate measures the largest ratio of either
+piece to their sum at only $\simeq8$, and c7 records that
+$\kappa''=-\kappa'^2$ holds at the visibility maximum alone, where
+$\dot{\mathcal V}=0$, so a statement about powers of $\kappa'$ is local. What
+holds without qualification is structural: the two are the halves of one total
+derivative of a bounded, normalised object, and taking the derivative of the
+weighted coefficient $(WC_1)'$ rather than of the bare one preserves it.
+
+% ===========================================================================
+\subsection{The operation in (102)}
+
+(102)'s bulk is $\mathcal V\big(C_0-C_1'+C_2''\big)$: the weight outside the
+derivative, which acts on the coefficient alone. Against the exact
+$(WC_1)'=W'C_1+WC_1'$ that is two departures at once, on the same slot:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{exact} & \textbf{(102)} \\
+\midrule
+$W'C_1$, the partner & absent \\
+$WC_1'$, with $\kappa''$ at one power of $e^{-\kappa}$ &
+  replaced by $\mathcal VC_1'$, with $\kappa''$ at $\kappa'e^{-\kappa}$:
+  one extra factor of $\kappa'$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+The ratio of what (102) carries on the $\kappa''$ term to what the exact form
+carries is exactly $\kappa'$, verified symbolically, and the partner it should
+have been summed with is absent. (102) therefore carries neither the total
+derivative nor either of its halves: one half is rescaled by $\kappa'$, the
+other is deleted, and what remains is a term the exact form does not contain.
+
+\paragraph{The magnitude.} What survives is $\mathcal V\kappa''\hat v_B$
+against a physical Doppler source $\mathcal V\hat v_B$, so the ratio is
+$\kappa''$. At the visibility maximum $\kappa''=-\kappa'^2$ (c7), and with
+$\kappa'(\eta_*)=4.40\times10^2$ on Einstein--de~Sitter that is
+$|\kappa''|\simeq1.9\times10^5$ in the bundle's units. T-94 measured
+$1.8\times10^5$, and D16 reads $\kappa''(\eta_*)=-1.87\times10^5$ on the
+release tree: it is $\kappa''$, not an anomaly.
+
+\paragraph{The $j_\ell'$ slot and the boundary.} \eqref{eq:byparts-rank1}
+was applied to all of $C_1$. The scattering half was already in final form at
+$K'$ (\eqref{eq:doppler-source}): it is $\mathcal V\hat v_B$ projected
+through $j_\ell'$, the standard Doppler term, and needs no integration by
+parts. Integrating it by parts anyway does two further things. It moves the
+Doppler term out of $j_\ell'$, which is discrepancy B-17~(iv), a term (102)
+removed rather than one missing from it. And it carries $\kappa'\hat v_B$ into
+the boundary term, where the Sachs--Wolfe combination belongs alone. At
+$k=2$--$5$ the $\kappa'$ share of $C_1(\eta_*)$ is measured at
+$1.046$--$1.088$, so at the modes that set the plateau the boundary term holds
+a Doppler term multiplied by a scattering rate of $3.8\times10^2$ where the
+Sachs--Wolfe monopole should be (T-101, T-121). That is the $\ell\simeq7$ bump
+of (102)'s spectrum, and the first of two reasons that spectrum carries no
+peak series in the observer's frame (\S\ref{sec:w-form}).
+
+B-17~(iv), T-94 and T-101 are therefore one defect rather than three: an
+integration by parts applied to a sum whose two halves require different
+treatment.
+
+% ===========================================================================
+\subsection{The split integration by parts}
+
+The repair splits $C_1$ before the integration by parts. The gravitational
+half is a gradient and is integrated by parts, which produces the
+Sachs--Wolfe boundary term and the integrated Sachs--Wolfe channel at $W$.
+The scattering half is already $\mathcal V\hat v_B$ and stays at $K'$, where
+it is the Doppler term at $j_\ell'$. Written out, the rank-one assembly is
+\begin{equation}
+  \int\! WC_1K'
+  \;=\;\Big[\underbrace{WC_1^{\rm grav}K}_{\text{Sachs--Wolfe},\ j_\ell}\Big]
+  -\int\!\Big(\underbrace{W'C_1^{\rm grav}}_{\mathcal V,\ j_\ell}
+            +\underbrace{WC_1^{\rm grav\prime}}_{W,\ \text{ISW},\ j_\ell}\Big)K
+  \;+\;\int\!\underbrace{WC_1^{\rm scatt}}_{\mathcal V\hat v_B}K' .
+  \label{eq:assembly-repaired}
+\end{equation}
+No $\kappa''$ and no $\kappa'^2$ appear, every channel sits at the weight and
+the kernel of the standard assembly, and the form is derived from
+\eqref{eq:ancestor} rather than imported. \eqref{eq:assembly-invariant}
+completes it at rank two with Paper~1's source signs, and is the assembly
+v1.3.0 releases (\S\ref{sec:w-form}).
+
+\paragraph{The admissibility condition.} A coefficient may hold a rate,
+since $W(\kappa'S)=\mathcal VS$ is exact (T-113 and decision S48, which on
+21 October softened c7's rule to the contrary), but it may not be
+differentiated while it holds one. $C_1$ holds one, by (90), so the
+integration by parts may be applied to $C_1^{\rm grav}$ and not to
+$C_1^{\rm scatt}$. The condition is checkable in the tree, since a coefficient
+entering a derivative must not contain $\kappa'$, and it is the gate this
+defect needed and did not have. It has the shape of M15: a condition that,
+left unstated, lets an exact identity be truncated so that its largest term is
+discarded.
+
+\paragraph{Scope.} Nothing here moves the driving.
+\eqref{eq:assembly-repaired} is the transport assembly; the radiation-era
+driving enters the boundary value $(\delta\tilde T+\Phi_A)(\eta_*)$ through the
+oscillator's forcing, which is approximation A-3 (\S\ref{sec:first-peak}). The
+first-peak budget there carries $+0.2271$ in $\varphi_1$ between the
+configuration it names and the matched comparator, and this section accounts
+for the artefact alone. Earlier editions read the two differences in that
+total, $+0.1124$ and $+0.1147$, as two contributions of equal size; that
+reading is withdrawn in \S\ref{sec:first-peak}, and no fraction of the total
+is claimed here.
+

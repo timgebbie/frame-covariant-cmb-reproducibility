@@ -1,0 +1,312 @@
+% The open-questions table, 2026-10-24.
+
+% === BEGIN exact v1.3.0 source expansion: supplementary-materials/questions-open-v1.4.0.tex ===
+% ---------------------------------------------------------------------------
+% What is open, as physics.  Written 2026-10-24 by the Paper 1 stream.
+%
+% SCOPE, and it was wrong in the first draft.  This section carries open
+% PHYSICS questions and what would settle each.  It does not carry register
+% mechanics, numbering custody, or which stream owns what -- that is
+% governance and belongs in the bundle's own .md files.  The first draft of
+% this file imported all three and has been stripped.
+%
+% The register behind it is provenance/OPEN-QUESTIONS-v1.0.0.md, cited once
+% below as a pointer and not summarised.
+% ---------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
+% IMPLICATIONS.  Added v1.3.19, 2026-10-27, P1-T.
+%
+% Every quantitative statement here is read from an instrument or from a
+% derivation in this document, and every reference was verified against the
+% arXiv record on 2026-10-27 before it was entered.  Two claims put to P1-T
+% were weakened against what the instruments support and the weakening is
+% stated at the point of use rather than in a footnote.
+% ---------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
+% DISCUSSION.  Added v1.3.19, P1-T.
+%
+% The structural logic of the transport, stated once, so that the sections
+% above read as instances of it rather than as separate results.  No finding
+% numbers and no repository history: this is the physics as it stands.
+% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Suppression, not truncation}
+\label{sec:discussion-suppression}
+
+Thomson scattering damps every multipole of rank two and above at the rate
+\(\kappa'\), leaves the monopole untouched because scattering conserves photon
+number, and couples the dipole to the baryons. The free-streaming operator
+moves power between neighbouring ranks at the rate \(k\). When
+\(\kappa'\gg k\) the hierarchy therefore slaves itself: each rank is driven by
+the one below it and damped before it can act, so that
+
+\begin{equation}
+  \tau_\ell \;\sim\; \left(\frac{k}{\kappa'}\right)^{\ell-1}\tau_1 ,
+  \qquad \ell\ge2 .
+  \label{eq:tight-coupling-slaving}
+\end{equation}
+
+\paragraph{The quadrupole.} The monopole and the dipole carry the dynamics,
+and the quadrupole is not negligible; Figure~\ref{fig:history-flow} states
+the same thing for the tight-coupling panel. At \(O(k/\kappa')\) the quadrupole is the smallest rank
+that survives tight coupling, and it is what produces diffusion damping and
+the whole of the polarisation. Ranks three and above are smaller again by
+further powers of \(k/\kappa'\).
+
+\paragraph{Suppression against truncation.} The distinction between a
+suppressed rank and a truncated one is not cosmetic. A truncation is a
+modelling choice, made outside the equations,
+which can be made wrongly and which must be justified. A suppression is a
+limit the hierarchy takes on its own, with
+\eqref{eq:tight-coupling-slaving} as its statement, and nothing is set to
+zero. The exact hierarchy is carried throughout this bundle for that reason:
+the tight-coupling behaviour is a consequence to be derived rather than an
+approximation to be imposed.
+
+\subsection{The kernel}
+\label{sec:discussion-cascade}
+
+The kernel is the cascade. Once \(\kappa'\) falls below \(k\) nothing damps
+the higher ranks and power cascades upward without limit. That cascade is not
+computed by integrating the hierarchy to high \(\ell\): the free-streaming
+operator is linear and collisionless in that regime, and its solution is
+known in closed form. The kernel
+\begin{equation}
+  K_\ell(\eta,k)=j_\ell\bigl(k(\eta_0-\eta)\bigr)
+  \label{eq:kernel-is-cascade}
+\end{equation}
+is the free-streaming cascade, solved exactly.
+
+\paragraph{The source at rank two.} A source computed at rank two suffices
+for every observed multipole. The line-of-sight assembly evaluates the source
+where the
+hierarchy is slaved, at ranks zero, one and two, and hands it to
+\eqref{eq:kernel-is-cascade}. The kernel performs the transfer to
+\(\ell=2000\) and beyond. The depth of the hierarchy and the range of the
+spectrum are therefore unrelated quantities, and extending one does not
+extend the other.
+
+\paragraph{The kernel slot.} A coefficient in the wrong kernel slot lands at
+the wrong angular scale. A coefficient placed against \(j_\ell\), against
+\(j_\ell'\) or against \(j_\ell''\) enters the cascade at a different rank and
+produces a different angular dependence. \S\ref{sec:w-form} is an accounting
+of which coefficient belongs at which slot, and the \(\ell\)-leverage of the
+three slots differs: at fixed argument the multipole maximising
+\(|j_\ell'|\) sits about \(37\%\) below the one maximising \(|j_\ell|\). A
+term in the wrong slot is therefore not a small error of magnitude but a
+contribution at the wrong angular scale.
+
+\subsection{Two weights, two jobs}
+\label{sec:discussion-weights}
+
+The transport carries two weights and they are not interchangeable.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}XX@{}}
+\toprule
+& \textbf{what it is} & \textbf{what it controls} \\
+\midrule
+\(\mathcal V=\kappa'e^{-\kappa}\)
+& the visibility, sharply peaked at recombination
+& \emph{when} a source is handed to the kernel \\[3pt]
+\(W=e^{-\kappa}\)
+& the optical-depth transfer, rising to unity and staying there
+& \emph{what continues to accumulate} along the ray afterwards \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The sources and their weights.} Scattering-generated sources ride
+at the visibility and ray-long gravitational sources at the transfer. The
+Sachs--Wolfe monopole and the Doppler dipole exist because scattering put
+them there, so
+they are deposited in the narrow window where \(\mathcal V\) is non-zero. The
+integrated Sachs--Wolfe contribution exists because the potentials evolve
+along the whole ray, so it accumulates wherever \(W\simeq1\), which is the
+\(82\%\) of the conformal span lying after recombination.
+
+\paragraph{The identity between the weights.} The two weights are related
+by an identity and are not alternatives. \(W\kappa'=\mathcal V\) holds
+everywhere, so a term already
+carrying an explicit factor of the scattering rate is at visibility weight
+whatever it is multiplied by. Reading that identity as a licence to exchange
+the weights removes the late-time contribution entirely, because
+\(\mathcal V\) vanishes once recombination is complete and \(W\) does not.
+\S\ref{sec:w-form} carries the other half of the same statement: for a term
+that reaches the kernel through \(K'\), the exchange also replaces the
+\emph{primary} by its derivative, because the kernel a
+\(\mathcal V\)-carried term leaves behind integrates to zero and so acts as a
+derivative rather than as a sample. Exchanging the weights therefore loses
+both ends of the ray: the late-time contribution, and the sample at the
+deposit.
+
+\subsection{Three regimes}
+\label{sec:discussion-regimes}
+
+Metric-perturbation treatments commonly solve the tight-coupling problem and
+the free-streaming problem separately and join the two across recombination.
+The \(1+3\) covariant formulation joins nothing: one hierarchy holds at every
+epoch, and the three regimes differ only in which of its terms dominates.
+
+Figure~\ref{fig:history-flow} draws them along \(\eta\), together with the
+two weights. Its second, third and fourth panels are the three regimes below;
+its first, the radiation-era evolution of \(\Phi\), is upstream of all three
+and supplies the forcing the oscillator inherits.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}XX@{}}
+\toprule
+\textbf{regime} & \textbf{what dominates} & \textbf{what the hierarchy becomes} \\
+\midrule
+\(\kappa'\gg k\)
+& the collision term
+& the acoustic oscillator, obtained by eliminating the dipole between the
+  monopole and dipole equations, with \(c_s^2=1/[3(1+R)]\) exactly and the
+  baryon drag \(R'/(1+R)\) \\[3pt]
+\(\kappa'\sim k\)
+& neither
+& recombination. The visibility peaks and the sources are deposited \\[3pt]
+\(\kappa'\ll k\)
+& free streaming
+& the projection \eqref{eq:kernel-is-cascade} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The matching.} The line-of-sight integral performs the matching
+exactly rather than by joining. Its two weights select, for each source, the
+regime that source belongs to, and the integral is taken once over the whole
+span. No boundary conditions are imposed at recombination and no solutions
+are continued across it, so the questions that attend a junction condition
+(how sharp it is, which quantities are continuous there, what is discarded in
+the transition) do not arise. What replaces them is the requirement that each
+coefficient carry its own weight and its own kernel slot, which is a
+requirement on the assembly rather than on a boundary.
+
+\paragraph{One calculation.} The acoustic oscillator and the projection are
+therefore one calculation and not two. The oscillator supplies the boundary
+value
+\((\delta\tilde T+\Phi_A)(\eta_*)\) and the kernel supplies its angular
+dependence; the phase of the first carries into the position of the features
+of the second, and the width of the visibility sets how much of that phase
+survives the deposit. An acoustic feature of order \(n\) requires the phase
+\(kr_s\) to be coherent across the deposit window, so successive features are
+lost from the highest order downwards as that window broadens, a statement
+about the transport that holds whatever the oscillator does.
+
+\paragraph{The two widths.} Two widths bound how many acoustic features
+survive, and neither binds. The first is the deposit window itself, drawn in
+Figure~\ref{fig:history-flow} and recorded there at \(\Delta\eta=0.00972\) in
+the code normalisation. The second is the resolution at which the transport is
+sampled, and it is not one resolution. The oscillator is integrated mode by
+mode on a grid of its own, and the projection is integrated on the shared
+conformal grid: different integrands, different code, and no grid in common.
+Each carries its own rule and each rule is a sampling rate per period of the
+thing that grid resolves.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X l l r@{}}
+\toprule
+\textbf{grid} & \textbf{what it resolves} & \textbf{bound} &
+  \textbf{cleared by} \\
+\midrule
+oscillator, per mode, \(24\) samples of \(2\pi\sqrt3/k\)
+  & \(\cos(kr_s)\) & \(\pi/(kc_s)\) & \(12\) \\
+projection, \texttt{ETA\_POINTS\_PER\_PERIOD}\(=12\) per zero
+  & \(j_\ell(k(\eta_0-\eta))\) & \(\pi/k\) & \(12\) \\
+\midrule
+projection, same grid & the \emph{product} & \(\pi/[k(1+c_s)]\) &
+  \(12/(1+c_s)\simeq7.61\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+The first two rows are the rules the two grids were built from, so each is
+cleared by exactly its own sampling rate at every \(k\), by construction and
+not by measurement. A quantity satisfied by construction cannot be what
+removes a feature, and naming either as a candidate is circular. Editions
+before v1.3.20 named the first of them.
+
+The third row is the one neither document names and the only one of the three
+that is a statement rather than a restatement. The projection integrand is a
+\emph{product} of the source and the kernel, so it carries their sum: the
+fastest component anywhere in it runs at \(k(1+c_s)\), not at \(k\), and the
+step that resolves it is \(\pi/[k(1+c_s)]\). The released grid clears that by
+\(7.61\), the tightest of the three margins and still not tight. All three
+are independent of \(k\), because each step is itself proportional to
+\(1/k\), and a floor on the sample count can only enlarge them. The order
+\(n\) of a feature therefore does not enter either grid: a feature at
+\(k\simeq nk_1\) is sampled exactly as well as the first.
+
+So neither sampling width removes a feature at any order the calculation
+reaches. Editions before v1.3.20 offered the window and the sampling as
+alternatives and closed on the window; the sampling is two things rather than
+one, and the window does not carry the conclusion either.
+
+\paragraph{The deposit window.} The window is measured, and it suppresses
+the second feature by nine parts in a thousand. Its effect on a feature is
+its own
+Fourier weight at that feature's phase, which needs no assumption about
+whether \(\Delta\eta=0.00972\) is a width or a standard deviation:
+\begin{equation}
+  \mathcal C(k)=\frac{\big|\int\mathcal V(\eta)\,
+      e^{\,\mathrm ikr_s(\eta)}\,\mathrm d\eta\big|}
+     {\int\mathcal V(\eta)\,\mathrm d\eta},
+  \label{eq:deposit-coherence}
+\end{equation}
+with \(\mathcal C=1\) a delta-function deposit. Measured on
+\texttt{PLANCK\_MODEL} with the released history, where
+\(r_s(\eta_\ast)=0.03682\) and \(k_1=\pi/r_s=85.3\):
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r r r r r@{}}
+\toprule
+\textbf{feature order \(n\)} & 1 & 2 & 3 & 4 & 6 & 8 & 12 & 17 \\
+\midrule
+\(\mathcal C(k)\) & 0.998 & 0.991 & 0.980 & 0.965 & 0.926 & 0.877 & 0.773 &
+  0.673 \\
+suppression & \(0.2\%\) & \(0.9\%\) & \(2.0\%\) & \(3.5\%\) & \(7.4\%\) &
+  \(12.3\%\) & \(22.7\%\) & \(32.7\%\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Even the seventeenth feature retains two thirds of its coherence. That is a
+narrow window behaving as a narrow window, and it is not a quantity that
+removes a feature.
+
+\paragraph{Structure in \(\ell\).} What removes a feature is structure in
+\(\ell\), and no discretisation measured here has any. Five candidates have
+been scored
+and all five are exonerated: the projection grid at 0.95 per cent and flat in
+\(\ell\); the oscillator grid at 0.28 per cent, rising with feature order
+exactly as the sampling argument predicts and topping out there; diffusion
+damping at 9 per cent at the second peak with \(k_D/k_1=6.5\); the
+recombination grid at 3.4 per cent by \(\ell=900\), the largest of the five,
+and smooth through \(\ell=539\) and \(811\) with no spike; and the deposit
+window above. Four were dismissed on magnitude and the fifth is the largest
+and is still not it, which says that magnitude was never the right test. A
+smooth multiplicative factor tilts an envelope and leaves the peak-to-trough
+ratio alone by construction, however large it grows, so a feature can only be
+removed by something carrying structure at that feature's position, and
+nothing measured in this bundle carries any. The absence of the secondaries
+was therefore a property of the assembly rather than of any grid: (102) as
+built differentiates a coefficient holding a rate and separates $\hat v_B$
+from $C_2$, and its gravitational coefficients fail two of the three frame
+conditions \eqref{eq:frame-conditions}. The assembly meeting all three
+(\S\ref{sec:w-form}) puts the odd maxima back on Einstein--de~Sitter and
+$\Lambda$CDM and, at v1.3.0 on the released potential, a single maximum on
+\texttt{PLANCK\_MODEL} (registration \emph{(d)}). The even peaks it left out
+were the undriven oscillator's. With the potential solved through the
+radiation era (\S\ref{sec:a3-construction}) the series appears on
+\texttt{PLANCK\_MODEL}: D44 finds maxima at $\ell=210$, $495$, $720$ and $1005$
+and a first trough at $375$ on its $\Delta\ell=15$ grid, D46 finds maxima at
+$\ell=210$, $480$ and $720$ and a first interior minimum at $360$ on its
+$\Delta\ell=30$ grid, and the first maximum is at $0.768\,\ell_A=206.0$,
+inside the registered $206\pm6$ ($0.770\,\ell_A=205.5$ at v1.4.0, when D44's
+maxima were at $705$ and $990$).
+

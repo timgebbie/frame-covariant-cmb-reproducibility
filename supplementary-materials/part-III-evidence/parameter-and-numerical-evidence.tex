@@ -1,0 +1,48 @@
+% PART III -- the qualification provisions. 2026-10-25.
+\clearpage
+\part{Qualification evidence}
+\label{part:qualification}
+
+\section{Parameter and numerical evidence}
+Table~\ref{tab:parameters} lists every number the numerics use. Its
+\emph{provenance} column distinguishes values taken from the source paper, from
+standard values that are not, from values derived here, and from values
+stipulated for this release. The distinction matters: $\Omega_\gamma h^2$ is a
+standard value and not one the antecedent supplies, and it enters only through
+$R(\eta_*)$ and hence the sound speed.
+
+\input{tables/parameters-layout-v1.3.5.tex}
+
+\subsection{The three backgrounds, side by side}
+\label{sec:model-parameters}
+Table~\ref{tab:model-parameters} is the one place every derived scale of the
+three backgrounds can be read against the others. It exists because the
+question \emph{is the difference between two panels a parameter difference?}
+had no cheap answer while the models were defined in three places and
+compared nowhere.
+
+The last three rows distinguish peak-placement errors from other
+spectral-shape discrepancies. Two
+models whose spectra differ \emph{in the position of the peaks} differ in
+$\ell_A=\pi r_\theta/r_s$. Two whose peaks sit at the same $\ell_A$ and still
+look different do not differ by a parameter, and the difference is in
+\texttt{provenance/BUNDLE-DEFECTS-v1.md}.
+
+One row carries a known defect and says so rather than being quietly correct
+for a different question. $k_D$ is the $R=0$ value, because
+\texttt{diffusion\_scale} is called with $R$ zeroed while the oscillator
+beside it runs at $R(\eta_*)\simeq0.62$ (finding T-21): on
+\texttt{PLANCK\_MODEL}, with $f_2=\tfrac9{10}$ and helium, it puts
+$\ell_D=k_Dr_\theta$ at $1823$ as called, against $2051$ with $R(\eta)$. The
+factor that scale sets survives in the printed route and in criterion~5b; the
+released spectrum's photons diffuse through A-5's hierarchy and carry none.
+$\Omega_r=0$ is the control on Einstein--de~Sitter, which is what makes that
+background the one where A-3 and $T(k)$ are identically inapplicable. On
+\textsc{lcdm} it was zero as well until v1.5.0, neither a control nor
+intended, and cost $37\%$ in $\ell_A$ through $\eta_*$ at $1.571\times$ and
+$r_s$ at $1.610\times$ (findings T-81c, T-83). \textsc{lcdm} carries its
+photons since v1.5.0's second step (\S\ref{sec:a5-construction}), which
+repairs T-81c, and its row is computed with them (T-216).
+
+\input{tables/model-parameters-layout-v1.3.5.tex}
+

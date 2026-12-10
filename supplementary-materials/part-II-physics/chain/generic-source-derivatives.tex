@@ -1,0 +1,240 @@
+\section{The generic source derivatives}
+\label{sec:source-derivatives}
+
+\paragraph{Derivatives required by Eq.~(102).} (102)'s integrand
+is $C_0-C_1'+C_2''$ and its boundary terms carry $C_2'(\eta_*)$. With (90),
+$$-C_0\simeq+\tfrac52 a\mathcal B_2,\qquad
+  -C_1\simeq\tfrac1k\big(a\mathcal B_1+\kappa'v_B\big),\qquad
+  -C_2\simeq\tfrac1{k^2}a\mathcal B_2,$$
+so the solution needs $(a\mathcal B_1)'$, $(a\mathcal B_2)'$ and
+$(a\mathcal B_2)''$ for arbitrary $u^a$. \emph{Annals~II} prints these
+only after the Newtonian specialisation has removed the shear, which is the
+specialisation this bundle declines to make early, so the derivations are
+assembled here; \texttt{provenance/GENERIC-SOURCE-DERIVATIVES-v1.md} checks
+them and holds the items still open.
+
+Two entries of (90) are corrected in \S\ref{sec:transport-assembly}. The
+$+\tfrac52$ on $C_0$ is $\alpha_2$, the rank-\emph{two} normalisation, applied to
+a monopole row where $\alpha_0=1$ belongs --- finding T-104, a factor of
+$\tfrac{15}2$ --- and the $\kappa'v_B$ inside $C_1$ is a bare $\kappa'$ in a
+\emph{coefficient}, which no identity prohibits but which is a site to check
+for consistent integration by parts and scattering weight;
+\S\ref{sec:kappa-ledger} describes the structural test.
+
+\paragraph{The three sources by rank.} With no frame chosen,
+\emph{Annals~II}'s integrated Boltzmann equation, its Eq.~(67), is
+$\dot\tau+e^a\mathrm D_a\tau+\mathcal B\simeq C[\tau]$, with the source of
+its Eq.~(68),
+$$\mathcal B=-\tfrac13\mathrm D^a\tau_a
+  +\big(\mathrm D_a\ln T+A_a\big)e^a+\sigma_{ab}e^ae^b,$$
+giving $\mathcal B_0=-\tfrac13\mathrm D^a\tau_a$,
+$\mathcal B_1=\mathrm D_a\ln T+A_a$ and $\mathcal B_2=\sigma_{ab}$. With the
+mode coefficients \emph{Annals~II} defines after its Eq.~(7),
+$\mathrm D^a\tau_a=(k/a)\tau_1Q$ and
+$\mathrm D_a\ln T+A_a=[(k/a)\delta T+A]Q_a$, where $A=(k/a)\Phi_A$ since
+$\tilde A_a=\mathrm D_a\Phi_A$ in the Newtonian frame and $\Phi_A$ shifts with
+the frame (\S\ref{sec:frames-specialisation}), they are
+$$a\mathcal B_0=-\tfrac k3\tau_1,\qquad a\mathcal B_1=k(\delta T+\Phi_A),\qquad
+  a\mathcal B_2=a\sigma .$$
+This is the $\mathcal B$ of every equation in this supplement,
+\eqref{eq:transport-exact} included. Paper~1, Eq.~(37), writes the same
+source on the right-hand side, $\mathcal B^{\rm P1}=-\mathcal B$, and
+\S\ref{sec:w-form} records how the matching (89) has to carry it
+(\eqref{eq:paper1-source}).
+The rank-two closure refers to this reduced gravitational source. It does
+not remove the acceleration, shear and vorticity couplings between
+anisotropy multipoles in the exact brightness hierarchy (Paper~1,
+Eq.~(16); \citet{MaartensGebbieEllis1999}).
+All three vanish in the background, so all three are gauge-invariant at
+first order by Stewart--Walker; \emph{Annals~II} records the same of the
+coefficients built from them, after its Eq.~(90): \emph{``these are CGI with
+respect to $u^a$''}. Gauge invariance here is a consequence of the objects
+chosen, not a construction imposed on them, which distinguishes a covariant
+treatment from a gauge-fixed one written in covariant notation.
+
+
+\paragraph{The coefficient-derivative ledger.}
+The following is an algebraic consequence of the three adopted matching
+coefficients, not an additional approximation to the full hierarchy. To keep
+the two types of source separate, write
+\begin{equation}
+  \mathsf A(\eta)\equiv a\mathcal B_2,\qquad
+  \mathsf F(\eta)\equiv a\mathcal B_1+\kappa'v_B,\qquad
+  k\equiv k_{\rm com},\quad k'=0.
+  \label{eq:v135-source-shorthand}
+\end{equation}
+These are scalar mode amplitudes in the conventions of the matching equation;
+$\mathsf A$ is not the acceleration $A_a$. For the corrected monopole
+matching, and \emph{conditional on the source normalisation used in (89)}, the
+three coefficients are
+\begin{equation}
+  C_0=-\tfrac13\mathsf A,\qquad
+  C_1=-k^{-1}\mathsf F,\qquad
+  C_2=-k^{-2}\mathsf A.
+  \label{eq:v135-coefficient-triple}
+\end{equation}
+This is the row with zero on the right, \eqref{eq:c0-solved}. Under the ruling
+of \S\ref{sec:ell-zero-row}, $C_0$ also carries $-a\mathcal B_0=\tfrac k3\tau_1$,
+\eqref{eq:c0-ruled}, and the bulk bracket below gains $\tfrac k3\tau_1$ with it.
+Since $k$ is a constant \emph{comoving} label, direct differentiation gives
+\begin{align}
+ C_0'&=-\tfrac13\mathsf A',&
+ C_1'&=-\tfrac1k\mathsf F',&
+ C_2'&=-\tfrac1{k^2}\mathsf A',\\
+ C_2''&=-\tfrac1{k^2}\mathsf A'',&
+ \mathsf F'&=(a\mathcal B_1)'+\kappa''v_B+\kappa'v_B'.
+ \label{eq:v135-source-derivatives}
+\end{align}
+The two boundary coefficients and the full bulk bracket in (102) are thus
+\begin{align}
+ C_2'-C_1&=-\frac{\mathsf A'}{k^2}+\frac{\mathsf F}{k},&
+ kC_2&=-\frac{\mathsf A}{k},\\
+ C_0-C_1'+C_2''&=-\frac{\mathsf A}{3}
+                         +\frac{\mathsf F'}{k}
+                         -\frac{\mathsf A''}{k^2}.
+ \label{eq:v135-bracket-ledger}
+\end{align}
+Here the primes act on the complete coefficient, including $a$, the fields,
+$\kappa'$ and $v_B$. If instead $k$ denotes the physical wavenumber,
+$k_{\rm phys}=k_{\rm com}/a$, then
+$(k_{\rm phys}^{-1})'=\mathcal H k_{\rm phys}^{-1}$ and
+$(k_{\rm phys}^{-2})'=2\mathcal H k_{\rm phys}^{-2}$; hence
+\eqref{eq:v135-source-derivatives} is \emph{not} valid unchanged in the
+physical-wavenumber convention. The implementation takes the comoving label:
+\texttt{functions/spectra/coefficients.py} builds $C_0$, $C_1$ and $C_2$ for one
+\texttt{k\_com} on a conformal-time grid. No numerical agreement among
+pipelines using the same $C_i$ certifies their physical origin.
+
+
+
+\paragraph{The three matching rows as a linear system.}
+The numerical prefactors in \eqref{eq:v135-coefficient-triple} may be
+checked without importing the conclusion. Let
+$h_\ell(x)=\alpha_\ell j_\ell(x)$, with
+$\alpha_\ell=(2\ell+1)/\beta_\ell$ and
+$\beta_\ell=\ell!/(2\ell-1)!!$ (Paper~1, Table~III,
+C5.2--C5.3, citing the published \emph{Annals~I}). The ascending
+Bessel series gives
+\begin{align}
+ j_0(x)&=1-\tfrac{x^2}{6}+O(x^4),&
+ j_1(x)&=\tfrac{x}{3}-\tfrac{x^3}{30}+O(x^5),\\
+ j_2(x)&=\tfrac{x^2}{15}-\tfrac{x^4}{210}+O(x^6),&
+ (\alpha_0,\alpha_1,\alpha_2)&=(1,3,\tfrac{15}{2}).
+ \label{eq:v136-bessel-series}
+\end{align}
+It follows by differentiation at $x=0$ that
+$h_0(0)=1$, $h_0''(0)=-1/3$,
+$h_1'(0)=1$ and $h_2''(0)=1$.
+The sign of $h_0''$ and the choice of $\alpha_0$ rather than $\alpha_2$ in a
+rank-zero row are independent questions.
+
+With $\mathsf A$ and $\mathsf F$ defined in
+\eqref{eq:v135-source-shorthand}, the \emph{three rows as reconstructed in}
+\texttt{functions/spectra/coefficients.py}, with a vanishing independent
+rank-zero forcing, are
+\begin{equation}
+ \boxed{\begin{pmatrix}
+  1&0&-k^2/3\\
+  0&k&0\\
+  0&0&k^2
+ \end{pmatrix}
+ \begin{pmatrix}C_0\\C_1\\C_2\end{pmatrix}
+ =\begin{pmatrix}0\\-\mathsf F\\-\mathsf A\end{pmatrix}.}
+ \label{eq:v136-matching-matrix}
+\end{equation}
+The last row gives $k^2C_2=-\mathsf A$; the middle one gives
+$kC_1=-\mathsf F$; inserting the last into the first gives
+$C_0=\tfrac13 k^2C_2=-\mathsf A/3$.
+The determinant is $k^3$, so this conditional solution is unique
+for a nonzero comoving mode. It reproduces
+\eqref{eq:v135-coefficient-triple} by elimination rather than by
+restating the coefficients.
+
+\paragraph{Independent alternatives, kept separate.}
+If the monopole row instead has a forcing $\mathsf G_0$, its right-hand
+side is $(\mathsf G_0,-\mathsf F,-\mathsf A)^{\mathsf T}$ and the same
+elimination gives $C_0=\mathsf G_0-\mathsf A/3$.
+If one retains the rank-two factor $\alpha_2$ in the rank-zero
+projection, the upper-right matrix entry becomes $-5k^2/2$ and
+the zero-forcing solution is $C_0=-5\mathsf A/2$.
+Changing the sign of $j_0''(0)$ is a \emph{third}, distinct
+alternative. None of these alternatives is equivalent to adjusting an
+output normalisation of $C_\ell$.
+The rank-zero forcing is not zero: the first frame condition of
+\eqref{eq:frame-conditions} requires $\mathsf G_0=-a\mathcal B_0=\tfrac k3\tau_1$,
+the row of Paper~1's source, \eqref{eq:c0-ruled}, and \S\ref{sec:ell-zero-row}
+derives it.\footnote{The matrix reconstructs the implementation's matching.
+Against (89) as the accepted manuscript prints it, its rank-zero row carries
+$\alpha_0$ in place of $\alpha_2$ (T-104) and $j_0''(0)=-\tfrac13$ where
+$+\tfrac13$ is printed (\texttt{provenance/\allowbreak{}ANNALS-II-\allowbreak{}ANTECEDENT-\allowbreak{}AND-\allowbreak{}CORRECTIONS-\allowbreak{}v1.md}); the journal's
+typesetting of (89) has not been compared with that source.} The
+rank-zero rows of the printed, $\alpha_0$ and $\alpha_0$-with-$a\mathcal B_0$
+matchings are scored against one another by
+\texttt{tests/\allowbreak{}frame/\allowbreak{}c8\_rank0\_partner.py}.
+
+\paragraph{The scale-factor rule.} The footnote to (105) carries $2H$ because a
+rank-$n$ PSTF source's natural variable carries $a^n$: \emph{Annals~II} writes
+$(a\tilde{\mathcal B}_1)'$ at (106) and $(a^2\sigma_{ab})^{\textstyle\cdot}$ in
+its Appendix~G. So
+$$\dot{\mathcal B}_1+2H\mathcal B_1=\frac1{a^2}\big(a^2\mathcal B_1\big)^{\textstyle\cdot},$$
+and the rank-two object built from a rank-one source,
+$\mathrm D_{\langle a}\dot{\mathcal B}_{b\rangle}$, carries the rank-two power.
+It is the rank appearing in the measure, not a commutator correction.
+Conventions row C3.1a, read in the other direction, gives it, and it can be
+checked: under C3.1, C3.2 and C4.2 the mode functions are time-independent at
+every rank, so \emph{all} the $H$'s come from the $a^n$ and none from the
+$Q$'s --- which predicts (106)'s $2H$ before (106) is consulted. Implementing it the other way, by splining a stored
+amplitude, is wrong by a median of 100\%: finding T-23, and the reason
+\texttt{integral\_solution} takes every derivative as an input rather than
+differentiating one.
+
+\paragraph{Rank two.} $\dot{\mathcal B}_2$ closes. It \emph{is} in
+\emph{Annals~II} generically, in its Appendix~G, and closes to second order with
+an exact symbolic control that fails when the rank-two term is removed, so the
+check can fail; finding T-24 records an earlier check that could not.
+
+\paragraph{Rank one.} $\dot{\mathcal B}_1$ is assembled from printed
+equations, and it carries one term more than (105) prints. Three of its four
+terms close exactly against (105)/(106) --- $\mathcal B_0$, $\dot\Phi_A$ and
+$-2H\Phi_A$, the last only because both of its contributions are present ---
+and substituting the expansion--potential relation of \emph{Annals~II}'s
+\S2.4.1, the Newtonian frame's link to the Bardeen variables,
+reproduces every term (105) prints. The generic form then carries one
+extra:
+$$(\star)\qquad -H\,\mathrm D_{\langle a}\tilde{\mathrm D}_{b\rangle}\ln T .$$
+This is the temperature-gradient half of $-H\tilde{\mathcal B}_a$, whose
+acceleration half \emph{does} survive into (105). There are two readings, and
+this bundle chooses neither. It may be the small-scale approximation ---
+\emph{Annals~II}'s \S6 drops
+all terms of $O(\epsilon\epsilon_H)$ and $(\star)$ has that shape --- except
+that so does $-2H\mathrm D_{\langle a}\mathrm D_{b\rangle}\Phi_A$, which is
+kept. Or it may be an omission, in which case (105), (106) and what descends
+from them are short a term of the same order as ones they keep. It is first
+order and it does not obviously vanish, which is enough to make the question
+real; settling it needs \emph{Annals~II}'s \S2.5 $O(\epsilon\epsilon_H)$
+bookkeeping read against each term of (105), not a judgement about which is
+negligible. It is recorded as open, not as a finding against \emph{Annals~II}.
+
+\paragraph{Rank zero.} (102) does not differentiate $C_0$, so
+$\dot{\mathcal B}_0$ is not required. $\mathcal B_0$ itself is. With
+$\alpha_0$ in place of $\alpha_2$ and $h_0''(0)=-\tfrac13$, (89)'s $\ell=0$
+row gives $C_0=-\tfrac13a\mathcal B_2$ when its right-hand side is zero, and
+the factor against (90)'s printed $-\tfrac52a\mathcal B_2$ is
+$\alpha_2/\alpha_0=\tfrac{15}{2}$ exactly (T-104). The first frame condition
+of \eqref{eq:frame-conditions} puts $-a\mathcal B_0$ on the right instead,
+which is the row of Paper~1's source, \eqref{eq:c0-ruled}, and it works only
+together with Paper~1's rank-one sign. \S\ref{sec:ell-zero-row} derives both
+rows and records once how this paragraph's claim was withdrawn, restored and
+qualified between 21 October and 3 November (T-105, T-107). The
+frame-invariant assembly that F9 draws, and that v1.3.0 releases, is built with
+\texttt{RANK\_ONE\_SOURCE = "paper 1"}, \eqref{eq:c0-ruled}; the antecedent's
+(102) is kept at \texttt{"as built"}, \eqref{eq:c0-solved} with the rank-one
+source as built, as the object it is compared with.
+
+\paragraph{The open terms.} The derivation is complete for what the
+integral solution needs. What remains open is $(\star)$, and, from
+\S\ref{sec:ell-zero-row}, where the reading of $\tau_0\equiv0$ as a zero
+right-hand side fails within the derivation of (89). The $\ell=1$ and
+$\ell=2$ rows are controls because they come out at unity without
+adjustment.
+

@@ -1,0 +1,211 @@
+% Step 1 of the physics chain, 2026-10-24.
+
+% === BEGIN exact v1.3.0 source expansion: supplementary-materials/section-hierarchy-v1.4.0.tex ===
+% ---------------------------------------------------------------------------
+% Step 1 of the physics chain: the exact hierarchy.
+%
+% Written 2026-10-24 by the Paper 1 stream. The supplement had no section for
+% the object every other section is about -- a reader met tau_{A_l} and
+% (a B_1)' with no account of the hierarchy they belong to.
+%
+% Equations read from the antecedent and from functions/spectra/. Findings
+% cited, none minted.
+% ---------------------------------------------------------------------------
+\section{The covariant hierarchy and its reduction}
+\label{sec:hierarchy}
+
+The PSTF expansion is exact. The transport equation the reconstruction
+integrates is the almost-Friedmann--Lema\^itre reduction of Paper~1's exact
+hierarchy, and \S\ref{sec:reduction-scope} states what the reduction drops.
+
+% ===========================================================================
+\subsection{The PSTF expansion}
+
+The temperature anisotropy is expanded in projected, symmetric,
+trace-free multipoles about a chosen 4-velocity $u^a$. This is distinct
+from the exact distribution-function and brightness hierarchy; the
+conversion from brightness to temperature multipoles is linear in the
+anisotropy (Paper~1, Eqs.~(12)--(15)):
+\begin{equation}
+  \boxed{\tau(x,e)=\sum_{\ell\ge0}\tau_{A_\ell}(x)\,O^{A_\ell}(e)},
+  \qquad
+  O^{A_\ell}=e^{\langle A_\ell\rangle},
+  \label{eq:pstf-expansion}
+\end{equation}
+with $A_\ell$ the multi-index $a_1\ldots a_\ell$, $e^a$ a unit direction
+orthogonal to $u^a$, and $\langle\,\rangle$ the PSTF part.
+The sum includes $\ell=0$ only with the convention $\tau_0=0$;
+Paper~1, Eq.~(12), accordingly starts at $\ell=1$. The convention is
+retained in the rank-zero row of the matching, \S\ref{sec:ell-zero-row}.
+
+PSTF is not a choice of basis among several. On the 2-sphere orthogonal to
+$u^a$ the PSTF tensors are the \emph{irreducible} representations of the
+rotation group: each rank carries exactly the information no lower rank
+carries, and the decomposition is unique. Any other basis --- spherical
+harmonics, Legendre polynomials in $\hat k\cdot e$ --- is a representation of
+the same content that first requires a direction to be singled out.
+The PSTF form singles out nothing but $u^a$, so a $1+3$ treatment can carry
+the frame generically and choose it at the end.
+
+\paragraph{Multipole and mode coefficients.}
+$\tau_{A_\ell}$ are multipole coefficients and exist for a general
+geometry. $\tau_\ell$ are mode coefficients, obtained by expanding
+$\tau_{A_\ell}$ on harmonics $Q_{A_\ell}$, and exist only for an
+almost-Robertson--Walker one. Conflating the two is how a sign is lost: the
+multipoles are invariant under a rephasing of the harmonics and the mode
+coefficients are not, which is why \emph{Annals~I}'s misprinted phase never
+produced a wrong multipole (\S\ref{sec:theory-map}). \emph{Annals~II} notes
+that the distinction is not made in Bardeen-variable treatments. Every
+released figure plots a multipole mean-square, which holds for general
+geometries, rather than a mode mean-square, which holds only for
+almost-Robertson--Walker ones, and \S\ref{sec:spectrum} says why that is not
+a presentational preference.
+
+% ===========================================================================
+\subsection{The transport equation and its reduction}
+
+The reconstruction integrates the following rank-$\ell$ transport relation,
+which separates free streaming, the gravitational source and Thomson
+scattering. Primes are conformal-time derivatives, so every term is in one
+time variable:
+\begin{equation}
+  \tau'_{A_\ell}
+  +\underbrace{a\Big[\tfrac{\ell+1}{2\ell+3}\mathrm D^a\tau_{A_\ell a}
+               +\mathrm D_{\langle a_\ell}\tau_{A_{\ell-1}\rangle}\Big]}_{\text{free streaming}}
+  +\underbrace{a\mathcal B_{A_\ell}}_{\text{gravitational}}
+  +\underbrace{\kappa'\tau_{A_\ell}}_{\text{out-scattering}}
+  =\underbrace{\kappa'\mathcal S_{A_\ell}}_{\text{in-scattering}} .
+  \label{eq:transport-exact}
+\end{equation}
+$\mathcal B$ is the gravitational source of \citet{GebbieDunsbyEllis2000},
+which stands on the left of their integrated Boltzmann equation, Eq.~(67), as
+it does here and as every gravitational coupling of Paper~1's exact hierarchy,
+Eq.~(16), does; \S\ref{sec:source-derivatives} decomposes it by rank and gives
+its mode coefficients. Paper~1, Eq.~(37), writes the same source on the
+right-hand side, so that $\mathcal B^{\rm P1}=-\mathcal B$, and this supplement
+marks Paper~1's sign with that superscript wherever it quotes it. The rows $\ell\ge1$ of \eqref{eq:transport-exact} are their
+multipole divergence equations, Eqs.~(16)--(18), multiplied through by $a$.
+Under the harmonics $Q_{A_\ell}$ of \S\ref{sec:theory-map} the free-streaming
+bracket becomes $k\big[w_\ell\tau_{\ell+1}-\tau_{\ell-1}\big]$, with
+$w_\ell=(\ell+1)^2/[(2\ell+1)(2\ell+3)]$: Appendix~F's (F.1) in conformal time and the opposite-sign real form of the
+external hierarchies.\footnote{Until v1.3.30 this display carried
+$-\mathrm D_{\langle a_\ell}\tau_{A_{\ell-1}\rangle}$ and an overdot beside the
+conformal-time $\kappa'$, and attributed the relation to \emph{Annals~II},
+Eq.~(68), which gives $\mathcal B$ and the Thomson term rather than a multipole
+equation. The rank-lowering sign is that of Paper~1, Eq.~(16), and of
+\emph{Annals~II}, Eqs.~(16)--(18): both streaming couplings come from the one
+operator $e^a\mathrm D_a$, and no rephasing of $\tau_{A_\ell}$ changes their
+relative sign. With the minus sign the bracket would have been the same-sign
+form, which no real-coefficient comparator carries. The code integrates
+(F.1)--(F.4) directly, so no computed result moved. In v1.3.30 and v1.3.31
+the source stood on the right in Paper~1's sign, under the symbol
+\S\ref{sec:source-derivatives} uses for its negative.}
+
+\noindent
+This is \emph{not} the full exact brightness hierarchy of Paper~1,
+Eq.~(16), in which acceleration, shear and vorticity multiply anisotropy
+multipoles and Thomson scattering is itself truncated in baryon velocity.
+Paper~1, Eqs.~(16)--(20), and the published nonlinear dynamics of
+\citet{MaartensGebbieEllis1999} distinguish the kinematic Liouville
+operator from the collision approximation.\footnote{Published
+\emph{MGE~1999} prints $-(\ell+2)$ for the rank-lowering shear coefficient in
+its Eq.~(71), and again in Eqs.~(88), (90) and (99). Paper~1, Eq.~(16), gives
+$+(\ell+2)$ on the left-hand side, names the sign a misprint, and cites this
+supplement for the routes; they are recorded in
+\texttt{provenance/conventions.md}, rows T-MGE and T-CL. \emph{(i)}~At
+general $\ell$, integrating MGE's own Eq.~(70) over $E^3\,\mathrm dE$
+reproduces five of the six kinematic rows of its Eq.~(71) and gives $+(\ell+2)$
+for the sixth; the reduction of the Liouville operator in Paper~1, Sec.~III~D,
+is a second general-$\ell$ route. \emph{(ii)}~At $\ell=2$, MGE's own Eq.~(89)
+prints $+\tfrac8{15}\rho\sigma_{ab}$, which is $+(\ell+2)$, and Challinor and
+Lasenby's free-streaming equation, their Eq.~(2.25), gives the same once their
+signature and normalisation are translated. \emph{(iii)}~Setting the
+brightness to an isotropic $\Pi_\emptyset$, Paper~1's Liouville equation,
+Eq.~(20), has the redshift source $-4\sigma_{ab}e^ae^b\Pi_\emptyset$ on the
+right-hand side, which contributes $+4\sigma_{ab}\Pi_\emptyset$ to the
+left-hand quadrupole equation, against the printed $-4$ of MGE's Eq.~(71).
+Routes (ii) and (iii) fix the sign at $\ell=2$ only.} The present equation omits
+those explicit nonlinear kinematic products, so its role here is a
+\emph{reduced transport equation}, exact to no higher order than
+\emph{Annals~II}'s almost-Friedmann--Lema\^itre hierarchy.
+
+With overdots along $u^a$ and primes in conformal time, $dt=a\,d\eta$ gives
+\begin{equation}
+  \tau'_{A_\ell}=a\dot\tau_{A_\ell},\qquad
+  \Gamma_{\rm T}=n_e\sigma_{\rm T},\qquad
+  \kappa'=a\Gamma_{\rm T},\qquad
+  k_{\rm phys}=k_{\rm com}/a .
+  \label{eq:proper-conformal-bridge}
+\end{equation}
+so \eqref{eq:transport-exact} is \emph{Annals~II}'s proper-time hierarchy
+multiplied through by $a$: $a\mathrm D_a$ carries the comoving wavenumber, and
+$\kappa'$ and $a\mathcal B_{A_\ell}$ are the conformal-time rates.
+
+Four terms, and each later section is about one of them. Free
+streaming is \S\ref{sec:free-streaming}; the gravitational source closes at
+rank two and is \S\ref{sec:source-derivatives}; the two $\kappa'$
+terms are the two halves of one collision term and their separation is what
+\S\ref{sec:w-form} turns on.
+
+\paragraph{The two $\kappa'$ terms.} Both carry the same $\kappa'$. The
+out-scattering on the left removes photons from the beam and the in-scattering
+on the right returns them; they are one Thomson process written on two sides,
+so multiplying through by the integrating factor assigns both weights at once
+rather than by choice, which is \eqref{eq:w-form}'s content.
+
+% ===========================================================================
+\subsection{Scope of the reduction}
+\label{sec:reduction-scope}
+
+The exact starting point is the $1+3$ Liouville and brightness hierarchy,
+not the reduced temperature equation \eqref{eq:transport-exact}. The
+former requires no coordinate-gauge choice or fixed metric specification.
+The latter is the almost-Friedmann--Lema\^itre reduction of the former, in
+conformal time and at \emph{Annals~II}'s linear order.
+The computed solution is not exact: the scattering-time expansion,
+A-3's static transfer, A-5's collision term and the diffusion treatment
+are separately qualified in \S\ref{sec:open-questions}.
+
+\paragraph{The collision term and A-5.} Paper~1, Eq.~(38), writes
+$C[\tau]\simeq\sigma_{\rm T}n_E\big(\bar f_1e^av^B_a+\bar f_2e^ae^b\tau_{ab}
+-\tau\big)$, which at $\bar f_1=1$, $\bar f_2=0$ is \emph{Annals~II}'s
+isotropic $\dot\kappa(e^av^B_a-\tau)$ of its Eq.~(68). This release takes $\bar f_1=1$ and $\bar f_2=0$, so
+$\mathcal S_2=0$: no polarisation feedback and no quadrupole
+in-scattering. That is approximation A-5 stated at the collision
+term rather than at the oscillator, and \S\ref{sec:w-form} shows it cannot
+produce a frame disagreement at linear order. \S\ref{sec:a5-construction}
+registers the release that lifts it, with $\bar f_2=\tfrac1{10}$ derived in
+index algebra.
+
+% ===========================================================================
+\subsection{Gates on the hierarchy}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{gate} & \textbf{what it tests} & \textbf{what it does not} \\
+\midrule
+\textbf{G1}, criterion~1 & the free-streaming part of
+  \eqref{eq:transport-exact} against four external hierarchies, two
+  normalisations, two phase conventions & anything with the source on ---
+  \S\ref{sec:free-streaming} \\
+\texttt{test\_register} & that every module, object and test named in the
+  equation and notation tables resolves & that the equation implemented is
+  the one printed \\
+\textbf{C2} round trip & covariant $\to$ mode $\to$ covariant, identically
+  zero in exact arithmetic & that either representation is the right one ---
+  that is criterion~3, reopened \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+The listed gates test selected consequences of the reduced hierarchy, not
+the full brightness equation. The reduced form's agreement with Paper~1,
+Eq.~(16), and with \emph{Annals~II}, Eqs.~(16)--(18), is established by
+reading them term by term, as \S\ref{sec:hierarchy} does; agreement among
+numerical representations of the same reduced model would not establish it.
+
+% === END source expansion: supplementary-materials/section-hierarchy-v1.4.0.tex ===
+
+

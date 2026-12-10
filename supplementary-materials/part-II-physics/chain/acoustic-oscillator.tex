@@ -1,0 +1,316 @@
+% Steps 4 and 5 of the physics chain, 2026-10-24.
+
+% === BEGIN exact v1.3.0 source expansion: supplementary-materials/section-oscillator-v1.4.0.tex ===
+% ---------------------------------------------------------------------------
+% Step 4 of the physics chain: the acoustic oscillator.
+%
+% Written 2026-10-24T16Z by the Paper 1 stream. The supplement had deep
+% treatments of the source, the frame law and the matching, and nothing on the
+% object that supplies the matching with its two numbers.
+%
+% Equations read from the antecedent and from functions/spectra/acoustic.py,
+% potentials.py and transfer.py; gate values read from
+% tests/test_acoustic_scale.py. Findings cited, none minted.
+% ---------------------------------------------------------------------------
+\section{The acoustic oscillator}
+\label{sec:oscillator}
+
+The oscillator supplies $\delta T(\eta_*,k)$ and $\tau_1(\eta_*,k)$ to the
+matching. Its period agrees with the antecedent's formula within $0.5\%$, and
+its phase is not verified by any gate below.
+
+% ===========================================================================
+\subsection{The acoustic pair and Eq.~(154)}
+
+\emph{Annals~II}~\S6.2 prints three equations. Two are the system:
+\begin{align}
+  \dot\tau_1 &\simeq -\frac{\dot R}{1+R}\,\tau_1
+               -\frac{1}{1+R}\frac ka\,\delta T-\frac ka\Phi_A,
+               \tag{152}\label{eq:152}\\
+  \dot{\delta T} &\simeq -H\Phi_A-\dot\Phi_H+\frac ka\frac{\tau_1}{3},
+               \tag{153}\label{eq:153}
+\end{align}
+with $R=3\rho_M/4\rho_R$ and $c_s^2=\tfrac13(1+R)^{-1}$. \emph{Annals~II}'s
+$\rho_M$ and $\rho_R$ are the tightly coupled baryons and the photons, not all
+non-relativistic matter and all radiation. Cold dark matter does not scatter
+and carries no inertia in the acoustic fluid, so reading $\rho_M$ as the total
+matter density would change $c_s^2$ and the drag coefficient at every epoch.
+The implementation uses the species the physics selects:
+\texttt{functions/spectra/acoustic.py} forms $R=3\rho_b/4\rho_\gamma$ from
+$\omega_bh^2$ and $\omega_\gamma h^2$, scaling as $a$. The third, (154), is
+the single second-order oscillator in $\delta T$, and the paper obtains it from
+the pair by \emph{``ignoring the expansion coupled term (i.e.\ the small scale
+approximation)''}.
+
+The pair is implemented and (154) is derived from it, not the other way
+round. In conformal time, multiplying through by $a$, and with the
+temperature row as the $1+3$ equations give it,
+\begin{equation}
+  \tau_1'=-\frac{R'}{1+R}\tau_1-\frac{k}{1+R}\delta T-k\Phi_A,
+  \qquad
+  \delta T'=-\Phi_H'+\frac k3\tau_1 ,
+  \label{eq:pair-conformal}
+\end{equation}
+which reproduces (154) exactly. (153) as printed carries $-H\Phi_A$ besides,
+and the $1+3$ equations do not: it is the third correction below.
+
+The ordering matters, and it is how the term was found. Implementing (154)
+directly would have taken the paper's word that the term is a small-scale
+approximation, and nothing could have shown otherwise. Implemented as a pair
+with a switch on that term, the term became a measurement. The gate asserts
+that it matters less as $k$ grows, and the derivation below shows that it is
+not in the $1+3$ equation at all. The switch's default,
+\texttt{expansion\_coupling=False}, is the $1+3$ row, and the printed row is
+kept as a control, as the printed (181) and (J.5) are. This is the move of the scale-factor rule of
+\S\ref{sec:source-derivatives}: reconstruct the antecedent's general
+object, and let its printed specialisation fall out as a checkable
+consequence.
+
+% ===========================================================================
+\subsection{The driving potentials}
+
+$\Phi_A$ and $\Phi_H$ are supplied to the oscillator, not solved with
+it, which is what lets one routine serve every background. They come from the
+growth equation,
+\begin{equation}
+  \delta''+\mathcal H\delta'-\tfrac32\Omega_m H_0^2\,\delta/a=0,
+  \qquad
+  \Phi\propto D(a)/a ,
+  \label{eq:growth}
+\end{equation}
+integrated rather than fitted, so that $D\propto a$ in Einstein--de~Sitter is a
+\emph{result} and can be asserted as one. On a background that carries
+radiation the v1.4.0 build solves them with the oscillator instead, from one
+start in the radiation era (\S\ref{sec:a3-construction}).
+
+That is the one place the two backgrounds part company. In
+Einstein--de~Sitter $D\propto a$ exactly, so $\Phi$ is constant and
+$\Phi_A'-\Phi_H'$ vanishes \emph{identically}: there is no integrated
+Sachs--Wolfe term at all, which is why the antecedent's standard-CDM model never
+needed one. Once $\Lambda$ dominates, growth stalls while $a$ keeps rising,
+$D/a$ falls, and $\Phi$ decays. That decay is the late integrated
+Sachs--Wolfe effect, and it is not added: it appears from
+\eqref{eq:growth} the moment $\Omega_\Lambda\neq0$. Whether it then reaches
+the observer is a question about the weight it is carried under, which is
+approximation A-1 and \S\ref{sec:w-form}.
+
+Einstein--de~Sitter is therefore a null control and not a weak case.
+A diagnostic that claims to separate the late ISW must return \emph{exactly
+zero} on it. A small number is a failure, not a pass.
+
+\paragraph{Approximation A-3.} The $\Phi$ released in v1.3.0 is the
+matter-dominated one and has no radiation era in it; that absence is
+approximation A-3. The
+radiation-era potential is derived in closed form --- with $c_s^2=\tfrac13$ and
+$\mathcal H=1/\eta$ the evolution equation becomes
+$\Phi''+4\eta^{-1}\Phi'+\tfrac13k^2\Phi=0$, whose regular solution is
+\begin{equation}
+  \Phi(\eta)=3\Phi_i\,\frac{j_1(x)}{x}
+            =3\Phi_i\,\frac{\sin x-x\cos x}{x^3},
+  \qquad x=\frac{k\eta}{\sqrt3},
+  \label{eq:radiation-potential}
+\end{equation}
+so $\Phi\to\Phi_i$ as $x\to0$ and $\Phi\simeq-3\Phi_i\cos x/x^2$ for $x\gg1$:
+decaying as $x^{-2}$ while oscillating. Because it decays on the same
+timescale the mode oscillates, it drives the oscillator \emph{resonantly}, and
+that amplification is missing from every peak \emph{height} v1.3.0 produces.
+\eqref{eq:radiation-potential} is a diagnostic and a check, and it is not
+wired into the pipeline. D24 found A-3 unconnected to the peak
+\emph{position} while the line of sight carried the coefficients as built.
+v1.4.0 solves the potential through the radiation era instead
+(\S\ref{sec:a3-construction}), and the test of it, registered in
+\S\ref{sec:first-peak}, passes.
+
+% ===========================================================================
+\subsection{Three corrections to the antecedent}
+
+\paragraph{B-8: the constant term of (181).} (181) carries the wrong sign on
+its constant term. The closed-form solution at last scattering is
+\begin{equation}
+  \delta T(\eta,k)+\Phi_A(\eta_*,k)
+  \simeq\big[\delta T(0,k)+(1+R)\Phi_A(0,k)\big]\cos(kr_s)-R\,\Phi_A(\eta_*,k),
+  \tag{180}\label{eq:180}
+\end{equation}
+and (181) specialises it with the adiabatic condition
+$\delta T(0,k)=-\tfrac23\Phi_A(0,k)$. Carrying that through,
+\begin{equation}
+  \big[\delta T+\Phi_A\big](\eta_*,k)
+  \simeq\tfrac13\Phi_A(0,k)\,(1+3R_*)\cos(kr_s^*)\;\boldsymbol{-}\;R_*\Phi_A(0,k),
+  \label{eq:181-corrected}
+\end{equation}
+where the printed (181) has $+R_*$. Its own stated limit settles
+which. At $r_s^*\to0$ the corrected form gives exactly $\tfrac13\Phi_A$, which
+is what the text asserts and what (196) descends from; the printed form gives
+$\tfrac13\Phi_A(1+6R_*)$, and the assertion would need $R_*\to0$, which is
+neither stated nor true at last scattering. The oscillating parts agree
+exactly, so this is one sign and not a different solution. Taken
+literally it costs a factor of twenty in $C_\ell$, and the printed form is kept
+as a second function so that the difference is demonstrable rather than
+asserted.
+
+\paragraph{B-10: the exponent of (J.5).} (J.5) is printed with the exponent
+of the wrong sign. The Bond--Efstathiou transfer function
+$T(k)=[1+((ak)+(bk)^{3/2}+(ck)^2)^\nu]^{-1/\nu}$ is printed with $+1/\nu$. As
+printed it \emph{grows} without bound --- $6.7\times10^3$ at
+$k=10\,\mathrm{Mpc}^{-1}$ against $1.5\times10^{-4}$ --- which inverts the
+physics, since modes entering during radiation domination stagnate and the
+transfer function must suppress small scales. The large-scale limit
+cannot see it, because the bracket tends to~1 and $1^{\pm1/\nu}=1$, which is
+why the text's own check, \emph{``$T(k)\sim+1$ on large scales''}, passes on the
+wrong form. Only the $k^{-2}$ falloff distinguishes them, and that is what the
+fit is a fit to.
+
+\paragraph{B-18: the expansion term of (153).} (153) carries $-H\Phi_A$, and the
+$1+3$ equations do not. \emph{Annals~II} writes the Newtonian-frame monopole
+twice. Its (147),
+$(\tilde{\mathrm D}_a\ln T)\dot{}+H(\tilde{\mathrm D}_a\ln T+\tilde A_a)
++\tfrac13\tilde{\mathrm D}_a\tilde\Theta=-\tfrac13\mathrm D_a(\mathrm D_c\tilde\tau^c)$,
+is the gradient of the photons' energy equation carried through the
+commutator of $u^a\nabla_a$ with $\mathrm D_a$, and the commutator's
+$(\ln T)\dot{}\,\tilde A_a=-H\tilde A_a$ is the $H\tilde A_a$ printed there.
+Its (149) then writes $\tfrac13\tilde{\mathrm D}_a\tilde\Theta$ as
+$\mathrm D_a\dot\Phi_H$. In the shear-free frame the $(0\alpha)$ constraint
+gives $\tfrac23\mathrm D_a\Theta=q_a$, and the $E_{ab}$ equation with the
+potentials of \eqref{eq:stress-potentials} gives
+$\mathrm D_{\langle a}\mathrm D_{b\rangle}(\dot\Phi_H-H\Phi_A)=\tfrac12\mathrm
+D_{\langle a}q_{b\rangle}$, so
+\begin{equation}
+  \tfrac13\mathrm D_a\Theta=\mathrm D_a\big(\dot\Phi_H-H\Phi_A\big),
+  \label{eq:expansion-gradient}
+\end{equation}
+with the lapse term. That term cancels the commutator's, and (147) in modes
+is $\delta T'=-\Phi_H'+\tfrac k3\tau_1$: (153) without its first term. (149)'s
+form returns (153) as printed, which places the slip there
+(\texttt{c15}). The antecedent's own limit settles which form is right.
+Outside the horizon the adiabatic $\delta T=-\tfrac23\Phi_A$ that (180) and
+(181) start from is constant under the $1+3$ row. Under the printed row it
+drifts as $-2\Phi_A\ln\eta$ in the matter era, about $-9.2\,\Phi_A$ over a
+hundredfold in $\eta$, and as $-\Phi_i\ln\eta$ in the radiation era. The
+paper's step from (153) to (154), \emph{``ignoring the expansion coupled term
+(i.e.\ the small scale approximation)''}, is therefore exact and not an
+approximation, and the released oscillator, run with
+\texttt{expansion\_coupling=False}, integrates the $1+3$ equation. The normal
+observers of the perturbed metric give \eqref{eq:expansion-gradient} as well,
+$\tfrac13\delta\Theta=-H\psi-\dot\phi$ with $\psi=\Phi_A$ and $\phi=-\Phi_H$;
+that is a comparator and not the derivation.
+
+All three are the same shape of error and all three are caught the same way,
+by evaluating the antecedent's own stated limit on the antecedent's own
+printed expression. None needed an external code.
+
+% ===========================================================================
+\subsection{The sound horizon and the start}
+
+$\delta T$ oscillates in $kr_s$, not in $k\eta$, so every number in this
+section depends on $r_s$ being the sound horizon \emph{from the big bang},
+$r_s(\eta)=\int_0^\eta c_s\,\mathrm d\eta'$ --- which is also what the
+antecedent means in its own peak formula $\ell_j\simeq|r_\theta/r_s|\,j\pi$.
+
+Finding T-51 is that it was not. The sound horizon was accumulated
+from the first point of the line-of-sight grid, at $z=3000$, returning between
+$36\%$ and $49\%$ of $r_s$, so $\cos(kr_s)$ carried roughly half the phase it
+should. And criterion~5b could not see it, because the closed-form
+route inherited the same truncation independently of the ODE route: the two
+agreed, and they agreed about what they shared. That is T-3's
+rule on a third quantity: two agreeing routes agree about what they share,
+and a shared input is not cross-checked by them.
+
+The repair is a derivation and not a tuned start. A mode may be
+started where $k\,r_s(\eta_{\rm start})\le\varepsilon$ with
+$\varepsilon=0.1$~radians, one part in sixty of a cycle, because (180)'s
+initial condition is the adiabatic growing mode only while the mode is outside
+the sound horizon; starting at finite $kr_s$ \emph{imposes} a phase rather than
+inheriting one. The bundle reached $kr_s=10.7$ at $k=600$ --- nearly two full
+cycles in. The grid is derived the same way: $c_s^2\le\tfrac13$ bounds the
+period below by $2\pi\sqrt3/k$, so the sample count is arithmetic rather than a
+knob, at 24 samples per oscillation. The rule's premise, that a mode outside
+the sound horizon is frozen until it starts, holds only while the potential
+is constant. On \texttt{PLANCK\_MODEL} the potential decays from the first
+point of the line-of-sight grid, and the modes with $2.7<k<5.4$ start after
+it has begun to fall, on the matter-era condition (T-192). The v1.4.0 build
+replaces the rule with one start in the radiation era for every mode
+(\S\ref{sec:a3-construction}).
+
+One number in this section is a modelling choice and is now stated
+once. Tight coupling is held to end at
+$\eta_{\rm couple}=\min(\eta_0,\,6\,\eta_*)$. Six is not derived and is not
+claimed to be. T-58 is what happened while it was not stated once: the
+factor lived in three places and the route criterion~5b gates integrated the
+oscillator all the way to $\eta_0$, keeping the photon--baryon fluid ringing for
+seven times the span over which it is a fluid. The mismatched window alone
+costs $1.5\times10^{-1}$ at $k=3$ and $1.6$ at $k=10$, against 5b's own
+$5\times10^{-8}$ --- and 5b could not see that either, for the same reason.
+Q16 is the assertion that closes it: $\mathcal V(\eta_{\rm
+couple})/\mathcal V(\eta_*)$ below a stated threshold on every background.
+
+% ===========================================================================
+\subsection{Gates on the oscillator}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{gate} & \textbf{what it tests} & \textbf{value} \\
+\midrule
+peak spacing & $\Delta\ell=\pi r_\theta/r_s$, the antecedent's own formula,
+  read off the turning points of $\delta T+\Phi_A$ in $k$ on
+  Einstein--de~Sitter, where Appendix~G is exact & $191.7$ against $192.7$,
+  ratio $\mathbf{0.995}$ \\
+the same, \texttt{z\_max} control & what the pre-T-51 start does to it &
+  $568.7$, ratio $2.95$ \\
+pair $\to$ (154) & that the pair without (153)'s printed $-\mathcal H\Phi_A$
+  reproduces the printed oscillator, and that the printed term matters less as
+  $k$ grows & exact; the printed row a control \\
+ODE $\to$ (180) & that the integration converges to the closed form when $R$
+  is held constant & --- \\
+B-8 & the $r_s^*\to0$ limit of both forms of (181) & $\tfrac13\Phi_A$ against
+  $\tfrac13\Phi_A(1+6R_*)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent
+Every one of these measures a period, a limit or a reduction. Not one
+of them measures a phase. The spacing gate takes differences of consecutive
+turning points, so the position of the \emph{first} one never enters: it is
+blind, by construction, to a constant offset in $kr_s$.
+
+\paragraph{The period gate.} The oscillator's period is right to $0.5\%$, and
+that is what the gate establishes. Editions before 31 October 2026 concluded
+from it that the defect lies \emph{between} the oscillator and the projection,
+and called that the sharpest localisation here. It does not follow: period is a
+difference of consecutive extrema and phase is the position of the first, so a
+period right to $0.5\%$ says nothing about the oscillator's own phase, and the
+inference ruled the oscillator out with a test blind to the thing that would
+convict it. Two of its premises were this document's own errors. It placed the
+released first peak at $0.635\,\ell_A$, which is $\ell=172.75$, D24 with
+$\kappa''$ suppressed, where the released configuration is at $\ell=266.6$ on
+the other side of the matched value; and it excluded the projection on D25's
+fidelity of $3\%$ at $\ell=173$, which says nothing at $\ell\simeq267$, where
+D25 has not been run. Both ratios also divided by the superseded
+$\ell_A=272.177$; against $266.750$ they are $0.6476$ and $0.9994$, with the
+matched spectrum at $0.7723$.
+
+\texttt{c10\_\allowbreak{}oscillator\_\allowbreak{}phase.py} records that with $\Phi$
+constant the boundary value is a pure cosine of \emph{zero} phase and with
+$\Phi$ time-dependent it is not, so a criterion asking the oscillator to track
+$\cos(kr_s)$ in exact phase \emph{accepts} the undriven solution and
+\emph{rejects} the driven one. A-3 is absent, so the exact-phase result is what
+this oscillator must produce, and it is a phase error of exactly the kind the
+period gate cannot see: a test that passes on the configuration a known
+approximation produces is not evidence that the approximation is absent from
+the result.
+
+From 31 October to 3 November the released $0.9994\,\ell_A$ was read as the
+bare sound-horizon extremum, $kr_s=0.9994\pi$, delivered undriven and
+unprojected. That reading is withdrawn with the account in
+\S\ref{sec:first-peak}: the released maximum is the envelope of a term carrying
+the frame velocity, and the frame-invariant assembly, still undriven, puts the
+first maximum at $0.71\,\ell_A$ on \texttt{PLANCK\_MODEL} and $0.87\,\ell_A$ on
+Einstein--de~Sitter (\S\ref{sec:w-form}). With the radiation era solved the
+first maximum on \texttt{PLANCK\_MODEL} is at $0.770\,\ell_A$ against CAMB's
+$0.7723\,\ell_A$ (\S\ref{sec:a3-construction}), and at $206.0=0.768\,\ell_A$
+since v1.5.0, against CAMB's $206.1$ on the same $\ell_A$, so nearly all of the
+remaining displacement was the absent driving's.
+
+% === END source expansion: supplementary-materials/section-oscillator-v1.4.0.tex ===
+

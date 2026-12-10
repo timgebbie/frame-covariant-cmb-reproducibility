@@ -1,0 +1,59 @@
+% PART I -- Purpose; current situation including not-yet-gated inventory; future. 2026-10-25.
+
+% === BEGIN exact v1.3.0 source expansion: supplementary-materials/part-I-status-v1.4.0.tex ===
+% ---------------------------------------------------------------------------
+% PART I -- Purpose of This Document. The reading order the PI set: current
+% situation (including asserted/not gated), then future, then The Physics (Part II), then the
+% qualification provisions (Part III).
+%
+% THE SEAM IS DECLARED, per Coordination 2026-10-24 and the Part I
+% specification. Two regions:
+%   * PART-I GENERATED -- nothing but \input lines, from gate results.
+%   * PART-I ASSERTED  -- the claim inventory, which a gate-driven generator
+%     structurally cannot produce, because it lists claims that have no gate.
+% The check is structural: the generated region contains only \input, the
+% asserted region contains no \input.
+%
+% Until P1-B's generator exists the status table is carried in the asserted
+% region and is re-verified at the weekly theory audit, section by section.
+% Every row names its instrument; a row without one sits below the table.
+% ---------------------------------------------------------------------------
+\part{Purpose of This Document}
+\label{part:status}
+
+This supplement documents and independently verifies the mathematical and
+computational provenance of \emph{Paper~1},
+\emph{Frame covariance of CMBR lensing in the exact $1+3$ covariant
+radiation hierarchy} \citep{Gebbie2026Paper1}, specifically
+\texttt{astro-ph/9912072v4} and the approved manuscript
+\texttt{TG-FrameCovariantCMBR-v1.1.6}. Paper~1 is the \emph{provenance pivot}:
+its equation references, Table~III conventions, source corrections and
+claims determine the sequence of verification. The published antecedents
+of Gebbie and Ellis, Gebbie--Dunsby--Ellis, and
+Maartens--Gebbie--Ellis are checked as evidence for those mappings,
+not used to silently replace them. A discrepancy in Paper~1 itself
+is recorded as a Paper~1 finding. Mathematical identities, independently
+verified claims, numerical implementation choices and unresolved physics
+remain distinguished throughout.
+
+The repository's Python scripts and tests provide the existing independent
+verification of key derivations and claims of Paper~1. An implemented check,
+a passing isolated test, and a physically correct end-to-end spectrum are
+not interchangeable statements. Where the implementation does not yet
+meet an acceptance criterion, this document states the limitation at the
+point of use and retains its provenance in the accompanying audit files.
+
+The software repository's version policy is \emph{physics-facing}:
+releases are numbered by the successive physical terms admitted to the
+calculation, not by editorial, testing or formal-proof work. The scientific
+sequence and development statuses below follow the repository README at
+commit \nolinkurl{70f0f44ff8f71f0313a97c17df7fcf0b83d6b753}
+(25 October 2026). Supplement editions such as v1.3.13 record documentation
+gates and are not assertions that the repository physics release has
+advanced.\footnote{Policy authority: \texttt{README.md}, ``The release
+sequence, and what v1.5.0 needs from v1.3.0'', ``Current situation:
+v1.3.0-dev'', and ``Future situation: the route to the full spectrum'';
+repository snapshot \nolinkurl{70f0f44ff8f71f0313a97c17df7fcf0b83d6b753}.
+The supplementary editorial number and the physics release number
+are deliberately distinct.}
+

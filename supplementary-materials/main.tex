@@ -1,0 +1,781 @@
+% Computational supplement to the associated paper.
+%
+% v1.6.1, 2026-12-10.  The split (P1-T): a pure move, and nothing else.  The
+%   single file v1.6.0 becomes this master and 35 pieces under
+%   supplementary-materials/: common/ (front matter, the AI-use disclosure, the
+%   references), part-I-purpose/, part-II-physics/ (scope/, chain/,
+%   a-temperature/ for A-3 and A-5, discussion/), appendices/ and
+%   part-III-evidence/.  The pieces concatenate to v1.6.0's body byte for byte;
+%   the rendered text differs from v1.6.0's in the edition label alone, with
+%   the same pages, labels and references.  P1-B's guards (438740e) hold the
+%   layout: the master states the edition, every path is read from the root,
+%   only the master inputs prose, no piece is an orphan, and the PDF is at the
+%   root.  Conformity F and G read the whole document through
+%   scripts/_supplement.py.  Content changes come in later editions.
+%
+% v1.6.0, 2026-12-10.  The v1.6.0-dev line's first edition (P1-T), on v1.5.1's
+%   tag (d1067b8).  No equation's content changes.
+%   - Current and Future situation: v1.5.1 released on 10 December; the
+%     v1.6.0-dev line open.
+%   - sec:release-v151: v1.5.1 passes and is released.
+%   - The second step's record in the radiation era (sec:a3-construction)
+%     says it is the record made when the step was built: its numbers are
+%     that run's, and today's D46 reads differently, helium, A-5 and the
+%     photons' exit having moved them since (with Phi_A = -Phi_H the
+%     constraint fails at 2.7 to 5.7e-4 now, against the 2 to 4e-4 recorded).
+%
+% v1.5.6, 2026-12-10.  v1.5.1 scored on its regenerated tree (P1-T).
+%   - sec:release-v151: (i) restated after the build as (i-a), the exit
+%     unchanged under the integrator's tolerances, steps and quadrature, and
+%     (i-b), the places counted and gated; (ii) widened to the places; the
+%     restatement and its reason recorded, the scale first written kept as
+%     failed.  Scored from D48 and P1-B's old -> new list: (i-b) 51 and 3
+%     places, as registered; (i-a) 5.0e-11, 1.4e-11, 1.7e-5 on the
+%     predecessor's path and 5.9e-12, 9.3e-14, 7.4e-6 under A-5, against 1e-6
+%     and 2e-5; (ii) 1.65e-5 and 1.41e-6 against 1e-4; (iii) k = 900 and 910
+%     to the last bit; (iv) no verdict changed.  Below k = 30, (ii) gains its
+%     sample from the next regeneration.  The closure recorded: the
+%     predecessor's places move with ell_max and are the truncation's; A-5's
+%     are not settled.
+%   - Moved with the regeneration and restated where they stand: gate (l),
+%     1.7e-8 -> 1.8e-8; D44 (a) on LCDM, 1.8e-14 -> 1.9e-14; D44 (b),
+%     4.1e-16 -> 4.3e-16; D45's five slots against three, 4.00-4.05 on LCDM
+%     and 4.00-4.02 on PLANCK_MODEL.
+%   - D45's two paragraphs restated against its report, for numbers stale
+%     before the regeneration: the sum-back 3.99-4.01, and 4.55-4.60 above
+%     k = 400 in one Newtonian-frame form; the slots 3e-4 and the direct
+%     integral 1e-2 to 9e2 under the halving; Int V 0.99985; V = W' 1.1e-3;
+%     the cross-spectrum at l = 2-10, -0.37 to -0.26, and LCDM's -0.36.
+%
+% v1.5.5, 2026-12-09.  The v1.5.1-dev line's first edition (P1-T): the patch
+%   registered before it is built, and the sequence after v1.5.0 as the PI
+%   accepted it on 9 December.  No equation's content changes.
+%   - sec:release-v151, new: v1.5.1 is a patch.  The photons' exit from the
+%     potential's constraints must not depend on where in an oscillation it
+%     falls (T-217).  Its score: the exit epoch continuous in k on F9's grid;
+%     against a run keeping the photons to eta_0, the transfer's change below
+%     the exit's stated tolerance on a sample including k = 850 to 920; the
+%     transfer identity scored at k = 900 beside 910; every v1.5.0 gate keeping
+%     its verdict, each moved number named and evidenced again.  A verdict
+%     that changes makes it not a patch.
+%   - Future situation: the patch first, so that v1.6.0 with its new terms
+%     off returns a tagged release; v1.6.0's test under three rules (a
+%     difference at a fixed treatment of polarisation, fbar_2 = 1/10 and 1/4;
+%     the null, quartic in Phi and equal to standard lensing; the deflection
+%     counted once) and the route the PI accepted (the deflection as a
+%     remapping, the bounded remainder in the hierarchy, the seamless route as
+%     a control on a reduced range of ell); then v1.7.0, v1.8.0 the
+%     neutrinos, v1.9.0 reionisation, v1.10.0 the polarised return to the
+%     temperature at its effective coefficient (fbar_2 = 1/4) as a labelled
+%     configuration beside the unpolarised reference, v1.11.0 only if
+%     needed, the calibration repository, the v2 and v3 lines.
+%   - Current situation and sec:release-v150: v1.5.0 released on 9 December.
+%
+% v1.5.4, 2026-12-08.  v1.5.0's registration restated and scored (P1-T), the
+%   edition the v1.5.0 release carries.
+%   - The restatement of 2 December, made before any record of v1.5.0 was
+%     read: (i) from the start and against the first-order system's rate,
+%     k = 150 recorded; Delta' along the solution; the switch at z = 1360.6
+%     on the bundle's kappa'; (h) and A-3's numbers kept as registered, with
+%     their from-start and helium values beside them.
+%   - The brackets in both estimators, on the spectrum and at k = l/r_theta,
+%     the heights read against the spectrum's; the control stated, three
+%     registered rows returned to 5e-4 and the fourth 0.0013 to 0.0017 lower;
+%     D47's rows meeting the table to 4.2e-4.
+%   - Gate (k) carries the handed branch on a background with radiation as a
+%     second configuration (T-213), and scores the transfer identity at
+%     k = 910, where the photon exit is well conditioned (T-217).
+%   - A new subsection, sec:a5-scored: every registered gate holds, with the
+%     tests' own numbers; the heights against CAMB and CLASS, the polarised
+%     configuration and A-5 taken apart in four, recorded; the polarised
+%     sensitivity outside its expectation, stated.
+%   - Current and Future situation, Q16 and the paragraph above the model
+%     table follow v1.5.0 as built (T-216).
+%
+% v1.5.3, 2026-12-03.  The A-5 regeneration: the figure section re-spliced from
+%   captions/ (F2-F7 and F9-F11 carry the regenerated numbers), and the model
+%   table's notes computed from the models (T-216).  No equation's content
+%   changes.
+%
+% v1.5.2, 2026-12-01.  Notation (P1-T).  No equation's content changes.
+%   - The PI's ruling of 26 November: a symbol from a first-order
+%     gauge-invariant formalism brings an identification that holds at first
+%     order only, so notation leakage is a failure mode, recorded and gated.
+%     A paragraph, Notation leakage, after the withdrawal of Theta_ell in
+%     sec:theta-dictionary; check G of tests/frame/conformity.py.
+%   - sec:a5-construction in the covariant tau_ell.  The hierarchy, the
+%     first-order slip and quadrupole and the momentum row are written in the
+%     phase of (F.1), with tau_0 = -delta T, and the solver's (-1)^(ell+1) is
+%     stated as a map.  v1.5.1 wrote them in the solver's phase under
+%     sigma_ell, the shear's letter.
+%   - The fourth slot's standard form is read through eq:theta-dictionary,
+%     tau_2 = -(15/2) L^ext_2, where v1.5.1 quoted the comparators' own
+%     symbol, which was withdrawn on 2 November.
+%
+% v1.5.1, 2026-11-26.  The registration of v1.5.0, before any of it is built
+%   (P1-T).  A new section, sec:a5-construction, between the first acoustic
+%   peak and free streaming, as step 5 of the README's chain: the collision
+%   term with fbar_2 = 1/10 derived in index algebra (c16) and Kaiser's
+%   f_2 = 1 - fbar_2; the hierarchy with Thomson scattering and the baryons'
+%   drag; the first-order slip and quadrupole, in modes and in 1+3 form, and
+%   the switch; the damping, T-21's envelope and the brackets the two envelopes
+%   put on the heights; the fourth, in-scattered slot; helium on every
+%   background and LCDM's radiation; and the registered test, (h) to (m), with
+%   (e), (f) and (g1) kept.  The PI's rulings of 26 November: the physics is
+%   gated and the heights recorded; helium on every background, before A-5.
+%   - The polarised-coefficient paragraph called 4/5 the released value; it has
+%     been 16/15 since 15 October (S31a, T-43).  Rewritten, with the release
+%     tree's k_D at R = 0.
+%   - Q15 (helium) measured; Q16 (the hold) closed by A-5's construction; the
+%     time conversion of the estimate beside Figure 1 settled.
+%   - Two frame instruments, c16 and c17.  The bridge f_2 = 1 - fbar_2 is
+%     finding T-206.  The finding range is T-1 to T-206.
+%
+% v1.5.0, 2026-11-25.  The first edition of the v1.5.0-dev line (P1-T).  The PI's
+%   scope of 25 November: v1.5.0 is the tight-coupling transition (A-5) alone,
+%   with the diffusion scale at the oscillator's baryon loading (T-21) and
+%   LCDM_MODEL's radiation; the O(eps^2 l) couplings move to v1.6.0.  The
+%   released quadrupole feedback is unpolarised (9/10), and the polarised one
+%   (3/4) a measured sensitivity.  A-5 removes the diffusion factor from the
+%   released path, T-21 surviving as the envelope it is scored against.  Every
+%   "v1.5.0" that meant the shear couplings now reads v1.6.0; the
+%   computational label is v1.5.0-dev.
+%
+% v1.4.14, 2026-11-25.  The release edition (P1-T).  Every number quoted from an
+%   artefact the release regeneration moved is re-read against 13de4f2: the
+%   frames on Planck to 8e-15 (was 7e-15), F9's worst gap 3.2e-14, the eta_i
+%   halving 1.3e-5 (was 1.5e-5), D44's conditions (2.6e-13, 2.8e-13, 6.5e-16),
+%   (b) 4.3e-16, C_l 3.5e-14, per mode 3.0e-8, Planck 4.7e-15 and l_A 266.7,
+%   the restated D42 2.6e-15, F5 8.8e-16, criterion 5b 5.1e-6 worst and
+%   5.0e-11 median on the release tree (v1.2.0's 9.5e-6 and 2.7e-8 kept as
+%   history), D12 8.9e-16 to 1.4e-13, D13's refinement and its 0.32 to 1.82,
+%   D16's shares (94--98%, 0.01%, 0.15%) and kappa'' at eta_*.  Found on the
+%   way and brought to the shipped reports: D18's kappa'(eta_*), 4.40e2 and
+%   2.58e2 (3.82e2 and 2.64e2 were the values before T-108's correction), and
+%   D45's halving and T-191 paragraph, which described the floor before its
+%   repair.  B-18 at its sites: the paragraph title, Part I's range.  The
+%   budget's l_A = 266.750 is kept as that day's, with the release tree's 266.72.
+%
+% v1.4.13, 2026-11-25.  The model table regenerated on 4f97b35: tables/model-parameters-layout-v1.3.5.tex carries the background's photon density (T-201, T-204), which moves R(eta_*), r_s and l_A.
+%
+% v1.4.12, 2026-11-25.  The release regeneration on ee5c2e2: the figure section re-spliced from captions/ (F4, F5, F9, F10, F11 carry the regenerated numbers).
+%
+% v1.4.11, 2026-11-24.  The -H Phi_A of Annals II's (153) ruled (PI, 24 Nov).
+%   - The 1+3 equations do not carry it.  (147)'s H A_a is the commutator of
+%     u^a nabla_a with D_a; (149) writes (1/3) D_a Theta as D_a Phi_H^., where
+%     the shear-free frame's (0 alpha) constraint and E_ab equation give
+%     D_a(Phi_H^. - H Phi_A), and the lapse term cancels the commutator's.  The
+%     row is dT' = -Phi_H' + (k/3) tau_1, the step from (153) to (154) is exact,
+%     and the released expansion_coupling=False is the 1+3 equation.  The
+%     antecedent's own super-horizon condition settles it: constant under the
+%     1+3 row, drifting as -2 Phi_A ln(eta) under the printed one.
+%   - A third correction to the antecedent in the oscillator section, with
+%     eq:expansion-gradient; eq:pair-conformal and the sound-speed display
+%     carry the 1+3 row, and the antecedent's printed (152)-(153) stay as
+%     printed; the line-of-sight section's open sentence is closed.
+%   - c15, the fifteenth instrument, derives the row symbolically, with the
+%     printed form and the dropped commutator as negative controls, the
+%     super-horizon limit, and the metric's normal observers as comparator.
+%
+% v1.4.10, 2026-11-24.  The claims and evidence tables brought to v1.4.0
+% (PI, 24 November), and the figure section re-spliced from captions/.
+%   - tab:status reads the solved potential: the assembly's row carries D44's
+%     series on PLANCK_MODEL and Einstein-de Sitter, the first-peak row the
+%     registered (f) met, the plateau row the registered 0.379 Phi_A(eta_*)
+%     and CAMB's shape to 1.8%; a row for the radiation era (D46, c14) joins
+%     step four.  The paragraph mapping the frame instruments onto the table
+%     follows it: two rows name one, c14 and c3.
+%   - tab:dev-claim-tests and its introduction leave the v1.3.0-dev voice:
+%     c1 to c12 entered with v1.3.0, c13 and c14 with v1.4.0.
+%   - The release sequence by physical objective gains v1.4.0's item.
+%   - The figure section is regenerated from captions/ by
+%     scripts/make_figure_pages.py: one line moves, F9's low-l shape, 1.7% to
+%     the measured 1.8%.
+%   - Rebuilt for the parameter table bundle c8190a2 moved (omega_gamma h^2
+%     from T_0).  Equations unchanged.
+%
+% v1.4.9, 2026-11-19.  The supplement as it should read at the v1.4.0 tag
+% (PI, 19 November): v1.4.0 is the radiation era (A-3) alone, and A-5 moves to
+% v1.5.0 as its first step (PI's decision of the same day).
+%   - Every printed statement of the v1.4.0-dev line is in release voice:
+%     the abstract, Part I's situation, the Future situation's development
+%     sequence, the A-3 paragraph, the registered test's tense, the
+%     discussion's (102) item, the v1.3.0 retrospective, the planned end and
+%     Q16.  The \date label is left to scripts/bump_release.py at the tag.
+%   - A subsection on v1.4.0 joins the release history: what it establishes
+%     and what it does not.
+%   - D42's five sentences cite the instrument as it stood at bundle 3bb4490,
+%     whose column read as -C_1 was C_1's Thomson half (T-199), with the
+%     restated D42 beside them.
+%   - The finding range is T-1 to T-200.  Equations unchanged.
+%
+% v1.4.8, 2026-11-19.  The radiation era's third step on the record, the
+% regenerated figures and diagnostics read, and (F.1)'s overall sign fixed.
+%   - Step 3 (bundle 33298fc): the A-3 record at four places reads it, and
+%     (f) is the first maximum and the interior minimum and not the heights,
+%     which are recorded and gated nowhere (sites A-D, re-derived from D46,
+%     D44 and CAMB's table; two roundings measured: 1.5e-5 and 1.8%).  F9's
+%     205.5 is F9's estimator, which gives CAMB 206.1.
+%   - The places that stated v1.3.0's or step 2's Planck state as current:
+%     Part I's situation and dependency table, the A-1 paragraph, the
+%     oscillator's apportioning sentence, the first-peak comparison, the
+%     conformity section, the gates' paragraph, the v1.3.0 retrospective, the
+%     discriminator paragraph (F11 counts 21% of C_2 late on PLANCK_MODEL).
+%   - Figures regenerated (T-196, T-197): (102)'s two frames differ by a
+%     median of 89%, worst 99.9% (F5, T-59), not 15%; the autos and twice the
+%     crosses reproduce C_l to 7.2e-16 and the autos alone are off by 0.19;
+%     F5 cannot show a total common to two frames; Q5 reads F2's 0.06% and
+%     0.03%, rising with l.
+%   - sec:w-form on D44 and D45 rerun on the solved potential: (a)-(c) at
+%     their current values, (d) holding on PLANCK_MODEL (four maxima, trough
+%     at 375), EdS and LCDM moved by the first step's start (T-193), and the
+%     cross-spectra of the slots.
+%   - T-147's numbers are void as measured (T-195), in the conformity
+%     footnote and Q16; Q16 superseded for the photons as a source of
+%     gravity, the line of sight still reading the held pair (A-5).
+%   - sec:a3-construction: Annals II puts the pair on Annals I's harmonics
+%     (its D^b Q_ab relation holds for that Q_a only), so the dipole is
+%     shared and the pair's multipoles are (-1)^(l+1) times (F.1)'s; the
+%     control continuation's reversed dipole carries (F.1) with the other
+%     overall sign.  eq:pair-conformal no longer misquoted.  Step 2's dipole
+%     check recorded.  c14 gates the harmonic and the map (C14b).
+%   - Equations unchanged.
+%
+% v1.4.7, 2026-11-18.  The photons' anisotropic stress, and the edition
+% advanced for the captions regenerated under the v1.4.6 name.
+%   - sec:a3-construction: the constraint eq:stress-constraint,
+%     k^2 (Phi_A + Phi_H) = (8/5) H^2 Omega_gamma tau_2, derived from Annals
+%     II's potentials (eq:stress-potentials), MGE99's brightness moments
+%     (eq:photon-stress) and Paper 1's mode rule with Annals I's harmonic
+%     normalisation.  The sign belongs to the phase of (F.1), whose monopole
+%     is -dT; the hand-over from the pair takes -dT as that monopole.  The
+%     size outside the horizon after decoupling, eq:stress-superhorizon,
+%     -(4/15) Omega_gamma(eta_*) at sqrt 2 eta_* in a matter era and -0.042
+%     near 1.6 eta_* on PLANCK_MODEL, is registered for the second step.  The
+%     construction closes Phi_A with the constraint.
+%   - The first and second steps recorded: the source smooth across T-192's
+%     band (T-193), and (g2) for the later steps measured against the first;
+%     the second step's registrations met (D46), and the start the solve
+%     integrates is the growing mode on both constraints (T-194), the printed
+%     eq:radiation-ic being its leading order.  The energy constraint is the
+%     evolution's check and the start's condition.
+%   - Current state brought to the second step where the text said otherwise:
+%     the conformity section's footnote (its governance sentence removed),
+%     Discussion's even peaks, and the asserted-not-gated item, which is now
+%     the heights.
+%   - The frame-check inventory: c14, fourteen instruments.
+%   - Evidence regenerated from the restyled captions (bundle ad9bd77) and
+%     read under check F; the F9 maxima at v1.3.0 and with the new start.
+%   - Equations otherwise unchanged.
+%
+% v1.4.6, 2026-11-11.  The order of the author's style profile v2.0 (v1.6):
+% Discussion, AI disclosure, references, appendices (PI, 11 November).
+%   - Moved after the references, under \appendix and in this order: the
+%     scattering-strength expansion, the CDM-frame division of (102), the
+%     almost-EGS bounds, the source-distance lensing biases, and Part III
+%     (parameter and numerical evidence, numerical resolution, interpretive
+%     limits).  Part II now ends at Discussion, Implications and Open
+%     questions.  The move keeps every character of the moved text; labels
+%     are unchanged, so every reference holds and only numbering moves.
+%   - The abstract's account of the parts and the README's account of the
+%     supplement say where the appendices are.
+%   - Check F of tests/frame/conformity.py now reads every section by the
+%     rule of 4 November (bundle b013aae).
+%
+% v1.4.5, 2026-11-11.  Sequential style audit, seventh batch: the
+% scattering-strength expansion, the CDM-frame division of (102), Discussion,
+% Implications, Open questions, the almost-EGS bounds, the source-distance
+% sector paragraph, Parameter evidence, Numerical resolution.
+%   - Headings name their object, each claim moved into the paragraph's first
+%     sentence; "What is open" is "Open questions"; italic leads and italic
+%     and bold sentences restated plainly; eq:closed-form and eq:three-shifts
+%     unboxed; eq:kernel-is-cascade carries the definition of K_l and its
+%     slogan moves into the prose; stream and PI references removed.
+%   - Brought to the record.  The CDM-frame division: the printed-coefficient
+%     footnotes folded into the text, Delta C_1's normalisation settled by
+%     T-66, the by-parts repair done in sec:assembly-rederived (B-17) with the
+%     assembly of sec:w-form following, and its four open items closed.
+%     Open questions: Q12 superseded by the assembly and D45, Q13 and Q14
+%     closed by it, Q16 to be superseded by the radiation-era construction
+%     (ruled, not built; on the released path the hold stands), Q17 answered
+%     at the coefficient by D44's registration (a).  The structure-in-l
+%     paragraph states registration (d) per background: odd maxima back on
+%     Einstein-de Sitter and LCDM, one maximum on PLANCK_MODEL.  The late-term
+%     paragraphs carry D44's 2.7e-23 on Einstein-de Sitter; the Lambda
+%     backgrounds' late share is not yet reported.
+%   - Evidence (the figure captions) is left as generated from captions/.
+%   - Equations otherwise unchanged, verified by extraction.
+%
+% v1.4.4, 2026-11-11.  Sequential style audit, sixth batch: The angular
+% spectrum, Comparison and its range, Release progression.
+%   - Headings name their object (ten renamed); the italic lead and the
+%     italic and bold sentences restated plainly; eq:cl-reduced unboxed; the
+%     source-expansion marker removed; "released" means v1.3.0's assembly.
+%   - Numbers brought to the record.  The mean-square coefficient
+%     (2l+1)^2/beta_l leaves the double range at l = 1008 (exact rational),
+%     where T-17's record says ~1500; the frame gap of (102) as built is
+%     quoted by its median alone, 15% (F5, D6) [89% since F5's
+%     regeneration, T-197; v1.4.8], and the released assembly's
+%     4e-14 (D44) stands beside it; the external-code distance is the
+%     regenerated table of 31 October, 86.2% across the peaks, not the
+%     pre-repair 137%/97.8%/17.2%; the released peak is quoted at the one
+%     stated ratio, 0.71 l_A on the Planck set, and the gates are said to
+%     pass on (102) as built.
+%   - Release progression: v1.3.0's item and subsection describe the release
+%     (D44, D45, the undriven peaks, T-192) in place of the mid-development
+%     "answer so far"; the theory audit's instrument count is thirteen now;
+%     the 1.2% grid limit is recorded with S33's derivation of the grid.
+%   - Evidence (the figure captions) is left as it is: the captions are
+%     generated from captions/*.md, whose front matter carries the bold
+%     sentences, and that is a caption-file change.
+%   - Equations otherwise unchanged, verified by extraction.
+%
+% v1.4.3, 2026-11-11.  Sequential style audit, fifth batch: the frame
+% discrepancy of (102) and the line-of-sight conformity section.
+%   - Headings name their object (nine subsections renamed, the claims moved
+%     into first sentences); the repeated kappa'-flag paragraphs of the
+%     discrepancy section replaced by one pointer to sec:kappa-ledger; the
+%     three boxed equations of the conformity section unboxed; "released"
+%     means v1.3.0's assembly, and where the text meant (102) as built it
+%     says so.
+%   - The conformity section's three synthetic controls were cited to
+%     scripts never in this tree (tools/check-los-v1.3.8.py,
+%     tools/check_endpoints_opacity_v1.3.9.py) and to three audit files not
+%     in it either (REPOSITORY-CONFORMITY-v1.3.8.csv, GATE-v1.3.8-AUDIT.md,
+%     SOURCE-STATUS-v1.3.9.csv).  The controls are now the instrument
+%     tests/frame/c13_endpoint_and_late_support.py, thirteenth of the suite,
+%     with every history built in the file; the endpoint-map differences are
+%     checked against the boost generator's own prediction, and the late
+%     support against a step moved inside the scattering window.  Stale
+%     source-line numbers replaced by the names of the switches.
+%   - Physics read on the way.  The T-145 footnote reported a mechanism that
+%     T-147 had refuted; it now says so, and that the k/3 tau_1 is cancelled
+%     in the released assembly by the a B_0 Paper 1's source carries in C_0
+%     (registration (b)).  The pinned-revision table is kept as the record of
+%     25 October, with one paragraph on what v1.3.0 discharged and what is
+%     still owed; the antecedents subsection no longer calls (89)-(90) and
+%     (102) unverified, since they are derived in this document.
+%   - Equations otherwise unchanged, verified by extraction.
+%
+% v1.4.2, 2026-11-11.  Sequential style audit, fourth batch, against the
+% author's style profile v2.0 and the decisions of 4 November: the last
+% heading of Free streaming, the section on (102)'s integration by parts, and
+% the transport assembly.  The later sections had kept the earlier house
+% voice; they are brought to the voice of Sections 1-12.
+%   - Headings name their object (32 shortened, each claim moved into the
+%     paragraph's first sentence); bold and italic sentences restated plainly;
+%     eq:w-form is no longer boxed; source-expansion markers and comment
+%     blocks naming streams removed.
+%   - "Released" now means v1.3.0's assembly; where the text meant (102) as
+%     built (the 0.9994 l_A peak, the 266.6 row, the 93-97% bulk term) it now
+%     says so, with one sentence placing the rest of the established-results
+%     subsection on (102) and the configurations derived from it.
+%   - Physics read on the way.  The kappa'^2 coefficients in the scattering
+%     half's table carried a stray 1/k against eq:c1-ninety; the expansion
+%     terms of (106) are -k H (dT + 3 Phi_A), as coefficients.py builds them,
+%     not -aH dT - 3aH Phi_A; kappa'' is estimated as -kappa'^2 at the
+%     visibility maximum (c7), 1.5e5 against T-94's 1.8e5, in place of a width
+%     estimate; the sign of kappa' is fixed in decoupling.py, not at a stale
+%     line number; the "S5 repair" is named as the full-boundary configuration
+%     of the table.
+%   - Two citations of files not in this repository removed
+%     (FIGURE-1-AUDIT-v1.3.7.md, REPOSITORY-CONFORMITY-v1.3.8.csv); B-17 named
+%     where the text said "a B- number"; the self-reference of the T-192
+%     sentence points to sec:a3-construction.
+%   - Equations otherwise unchanged, verified by extraction.
+%
+% v1.4.1, 2026-11-11.  The radiation era's construction, ruled before it is
+% built, and the registered test restated before any part of it runs.
+%   - sec:a3-construction (new, in sec:first-peak): the potential is solved
+%     with the CDM and the photon-baryon fluid, not supplied; one start eta_i
+%     deep in the radiation era and outside the horizon for every k
+%     (a_i <= 1e-3 a_eq, k_max eta_i <= 1e-2), on the adiabatic growing mode,
+%     eq:radiation-ic (dT = -Phi_i/2, delta_c = delta_b = -(3/2) Phi_i,
+%     tau_1 = v_b = v_c = -(k eta_i/2) Phi_i, Newtonian frame, the velocity
+%     sign of (152)); the matter-era mode where Omega_r = 0.  Phi_H from the
+%     momentum constraint, eq:momentum-constraint, with the energy constraint
+%     as its check, since outside the horizon the comoving density contrast
+%     is O((k eta)^2) Phi.  The photons stay in the constraint after
+%     decoupling, through the hierarchy with its rank-0 and rank-1 sources:
+%     they are 15.8% of the density at eta_* on PLANCK_MODEL (a_*/a_eq =
+%     5.33), and the super-horizon potential falls 2.7% after eta_*
+%     (Kodama and Sasaki, reproduced by integration to 1e-6) where D/a falls
+%     11%.  (J.5) is not applied to the solved potential.
+%   - The registered test restated on 11 November: (g) as registered would
+%     fail for reasons that are not the radiation era ((J.5) on the
+%     Omega_r = 0 backgrounds; baryons tied to the photons), so (g1) the solve
+%     reproduces D/a there to 1e-10 with the baryons as dust, and (g2) those
+%     backgrounds keep the released potential.  Three steps, each scored
+%     against the one before; the k -> 0 Sachs-Wolfe source on PLANCK_MODEL
+%     registered at 0.379 Phi_A(eta_*), the radiation era's integrated term
+%     at -0.055 Phi_A(eta_*).
+%   - The driving potentials and the start: each says what replaces it.
+%   - Kodama and Sasaki (1984) added to the references.
+%
+% v1.4.0, 2026-11-10.  The first edition of the v1.4.0-dev line, opened after
+% the v1.3.0 release (tag v1.3.0 on 0fd58a9, supplement v1.3.33).
+%   - The date line's computational label reads v1.4.0-dev.
+%   - Part I says what v1.3.0 released and that v1.4.0 is the radiation era
+%     (A-3) with A-5; the Future situation names F11 as v1.4.0's lead figure
+%     and points to the registered test.  The finding range is T-1 to T-192.
+%   - sec:w-form, the C_1^grav under V.  (106) at the released flags
+%     (expansion_coupling=False; A_B1_PRIME_EXPANSION_TERMS=False, the
+%     comoving-k convention of T-67) is the exact derivative of the stored
+%     moment on the mode's own grid.  Off that grid the moments are held, and
+%     (106) is the pair's right-hand side on the held moments, which W needs:
+%     built from the same tau_1 as C_0, it cancels -aB_0's (k/3) tau_1
+%     identically, so C_0 - G' = -(Phi_A' - Phi_H') to 3e-16 inside and past
+%     the tight-coupling window (registered (b)).  The stored moment
+%     differentiated on the grid misses (b) by 0.09-0.25 inside the window
+%     and by order one past it, so it is D45's sum-back control and not the
+%     pairing.  The 1.3e-2 residual on PLANCK_MODEL is the start rule's
+%     (T-192): neither the acoustic grid (24 -> 96 points per period) nor the
+%     line-of-sight step moves it, and anchoring at each mode's own start
+%     takes it to 2-9e-5.  v1.3.32-33 gave it to -H Phi_A, which neither
+%     expression contains; LCDM's 4e-4 is recorded as not yet attributed.
+%   - T-192 at the Planck low-l sites: F9's bump at l ~ 7-12 is the start
+%     rule's, inside the region v1.3.0 gives to A-3.
+%
+% v1.3.33, 2026-11-04.  The abstract and Part I read for the v1.3.0 release:
+% the coefficients that fail two frame conditions are the antecedent's as
+% built, not the released ones; the released assembly sums back (D45); the
+% Planck low-l carries A-3's incomplete radiation era; the finding range is
+% T-1 to T-191.  Part I's late-time paragraph names (102) for the V D weight,
+% says the released assembly carries the integrated slot under W, and reads
+% the plateau from D45: Phi_A/3 on LCDM, 0.187 against 0.310 on PLANCK.
+%
+% v1.3.32, 2026-11-04.  The edition for the v1.3.0 release, and one sign
+% convention for the gravitational source.
+%   Release items:
+%   - D45 scored in sec:w-form: the sum-back closes; the residual is the direct
+%     integral's quadrature (falls by 4.00 as the step halves), and T-191's
+%     floor, Int V = 0.99914, goes with V = W'.
+%   - The C_1^grav under V is the oscillator's stored solution, paired under W
+%     with its exact derivative from (152)-(153); (106) is the small-scale
+%     form and its residual (4e-4 LCDM, 1.3e-2 PLANCK at k <= 100) is recorded.
+%   - PLANCK_MODEL below l ~ 30 is A-3's: the potential both slots read carries
+%     a half-present radiation era (SW source 0.187 against Phi_A/3 = 0.310);
+%     F9's dip near l = 5 is not a prediction of v1.3.0.
+%   - sec:first-peak names its object: 266.6 is (102) as built; v1.3.0 releases
+%     the frame-invariant assembly, first maximum 188.5 = 0.7067 l_A.
+%   - The reading of the v1.4.0 test (f) is restated from D45: the slots move
+%     PLANCK's first maximum down (225, 210, 195 by slot), not up.
+%   - What v1.3.0 builds is stated: the assembly with RANK_ONE_SOURCE =
+%     "paper 1"; (102) kept as built for comparison.  README: step 7; its
+%     diagnostics-table row for D45 waits on D45 entering the run script.
+%   Sign convention:
+%   B is Annals II's (67)-(68) source, standing on the left of (67), in every
+%   equation here; Paper 1's (37) is the same source on the right and is written
+%   B^P1 = -B wherever it is quoted.  S8 now states the mode coefficients once,
+%   from Annals II's definitions after its (7): aB_0 = -(k/3) tau_1,
+%   aB_1 = k(dT + Phi_A), aB_2 = a sigma.  Consequences:
+%   - eq:transport-exact carries aB on the left (it carried Paper 1's B on the
+%     right in v1.3.30-31 under the symbol S8 uses for its negative);
+%     eq:egs-shear-identity's preamble follows (B_ab = sigma_ab), the identity
+%     itself unchanged.
+%   - eq:transport and the boxed eq:w-form carry -aB_l and -W aB_l.
+%   - eq:paper1-source is printed as B^P1 = -B.  The ruling is restated in this
+%     convention: the rank-one row the frame conditions select is
+%     kC_1 = aB_1 - kappa' v_B; (89) prints -(aB_1 + kappa' v_B); the two agree
+%     with aB^P1_1 = -k(dT + Phi_A) in B_1's place, which is what the code does.
+%     The rank-zero source enters C_0 as -aB_0 = (k/3) tau_1.  A footnote
+%     records that the frame conditions fix the row, not which printed sign is
+%     at fault: against Annals II's own (13), (71) carries the Thomson term with
+%     the wrong sign, and the selected row carries the kernel derivative's sign
+%     at rank one.  No coefficient, no computed number and no frame-condition
+%     entry changes: the four-configuration table and C8h-C8k stand as scored.
+%   - README steps 2 and 7 and the c7 docstring follow; docs/THEORY-AUDIT.md
+%     regenerated for c7's new hash.
+%
+% v1.3.31, 2026-11-04.  Sequential style audit, third batch: Section 12, free
+% streaming.  The section title and four headings name their object; the
+% italic lead, two bold table sentences and a "that is the whole content" are
+% restated plainly; "a ratio of linear polynomials" is a ratio of polynomials
+% of equal degree (w_l is quadratic over quadratic); the conventions sheet is
+% named by its file and rows.  In sec:w-form, eq:transport's pointer to the
+% rank decomposition is restored to its v1.3.29 sense: its a B_l is the
+% matching's, with the sign eq:paper1-source rules.  How that mode-form sign
+% sits against the covariant placement of eq:transport-exact is read at the
+% audit of sec:w-form, not asserted before it.
+%
+% v1.3.30, 2026-11-04.  Sequential style audit, second batch: Sections 4 to
+% 11, from the theory-to-computation map to the first acoustic peak, with the
+% physics read against Paper 1 and the accepted Annals II source on the way.
+%   Physics and references:
+%   - eq:transport-exact carried a minus sign on the rank-lowering streaming
+%     term.  Paper 1 (16) and Annals II (16)-(18) carry plus on both streaming
+%     couplings, both come from e^a D_a, and only that reduces to (F.1).  The
+%     display is now in conformal time throughout (it set an overdot beside
+%     kappa'), says that its B is Paper 1's (37), the negative of Annals II
+%     (67)-(68)'s, and is attributed to (67) rather than (68).  The code
+%     integrates (F.1)-(F.4) directly, so no computed result moves.
+%   - eq:egs-shear-identity follows: it is Annals II (17) times a, with the
+%     sign of the shear and of the rank-lowering term corrected and a placed
+%     once; the paragraph holding the placement of a for audit is restated.
+%   - eq:transport (sec:w-form) names its source in the sign of
+%     eq:paper1-source, the negative of the rank decomposition.
+%   - The MGE (71) misprint footnote sets out the routes Paper 1 cites this
+%     supplement for.  The collision term with f_1 and f_2 is Paper 1's (38).
+%   - eq:153-peak carried a H Phi_A for H Phi_A in conformal time; the forcing
+%     F is written out.
+%   - Annals II section numbers are those of the accepted manuscript, as its
+%     equation numbers already were: the frames are in S2.4 (four sites said
+%     S4.1), the acoustic pair in S6.2 (S7.1), the integrated Boltzmann
+%     equation is (67)-(68) ("S4"), and a bare label, newtg, is S2.4.1.  The
+%     label dif-damp, printed as a number, is (168).
+%   - Annals II (169) obtains 8/9 and 16/15 from its own 4/5 by Kaiser's f_2,
+%     so "4/5 matches neither standard coefficient" is closed.
+%   - "The energy frame is derived" survived T-29: the frame derived from
+%     A~_a = 0 is the CDM frame.
+%   - Ma and Bertschinger's paragraph said three of the four comparators lack
+%     an external phase; the next paragraph says two, and two is right.
+%   - The frame-invariant assembly computes a spectrum in two frames (D44,
+%     4.2e-14); the paragraph saying none is computed is restated.
+%   - The source-derivative ledger names eq:c0-solved and the ruled -aB_0;
+%     "G_0 = 0 must follow" is replaced by the ruled forcing; three citations
+%     of tools/ files never in this repository are replaced by the code and
+%     the check that exist.
+%   - A-3's wiring is placed in v1.4.0, after v1.3.0 is released without the
+%     radiation era, as the development sequence of Part I has it.
+%   - The oscillator and first-peak sections withdraw the 0.9994 reading
+%     where it still stood (withdrawn 3 November); the boundary requirement
+%     carries the potential's decay into the integrated slot as well as the
+%     boundary; the A-3 test registered on 4 November on the frame-invariant
+%     assembly, (e)-(g), replaces the one registered on (102); the budget's
+%     236.6 row names the configuration that produced it.
+%   - Repetitions merged, each kept once: multipole and mode coefficients
+%     (S4, S7) and the Stewart-Walker gauge invariance of B (S7.3, S8).
+%   Style: fifty-three headings shortened to name their object, with any
+%   claim moved into the first sentence; eighteen bold sentences and the
+%   italic lead sentences unbolded; credit lines naming a role, a standing
+%   rule's section number and a stream name removed.
+%
+% v1.3.29, 2026-11-04.  Sequential style audit, first batch: the abstract and
+% Part I, against the author's style profile v2.0 and the PI's decisions of
+% 4 November (short object-centred headings, a claim moved into the first
+% sentence; history once, without bold; no governance in the printed text).
+%   - Abstract: the frame-condition result and D44's outcome stated; the
+%     finding counts, fifteen and forty-eight, were stale and are replaced
+%     by the ranges recorded (B-1 to B-17, T-1 to T-190).
+%   - Part I: eleven headings shortened; three bold sentences and two
+%     emphasised slogans unbolded or removed; a stray citation, '236.6' (a
+%     multipole, not a finding), removed; a repeated Paper 2 sentence
+%     removed; C5's analogy updated for its restored reading; the open-items
+%     table's owner column (stream names) replaced by what closes each item,
+%     and its rows brought to D44 (one closed, three updated).
+%   - sec:w-form: a private troubleshooting citation removed from the scoring.
+%   - F9 is redrawn on main from eq:assembly-invariant: its inline caption is
+%     regenerated from captions/F9, F10 is added after it, and the text's F9
+%     references (the falsifier run of 2 November, the qualification
+%     footnote, the first-peak section's opening) say which assembly they read.
+%
+% v1.3.28, 2026-11-04.  D44 scored against the registrations of 3 November,
+% in sec:w-form, as written: (a) and (b) hold on all three backgrounds; (c),
+% restated before the run as a statement about the uncollapsed identity,
+% holds, and its collapsed form fails at order one as the restatement said;
+% (d) holds on Einstein-de Sitter and fails on PLANCK_MODEL, and that loss is
+% not a frame defect.  The registration's second clause, the admissibility
+% condition as what remains, does not apply: the assembly scored satisfies it
+% by construction.  The sum-back is recorded as not closed, and D44's reversed
+% Doppler run is shown to need coefficients that break (89), so the matching
+% fixes the sign the frame test cannot.  Two headings shortened and one bold
+% sentence unbolded in the same section.
+%
+% v1.3.27, 2026-11-04.  The ruling of 3 November (eq:paper1-source) carried
+% to every site that still read the rank-zero row as built.
+%   1  The row's right-hand side is fixed by the first frame condition,
+%      eq:c0-ruled; eq:c0-solved is kept as the row with zero on the right,
+%      unboxed.  The tau_0 = 0 reading of a zero right-hand side is withdrawn,
+%      and where it fails inside (89) is recorded as not located.
+%   2  The history of T-105, T-107 and the gamma reading is stated once, in
+%      sec:ell-zero-row.  The other sites point to it: the inventory rows for
+%      c5 and c8; Rank 0 and Status in Part I; Free streaming at l = 0;
+%      Established results; the Triage A note; and, in the frame-division
+%      appendix, the partner paragraph, the shift of (102), (89)'s l = 0 line
+%      and items 3 and 4 of its open list.
+%   3  The instruments follow.  c5's gamma checks assert again, since
+%      gamma = 0 is the first frame condition.  c8 gains C8h-C8k, which
+%      reproduce the rank-zero and gravitational columns of the table under
+%      eq:paper1-source from the frame table and show that the collapsed
+%      partition is neither necessary nor sufficient.
+%   4  The first-peak paragraph whose heading inverted its body ("the second
+%      arrival is withdrawn" over a body withdrawing the first) is rewritten.
+%   Headings rewritten here are short and object-centred, following the
+%   author's style profile v2.0; the sequential style audit begins next.
+%
+% v1.3.26, 2026-11-03.  Four repairs, none of them to an argument.
+%   1  The notation table reprinted from its corrected source: Phi_A and
+%      Phi_H named with their frame dependence (each shifts by (v' + H v)/k;
+%      their difference, which sets E_ab, does not); Theta as the expansion
+%      of u^a, never a multipole; Theta_l attributed to Hu & Sugiyama's
+%      Eq. (6) and mapped to tau_l; the shear's note naming the Thomson
+%      cross-section sigma_T.  The table changed on main after the v1.3.25
+%      PDF was built, so that PDF printed the old one.
+%   2  Long file names in typewriter type made breakable, in the convention
+%      scripts/make_tables.py already uses.  scripts/build_supplement.py fails
+%      a right-margin overhang above 35pt, and four boxes exceeded it: 101.6pt
+%      and 55.6pt in two paragraphs unchanged since v1.3.14, 48.2pt in the
+%      frame-check inventory, 41.6pt in the manifest paragraph.
+%   3  The frame-check inventory (tab:dev-claim-tests) completed with C12,
+%      which it omitted from 29 October although the group, the harness and
+%      the theory audit all carry it.
+%   4  The paragraphs introducing that inventory brought to the tree: twelve
+%      instruments, not eleven; the harness gates all twelve by discovery
+%      since 27 October (T-155), where these paragraphs said it gated seven;
+%      and c10-c12 placed against the status table alongside the eight
+%      instruments the paragraph already placed.
+%   No other text of this document changed.
+%
+% v1.3.25, 2026-11-03.  One Discussion sentence brought into line with the
+% by-parts section: exchanging the weights replaces a primary reached through
+% K' by its derivative, rather than removing it; the bold span standing in for
+% a heading there removed.
+%
+% v1.3.24, 2026-11-03.  The assembly in frame-invariant slots:
+% eq:assembly-repaired extended to rank two, with the admissibility
+% condition's companion -- a rank-two term is integrated by parts once, onto
+% the slot its rank-one partner occupies, and not twice.  In a shear-free
+% frame it reduces to the Sachs-Wolfe, Doppler and integrated Sachs-Wolfe
+% terms.  The identity checked in exact symbols.
+%
+% v1.3.23, 2026-11-03.  The coefficient at fault, named from the target
+% paper's own source equation: the rank-one gravitational source enters (89)
+% with the wrong sign against the Thomson term, and the rank-zero source is
+% dropped.  With both corrected the three frame conditions hold identically;
+% either alone fails, which is why T-105 was refuted when tried by itself.
+% The repair registered before it is built.  Delta C_0 /= 0 withdrawn as an
+% outcome.
+%
+% v1.3.22, 2026-11-03.  Content corrections to v1.3.21, each a withdrawal, a
+% restatement or an addition and none a compression.  The account of the
+% missing peak series built on the kernel weights is withdrawn (a kernel that
+% differentiates displaces a series and cannot erase one), with both registered
+% falsifiers recorded as run.  Added: the three conditions a change of frame
+% imposes on the line-of-sight coefficients, derived without the visibility
+% collapse, and their score on this bundle's sets -- the scattering pairing
+% holds, the rank-zero and gravitational pairings fail, the second by exactly
+% 2 C_2'.  The rank-zero frame rule recorded as measured.  The first-peak
+% readings scoped to an assembly that carries the oscillation.  source/ named
+% for the edition it freezes.
+%
+% v1.3.21, 2026-10-31, P1-T.  Content corrections to v1.3.20, carrying the
+% acoustic-scale repair this document had not propagated, three errors of its
+% own, the map from tau_l to the comparators' Legendre coefficients (written
+% Theta_l until 2 November), a scalar-sector narrowing of the
+% source-distance lensing section, and the layout gate.  Nothing compressed.
+%
+% v1.3.20, 2026-10-30, P1-T.  Nine changes, all of them corrections or
+% insertions and none of them a compression.
+%   1  The loading ratio names its species and states that cold dark matter
+%      does not scatter.
+%   2  The harmonic-normalisation claim is withdrawn: alpha_l is DEFINED as
+%      (2l+1)/beta_l, so the cancellation is a substitution and the spectrum
+%      cannot adjudicate the convention.  Appendix F is what does.
+%   3  The scattering expansion gains operator ordering, and the result that
+%      its dropped term equals its own first-order term at eta_*, because
+%      D t_c = +1 there exactly.
+%   4  Section 15's premise is order-counted.  A tilt leaves l>=2 invariant at
+%      first order, so a frame residual is at most O(v); 9.99e-1 is measured.
+%   5  The almost-EGS section gains its hypotheses, read off the rank-two row
+%      of the hierarchy already printed here rather than cited.
+%   6  A new section on source-distance lensing bias, in the PI's register.
+%   7  The first-peak budget is rebuilt.  Its two-equal-halves reading rested
+%      on a configuration this document refutes 1300 lines later, on a step
+%      that is not a step of this bundle, and on a denominator its own
+%      generator no longer returns.  Every measured number is kept.
+%   8  The Discussion's sampling claim is corrected: the bound it named is the
+%      bound the grid was derived from, so it cannot bind.  Two tighter ones
+%      are named, with exact k-independent margins.
+%   9  Two voice defects inside P1-T's declared sections.
+%
+% Build: python3 scripts/build_supplement.py, never latexmk alone: the script
+% compiles twice, fails on any error and on an overhang above 35pt, and is
+% byte-reproducible (only after locked assets have passed hash checks).
+%
+% THIS FILE IS THE MASTER (v1.6.1). It carries these comments, the preamble and
+% the title page, and inputs the document's pieces in reading order; only it
+% inputs prose, and a piece inputs generated assets alone -- tables/, tikz/,
+% figures/. Every path is read from the bundle root, where the build runs. The
+% pieces are contiguous slices of the single file v1.6.0 was, cut at section
+% boundaries, so every former fragment's BEGIN/END provenance comments travel
+% with the text they bracket. The rendering is SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf
+% at the root.
+%
+% Structure follows the house exemplar,
+% github.com/timgebbie/correlation-emergence-reproducibility:
+% Scientific scope -> Theory-to-computation map -> the physics -> Parameter and
+% numerical evidence -> Numerical resolution and reproducibility -> Interpretive
+% limits. Different physics, same structure.
+%
+% Tables are original GENERATED files: scripts/make_tables.py -> tables/*.tex.
+% The original generated figure-page section is inlined without alteration.
+% Regenerate only in the source project; review the diff before re-importing.
+% Its generator is scripts/make_figure_pages.py (source-project version).
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{caption} % local per-table caption widths, no content alteration
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{titlesec} % chapter-like Part I--III titles only
+\titleformat{\part}[display]{\normalfont\Huge\bfseries}{Part \thepart}{0.7em}{}
+\titlespacing*{\part}{0pt}{0pt}{3.0ex}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl} % permit wraps in preserved file, object and test names
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
+\author{Tim Gebbie}
+\date{Supplement v1.6.1 --- 10 December 2026\\
+  Paper~1 verification ledger and chapter layout; computational v1.6.0-dev}
+
+\begin{document}
+\input{supplementary-materials/common/front-matter}
+\input{supplementary-materials/part-I-purpose/purpose}
+\input{supplementary-materials/part-I-purpose/current-situation}
+\input{supplementary-materials/part-I-purpose/future-situation}
+\input{supplementary-materials/part-II-physics/scope/scientific-scope}
+\input{supplementary-materials/part-II-physics/scope/theory-to-computation-map}
+\input{supplementary-materials/part-II-physics/scope/acceptance-spine}
+\input{supplementary-materials/part-II-physics/scope/conventions}
+\input{supplementary-materials/part-II-physics/chain/covariant-hierarchy}
+\input{supplementary-materials/part-II-physics/chain/generic-source-derivatives}
+\input{supplementary-materials/part-II-physics/chain/frames-and-specialisation}
+\input{supplementary-materials/part-II-physics/chain/acoustic-oscillator}
+\input{supplementary-materials/part-II-physics/a-temperature/first-acoustic-peak}
+\input{supplementary-materials/part-II-physics/a-temperature/tight-coupling-transition}
+\input{supplementary-materials/part-II-physics/chain/free-streaming}
+\input{supplementary-materials/part-II-physics/chain/integration-by-parts}
+\input{supplementary-materials/part-II-physics/chain/transport-assembly}
+\input{supplementary-materials/part-II-physics/chain/frame-discrepancy}
+\input{supplementary-materials/part-II-physics/chain/line-of-sight-assembly}
+\input{supplementary-materials/part-II-physics/chain/angular-spectrum}
+\input{supplementary-materials/part-II-physics/chain/comparison-and-range}
+\input{supplementary-materials/part-II-physics/chain/evidence}
+\input{supplementary-materials/part-II-physics/chain/release-progression}
+\input{supplementary-materials/part-II-physics/discussion/discussion}
+\input{supplementary-materials/part-II-physics/discussion/implications}
+\input{supplementary-materials/part-II-physics/discussion/open-questions}
+\input{supplementary-materials/common/ai-disclosure}
+\input{supplementary-materials/common/references}
+\input{supplementary-materials/appendices/scattering-strength-expansion}
+\input{supplementary-materials/appendices/cdm-frame-division}
+\input{supplementary-materials/appendices/almost-egs-bounds}
+\input{supplementary-materials/appendices/source-distance-lensing}
+\input{supplementary-materials/part-III-evidence/parameter-and-numerical-evidence}
+\input{supplementary-materials/part-III-evidence/numerical-resolution}
+\input{supplementary-materials/part-III-evidence/interpretive-limits}
+\end{document}

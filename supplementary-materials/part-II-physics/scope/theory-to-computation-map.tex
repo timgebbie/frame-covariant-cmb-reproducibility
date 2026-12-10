@@ -1,0 +1,41 @@
+\section{Theory-to-computation map}
+\label{sec:theory-map}
+Table~\ref{tab:equations} links each published equation the numerics implement to
+its provenance and to the \texttt{.py} file and object implementing it, together
+with the test that checks it. Table~\ref{tab:notation} gives the notation and the
+names the quantities carry in the code.
+
+Both are \emph{generated} from \texttt{config/implementation-register.toml} by
+\texttt{scripts/make\_tables.py}, and \texttt{tests/test\_register.py} resolves
+every module, object and test named in them. The
+reformatted Table~\ref{tab:equations} retains all six generated fields and
+all 56 records, but displays the module, object and check on separate lines.
+The generated source is preserved unchanged for comparison.\footnote{The provenance error is in the implementation register, not in Paper~1.
+The first two Annals~I rows of the generated equation table cite (24) and
+(25) for $\beta_\ell$ and its recurrence. Published Annals~I, p.~294
+(PDF page~10), instead prints $\beta_\ell$ as Eq.~(23), its recurrence
+as Eq.~(24), and an angular-correlation expansion as Eq.~(25).
+Paper~1 Table~III C5.2--C5.3 correctly cites (23)--(24).
+The original generated table cells remain unchanged for source--render
+provenance; the wrong references are corrected \emph{here}, not silently
+rewritten in the generated registry. The register's two rows still read
+(24) and (25), the numbers of the 1999 \emph{Annals~I} manuscript source.}
+
+The harmonic normalisation is
+$Q_{A_\ell}=(-k_{\rm phys})^{-\ell}\mathrm{D}_{\langle A_\ell\rangle}Q$. Both
+candidate conventions are run end to end; only this one reproduces the real,
+opposite-sign form of the external
+hierarchies.\footnote{\emph{Annals~I} prints $(-1)^\ell$ at the corresponding
+step where its own definition gives $i^\ell$. The covariant multipole
+$\tau_{A_\ell}$ is invariant under the choice, so the misprint never produced a
+wrong result; the mode coefficients are not invariant, and the two statements are
+distinct. Both are asserted as tests. A misprint, recorded in
+\texttt{provenance/\allowbreak{}ANNALS-II-\allowbreak{}ANTECEDENT-\allowbreak{}AND-\allowbreak{}CORRECTIONS-\allowbreak{}v1.md}.}
+
+Nomenclature is kept strictly separate: $\tau_\ell$ are mode
+coefficients and $\tau_{A_\ell}$ are multipole coefficients, and
+\S\ref{sec:hierarchy} states why every released figure plots the second.
+
+\input{tables/equations-layout-v1.3.5.tex}
+\input{tables/notation-layout-v1.3.5.tex}
+

@@ -1,0 +1,155 @@
+\section{The almost-EGS bounds}
+\label{sec:egs}
+The Ehlers--Geren--Sachs theorem states that exact CMB isotropy for all
+fundamental observers in an expanding dust universe forces exact
+Friedmann--Lema\^itre--Robertson--Walker geometry. The \emph{almost}-EGS theorem
+of Stoeger, Maartens \& Ellis, \emph{Ap.~J.} 443, 1 (1995) relaxes that
+to bounds: limits on the CMB multipoles $\tau_{A_\ell}$ become limits on
+$\sigma_{ab}$, $\omega_{ab}$, $\dot u_a$, $E_{ab}$ and $H_{ab}$.
+
+Those bounds are stated in the covariant multipoles, not in mode
+coefficients, which is what this bundle computes and what a gauge-fixed code
+cannot supply without a translation. Applying them is work for this
+formalism, and it is v2.0.0 work, because it is a calibration against data
+rather than an analytical reconstruction.
+
+\subsection{The hypotheses}
+\label{sec:egs-hypotheses}
+
+The bounds require four objects, and three of them are derivatives. The step
+from a bound on the multipoles to a bound on the geometry is one row
+of the hierarchy already printed at \eqref{eq:transport-exact}, and it can be
+written out. The rank-two gravitational source is
+$\mathcal B_{ab}=\sigma_{ab}$, on the left of \eqref{eq:transport-exact}, and
+$(\ell+1)/(2\ell+3)$ is $3/7$ at $\ell=2$, so that row rearranges to
+\begin{equation}
+  a\sigma_{ab}
+  =-\Big[\tau'_{ab}
+  +a\Big(\tfrac{3}{7}\mathrm D^c\tau_{abc}
+  +\mathrm D_{\langle a}\tau_{b\rangle}\Big)
+  +\kappa'\big(\tau_{ab}-\mathcal S_{ab}\big)\Big],
+  \label{eq:egs-shear-identity}
+\end{equation}
+which is \emph{Annals~II}'s Eq.~(17) multiplied through by $a$. Nothing is
+approximated between the printed row and \eqref{eq:egs-shear-identity}: the
+shear has been isolated on the left, and no term has been dropped, added,
+expanded or reordered. Whatever an almost-EGS
+argument is in general, in
+these variables it has to pass through this identity, and the hypotheses it
+needs can be read off it.
+
+\paragraph{The four objects.} A bound on the quadrupole alone does not bound
+the shear. Four objects stand on the right of \eqref{eq:egs-shear-identity}
+and $\tau_{ab}$ is one of them. Of the other three, $\tau'_{ab}$ is a time derivative at the
+same rank, $\mathrm D^c\tau_{abc}$ is a spatial divergence one rank up, and
+$\mathrm D_{\langle a}\tau_{b\rangle}$ is a spatial gradient one rank down.
+What the argument needs is therefore a bound on a band of three consecutive
+ranks together with their first derivatives, and that is a different
+assumption from a bound on each multipole separately: a sequence can be
+uniformly small and have large derivatives. This document records no bound on
+any of the four, and \S\ref{sec:open-questions} is where that stands.
+
+\paragraph{The collision residual.} The collision residual is largest where
+the quadrupole is made. This release takes $\bar f_2=0$, so $\mathcal S_2=0$ by approximation A-5, and
+the final term of \eqref{eq:egs-shear-identity} is $-\kappa'\tau_{ab}$ exactly.
+With A-5's $\bar f_2=\tfrac1{10}$ it is $-\tfrac9{10}\kappa'\tau_{ab}$
+(\S\ref{sec:a5-construction}).
+$\kappa'$ is not small near last scattering; it is the rate whose exponential
+integral defines the visibility, and \S\ref{sec:kappa-ledger} places the
+visibility maximum at $\kappa''=-\kappa'^2$. The one term carrying no
+derivative is therefore weighted by the largest rate in the problem over
+exactly the interval in which $\tau_{ab}$ is generated. A bound stated for the
+free-streaming era and a bound stated through recombination are different
+statements, and only the second has to carry $\kappa'\tau_{ab}$ where
+$\kappa'$ is at its largest.
+
+\paragraph{The threading.} $\mathrm D_a$ is fixed by the threading, so
+these hypotheses are not threading-invariant. Every spatial derivative in
+\eqref{eq:egs-shear-identity} is the projected derivative built from
+$h_{ab}=g_{ab}+u_au_b$, and $\tau_{A_\ell}$ is a PSTF tensor about the same
+$u^a$ by \eqref{eq:pstf-expansion}. Both are properties of a threading in the
+sense of \S\ref{sec:frames-specialisation}, a smooth congruence over a
+region and not a unit vector at an event. Two threadings related by a tilt do not
+share $h_{ab}$, so they do not share $\mathrm D_a$, and the statement that the
+multipoles and their spatial gradients are small is indexed by the congruence
+it is made about. An almost-EGS cosmology is not specified until its threading
+is named. That is what makes the CDM and the Newtonian threadings two settings
+for one theorem rather than two descriptions of one setting, and
+\S\ref{sec:frame-discrepancy} is the measurement of how far apart they are.
+
+\paragraph{The placement of $a$.} \eqref{eq:transport-exact} is in conformal
+time throughout, so \eqref{eq:egs-shear-identity} carries one factor of $a$ on
+the shear and on each spatial derivative, and none on $\tau'_{ab}$ or on the
+$\kappa'$ term. Until v1.3.30 the row combined an overdot with $\kappa'$ and the
+placement was held for audit; placing $a$ multiplies terms and can neither
+remove one nor introduce one, so which objects an almost-EGS argument must
+bound was not affected, and how large each contribution is can now be read
+from the identity as it stands.
+
+\paragraph{The exact hierarchy.} The exact hierarchy adds terms to this
+identity and removes none. \eqref{eq:transport-exact} is the reduced
+transport equation. The exact
+brightness hierarchy of Paper~1, Eq.~(16) carries acceleration, shear and
+vorticity multiplying the anisotropy multipoles, and this row omits those
+products; restoring them puts further terms on the right of
+\eqref{eq:egs-shear-identity} beside the four already there. Four is therefore
+a floor on the number of objects to be bounded, and the three statements above
+are made in the direction that survives the restoration.
+
+\paragraph{The $H_0$ posteriors.} The $H_0$ posteriors are where this would
+show, and the question is not posable until the threading is named. In an
+explicitly defined almost-EGS cosmology, one whose threading is named, whose
+anisotropy bound is stated with the derivative bounds
+\eqref{eq:egs-shear-identity} requires, and whose collision term is
+declared, can a unified $1+3$ covariant treatment of collisionless matter
+beyond dust at low redshift and of source-resolved CMB propagation at high
+redshift produce a measurable shift or broadening of the corresponding $H_0$
+posteriors, once both are computed for the same observer congruence and the
+same observable endpoints? Nothing in this release answers it. It is recorded
+because the identity above is what would have to be evaluated to begin, and
+because the question is not well posed until the threading is named, which is
+the content of this subsection.
+
+% --------------------------------------------------------------------------
+\subsection{The table v2.0.0 fills}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The structure v2.0.0 fills. No cell is computed at v1.0.0, and
+none is quoted here from memory: observational columns are filled from the
+mission papers at v2.0.0 under the same rule that equation numbers are resolved
+from the source.}\label{tab:egs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Mission} & \textbf{$\ell$ reach} & \textbf{bound, standard CDM} & \textbf{bound, $\Lambda$CDM} \\
+\midrule
+COBE-DMR (1992)   & $\lesssim20$   & \emph{the original} & \emph{not in the original} \\
+WMAP (2003--2013) & $\lesssim1000$ & pending & pending \\
+Planck (2013--2018)& $\lesssim2500$ & pending & pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The two columns.} The table needs both columns because the
+original bounds were derived for a CDM model, not for $\Lambda$CDM, and the
+difference is not cosmetic. The argument converts multipole limits into limits on $\sigma/H$ using
+the background expansion, and $\Lambda$ changes $H(z)$ at low redshift. More
+sharply, $\Lambda$ adds a source the original did not have: the late integrated
+Sachs--Wolfe effect contributes to exactly the low-$\ell$ multipoles the COBE
+bounds rest on. In standard CDM it is absent, since $\Phi$ is constant, which
+this bundle's growth factor reproduces to six figures, and in $\Lambda$CDM it
+is not, $\Phi$ falling to $0.779$ of its early value by today. A low-$\ell$
+limit therefore constrains a different combination in the two models, so a
+bound
+quoted for one is not a bound for the other. The CDM column has a published
+precedent; the $\Lambda$CDM column is new.
+
+\paragraph{Beyond v2.0.0.} The published bounds are first order in the anisotropy
+parameter. The natural extension is the next order, and this project is placed to
+make it because v1.6.0 supplies the $O(\varepsilon^2\ell)$ couplings a
+second-order argument needs and no external code carries them. Stated as a
+direction and not a plan: it is gated on v1.6.0, and the correction's sign and
+size are unknown until it is done. It is recorded so the v2.0.0 table is built in
+a shape that can take it. See
+\texttt{provenance/ALMOST-EGS-BOUNDS-v1.md}.
+

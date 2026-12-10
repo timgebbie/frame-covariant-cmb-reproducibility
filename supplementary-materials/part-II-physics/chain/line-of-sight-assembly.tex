@@ -1,0 +1,430 @@
+% ===========================================================================
+\section{Line-of-sight assembly and repository conformity}
+\label{sec:los-conformity-v138}
+
+This section checks the full assembly rather than individual coefficients.
+It introduces no additional collision term or physical effect. The published
+antecedent is the general, almost-Friedmann--Lema\^itre integral solution
+of \citet{GebbieDunsbyEllis2000}, Eq.~(102), with the definitions and
+PSTF mode normalisation of \citet{GebbieEllis2000}. The description of
+frame covariance is that of \citet{Gebbie2026Paper1}, especially
+Secs.~II--III and V--VI. Paper~1 governs which published antecedent equation and correction is
+used at each step. The journal pages test the fidelity of that assignment;
+where the mapping or derivation has not been independently checked, the
+attribution remains unverified instead of being silently substituted. The
+three synthetic controls of this section are the instrument
+\texttt{c13\_\allowbreak{}endpoint\_\allowbreak{}and\_\allowbreak{}late\_\allowbreak{}support.py}
+of \texttt{tests/frame/}, which imports no project code; earlier editions
+cited them to scripts outside the tree.
+
+\subsection{The conditional integral}
+
+Keep $u^a$ arbitrary and let $f$ identify the threading only after the
+source has been written. The following is a \emph{conditional} mathematical
+object, not an assertion that the exact brightness hierarchy reduces to
+it. Define the common conformal-time kernel and weight
+\begin{equation}
+ K_\ell(\eta,k)=j_\ell[k(\eta_0-\eta)],\qquad
+ P(\eta,k)=W(\eta)\mathcal D(\eta,k),\qquad
+ W'=\mathcal V=\kappa'W .
+ \label{eq:v138-kinematical-definitions}
+\end{equation}
+For each chosen frame, consider the complete three-rank integral
+\begin{equation}
+ I_\ell^{(f)}=
+ \int_{\eta_*}^{\eta_0}\!P
+ \bigl[C_0^{(f)}K_\ell+C_1^{(f)}K_\ell'
+                    +C_2^{(f)}K_\ell''\bigr] \,\mathrm d\eta .
+ \label{eq:v138-unintegrated}
+\end{equation}
+No assumption about the vanishing of either endpoint has entered.
+Integration by parts twice gives the bulk term
+\begin{align}
+ S^{(f)}_\ell
+ &= P C_0^{(f)}-(P C_1^{(f)})'+(P C_2^{(f)})''\\
+ &=P(C_0^{(f)}-C_1^{(f)\prime}+C_2^{(f)\prime\prime})
+   -P' C_1^{(f)}+2P'C_2^{(f)\prime}+P''C_2^{(f)} .
+ \label{eq:v138-source-product}
+\end{align}
+The boundary is the upper value minus the lower value of
+$PC_1K_\ell+PC_2K_\ell'-(PC_2)'K_\ell$. For $\ell\ge2$,
+$K_\ell(\eta_0)=K_\ell'(\eta_0)=0$, subject to finite
+coefficient products. With $x_*=k(\eta_0-\eta_*)$ the remaining endpoint is
+\begin{align}
+ E_{*,\ell}^{(f)}={}&
+ \big[(PC_2^{(f)})'-PC_1^{(f)}\big]_*
+        j_\ell(x_*)
+ + k [PC_2^{(f)}]_* j_\ell'(x_*) .
+ \label{eq:v138-source-endpoint}
+\end{align}
+Thus $I_\ell^{(f)}=E_{*,\ell}^{(f)}+
+\int_{\eta_*}^{\eta_0}S_\ell^{(f)}K_\ell\,\mathrm d\eta$.
+This equality is a product-rule identity under the stipulated source.
+It is not sufficient to establish that the \emph{published} Eq.~(102)
+contains precisely \eqref{eq:v138-unintegrated}, or that $P$ may be
+chosen arbitrarily.\footnote{In particular, the scalar boundary term in
+this identity contains $(PC_2)'_*$, and the bulk contains derivatives of
+$P$; the printed slow-decoupling solution must be compared with the
+source equations, approximation order and harmonic conventions in the
+published journal before replacing either.}
+
+Where $\mathcal D$ depends on time,
+$P'=\mathcal V\mathcal D+W\mathcal D'$ and
+$P''=\mathcal V'\mathcal D+2\mathcal V\mathcal D'
++W\mathcal D''$. Dropping these terms is an additional assumption,
+not a consequence of tight coupling. The rate $\kappa'$ here is
+conformal; proper-time kinematic derivatives require their stated
+factor of $a$. The wavenumber in $K_\ell$ is comoving and constant in
+$\eta$, and must not be interchanged with $k_{\rm phys}=k/a$ when
+applying the derivative identities.
+
+\subsection{The opacity ledger and a negative control}
+
+The scattering term must be counted \emph{once}. If the Thomson part
+of a coefficient is $C_1^{\rm T}=-\kappa'\hat v_B$, then
+\begin{equation}
+ W C_1^{\rm T}
+   =-\mathcal V\hat v_B,\qquad
+   \mathcal V C_1^{\rm T}
+   =-W(\kappa')^2\hat v_B .
+ \label{eq:v138-opacity-ledger}
+\end{equation}
+These are distinct except at special values of the rate. The first
+expression is an algebraic identity, while the second is the result of
+applying an additional visibility factor to an already rate-bearing
+coefficient. Neither expression alone specifies the correct collision
+source: the Thomson hierarchy and the integrating factor must supply
+that choice. C13a measures the difference on a history whose rate is not
+constant: the ratio of the second expression to the first is $\kappa'$
+itself, which spans a factor $245$ across the support of the rate, and the
+best constant rescaling of the first onto the second leaves $0.21$ of the
+twice-counted integrand unexplained.
+
+\subsection{Frame agreement}
+
+Frame agreement is a statement about the observed distribution at a fixed
+measured observer and emitter: it is independent of the intermediate choice
+of $u^a$. The small-tilt
+multipole rule used in \citet{GebbieDunsbyEllis2000}, and in Paper~1,
+does not assert equality of \emph{raw} frame-labelled high-multipole
+coefficients when the direction bases and endpoints have not been
+identified. Paper~1, Eqs.~(73)--(75), supplies the
+Doppler--aberration relabelling; the exact statement is made for the
+photon distribution on phase space, while the displayed multipole law
+is an expansion at the stated order.
+
+For the conditional integral above, a valid algebraic comparison of
+frames $N$ and $C$ with \emph{common} $P$ is
+\begin{equation}
+ \Delta I_\ell=\Delta E_{*,\ell}
+ +\int_{\eta_*}^{\eta_0}\!\mathrm d\eta\,K_\ell
+ \bigl[P\Delta C_0-(P\Delta C_1)'
+                    +(P\Delta C_2)''\bigr],
+ \quad \Delta X=X^{(C)}-X^{(N)} .
+ \label{eq:v138-frame-residual}
+\end{equation}
+For different weights the correct comparison is instead the difference
+of the two complete weighted integrals; setting the weights equal is
+not innocuous. The physical frame test asks whether \emph{both}
+calculations, transported to the same physical endpoint frames,
+yield the same measured sky, including the finite Doppler--aberration
+map and the rank-two boundary. A vanishing difference in only the
+rank-one source, the by-parts identity, or a pair of common-weight
+spectrum routes is not that test.\footnote{The existing frame tests can
+localise errors because both frames share many inputs. They cannot
+automatically certify inputs shared by both. The test must therefore
+retain the independently measured low-$\ell$ spectrum and the acoustic
+peak structure as separate physical checks.}
+
+\subsection{The pinned revision}
+
+The repository was inspected read-only at commit
+\nolinkurl{70f0f44ff8f71f0313a97c17df7fcf0b83d6b753} of 25~October~2026,
+which the tree's history carries. The statements in the table are about
+code paths and the switches that select them, named so that they can be
+found at any later revision; no full scientific run is implied. The third
+column is the check that was owed at the inspection, and the paragraph after
+the table records what the release of v1.3.0 has discharged since.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module / setting} & \textbf{Observed at the inspection} & \textbf{Check owed at the inspection} \\
+\midrule
+\texttt{coefficients.py} & The frame constructors select the corrected monopole row
+($C_0=-a\mathcal B_2/3$) through \texttt{MONOPOLE\_ROW}. The direct
+\texttt{match\_coefficients} helper still defaults its correction flag to
+\texttt{False}; other variants are available as controls. & Confirm the complete row from the
+published matching prescription, rather than from the normalisation
+identity alone. \\
+\texttt{integral\_solution.py} & Printed-style boundary, shear
+boundary and bulk are evaluated separately. Optional switches vary
+weights and add candidate partner terms. & Establish a single physical
+source and both boundary conditions before selecting a switch. \\
+\texttt{two\_frame.py} & \texttt{transfer\_by\_rank}, the rank
+decomposition released at v1.2.0, has \texttt{B\_SLOT\_REPAIR=False}; the
+control dictionary \texttt{BULK\_SOURCE\_CONTROLS} is empty by default. & Demonstrate a traced, end-to-end test with every
+nondefault source control reported and with both frames mapped to
+common endpoints. \\
+\texttt{pipeline.py} & Gravitational and Doppler weighting can be
+specified independently; omission of the Doppler override retains the
+existing selection. & Verify the late-time ISW contribution and the
+source-specific visibility weighting against the chosen physics. \\
+\texttt{frame\_transform.py} & The reduced and unreduced dipoles are
+shifted by different $k$ factors. & Carry the same conventions into the
+matched coefficients, derivatives and observed sky. \\
+\texttt{TAU\_CONTINUATION} & The default is \texttt{freeze}: the acoustic
+pair is held at its value at the end of the coupling window. A
+\texttt{free\_stream} branch exists, and carries no gravitational source. & Test the physical
+handover and the $C_0$--dipole cancellation before removing the
+late-time visibility suppression. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The by-parts branch, \texttt{by\_parts\_weight\_terms} in
+\texttt{integral\_solution.py}, adds the two $C_2$ weight derivatives
+without adding $-\mathcal VC_1$ as a separate term; other switches
+reconstruct different brackets. Read as an implementation of
+\eqref{eq:byparts} the branch does not conform to it, and it is a control:
+its default is \texttt{False}, and \texttt{transfer\_by\_rank} reaches it
+only through \texttt{BULK\_SOURCE\_CONTROLS}, which is empty in the released
+path, so the bracket the pinned revision integrates is (102) as
+printed.\footnote{Compare the branch with \eqref{eq:v138-source-product}.
+The default switches are the module constants of
+\texttt{functions/spectra/two\_frame.py} named in the table.}
+
+Since the inspection, v1.3.0 has discharged three of the checks owed. The
+$\ell=0$ row is settled by the frame conditions, C8h--C8k
+(\S\ref{sec:ell-zero-row}), and \texttt{covariant\_coefficient\_sets} sets
+\texttt{RANK\_ONE\_SOURCE} to Paper~1's source at run time, so $C_0$ carries
+$a\mathcal B_0$ on the released route while the module default stays the
+antecedent's. The end-to-end two-frame test exists: D44 draws one $C_\ell$
+in both frames to $2\times10^{-14}$ from the assembly of
+\eqref{eq:assembly-invariant} in \texttt{line\_of\_sight.py}, which places
+the gravitational slots at $W$ and the scattering slot at $\mathcal V$ by
+construction, so no weight switch selects them; and its registration
+\emph{(a)} measures the frame shift of the matched coefficients at
+$10^{-13}$, the check the \texttt{frame\_transform.py} row asked for. Three
+things are still owed. The late integrated term on the $\Lambda$ backgrounds
+is measured (F11, D45) and scored by no registration of \S\ref{sec:w-form}. The
+photon hierarchy past decoupling is built as the photons' source of gravity
+(\S\ref{sec:a3-construction}), and the line of sight read the held pair until
+v1.5.0, which carries the photons through the transition on their own
+hierarchy (\S\ref{sec:a5-construction}). And the spectrum's heights are
+recorded beside \emph{(f)} and gated nowhere (\S\ref{sec:a5-scored}).
+
+\subsection{Acceptance order for the physical spectrum}
+
+An acceptance test must first fix the published equations and
+conventions, then test the matching rows and derivatives, then
+compare two frames with all endpoints transformed, and only then
+compare $C_\ell$ against independently produced numerical spectra.
+For Einstein--de Sitter the late integrated Sachs--Wolfe source must
+vanish under the assumed constant potential; for the $\Lambda$ models
+it must be permitted to accumulate after the visibility has closed.
+A source weighted only by $\mathcal V$ cannot pass that late-time test
+if its potential evolution occurs where $\mathcal V$ is negligible. The
+assembly of \eqref{eq:assembly-invariant} carries the integrated term at
+$W$, and on Einstein--de~Sitter its slot holds $2.3\times10^{-23}$ of the
+power (registration \emph{(c)}, \S\ref{sec:w-form}). On
+\texttt{PLANCK\_MODEL}, with the potential solved, $20\%$ of today's $C_2$ is
+laid down after the visibility has closed (F11), and no registration scores
+the $\Lambda$ backgrounds against this condition.\footnote{\texttt{TAU\_CONTINUATION="freeze"} in
+\texttt{functions/spectra/pipeline.py} holds the acoustic pair at its value
+at the end of the coupling window, on the released route as on (102)'s.
+Finding T-145 read the freeze as what prevents the $C_0$--dipole
+cancellation at late times, and T-147 re-scored that on $\Lambda$CDM and the
+Planck set by removing the freeze. T-147's numbers are void as measured: the
+free-streaming continuation it ran on handed the pair over with its monopole
+and dipole in reversed relative phase (T-195), and they are re-measured at
+the next full regeneration. The mechanism does not rest on them. In
+the released assembly the $\tfrac k3\tau_1$ in $-C_1^{\rm grav\prime}$ is
+cancelled by the $a\mathcal B_0$ that Paper~1's source carries in $C_0$,
+which registration \emph{(b)} of \S\ref{sec:w-form} measures to
+$4.3\times10^{-16}$, and no late-time limit of $\tau_1$ is involved. The
+freeze remains a defect in its own right: the \texttt{free\_stream} branch
+carries no gravitational source, and the continuation the radiation era
+asks for is the hierarchy with its rank-zero and rank-one sources, which the
+construction carries as the photons' source of gravity
+(\S\ref{sec:a3-construction}), and since v1.5.0 the line of sight reads it
+through the transition (\S\ref{sec:a5-construction}).}
+These are separate conditions from the existence of acoustic
+oscillations in the source or the agreement of two internally shared
+normalisation routes. The released spectrum is therefore a reconstruction
+of the line of sight and not yet the physical $C_\ell$. On the solved
+potential the acoustic series is in place, and since v1.5.0 the photons
+pass through the transition on their own hierarchy. What separates it from
+the physical $C_\ell$ is the bundle's radiation being photons alone and the
+quadrupole's feedback on the released path being unpolarised.\footnote{F9 draws the
+assembly of \eqref{eq:assembly-invariant} since 4 November. At v1.3.0 its odd
+acoustic peaks were present on the Planck background and its even peaks
+absent, the first maximum was at $0.71\,\ell_A$ against the matched $0.7723$,
+and the low-$\ell$ plateau was not recovered. With the potential solved through
+the radiation era (\S\ref{sec:a3-construction}) the first maximum is at
+$205.5=0.770\,\ell_A$ by F9's estimator at v1.4.0, and $206.0=0.768\,\ell_A$
+since v1.5.0, which puts CAMB's at $206.1$, and inside the registered
+$206\pm6$, the acoustic series is
+in place with maxima at $\ell=210$, $480$ and $720$ and the first interior
+minimum at $360$, CAMB's falling on the same grid points, the curve below
+$\ell=30$ lies within $1.8\%$ of CAMB's shape, and the heights, recorded and
+gated nowhere, lie within $6.4\%$ of CAMB at the three maxima and $6.2\%$ rms
+over $30\le\ell\le990$. The synthetic checks below infer no
+repair.}
+
+
+\subsection{The endpoint map}
+\label{sec:v139-endpoint}
+
+The comparison of two threadings requires a common physical observer and
+emitter. This is a local statement about the photon distribution on its
+null mass shell, not a choice of coordinate gauge. In the $1+3$ split,
+$u_N^a$ and $u_C^a$ denote unit timelike congruences and one photon is
+$p^a=E_N(u_N^a+e_N^a)=E_C(u_C^a+e_C^a)$. For a boost of magnitude
+$\beta$ along a unit spatial vector $z^a$ orthogonal to $u_N^a$, take
+$u_C^a=\gamma(u_N^a+\beta z^a)$, with
+$\gamma=(1-\beta^2)^{-1/2}$ and $\mu_N=z_ae_N^a$.
+Contraction with $u_C^a$ gives $E_C=\gamma E_N(1-\beta\mu_N)$.
+The corresponding direction cosines and Doppler factor are
+\begin{equation}
+ \mu_C=\frac{\mu_N-\beta}{1-\beta\mu_N},\qquad
+ \mu_N=\frac{\mu_C+\beta}{1+\beta\mu_C},\qquad
+ \mathsf D(\mu_C)=\frac{E_C}{E_N}
+       =\frac{\sqrt{1-\beta^2}}{1+\beta\mu_C}.
+ \label{eq:v139-exact-boost}
+\end{equation}
+A single distribution function has the same value at the same photon
+phase-space point, independent of its decomposition:
+$f_C(x,E_C,e_C)=f_N(x,E_N,e_N)$. For a directionally Planckian
+brightness this implies $T_C(\mu_C)=\mathsf D(\mu_C)T_N(\mu_N)$.
+The blackbody assumption is needed for the last temperature equation,
+not for the distribution-function statement. The angular map fixes the
+axis without imposing a spacetime metric perturbation or a gauge.
+
+At a fixed $\mu=\mu_C$, differentiating both the Doppler factor and the
+argument of $T_N$ at $\beta=0$ gives
+\begin{align}
+ \left.\frac{\partial T_C(\mu)}{\partial\beta}\right|_{\beta=0}
+ &=\underbrace{(1-\mu^2)\frac{\partial T_N}{\partial\mu}}
+       _{\text{angular aberration}}
+   -\underbrace{\mu T_N}_{\text{Doppler and modulation}}.
+ \label{eq:v139-boost-generator}
+\end{align}
+Thus, if $T_N=\bar T(1+\tau_N)$ with $\tau_N=O(\varepsilon)$ and
+$\beta=O(\varepsilon)$, the boosted anisotropy contains the usual
+first-order dipole $-\beta\mu$. The angular derivative of $\tau_N$
+and the Doppler modulation of $\tau_N$ are $O(\varepsilon^2)$.
+The first contains a direction derivative and hence generates the
+rank-dependent coupling of Paper~1, Eq.~(75); the second has no
+corresponding rank enhancement. Equality of the raw $\ell\ge2$
+multipoles at first order does not assert their equality at this
+higher order.
+
+The inverse comparison is exact. Writing
+$\mu_C(\mu_N)=(\mu_N-\beta)/(1-\beta\mu_N)$, the measured
+sky, brought back to the original physical frame, satisfies
+\begin{equation}
+ T_{N\leftarrow C}(\mu_N)
+ =\frac{T_C\!\left(\mu_C(\mu_N)\right)}
+        {\gamma(1-\beta\mu_N)}
+ =T_N(\mu_N).
+ \label{eq:v139-common-endpoint}
+\end{equation}
+This is the kinematic acceptance condition; it does not demonstrate
+that the two calculated radiation histories satisfy it.
+C13b uses $\beta=0.002$ and the synthetic directional temperature
+$T_N/\bar T=1+3\times10^{-4}P_2(\mu)+2\times10^{-4}P_3(\mu)
++10^{-4}P_4(\mu)$. The boost followed by its inverse returns $T_N$ to
+$5.6\times10^{-16}$ in units of $\bar T$. The untransformed dipoles differ
+by $-1.99952\times10^{-3}$ and the untransformed quadrupoles by
+$3.17938\times10^{-6}$, and both are what \eqref{eq:v139-boost-generator}
+predicts: the generator carries a coefficient $c_\ell$ of $P_\ell$ to
+$\ell-1$ with weight $\ell^2/(2\ell+1)$ and to $\ell+1$ with weight
+$-(\ell+1)^2/(2\ell+1)$, so the dipole moves by
+$\beta(-1+\tfrac45c_2)$ and the quadrupole by
+$\tfrac23\beta^2+\tfrac97\beta c_3$, the first term of which is the
+kinematic quadrupole of the monopole. The two sets of multipoles are taken
+on two angular bases, which is why they differ; the check is of the
+identity, not of the transfer or of the repository's frame invariance.
+
+\subsection{The late-time control}
+\label{sec:v139-opacity}
+
+The time orientation of the optical depth fixes the sign of the
+integrating-factor derivative. For a nonnegative conformal scattering
+rate $q(\eta)=a n_e\sigma_T$, define the optical depth from $\eta$
+to the observer and the associated weights by
+\begin{equation}
+ \kappa(\eta)=\int_\eta^{\eta_0}q(s)\,\mathrm ds,
+ \qquad W=e^{-\kappa},\qquad
+ W'=qW=\mathcal V,\quad
+          \kappa'_{\text{ordinary derivative}}=-q.
+ \label{eq:v139-opacity-orientation}
+\end{equation}
+The notation $\kappa'$ for the \emph{positive} differential scattering
+rate in the antecedent corresponds here to $q$; it must not be read
+as $\mathrm d\kappa/\mathrm d\eta$ for the optical depth defined above.
+These are distinct conventions for different objects, and the
+product-rule identity in Sec.~\ref{sec:los-conformity-v138} consistently
+uses $W'=\mathcal V$. In particular,
+$W(-q\hat v_B)=-\mathcal V\hat v_B$, whereas multiplying that
+coefficient by $\mathcal V$ instead gives
+$-Wq^2\hat v_B$. This is the local opacity ledger, not a substitute
+for deriving the Thomson collision integral.
+
+The late integrated source gives a separate necessary condition.
+Let $g(\eta)=\Phi_A'(\eta)-\Phi_H'(\eta)$ denote the potential-driving
+combination in the adopted scalar harmonic convention. If $g$ is zero,
+there is no late integrated contribution from this term. If
+$g\ne0$ after the scattering rate has vanished, then
+\begin{equation}
+ \int_{\eta_{\rm late}}^{\eta_0}Wg\,\mathrm d\eta
+ =\int_{\eta_{\rm late}}^{\eta_0}g\,\mathrm d\eta,
+ \qquad
+ \int_{\eta_{\rm late}}^{\eta_0}\mathcal Vg\,\mathrm d\eta=0
+ \quad(q=0\text{ throughout the interval}).
+ \label{eq:v139-late-support}
+\end{equation}
+The positive control uses a synthetic compact-support rate on
+$0\le\eta\le1$:
+$q=3.4[\max\{1-((\eta-0.25)/0.12)^2,0\}]^3$.
+The potential is constant until $\eta=0.62$ and then decreases by
+$0.006$ under a quintic smoothstep completed at $\eta=0.85$, with
+$\Phi_H=-\Phi_A$. C13c returns $\int Wg\,\mathrm d\eta=-0.0120000$, which
+is $2\Delta\Phi_A$ exactly, and $\int\mathcal Vg\,\mathrm d\eta$ below
+$10^{-15}$. The same step moved inside the scattering window, to
+$0.15\le\eta\le0.35$, gives $\int\mathcal Vg\,\mathrm d\eta=-0.0260$, so the
+null is a statement about where the potential moves and not about an
+integrand that cannot respond. The support of a late gravitational source
+and the support of the scattering visibility are distinguished by this. The
+histories are chosen test functions; they do not solve the Einstein--matter
+system and the values are not predictions for Einstein--de Sitter or
+$\Lambda$CDM.
+
+\subsection{The antecedents and the remaining gate}
+\label{sec:v139-publication}
+
+The published antecedents are \citet{GebbieEllis2000} and
+\citet{GebbieDunsbyEllis2000}, read from the published pages. Paper~1
+supplies the provenance cross-reference and not an independent verification
+of each journal equation. The matching rows (89)--(90) and the source behind
+(102), which the first edition of this section could not check against the
+page images, have since been derived in this document: the $\ell=0$ row in
+\S\ref{sec:ell-zero-row} and the integration by parts of (102) in
+\S\ref{sec:assembly-rederived}, with the defects recorded as B-11, B-16 and
+B-17 in
+\texttt{provenance/\allowbreak{}ANNALS-II-\allowbreak{}ANTECEDENT-\allowbreak{}AND-\allowbreak{}CORRECTIONS-\allowbreak{}v1.md}.
+The Annals~I $\beta_\ell$ and recurrence equations (23)--(24), which Paper~1's
+Table~III uses, are confirmed against the published page.
+
+The pinned inspection is read-only at commit
+\nolinkurl{70f0f44ff8f71f0313a97c17df7fcf0b83d6b753}; the released spectrum
+and the frame-control branches were not run for it. Of the runs the first
+edition of this section asked for before a physical claim could close, the
+common-endpoint $C_\ell$ has been made: D44 gives one $C_\ell$ in both
+frames to $2\times10^{-14}$ on Einstein--de~Sitter, $\Lambda$CDM and the
+Planck set (\S\ref{sec:w-form}). The journal matching rows are derived
+above. The low-$\ell$ plateau and the peak heights are the radiation era's
+and remain open (\S\ref{sec:a3-construction}).
+
+

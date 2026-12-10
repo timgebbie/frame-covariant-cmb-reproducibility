@@ -1,0 +1,257 @@
+\section{Conventions and their limits}
+\label{sec:conventions}
+The same hierarchy is written four different ways in the literature this bundle
+checks against, and the differences are not cosmetic. Table~\ref{tab:conventions}
+is the translation, generated from
+\texttt{config/implementation-register.toml} so that it cannot drift from the
+code, with the test that checks each row.
+
+\paragraph{RW, FL and FLRW.} ``RW'', ``FL'' and ``FLRW'' are three different
+claims, and this bundle makes the middle one. The names are often used interchangeably,
+and they are separated here once.
+
+\begin{itemize}\itemsep2pt
+  \item Robertson--Walker (RW) is a statement about \emph{geometry}:
+        the spacetime is spatially homogeneous and isotropic. It says nothing
+        about what drives the expansion, and it follows from symmetry alone ---
+        no field equation has been used.
+  \item Friedmann--Lema\^{\i}tre (FL) is that geometry \emph{with its
+        dynamics}: the Einstein equations imposed on it, giving the Friedmann
+        and Raychaudhuri equations and hence $a(\eta)$ for a given matter
+        content. FL is RW \emph{plus} the field equations.
+  \item FLRW is the two together, and is the usual compound name.
+\end{itemize}
+
+\emph{Annals~II} and this bundle say almost-Friedmann--Lema\^{\i}tre,
+and the choice is not stylistic. The background here is integrated from the
+$1+3$ energy constraint rather than assumed, so the dynamical half is in use
+from the start: Eqs.~(185) and~(G.3) are checks on this bundle rather
+than inputs to it. A treatment that only assumed almost-RW would have the
+geometry and not the expansion history, and could not perform that check.
+
+The distinction is also what the almost-EGS theorem is about, and
+Sec.~\ref{sec:egs} depends on reading it the right way round. Almost-isotropy of
+the measured radiation bounds the \emph{geometry} --- an almost-RW conclusion.
+Getting from there to almost-FL requires the field equations as a second step.
+Collapsing the two names collapses a two-step argument into an assertion, which
+is precisely the move that paper is written to avoid.
+
+\paragraph{Two conventions.} There are exactly two conventions, and they
+differ by $c^2=-1$. Changing the harmonic normalisation
+$Q_{A_\ell}=\mu^{-\ell}\mathrm D_{\langle A_\ell\rangle}Q$ rescales the mode
+coefficients as $\tau_\ell\to c^\ell\tau_\ell$ with $c=\mu'/\mu$. A
+recursion $\tau_\ell'=k[A_\ell\tau_{\ell-1}+B_\ell\tau_{\ell+1}]$ then carries
+$(A_\ell/c,\,B_\ell c)$, so the ratio $B/A$ picks up $c^2$. At $c=i$ an
+opposite-sign real bracket becomes a same-sign bracket under an overall $i$.
+Hu \& Sugiyama, Ma \& Bertschinger and Seljak \& Zaldarriaga print the first;
+Wilson prints the second. The difference is no more than that, and it is
+asserted symbolically rather than described.
+
+\paragraph{Scope of the match.} The $\ell$-weights, which are
+convention-independent, are confirmed by five sources in two normalisations,
+four of them drawn and numerically independent. The bundle is shown to sit at
+the same $c^2$ as Hu \& Sugiyama, Ma \& Bertschinger and Seljak \& Zaldarriaga,
+and Wilson is shown to sit at the other. \emph{Both} Wilson papers are in the
+imaginary convention, which settles a standing hypothesis in the negative: no
+author published this recursion in both conventions, so the split is between
+authors and not within one.
+
+\paragraph{Ma and Bertschinger's phase.} Ma \&
+Bertschinger define their Legendre expansion with an explicit factor
+$(-i)^\ell(2\ell+1)$ and state why: it is ``chosen to simplify the expansion of a
+plane wave'', so that $\exp(-i\mathbf k\cdot\mathbf x)$ has coefficients
+$F_\ell=j_\ell(kr)$. Their coefficients therefore sit at $(-i)^\ell$ from the
+plane wave \emph{by their own definition}, are real, and satisfy the
+opposite-sign real recursion. For this source the phase is read off the paper
+rather than assumed, which is the standing the next paragraph says two
+of the four lack.
+
+\paragraph{Limits of the match.} The match does not establish that
+$Q_{A_\ell}=(-k_{\rm phys})^{-\ell}\mathrm D_{\langle A_\ell\rangle}Q$ is the
+right reading of \emph{Annals~I}'s definition. Rephasing \emph{both sides} of a
+comparison by $i^\ell$ is a change of variable and cannot fail --- measured at
+$6.2\times10^{-15}$ either way --- so a match constrains the convention only
+where the phase applied to the external source is fixed from outside the
+comparison. For two of the four, no phase is applied, and that is a choice
+rather than a derivation; Ma \& Bertschinger and Wilson are the two that are
+fixed from outside the comparison.
+
+\paragraph{Wilson's phase.} \emph{Annals~II} states, in
+the line following its flat-case mode functions, that the covariant form
+``differs by a factor of $i^{-\ell}$ from Wilson since we are using plain mode
+functions instead of plane waves''. That phase is specified by the antecedent,
+not chosen here. So Wilson's panel in Figure~1 is the one comparison carrying
+information about the convention, and it is checked in two independent ways: the
+transformed solution agrees with the reconstruction, \emph{and} it is real to
+$10^{-10}$, which the agreement alone would not show.
+
+Acceptance criterion~3 was therefore reopened and restated to the claim
+the evidence supports. Settling it needs \emph{Annals~I}'s definition of
+$Q_{A_\ell}$, not a better match. Nothing computed here depends on it: the
+covariant $\tau_{A_\ell}$ is invariant under the choice, the mode coefficients
+are not, and every released figure plots the invariant quantity.
+
+\input{tables/conventions-layout-v1.3.7.tex}
+
+\paragraph{The translation table.}
+Table~\ref{tab:conventions} translates between the treatments this bundle is
+\emph{checked against}. Table~\ref{tab:translations} does something different:
+it writes each coupling of this reconstruction in the conventions of
+Maartens, Gebbie \& Ellis (1999), Challinor (2000), the thesis in both
+of the conventions it uses, Beneke \& Fidler (2010) and Pitrou (2009). Every
+cell is derived from a named line of the normative sheet, and no cell is blank:
+where a treatment has no established counterpart the cell says so.
+
+Two of its entries bear on the comparison. The thesis
+takes two columns and they differ on exactly the kinematic rows --- its
+$\dot{\mathcal T}$ form moves every kinematic term to the right-hand side,
+flipping the overall sign against its K/$\Pi$ form. Elsewhere the two agree and
+the table says so in as many words, because a difference in wording where there
+is none in substance is precisely how two conventions get conflated while
+appearing distinct. And the Beneke \& Fidler and Pitrou columns are
+mostly ``not established'': the sheet records both as unsettled at the level of
+hierarchy coefficients, Beneke \& Fidler working in $(\ell,m)$ tetrad form and
+Pitrou in Poisson gauge, and neither has had a hierarchy coefficient reproduced
+here. The table prints that status rather than leaving it to inference.
+
+\input{tables/translations-layout-v1.3.5.tex}
+
+% --------------------------------------------------------------------------
+% 2026-11-02: the map to the comparators' Legendre coefficients, audit item
+% I2-5. Written 2026-10-31 in the comparators' own symbol, which in a 1+3
+% document is the expansion; rewritten in covariant variables only.
+\subsection{The comparators' Legendre coefficients}
+\label{sec:theta-dictionary}
+
+Every gate in this bundle scores $\tau_\ell$ against $\tau_\ell$, and every
+external comparator integrates a different object: the coefficients of a
+Legendre expansion of the temperature about a wavevector, defined on the
+slicing of a metric gauge. The map between the two is load bearing in exactly
+one place, criterion~5b, and invisible everywhere else. Here the pieces,
+stated separately above and in Appendix~F, are composed.
+
+\paragraph{The matching frame.} The map is a matching made in one frame, and
+not a second description of the same objects. $\tau_{A_\ell}$ is defined on the rest
+spaces of a physically specified congruence $u^a$; the comparators'
+coefficients are defined against a coordinate slicing chosen by a gauge. The
+two can be matched only in the frame whose congruence is normal to that
+slicing --- for a code written in conformal Newtonian gauge, the zero-shear
+frame. At $\ell\ge2$ the matching then holds in every frame to first order,
+because those multipoles are equal across threadings at that order
+(\S\ref{sec:first-peak}); at $\ell=0$ and $\ell=1$ it is made in that frame and
+nowhere else.
+
+\paragraph{The flat-space identity.} The identity behind the map is a
+property of the flat-space harmonics. On a flat background the covariant scalar harmonics admit a
+plane-wave representation, and in it the rank-$\ell$ harmonic is the
+trace-free product of the unit wavevector $\hat k$. Its contraction with the
+photon direction has leading term $\mu^\ell$, and trace removal supplies the
+rest, which is the Legendre polynomial up to normalisation:
+\begin{equation}
+  e^{\langle a_1\cdots a_\ell\rangle}\hat k_{a_1}\cdots\hat k_{a_\ell}
+  =\beta_\ell\,P_\ell(\mu),\qquad
+  \beta_\ell=\frac{\ell!}{(2\ell-1)!!},\qquad \mu=e\cdot\hat k .
+  \label{eq:pstf-legendre}
+\end{equation}
+Write $\mathcal L^{\rm ext}_\ell$ for the coefficient the comparators carry on
+$(-\mathrm i)^\ell(2\ell+1)P_\ell(\mu)$. Matching term by term in $P_\ell$, in
+the frame above,
+\begin{equation}
+  \mathcal L^{\rm ext}_\ell=\frac{\mathrm i^\ell}{\alpha_\ell}\,\tau_\ell,
+  \qquad
+  \alpha_\ell=\frac{2\ell+1}{\beta_\ell}
+             =\frac{(2\ell+1)(2\ell-1)!!}{\ell!} .
+  \label{eq:theta-dictionary}
+\end{equation}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$\ell$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+$\beta_\ell$  & $1$ & $1$ & $2/3$ & $2/5$ & $8/35$ & $8/63$ \\
+$\alpha_\ell$ & $1$ & $3$ & $15/2$ & $35/2$ & $315/8$ & $693/8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+$\alpha_2=15/2$ is the value \S\ref{sec:ell-zero-row} records the bundle as
+carrying and the value its kernel argument needs; Appendix~F's
+$\alpha_\ell^{-1}\tau_\ell$ is \eqref{eq:theta-dictionary} with the phase
+stripped; and the $\mathrm i^\ell$ is the one the \emph{Annals~I} convention
+already fixes. The normalisation is read off this document; only a symbol was
+imported, and the last paragraph of this subsection withdraws it.
+
+\paragraph{The monopole and the dipole.} $\alpha_0=1$, so the
+comparators' monopole coefficient is $\delta\tilde T$ in that frame --- the
+$\tau_0\equiv0$ convention keeps the monopole out of the conversion
+altogether. $\alpha_1=3$, so their dipole coefficient is $\mathrm i\tau_1/3$,
+which makes $\tau_1$ the photon velocity \emph{relative to $u^a$}, in the
+normalisation where the comparators' dipole is a third of it. That clause is
+the one their notation cannot carry, because their velocity is defined against
+a slicing rather than a congruence. \eqref{eq:152-peak} is then the photon
+Euler equation for that velocity, and \eqref{eq:153-peak}'s
+$+\tfrac k3\tilde\tau_1$ is the comparators' monopole equation --- the
+monopole's rate equal to $-k$ times the dipole coefficient --- with the same
+factor of three. Both follow from \eqref{eq:theta-dictionary} without
+adjustment, so the dipole checks itself.
+
+\paragraph{Cancellation of $\alpha_\ell$.} The spectrum cannot adjudicate
+$\alpha_\ell$. It is \emph{defined} as $(2\ell+1)/\beta_\ell$, so it cancels
+from every ratio the spectrum forms --- which is \S\ref{sec:spectrum}'s point. A wrong $\alpha_\ell$ would
+therefore pass every gate in this bundle and corrupt only criterion~5b, where
+the comparison is against codes written in Legendre coefficients.
+
+\paragraph{The symbol $\Theta_\ell$.} Between 31 October and 2 November the
+coefficients above were written $\Theta_\ell$, the symbol of the
+Hu~\&~Sugiyama hierarchy this bundle transcribes for comparison. In a $1+3$
+covariant document $\Theta$ is the expansion of the congruence,
+$\nabla_au^a$, as it is in the Gauss constraint and in $\mathrm D_a\Theta$
+elsewhere in this supplement and throughout Paper~1, so the symbol collided
+with the most central kinematic quantity the formalism has. The physics of the
+subsection was unaffected and its vocabulary was not: a coefficient named in the comparators' formalism carries their slicing with
+it, and the frame drops out of the reader's view in a document whose subject
+is the frame. The symbol is withdrawn and the coefficients are named by their
+role.
+
+% 2026-12-01 (v1.5.2): the PI's ruling of 26 November, that first-order
+% notational alignment between the 1+3 covariant and the gauge-invariant
+% formalisms is not covariance at higher order.  Gated as check G.
+\paragraph{Notation leakage.} The withdrawal above is one instance of a
+failure mode, and from v1.5.2 the bundle records and gates it (the PI,
+26 November). A symbol taken from a gauge-invariant metric formalism brings
+with it an identification with a $1+3$ variable, and
+\eqref{eq:theta-dictionary} shows what that identification is: a matching
+made at first order, in the frame normal to the comparator's slicing at
+$\ell\le1$, and in every frame at $\ell\ge2$ only because \eqref{eq:gde37}
+leaves those multipoles unmoved at that order. The $1+3$ variables are defined
+exactly, on the rest spaces of $u^a$, and how they change with the frame is
+fixed at every order. At second order a tilt moves every $\ell\ge2$ multipole
+by the aberration relabelling, \eqref{eq:frame-residual-order}, through
+couplings whose weights grow with $\ell$; c17 measures the part of that change
+which is bilinear in the boost and the anisotropy, for the quadrupole under an
+exact Lorentz transformation of a test brightness. The metric formalism's
+variables at second order are constructed objects, fixed only by a choice of
+second-order gauge-invariant combination, which is the construction Paper~1's
+route does without. The dictionary therefore fails at $O(\varepsilon^2\ell)$,
+the order at which v1.6.0 computes. A symbol carried across with its
+first-order meaning would compile, keep the right limits and agree with every
+first-order comparator, and it would be wrong exactly where Paper~1's result
+lies. No first-order gate can see it, because at first order the
+identification is true. Alignment of notation at first order is not
+covariance at higher order.
+
+Three rules follow. A comparator's symbol appears only where that comparator
+is quoted, attributed at the site. Every identification between a $1+3$ object
+and a comparator's variable states its order and its frame. At second order an
+identification is derived again and not carried over. Check~G of
+\texttt{tests/frame/conformity.py} gates the four symbols that have leaked, or
+nearly leaked, into this bundle: the expansion's letter with a multipole index,
+the shear's letter on a photon multipole, a comparator's velocity divergence
+and a comparator's hierarchy coefficient. It reads this supplement, both
+READMEs and the instruments' audit prose, with a control on its own patterns,
+and a quoted site it allows must still exist. It sees symbols and not
+identifications, so the rules are the guard and the gate is a tripwire.
+
+
