@@ -1,44 +1,44 @@
-# sources: a5d328882b617c8f
+# sources: 049f1f38bf5459dd
 configuration,background,ell,late_share,utc
-"split by-parts, untouched || EdS",EdS,2,0.998873,2026-12-03T11:50:17Z
-"split by-parts, untouched || EdS",EdS,7,0.999642,2026-12-03T11:50:17Z
-"split by-parts, untouched || EdS",EdS,30,0.999916,2026-12-03T11:50:17Z
-"split by-parts, untouched || LCDM",LCDM,2,0.999494,2026-12-03T11:50:47Z
-"split by-parts, untouched || LCDM",LCDM,7,0.999837,2026-12-03T11:50:47Z
-"split by-parts, untouched || LCDM",LCDM,30,0.999971,2026-12-03T11:50:47Z
-C_0 suppressed || EdS,EdS,2,0.810473,2026-12-03T11:50:59Z
-C_0 suppressed || EdS,EdS,7,0.934628,2026-12-03T11:50:59Z
-C_0 suppressed || EdS,EdS,30,0.985254,2026-12-03T11:50:59Z
-C_0 suppressed || LCDM,LCDM,2,0.766826,2026-12-03T11:51:28Z
-C_0 suppressed || LCDM,LCDM,7,0.913980,2026-12-03T11:51:28Z
-C_0 suppressed || LCDM,LCDM,30,0.981178,2026-12-03T11:51:28Z
-C_2'' suppressed || EdS,EdS,2,0.998873,2026-12-03T11:51:36Z
-C_2'' suppressed || EdS,EdS,7,0.999642,2026-12-03T11:51:36Z
-C_2'' suppressed || EdS,EdS,30,0.999916,2026-12-03T11:51:36Z
-C_2'' suppressed || LCDM,LCDM,2,0.999531,2026-12-03T11:51:59Z
-C_2'' suppressed || LCDM,LCDM,7,0.999848,2026-12-03T11:51:59Z
-C_2'' suppressed || LCDM,LCDM,30,0.999973,2026-12-03T11:51:59Z
-C_1^grav' suppressed || EdS,EdS,2,0.998729,2026-12-03T11:52:07Z
-C_1^grav' suppressed || EdS,EdS,7,0.999594,2026-12-03T11:52:07Z
-C_1^grav' suppressed || EdS,EdS,30,0.999896,2026-12-03T11:52:07Z
-C_1^grav' suppressed || LCDM,LCDM,2,0.999442,2026-12-03T11:52:31Z
-C_1^grav' suppressed || LCDM,LCDM,7,0.999820,2026-12-03T11:52:31Z
-C_1^grav' suppressed || LCDM,LCDM,30,0.999965,2026-12-03T11:52:31Z
-partners suppressed || EdS,EdS,2,0.999945,2026-12-03T11:52:39Z
-partners suppressed || EdS,EdS,7,0.999980,2026-12-03T11:52:39Z
-partners suppressed || EdS,EdS,30,0.999982,2026-12-03T11:52:39Z
-partners suppressed || LCDM,LCDM,2,0.999890,2026-12-03T11:53:06Z
-partners suppressed || LCDM,LCDM,7,0.999970,2026-12-03T11:53:06Z
-partners suppressed || LCDM,LCDM,30,0.999985,2026-12-03T11:53:06Z
-bracket emptied entirely || EdS,EdS,2,-0.000154,2026-12-03T11:53:18Z
-bracket emptied entirely || EdS,EdS,7,-0.000870,2026-12-03T11:53:18Z
-bracket emptied entirely || EdS,EdS,30,-0.002840,2026-12-03T11:53:18Z
-bracket emptied entirely || LCDM,LCDM,2,-0.000115,2026-12-03T11:53:47Z
-bracket emptied entirely || LCDM,LCDM,7,-0.000681,2026-12-03T11:53:47Z
-bracket emptied entirely || LCDM,LCDM,30,-0.002821,2026-12-03T11:53:47Z
-C_0 and partners suppressed || EdS,EdS,2,0.988981,2026-12-03T11:53:56Z
-C_0 and partners suppressed || EdS,EdS,7,0.996325,2026-12-03T11:53:56Z
-C_0 and partners suppressed || EdS,EdS,30,0.997870,2026-12-03T11:53:56Z
-C_0 and partners suppressed || LCDM,LCDM,2,0.939536,2026-12-03T11:54:25Z
-C_0 and partners suppressed || LCDM,LCDM,7,0.984133,2026-12-03T11:54:25Z
-C_0 and partners suppressed || LCDM,LCDM,30,0.993053,2026-12-03T11:54:25Z
+"split by-parts, untouched || EdS",EdS,2,0.998873,2026-12-10T10:16:56Z
+"split by-parts, untouched || EdS",EdS,7,0.999642,2026-12-10T10:16:56Z
+"split by-parts, untouched || EdS",EdS,30,0.999916,2026-12-10T10:16:56Z
+"split by-parts, untouched || LCDM",LCDM,2,0.999494,2026-12-10T10:17:22Z
+"split by-parts, untouched || LCDM",LCDM,7,0.999837,2026-12-10T10:17:22Z
+"split by-parts, untouched || LCDM",LCDM,30,0.999971,2026-12-10T10:17:22Z
+C_0 suppressed || EdS,EdS,2,0.810473,2026-12-10T10:17:31Z
+C_0 suppressed || EdS,EdS,7,0.934628,2026-12-10T10:17:31Z
+C_0 suppressed || EdS,EdS,30,0.985254,2026-12-10T10:17:31Z
+C_0 suppressed || LCDM,LCDM,2,0.766826,2026-12-10T10:17:56Z
+C_0 suppressed || LCDM,LCDM,7,0.913980,2026-12-10T10:17:56Z
+C_0 suppressed || LCDM,LCDM,30,0.981178,2026-12-10T10:17:56Z
+C_2'' suppressed || EdS,EdS,2,0.998873,2026-12-10T10:18:05Z
+C_2'' suppressed || EdS,EdS,7,0.999642,2026-12-10T10:18:05Z
+C_2'' suppressed || EdS,EdS,30,0.999916,2026-12-10T10:18:05Z
+C_2'' suppressed || LCDM,LCDM,2,0.999531,2026-12-10T10:18:31Z
+C_2'' suppressed || LCDM,LCDM,7,0.999848,2026-12-10T10:18:31Z
+C_2'' suppressed || LCDM,LCDM,30,0.999973,2026-12-10T10:18:31Z
+C_1^grav' suppressed || EdS,EdS,2,0.998729,2026-12-10T10:18:40Z
+C_1^grav' suppressed || EdS,EdS,7,0.999594,2026-12-10T10:18:40Z
+C_1^grav' suppressed || EdS,EdS,30,0.999896,2026-12-10T10:18:41Z
+C_1^grav' suppressed || LCDM,LCDM,2,0.999442,2026-12-10T10:19:06Z
+C_1^grav' suppressed || LCDM,LCDM,7,0.999820,2026-12-10T10:19:06Z
+C_1^grav' suppressed || LCDM,LCDM,30,0.999965,2026-12-10T10:19:06Z
+partners suppressed || EdS,EdS,2,0.999945,2026-12-10T10:19:15Z
+partners suppressed || EdS,EdS,7,0.999980,2026-12-10T10:19:15Z
+partners suppressed || EdS,EdS,30,0.999982,2026-12-10T10:19:15Z
+partners suppressed || LCDM,LCDM,2,0.999890,2026-12-10T10:19:40Z
+partners suppressed || LCDM,LCDM,7,0.999970,2026-12-10T10:19:41Z
+partners suppressed || LCDM,LCDM,30,0.999985,2026-12-10T10:19:41Z
+bracket emptied entirely || EdS,EdS,2,-0.000154,2026-12-10T10:19:50Z
+bracket emptied entirely || EdS,EdS,7,-0.000870,2026-12-10T10:19:50Z
+bracket emptied entirely || EdS,EdS,30,-0.002840,2026-12-10T10:19:50Z
+bracket emptied entirely || LCDM,LCDM,2,-0.000115,2026-12-10T10:20:15Z
+bracket emptied entirely || LCDM,LCDM,7,-0.000681,2026-12-10T10:20:15Z
+bracket emptied entirely || LCDM,LCDM,30,-0.002821,2026-12-10T10:20:15Z
+C_0 and partners suppressed || EdS,EdS,2,0.988981,2026-12-10T10:20:24Z
+C_0 and partners suppressed || EdS,EdS,7,0.996325,2026-12-10T10:20:24Z
+C_0 and partners suppressed || EdS,EdS,30,0.997870,2026-12-10T10:20:24Z
+C_0 and partners suppressed || LCDM,LCDM,2,0.939536,2026-12-10T10:20:49Z
+C_0 and partners suppressed || LCDM,LCDM,7,0.984133,2026-12-10T10:20:49Z
+C_0 and partners suppressed || LCDM,LCDM,30,0.993053,2026-12-10T10:20:49Z

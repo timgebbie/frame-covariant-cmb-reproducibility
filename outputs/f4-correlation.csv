@@ -1,5 +1,5 @@
-# sources: 79195a8ccbe82443
-# reads: outputs/f3-angular-spectrum.csv at 7a209c5f140333a2
+# sources: fafba215fb058ec6
+# reads: outputs/f3-angular-spectrum.csv at 53a8be7af7d4d639
 # C(theta) summed over 2 <= l <= 20, the range F3 claims
 model,theta_deg,c_theta
 standard CDM,0.000000,3.279267711483e+05

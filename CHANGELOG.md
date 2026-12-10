@@ -49,6 +49,36 @@ All notable changes to this bundle are recorded here. The version policy is in
   rule is tested on epochs whose places are known
   (`tests/test_d48_places.py`).
 
+### v1.5.1: the regeneration
+
+- **Every stamped artefact is regenerated under the exit decided over a
+  period.** The long computations (F9 to F11, D44 to D47) ran as the first
+  local run package, on six workers; the harness and the supplement ran on the
+  release platform (141 pages, 0 errors). No verdict changed.
+- **What moved, on the predecessor's path** (D46's table): the exit epoch, at
+  $k=459$ from $0.229$ to $0.503$, at $829$ from $0.264$ to $0.329$, at $1500$
+  from $0.215$ to $0.349$; below $k=30$, where the period runs into $\eta_0$,
+  earlier, at $k=4.01$ from $2.587$ to $2.091$. D46's halving of $\eta_i$,
+  $1.77\times10^{-7}\to1.49\times10^{-7}$ of the maximum; its frame gap,
+  $2.52\times10^{-15}\to1.86\times10^{-15}$. D47's gate *(l)*: $\ell_{\max}$
+  doubled $1.74\times10^{-8}\to1.79\times10^{-8}$, the read end
+  $3.20\times10^{-5}\to3.19\times10^{-5}$. D44 and D45 move at rounding.
+- **F9 to F11 read as before** at every printed figure: under A-5 the
+  photons leave at the read end above $k\simeq400$ under either criterion, and
+  below it the transfer moves by under $10^{-6}$ of its maximum.
+- **Below $k=30$** the period's mean leaves earlier than the instant did, and
+  against the photons kept to $\eta_0$ the transfer moves by up to
+  $3.5\times10^{-5}$ of its maximum ($k=7.25$; v1.5.0, $3.0\times10^{-5}$),
+  within the tolerance the criterion states.
+- **D48's first record**: 51 places on the predecessor's path and 3 under
+  A-5, registered in `config/photon-exit.toml`; (ii) at most
+  $1.65\times10^{-5}$ ($k=710.2$) and $1.41\times10^{-6}$; (i-a), the exit
+  under the three legs, at most $5.0\times10^{-11}$, $1.4\times10^{-11}$ and
+  $1.7\times10^{-5}$, with ten place modes changing crossing under the
+  quadrature leg, (i-b)'s. The places move with the hierarchy's closure: in
+  the bands about them, 7, 3 and 7 on the predecessor's path and 3, 0 and 3
+  under A-5 at $\ell_{\max}=32$, 48 and 64, at other $k$ each time.
+
 ### The release archive is one file on every machine (T-218)
 
 - **`scripts/make_release_archive.py` stores its members and names one system

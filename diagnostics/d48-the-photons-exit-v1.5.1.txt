@@ -1,0 +1,120 @@
+D48 --- the photons' exit, decided over a period: v1.5.1's registered score.
+
+`sec:release-v151`, T-217 and T-219. Since v1.5.1 the photons leave the solved
+potential's constraints where their share's mean over the coming period
+$2\pi/k$ falls below `PHOTON_EXIT_FRACTION` (`functions/spectra/photon_exit.py`).
+D48 scores that exit on F9's grid on two paths: the predecessor's, step 2's
+configuration that gate (k) holds, and A-5's, F9's own.
+
+1. THE PLACES, score (i-b). The exit epoch at every mode of F9's grid, and every
+   neighbouring pair between which it moves to another crossing of the mean: a
+   step in eta that stands off the median of the ten steps about it by more
+   than 5e-3 and by ten times their spread. The count on each path is
+   registered in `config/photon-exit.toml`; a count that differs fails D48.
+2. THE TRANSFER EITHER SIDE, score (ii). At both modes of every place, and at
+   F9's modes nearest k = 850, 860, ..., 920, the three-slot transfer against
+   the same mode with the photons kept in the constraints to eta_0
+   (`exit_fraction=0`), both frames, relative to the mode's largest: below
+   `EXIT_TOLERANCE`.
+3. THE EXIT IS THE MODE'S, score (i-a). At both modes of every place and at
+   every 100th mode of F9's grid, the exit epoch again under three changes to
+   the integration that are not changes to the physics: `rtol` and `atol`
+   tightened a decade; the exit's integrator started from a step of 1e-6 and
+   held to steps of 1e-3 in ln a; 128 samples a period for the mean in place of
+   64. The legs reach the released code from outside, through the solve's own
+   options and the helper's module attributes, so what is scored is the code
+   that ships. Each leg moves the exit by less than `LEGS`; a place whose
+   crossing moves under the quadrature leg is (i-b)'s, and is reported so.
+4. THE CLOSURE, recorded and not gated. The exit on F9's modes in bands about
+   the places measured on 9 December, with the hierarchy closed at ell_max = 48
+   and 64 as well as 32. Ma and Bertschinger's truncation is exact for photons
+   streaming freely from eta = 0, j_l(k eta), and not for those released about
+   decoupling, j_l(k(eta - eta')): once their front, l ~ k(eta - eta'), reaches
+   ell_max, part of it returns down the ladder and reaches l again after
+   2(ell_max - l)/k. If the places move with the closure, the modulation they
+   come from is that return. It is read on the exit epoch, never on the
+   transfer: the transfer feels the photons' low multipoles only through their
+   1e-4 share, so a factor of two in the share is compatible with the 1.7e-8
+   of its maximum that doubling ell_max moves the transfer by (gate (l)).
+
+sources: 793f091dc6bb1131
+
+1. THE PLACES, score (i-b): neighbouring modes of F9's grid on different crossings
+   held  4481 modes, exit 0.2551 to 3.1987: 51 places, registered 51   PASS
+      k  214.329 ->  214.663  move +0.0111  = 0.38 look-aheads 2 pi/k
+      k  276.268 ->  276.603  move +0.0328  = 1.44 look-aheads 2 pi/k
+      k  305.062 ->  305.397  move +0.0233  = 1.13 look-aheads 2 pi/k
+      k  339.548 ->  339.882  move +0.0219  = 1.18 look-aheads 2 pi/k
+      k  358.967 ->  359.301  move +0.0153  = 0.88 look-aheads 2 pi/k
+      k  392.448 ->  392.782  move +0.0147  = 0.92 look-aheads 2 pi/k
+      k  413.206 ->  413.541  move +0.0440  = 2.89 look-aheads 2 pi/k
+      k  485.525 ->  485.860  move -0.0073  = 0.56 look-aheads 2 pi/k
+      k  485.860 ->  486.195  move -0.1205  = 9.32 look-aheads 2 pi/k
+      k  528.715 ->  529.050  move +0.1190  = 10.01 look-aheads 2 pi/k
+      k  539.764 ->  540.099  move +0.0290  = 2.49 look-aheads 2 pi/k
+      k  608.400 ->  608.735  move +0.0205  = 1.98 look-aheads 2 pi/k
+      k  710.183 ->  710.517  move +0.0340  = 3.85 look-aheads 2 pi/k
+      k  713.531 ->  713.865  move +0.0245  = 2.79 look-aheads 2 pi/k
+      k  725.584 ->  725.919  move +0.0220  = 2.55 look-aheads 2 pi/k
+      k  808.282 ->  808.617  move -0.0075  = 0.97 look-aheads 2 pi/k
+      k  816.987 ->  817.322  move -0.0513  = 6.67 look-aheads 2 pi/k
+      k  880.266 ->  880.601  move +0.0500  = 7.00 look-aheads 2 pi/k
+      k  887.297 ->  887.632  move +0.0197  = 2.78 look-aheads 2 pi/k
+      k  906.047 ->  906.381  move +0.0285  = 4.11 look-aheads 2 pi/k
+      k  974.013 ->  974.348  move +0.0112  = 1.73 look-aheads 2 pi/k
+      k  982.049 ->  982.383  move -0.0489  = 7.65 look-aheads 2 pi/k
+      k  988.745 ->  989.080  move -0.0435  = 6.85 look-aheads 2 pi/k
+      k 1049.345 -> 1049.680  move +0.0438  = 7.32 look-aheads 2 pi/k
+      k 1058.385 -> 1058.720  move +0.0893  = 15.04 look-aheads 2 pi/k
+      k 1090.862 -> 1091.197  move -0.0116  = 2.01 look-aheads 2 pi/k
+      k 1109.611 -> 1109.946  move +0.0120  = 2.12 look-aheads 2 pi/k
+      k 1139.409 -> 1139.744  move +0.0082  = 1.49 look-aheads 2 pi/k
+      k 1144.766 -> 1145.101  move -0.0485  = 8.84 look-aheads 2 pi/k
+      k 1154.141 -> 1154.476  move -0.0423  = 7.76 look-aheads 2 pi/k
+      k 1162.846 -> 1163.181  move -0.0400  = 7.40 look-aheads 2 pi/k
+      k 1170.547 -> 1170.882  move +0.0795  = 14.82 look-aheads 2 pi/k
+      k 1183.604 -> 1183.939  move -0.0239  = 4.50 look-aheads 2 pi/k
+      k 1210.724 -> 1211.059  move +0.0237  = 4.57 look-aheads 2 pi/k
+      k 1212.063 -> 1212.398  move +0.0638  = 12.32 look-aheads 2 pi/k
+      k 1216.416 -> 1216.751  move -0.0079  = 1.52 look-aheads 2 pi/k
+      k 1220.099 -> 1220.433  move -0.0909  = 17.66 look-aheads 2 pi/k
+      k 1230.143 -> 1230.478  move +0.0815  = 15.96 look-aheads 2 pi/k
+      k 1297.105 -> 1297.440  move +0.0586  = 12.10 look-aheads 2 pi/k
+      k 1314.850 -> 1315.185  move -0.0092  = 1.92 look-aheads 2 pi/k
+      k 1324.894 -> 1325.229  move -0.0800  = 16.86 look-aheads 2 pi/k
+      k 1326.233 -> 1326.568  move -0.0370  = 7.82 look-aheads 2 pi/k
+      k 1328.242 -> 1328.577  move +0.0367  = 7.76 look-aheads 2 pi/k
+      k 1343.309 -> 1343.644  move +0.0783  = 16.74 look-aheads 2 pi/k
+      k 1394.535 -> 1394.870  move -0.0179  = 3.96 look-aheads 2 pi/k
+      k 1399.892 -> 1400.227  move -0.0909  = 20.26 look-aheads 2 pi/k
+      k 1401.231 -> 1401.566  move +0.0910  = 20.29 look-aheads 2 pi/k
+      k 1402.570 -> 1402.905  move +0.0181  = 4.04 look-aheads 2 pi/k
+      k 1408.932 -> 1409.266  move +0.0440  = 9.88 look-aheads 2 pi/k
+      k 1489.286 -> 1489.621  move -0.0235  = 5.57 look-aheads 2 pi/k
+      k 1495.313 -> 1495.647  move -0.0083  = 1.99 look-aheads 2 pi/k
+   a5    4481 modes, exit 0.5612 to 3.1987: 3 places, registered 3   PASS
+      k  272.920 ->  273.255  move +0.0290  = 1.26 look-aheads 2 pi/k
+      k  303.388 ->  303.723  move +0.0205  = 0.99 look-aheads 2 pi/k
+      k  329.503 ->  329.838  move +0.0097  = 0.51 look-aheads 2 pi/k
+
+2. THE TRANSFER EITHER SIDE, score (ii): against the photons kept to eta_0, below 1e-04
+   held  109 modes: largest 1.65e-05 at k = 710.183   PASS
+   a5    14 modes: largest 1.41e-06 at k = 303.388   PASS
+
+3. THE EXIT IS THE MODE'S, score (i-a): the largest move of the exit under each leg
+   held  tolerances 146 modes: 5.0e-11 (allowed 1e-06)   PASS
+   held  steps      146 modes: 1.4e-11 (allowed 1e-06)   PASS
+   held  quadrature 146 modes: 1.7e-05 (allowed 2e-05)   PASS; 9 place modes change crossing, (i-b)'s: 305.062, 339.548, 413.206, 485.860, 710.183, 1090.862, 1183.939, 1343.309, 1402.905
+   a5    tolerances 51 modes: 5.9e-12 (allowed 1e-06)   PASS
+   a5    steps      51 modes: 9.3e-14 (allowed 1e-06)   PASS
+   a5    quadrature 51 modes: 7.4e-06 (allowed 2e-05)   PASS; 1 place modes change crossing, (i-b)'s: 303.388
+
+4. THE CLOSURE, recorded: the places in the bands at each ell_max
+   held  ell_max  32: 7 places in [470, 545], [860, 920]: 485.52 (-0.007), 485.86 (-0.121), 528.72 (+0.119), 539.76 (+0.029), 880.27 (+0.050), 887.30 (+0.020), 906.05 (+0.028)
+   held  ell_max  48: 3 places in [470, 545], [860, 920]: 540.10 (+0.027), 891.65 (+0.088), 893.66 (+0.017)
+   held  ell_max  64: 7 places in [470, 545], [860, 920]: 486.86 (-0.148), 528.38 (+0.167), 540.43 (+0.009), 868.21 (+0.007), 883.95 (+0.019), 900.35 (+0.013), 916.09 (-0.018)
+   a5    ell_max  32: 3 places in [265, 335]: 272.92 (+0.029), 303.39 (+0.021), 329.50 (+0.010)
+   a5    ell_max  48: 0 places in [265, 335]: 
+   a5    ell_max  64: 3 places in [265, 335]: 271.25 (+0.028), 301.04 (+0.021), 327.49 (+0.010)
+
+PASS

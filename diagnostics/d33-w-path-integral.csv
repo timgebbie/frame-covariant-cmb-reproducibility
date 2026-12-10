@@ -1,56 +1,56 @@
-# sources: e67466604a75e610
+# sources: 35557035316a9d2f
 configuration,background,metric,value,gate,utc
-released || EdS,EdS,newtonian/late2,1.073951e-05,7.747e-13,2026-12-03T10:53:48Z
-released || EdS,EdS,newtonian/D2_D30,1.618335e+00,7.747e-13,2026-12-03T10:53:48Z
-released || EdS,EdS,newtonian/peak,nan,7.747e-13,2026-12-03T10:53:48Z
-released || EdS,EdS,cdm/late2,1.220794e-05,7.747e-13,2026-12-03T10:53:48Z
-released || EdS,EdS,cdm/D2_D30,1.742567e+00,7.747e-13,2026-12-03T10:53:48Z
-released || EdS,EdS,cdm/peak,2.200000e+02,7.747e-13,2026-12-03T10:53:48Z
-released || LCDM,LCDM,newtonian/late2,-1.133007e-05,3.625e-11,2026-12-03T10:56:00Z
-released || LCDM,LCDM,newtonian/D2_D30,1.703545e+00,3.625e-11,2026-12-03T10:56:00Z
-released || LCDM,LCDM,newtonian/peak,4.000000e+01,3.625e-11,2026-12-03T10:56:00Z
-released || LCDM,LCDM,cdm/late2,1.898489e-05,3.625e-11,2026-12-03T10:56:00Z
-released || LCDM,LCDM,cdm/D2_D30,5.004008e-01,3.625e-11,2026-12-03T10:56:00Z
-released || LCDM,LCDM,cdm/peak,nan,3.625e-11,2026-12-03T10:56:00Z
-released || PLANCK,PLANCK,newtonian/late2,-1.360353e-05,1.275e-12,2026-12-03T10:57:55Z
-released || PLANCK,PLANCK,newtonian/D2_D30,1.929113e+00,1.275e-12,2026-12-03T10:57:55Z
-released || PLANCK,PLANCK,newtonian/peak,nan,1.275e-12,2026-12-03T10:57:55Z
-released || PLANCK,PLANCK,cdm/late2,2.205814e-05,1.275e-12,2026-12-03T10:57:55Z
-released || PLANCK,PLANCK,cdm/D2_D30,5.734553e-01,1.275e-12,2026-12-03T10:57:55Z
-released || PLANCK,PLANCK,cdm/peak,2.600000e+02,1.275e-12,2026-12-03T10:57:55Z
-(98) ISW at W || EdS,EdS,newtonian/late2,1.073951e-05,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || EdS,EdS,newtonian/D2_D30,1.618335e+00,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || EdS,EdS,newtonian/peak,nan,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || EdS,EdS,cdm/late2,1.220794e-05,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || EdS,EdS,cdm/D2_D30,1.742567e+00,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || EdS,EdS,cdm/peak,2.200000e+02,5.802e-13,2026-12-03T10:59:05Z
-(98) ISW at W || LCDM,LCDM,newtonian/late2,-1.641607e-04,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || LCDM,LCDM,newtonian/D2_D30,1.702181e+00,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || LCDM,LCDM,newtonian/peak,4.000000e+01,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || LCDM,LCDM,cdm/late2,6.147233e-04,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || LCDM,LCDM,cdm/D2_D30,4.994414e-01,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || LCDM,LCDM,cdm/peak,nan,7.883e-13,2026-12-03T11:02:04Z
-(98) ISW at W || PLANCK,PLANCK,newtonian/late2,-1.837716e-04,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W || PLANCK,PLANCK,newtonian/D2_D30,1.927285e+00,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W || PLANCK,PLANCK,newtonian/peak,nan,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W || PLANCK,PLANCK,cdm/late2,6.750089e-04,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W || PLANCK,PLANCK,cdm/D2_D30,5.723225e-01,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W || PLANCK,PLANCK,cdm/peak,2.600000e+02,2.071e-12,2026-12-03T11:04:50Z
-(98) ISW at W + free-streamed source || EdS,EdS,newtonian/late2,1.074349e-05,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || EdS,EdS,newtonian/D2_D30,1.618335e+00,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || EdS,EdS,newtonian/peak,nan,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || EdS,EdS,cdm/late2,1.225507e-05,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || EdS,EdS,cdm/D2_D30,1.742567e+00,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || EdS,EdS,cdm/peak,2.200000e+02,5.821e-13,2026-12-03T11:10:14Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/late2,-1.641500e-04,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/D2_D30,1.702181e+00,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/peak,4.000000e+01,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/late2,6.147516e-04,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/D2_D30,4.994414e-01,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/peak,nan,1.414e-11,2026-12-03T11:23:52Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/late2,-1.837592e-04,3.165e-12,2026-12-03T11:37:12Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/D2_D30,1.927285e+00,3.165e-12,2026-12-03T11:37:12Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/peak,nan,3.165e-12,2026-12-03T11:37:12Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/late2,6.750395e-04,3.165e-12,2026-12-03T11:37:12Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/D2_D30,5.723225e-01,3.165e-12,2026-12-03T11:37:12Z
-(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/peak,2.600000e+02,3.165e-12,2026-12-03T11:37:12Z
+released || EdS,EdS,newtonian/late2,1.073951e-05,7.123e-13,2026-12-10T09:24:48Z
+released || EdS,EdS,newtonian/D2_D30,1.618335e+00,7.123e-13,2026-12-10T09:24:48Z
+released || EdS,EdS,newtonian/peak,nan,7.123e-13,2026-12-10T09:24:48Z
+released || EdS,EdS,cdm/late2,1.220794e-05,7.123e-13,2026-12-10T09:24:48Z
+released || EdS,EdS,cdm/D2_D30,1.742567e+00,7.123e-13,2026-12-10T09:24:48Z
+released || EdS,EdS,cdm/peak,2.200000e+02,7.123e-13,2026-12-10T09:24:48Z
+released || LCDM,LCDM,newtonian/late2,-1.133007e-05,3.722e-11,2026-12-10T09:26:32Z
+released || LCDM,LCDM,newtonian/D2_D30,1.703545e+00,3.722e-11,2026-12-10T09:26:32Z
+released || LCDM,LCDM,newtonian/peak,4.000000e+01,3.722e-11,2026-12-10T09:26:32Z
+released || LCDM,LCDM,cdm/late2,1.898489e-05,3.722e-11,2026-12-10T09:26:32Z
+released || LCDM,LCDM,cdm/D2_D30,5.004008e-01,3.722e-11,2026-12-10T09:26:32Z
+released || LCDM,LCDM,cdm/peak,nan,3.722e-11,2026-12-10T09:26:32Z
+released || PLANCK,PLANCK,newtonian/late2,-1.360353e-05,1.057e-12,2026-12-10T09:28:11Z
+released || PLANCK,PLANCK,newtonian/D2_D30,1.929113e+00,1.057e-12,2026-12-10T09:28:11Z
+released || PLANCK,PLANCK,newtonian/peak,nan,1.057e-12,2026-12-10T09:28:11Z
+released || PLANCK,PLANCK,cdm/late2,2.205814e-05,1.057e-12,2026-12-10T09:28:11Z
+released || PLANCK,PLANCK,cdm/D2_D30,5.734553e-01,1.057e-12,2026-12-10T09:28:11Z
+released || PLANCK,PLANCK,cdm/peak,2.600000e+02,1.057e-12,2026-12-10T09:28:11Z
+(98) ISW at W || EdS,EdS,newtonian/late2,1.073951e-05,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || EdS,EdS,newtonian/D2_D30,1.618335e+00,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || EdS,EdS,newtonian/peak,nan,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || EdS,EdS,cdm/late2,1.220794e-05,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || EdS,EdS,cdm/D2_D30,1.742567e+00,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || EdS,EdS,cdm/peak,2.200000e+02,8.879e-13,2026-12-10T09:28:58Z
+(98) ISW at W || LCDM,LCDM,newtonian/late2,-1.641607e-04,8.326e-13,2026-12-10T09:30:40Z
+(98) ISW at W || LCDM,LCDM,newtonian/D2_D30,1.702181e+00,8.326e-13,2026-12-10T09:30:41Z
+(98) ISW at W || LCDM,LCDM,newtonian/peak,4.000000e+01,8.326e-13,2026-12-10T09:30:41Z
+(98) ISW at W || LCDM,LCDM,cdm/late2,6.147233e-04,8.326e-13,2026-12-10T09:30:41Z
+(98) ISW at W || LCDM,LCDM,cdm/D2_D30,4.994414e-01,8.326e-13,2026-12-10T09:30:41Z
+(98) ISW at W || LCDM,LCDM,cdm/peak,nan,8.326e-13,2026-12-10T09:30:41Z
+(98) ISW at W || PLANCK,PLANCK,newtonian/late2,-1.837716e-04,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W || PLANCK,PLANCK,newtonian/D2_D30,1.927285e+00,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W || PLANCK,PLANCK,newtonian/peak,nan,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W || PLANCK,PLANCK,cdm/late2,6.750089e-04,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W || PLANCK,PLANCK,cdm/D2_D30,5.723225e-01,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W || PLANCK,PLANCK,cdm/peak,2.600000e+02,6.816e-13,2026-12-10T09:32:23Z
+(98) ISW at W + free-streamed source || EdS,EdS,newtonian/late2,1.074349e-05,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || EdS,EdS,newtonian/D2_D30,1.618335e+00,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || EdS,EdS,newtonian/peak,nan,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || EdS,EdS,cdm/late2,1.225507e-05,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || EdS,EdS,cdm/D2_D30,1.742567e+00,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || EdS,EdS,cdm/peak,2.200000e+02,2.863e-13,2026-12-10T09:37:29Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/late2,-1.641500e-04,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/D2_D30,1.702181e+00,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,newtonian/peak,4.000000e+01,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/late2,6.147516e-04,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/D2_D30,4.994414e-01,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || LCDM,LCDM,cdm/peak,nan,4.079e-12,2026-12-10T09:51:49Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/late2,-1.837592e-04,1.396e-12,2026-12-10T10:05:23Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/D2_D30,1.927285e+00,1.396e-12,2026-12-10T10:05:23Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,newtonian/peak,nan,1.396e-12,2026-12-10T10:05:23Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/late2,6.750395e-04,1.396e-12,2026-12-10T10:05:23Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/D2_D30,5.723225e-01,1.396e-12,2026-12-10T10:05:23Z
+(98) ISW at W + free-streamed source || PLANCK,PLANCK,cdm/peak,2.600000e+02,1.396e-12,2026-12-10T10:05:23Z

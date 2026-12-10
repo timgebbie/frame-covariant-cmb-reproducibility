@@ -1,74 +1,74 @@
-# sources: 38d92fb912cd9401
+# sources: dfc22f6a8448610d
 configuration,background,frame,ell,late_share,gate,utc
-released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.000011,6.107e-14,2026-12-03T10:47:14Z
-released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.000003,6.107e-14,2026-12-03T10:47:14Z
-released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.000012,6.107e-14,2026-12-03T10:47:14Z
-released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.000032,6.107e-14,2026-12-03T10:47:14Z
-released  (the T-128 baseline) || LCDM,LCDM,newtonian,2,-0.000011,5.021e-14,2026-12-03T10:47:41Z
-released  (the T-128 baseline) || LCDM,LCDM,newtonian,10,-0.000039,5.021e-14,2026-12-03T10:47:41Z
-released  (the T-128 baseline) || LCDM,LCDM,cdm,2,0.000019,5.021e-14,2026-12-03T10:47:41Z
-released  (the T-128 baseline) || LCDM,LCDM,cdm,10,0.000021,5.021e-14,2026-12-03T10:47:41Z
-released  (the T-128 baseline) || PLANCK,PLANCK,newtonian,2,-0.000014,4.917e-14,2026-12-03T10:48:02Z
-released  (the T-128 baseline) || PLANCK,PLANCK,newtonian,10,-0.000047,4.917e-14,2026-12-03T10:48:02Z
-released  (the T-128 baseline) || PLANCK,PLANCK,cdm,2,0.000022,4.917e-14,2026-12-03T10:48:02Z
-released  (the T-128 baseline) || PLANCK,PLANCK,cdm,10,0.000023,4.917e-14,2026-12-03T10:48:02Z
-A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,-0.000062,2.129e-13,2026-12-03T10:48:08Z
-A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,-0.000080,2.129e-13,2026-12-03T10:48:08Z
-A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.001611,2.129e-13,2026-12-03T10:48:08Z
-A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.006662,2.129e-13,2026-12-03T10:48:08Z
-A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,newtonian,2,-0.000210,7.660e-12,2026-12-03T10:48:28Z
-A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,newtonian,10,-0.000204,7.660e-12,2026-12-03T10:48:28Z
-A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,cdm,2,0.018609,7.660e-12,2026-12-03T10:48:28Z
-A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,cdm,10,0.007216,7.660e-12,2026-12-03T10:48:28Z
-A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,newtonian,2,-0.000235,2.090e-13,2026-12-03T10:48:45Z
-A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,newtonian,10,-0.000243,2.090e-13,2026-12-03T10:48:45Z
-A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,cdm,2,0.012265,2.090e-13,2026-12-03T10:48:45Z
-A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,cdm,10,0.004773,2.090e-13,2026-12-03T10:48:45Z
-B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.988307,6.196e-14,2026-12-03T10:48:54Z
-B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.998666,6.196e-14,2026-12-03T10:48:54Z
-B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.999913,6.196e-14,2026-12-03T10:48:54Z
-B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999962,6.196e-14,2026-12-03T10:48:54Z
-B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,newtonian,2,0.998449,1.237e-13,2026-12-03T10:49:17Z
-B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,newtonian,10,0.999837,1.237e-13,2026-12-03T10:49:17Z
-B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,cdm,2,0.999856,1.237e-13,2026-12-03T10:49:17Z
-B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,cdm,10,0.999957,1.237e-13,2026-12-03T10:49:17Z
-B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,newtonian,2,0.992725,1.106e-13,2026-12-03T10:49:38Z
-B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,newtonian,10,0.998987,1.106e-13,2026-12-03T10:49:38Z
-B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,cdm,2,0.999772,1.106e-13,2026-12-03T10:49:38Z
-B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,cdm,10,0.999961,1.106e-13,2026-12-03T10:49:38Z
-C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.289652,1.530e-13,2026-12-03T10:49:45Z
-C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.804632,1.530e-13,2026-12-03T10:49:45Z
-C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.997967,1.530e-13,2026-12-03T10:49:45Z
-C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999951,1.530e-13,2026-12-03T10:49:45Z
-C  the identity --- bracket at W WITH its partners || LCDM,LCDM,newtonian,2,0.222237,1.237e-13,2026-12-03T10:50:05Z
-C  the identity --- bracket at W WITH its partners || LCDM,LCDM,newtonian,10,0.859898,1.237e-13,2026-12-03T10:50:05Z
-C  the identity --- bracket at W WITH its partners || LCDM,LCDM,cdm,2,0.999491,1.237e-13,2026-12-03T10:50:05Z
-C  the identity --- bracket at W WITH its partners || LCDM,LCDM,cdm,10,0.999754,1.237e-13,2026-12-03T10:50:05Z
-C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,newtonian,2,0.182136,1.106e-13,2026-12-03T10:50:24Z
-C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,newtonian,10,0.847312,1.106e-13,2026-12-03T10:50:24Z
-C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,cdm,2,0.999110,1.106e-13,2026-12-03T10:50:24Z
-C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,cdm,10,0.999576,1.106e-13,2026-12-03T10:50:24Z
-D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.289652,1.603e-13,2026-12-03T10:50:31Z
-D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.804632,1.603e-13,2026-12-03T10:50:31Z
-D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.997967,1.603e-13,2026-12-03T10:50:31Z
-D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999951,1.603e-13,2026-12-03T10:50:31Z
-D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,newtonian,2,0.231611,2.936e-13,2026-12-03T10:50:52Z
-D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,newtonian,10,0.849080,2.936e-13,2026-12-03T10:50:52Z
-D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,cdm,2,0.999430,2.936e-13,2026-12-03T10:50:52Z
-D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,cdm,10,0.999771,2.936e-13,2026-12-03T10:50:52Z
-D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,newtonian,2,0.198493,1.365e-13,2026-12-03T10:51:13Z
-D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,newtonian,10,0.834993,1.365e-13,2026-12-03T10:51:13Z
-D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,cdm,2,0.998994,1.365e-13,2026-12-03T10:51:13Z
-D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,cdm,10,0.999607,1.365e-13,2026-12-03T10:51:13Z
-"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),newtonian,2,0.000011,5.929e-14,2026-12-03T10:51:27Z
-"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),newtonian,10,0.000003,5.929e-14,2026-12-03T10:51:27Z
-"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),cdm,2,0.000012,5.929e-14,2026-12-03T10:51:27Z
-"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),cdm,10,0.000032,5.929e-14,2026-12-03T10:51:27Z
-"E  ONLY the driving at W, the rest at V || LCDM",LCDM,newtonian,2,0.000142,1.060e-11,2026-12-03T10:52:05Z
-"E  ONLY the driving at W, the rest at V || LCDM",LCDM,newtonian,10,0.000144,1.060e-11,2026-12-03T10:52:05Z
-"E  ONLY the driving at W, the rest at V || LCDM",LCDM,cdm,2,-0.000581,1.060e-11,2026-12-03T10:52:05Z
-"E  ONLY the driving at W, the rest at V || LCDM",LCDM,cdm,10,-0.000117,1.060e-11,2026-12-03T10:52:05Z
-"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,newtonian,2,0.000157,1.727e-14,2026-12-03T10:52:51Z
-"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,newtonian,10,0.000166,1.727e-14,2026-12-03T10:52:51Z
-"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,cdm,2,-0.000629,1.727e-14,2026-12-03T10:52:51Z
-"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,cdm,10,-0.000129,1.727e-14,2026-12-03T10:52:51Z
+released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.000011,6.067e-14,2026-12-10T09:18:27Z
+released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.000003,6.067e-14,2026-12-10T09:18:27Z
+released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.000012,6.067e-14,2026-12-10T09:18:27Z
+released  (the T-128 baseline) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.000032,6.067e-14,2026-12-10T09:18:27Z
+released  (the T-128 baseline) || LCDM,LCDM,newtonian,2,-0.000011,5.291e-14,2026-12-10T09:18:49Z
+released  (the T-128 baseline) || LCDM,LCDM,newtonian,10,-0.000039,5.291e-14,2026-12-10T09:18:49Z
+released  (the T-128 baseline) || LCDM,LCDM,cdm,2,0.000019,5.291e-14,2026-12-10T09:18:49Z
+released  (the T-128 baseline) || LCDM,LCDM,cdm,10,0.000021,5.291e-14,2026-12-10T09:18:49Z
+released  (the T-128 baseline) || PLANCK,PLANCK,newtonian,2,-0.000014,4.902e-14,2026-12-10T09:19:09Z
+released  (the T-128 baseline) || PLANCK,PLANCK,newtonian,10,-0.000047,4.902e-14,2026-12-10T09:19:09Z
+released  (the T-128 baseline) || PLANCK,PLANCK,cdm,2,0.000022,4.902e-14,2026-12-10T09:19:09Z
+released  (the T-128 baseline) || PLANCK,PLANCK,cdm,10,0.000023,4.902e-14,2026-12-10T09:19:09Z
+A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,-0.000062,5.957e-13,2026-12-10T09:19:16Z
+A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,-0.000080,5.957e-13,2026-12-10T09:19:16Z
+A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.001611,5.957e-13,2026-12-10T09:19:16Z
+A  slot_weight_split  --- P1-T's specification || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.006662,5.957e-13,2026-12-10T09:19:16Z
+A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,newtonian,2,-0.000210,2.904e-11,2026-12-10T09:19:37Z
+A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,newtonian,10,-0.000204,2.904e-11,2026-12-10T09:19:37Z
+A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,cdm,2,0.018609,2.904e-11,2026-12-10T09:19:37Z
+A  slot_weight_split  --- P1-T's specification || LCDM,LCDM,cdm,10,0.007216,2.904e-11,2026-12-10T09:19:37Z
+A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,newtonian,2,-0.000235,1.991e-13,2026-12-10T09:19:59Z
+A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,newtonian,10,-0.000243,1.991e-13,2026-12-10T09:19:59Z
+A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,cdm,2,0.012265,1.991e-13,2026-12-10T09:19:59Z
+A  slot_weight_split  --- P1-T's specification || PLANCK,PLANCK,cdm,10,0.004773,1.991e-13,2026-12-10T09:19:59Z
+B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.988307,3.969e-14,2026-12-10T09:20:06Z
+B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.998666,3.969e-14,2026-12-10T09:20:06Z
+B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.999913,3.969e-14,2026-12-10T09:20:06Z
+B  bracket_all_at_w  --- (i) at full strength || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999962,3.969e-14,2026-12-10T09:20:06Z
+B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,newtonian,2,0.998449,1.183e-13,2026-12-10T09:20:28Z
+B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,newtonian,10,0.999837,1.183e-13,2026-12-10T09:20:28Z
+B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,cdm,2,0.999856,1.183e-13,2026-12-10T09:20:28Z
+B  bracket_all_at_w  --- (i) at full strength || LCDM,LCDM,cdm,10,0.999957,1.183e-13,2026-12-10T09:20:28Z
+B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,newtonian,2,0.992725,2.487e-13,2026-12-10T09:20:48Z
+B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,newtonian,10,0.998987,2.487e-13,2026-12-10T09:20:48Z
+B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,cdm,2,0.999772,2.487e-13,2026-12-10T09:20:48Z
+B  bracket_all_at_w  --- (i) at full strength || PLANCK,PLANCK,cdm,10,0.999961,2.487e-13,2026-12-10T09:20:48Z
+C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.289652,2.608e-13,2026-12-10T09:20:55Z
+C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.804632,2.608e-13,2026-12-10T09:20:55Z
+C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.997967,2.608e-13,2026-12-10T09:20:55Z
+C  the identity --- bracket at W WITH its partners || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999951,2.608e-13,2026-12-10T09:20:55Z
+C  the identity --- bracket at W WITH its partners || LCDM,LCDM,newtonian,2,0.222237,1.183e-13,2026-12-10T09:21:17Z
+C  the identity --- bracket at W WITH its partners || LCDM,LCDM,newtonian,10,0.859898,1.183e-13,2026-12-10T09:21:17Z
+C  the identity --- bracket at W WITH its partners || LCDM,LCDM,cdm,2,0.999491,1.183e-13,2026-12-10T09:21:17Z
+C  the identity --- bracket at W WITH its partners || LCDM,LCDM,cdm,10,0.999754,1.183e-13,2026-12-10T09:21:17Z
+C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,newtonian,2,0.182136,2.487e-13,2026-12-10T09:21:38Z
+C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,newtonian,10,0.847312,2.487e-13,2026-12-10T09:21:38Z
+C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,cdm,2,0.999110,2.487e-13,2026-12-10T09:21:38Z
+C  the identity --- bracket at W WITH its partners || PLANCK,PLANCK,cdm,10,0.999576,2.487e-13,2026-12-10T09:21:38Z
+D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,2,0.289652,9.317e-14,2026-12-10T09:21:47Z
+D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),newtonian,10,0.804632,9.317e-14,2026-12-10T09:21:47Z
+D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,2,0.997967,9.317e-14,2026-12-10T09:21:47Z
+D  the identity with the driving OFF  (lambda = 0) || EdS   (CDM_MODEL),EdS   (CDM_MODEL),cdm,10,0.999951,9.317e-14,2026-12-10T09:21:47Z
+D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,newtonian,2,0.231611,1.774e-13,2026-12-10T09:22:08Z
+D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,newtonian,10,0.849080,1.774e-13,2026-12-10T09:22:08Z
+D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,cdm,2,0.999430,1.774e-13,2026-12-10T09:22:08Z
+D  the identity with the driving OFF  (lambda = 0) || LCDM,LCDM,cdm,10,0.999771,1.774e-13,2026-12-10T09:22:08Z
+D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,newtonian,2,0.198493,1.089e-13,2026-12-10T09:22:28Z
+D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,newtonian,10,0.834993,1.089e-13,2026-12-10T09:22:28Z
+D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,cdm,2,0.998994,1.089e-13,2026-12-10T09:22:28Z
+D  the identity with the driving OFF  (lambda = 0) || PLANCK,PLANCK,cdm,10,0.999607,1.089e-13,2026-12-10T09:22:28Z
+"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),newtonian,2,0.000011,5.988e-14,2026-12-10T09:22:41Z
+"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),newtonian,10,0.000003,5.988e-14,2026-12-10T09:22:41Z
+"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),cdm,2,0.000012,5.988e-14,2026-12-10T09:22:41Z
+"E  ONLY the driving at W, the rest at V || EdS   (CDM_MODEL)",EdS   (CDM_MODEL),cdm,10,0.000032,5.988e-14,2026-12-10T09:22:41Z
+"E  ONLY the driving at W, the rest at V || LCDM",LCDM,newtonian,2,0.000142,1.172e-11,2026-12-10T09:23:23Z
+"E  ONLY the driving at W, the rest at V || LCDM",LCDM,newtonian,10,0.000144,1.172e-11,2026-12-10T09:23:23Z
+"E  ONLY the driving at W, the rest at V || LCDM",LCDM,cdm,2,-0.000581,1.172e-11,2026-12-10T09:23:23Z
+"E  ONLY the driving at W, the rest at V || LCDM",LCDM,cdm,10,-0.000117,1.172e-11,2026-12-10T09:23:23Z
+"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,newtonian,2,0.000157,1.675e-14,2026-12-10T09:24:03Z
+"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,newtonian,10,0.000166,1.675e-14,2026-12-10T09:24:03Z
+"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,cdm,2,-0.000629,1.675e-14,2026-12-10T09:24:03Z
+"E  ONLY the driving at W, the rest at V || PLANCK",PLANCK,cdm,10,-0.000129,1.675e-14,2026-12-10T09:24:03Z

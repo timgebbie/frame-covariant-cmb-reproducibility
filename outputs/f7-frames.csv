@@ -1,4 +1,4 @@
-# sources: f802a2e52716b9bd
+# sources: 392ad36b34666dfc
 # C_l in two frames, and the per-mode frame response
 quantity,k_com,ell,value
 cl_newtonian,,1,8.041270570427e+04

@@ -343,7 +343,7 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `grid` — the k grid D48 scores the photons' exit on: F9's
 
-`scripts/diagnostic_d48_the_photons_exit.py:124`, `np.linspace`
+`scripts/diagnostic_d48_the_photons_exit.py:128`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the places it counts are the places on the grid the figure is
