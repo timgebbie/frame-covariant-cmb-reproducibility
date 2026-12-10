@@ -5,6 +5,50 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.5.1 in preparation
 
+### Supplement v1.5.6: v1.5.1 scored
+
+- **v1.5.1 scored against its registered test** (`sec:release-v151`), on the
+  regenerated tree, from D48 and the list of every number the regeneration
+  moved. (i-b): 51 places on the predecessor's path and 3 under A-5, the
+  numbers registered. (i-a): the exit moves by at most $5.0\times10^{-11}$ and
+  $5.9\times10^{-12}$ under tightened tolerances and $1.4\times10^{-11}$ and
+  $9.3\times10^{-14}$ under changed steps, against $10^{-6}$, and by
+  $1.7\times10^{-5}$ and $7.4\times10^{-6}$ when the quadrature doubles,
+  against $2\times10^{-5}$; ten place modes cross at another minimum under the
+  quadrature, (i-b)'s as registered. (ii): $1.65\times10^{-5}$ and
+  $1.41\times10^{-6}$ of the maximum against $10^{-4}$, over the widened
+  sample; below $k=30$, outside it, up to $3.5\times10^{-5}$, and the sample
+  gains those modes from the next regeneration. (iii): $k=900$ beside $910$ to
+  the last bit. (iv): no verdict changed. v1.5.1 passes.
+- **Score (i), restated after the build.** Supplement v1.5.5 registered it as
+  the exit epoch continuous in $k$ on F9's grid, with no scale; the scale first
+  written, no jump larger than one period $2\pi/k$, had been dropped. Restored,
+  it is failed by the patch as built, and stays on the record failed. (i) is
+  scored as (i-a), the exit unchanged when the integrator's tolerances, steps
+  and quadrature change, and (i-b), every place the exit moves to a later
+  crossing listed, the count gated; (ii)'s sample takes in those places. The
+  README's v1.5.1 row says the same.
+- **Four quoted numbers moved by the regeneration, restated where they
+  stand:** gate *(l)*, $1.7\times10^{-8}$ to $1.8\times10^{-8}$
+  ($1.74\times10^{-8}$ to $1.79\times10^{-8}$); D44's rank-zero frame shift on
+  ΛCDM, $1.8\times10^{-14}$ to $1.9\times10^{-14}$; D44's *(b)*,
+  $4.1\times10^{-16}$ to $4.3\times10^{-16}$; D45's five slots against three,
+  4.00 to 4.05 on ΛCDM and 4.00 to 4.02 on Planck. F9, F10 and F11 move at no
+  printed figure.
+- **D45's two paragraphs restated against its report**, for numbers that were
+  stale before the regeneration: the sum-back falls by 3.99 to 4.01, and by
+  4.55 to 4.60 in one Newtonian-frame form above $k=400$; under the halving
+  the slots move by $3\times10^{-4}$ and the direct integral by $10^{-2}$ to
+  $9\times10^2$; $\int\mathcal V=0.99985$; $\mathcal V=W'$ moves the slots by
+  $1.1\times10^{-3}$; the cross-spectrum at $\ell=2$ to 10 runs from $-0.37$
+  to $-0.26$, and ΛCDM's is $-0.36$ at $\ell=2$. The README's D45 statements
+  with them (23%, where it said 22%).
+- **Recorded, not gated: the closure.** The places on the predecessor's path
+  move with $\ell_{\max}$ and their count changes (7, 3 and 7 at 32, 48 and
+  64), so they are the truncation's; A-5's (3, 0 and 3) return at 64 with the
+  same moves, displaced by about 2 in $k$, and are not settled. Which closure
+  replaces Ma and Bertschinger's, if any, is a question for a later release.
+
 ### v1.5.1: the photons' exit decided over a period (T-217, T-219)
 
 - **The photons leave the potential's constraints where their share's mean

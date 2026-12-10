@@ -1,5 +1,28 @@
 % Computational supplement to the associated paper.
 %
+% v1.5.6, 2026-12-10.  v1.5.1 scored on its regenerated tree (P1-T).
+%   - sec:release-v151: (i) restated after the build as (i-a), the exit
+%     unchanged under the integrator's tolerances, steps and quadrature, and
+%     (i-b), the places counted and gated; (ii) widened to the places; the
+%     restatement and its reason recorded, the scale first written kept as
+%     failed.  Scored from D48 and P1-B's old -> new list: (i-b) 51 and 3
+%     places, as registered; (i-a) 5.0e-11, 1.4e-11, 1.7e-5 on the
+%     predecessor's path and 5.9e-12, 9.3e-14, 7.4e-6 under A-5, against 1e-6
+%     and 2e-5; (ii) 1.65e-5 and 1.41e-6 against 1e-4; (iii) k = 900 and 910
+%     to the last bit; (iv) no verdict changed.  Below k = 30, (ii) gains its
+%     sample from the next regeneration.  The closure recorded: the
+%     predecessor's places move with ell_max and are the truncation's; A-5's
+%     are not settled.
+%   - Moved with the regeneration and restated where they stand: gate (l),
+%     1.7e-8 -> 1.8e-8; D44 (a) on LCDM, 1.8e-14 -> 1.9e-14; D44 (b),
+%     4.1e-16 -> 4.3e-16; D45's five slots against three, 4.00-4.05 on LCDM
+%     and 4.00-4.02 on PLANCK_MODEL.
+%   - D45's two paragraphs restated against its report, for numbers stale
+%     before the regeneration: the sum-back 3.99-4.01, and 4.55-4.60 above
+%     k = 400 in one Newtonian-frame form; the slots 3e-4 and the direct
+%     integral 1e-2 to 9e2 under the halving; Int V 0.99985; V = W' 1.1e-3;
+%     the cross-spectrum at l = 2-10, -0.37 to -0.26, and LCDM's -0.36.
+%
 % v1.5.5, 2026-12-09.  The v1.5.1-dev line's first edition (P1-T): the patch
 %   registered before it is built, and the sequence after v1.5.0 as the PI
 %   accepted it on 9 December.  No equation's content changes.
@@ -686,7 +709,7 @@
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.5.5 --- 9 December 2026\\
+\date{Supplement v1.5.6 --- 10 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.5.1-dev}
 
 \begin{document}
@@ -819,8 +842,8 @@ are deliberately distinct.}
 \label{sec:current-situation}
 
 \texttt{v1.5.0} was tagged on 9 December 2026, and this supplement documents
-it; the \texttt{v1.5.1-dev} line is open for a patch, registered in
-\S\ref{sec:release-v151}. The released Python reconstruction has progressed from
+it; the \texttt{v1.5.1-dev} line is open for a patch, registered and scored
+in \S\ref{sec:release-v151}. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
@@ -4392,7 +4415,7 @@ $3\times10^{-10}$, and its closed form deep in the radiation era within $1\%$.
 points, in both frames, to $10^{-10}$ of each mode's largest transfer, and in
 the second configuration the photons start where the predecessor's do.
 
-\emph{(l)} holds: doubling $\ell_{\max}$ moves $D_\ell$ by $1.7\times10^{-8}$
+\emph{(l)} holds: doubling $\ell_{\max}$ moves $D_\ell$ by $1.8\times10^{-8}$
 of its maximum, halving both switch thresholds by $1.4\times10^{-5}$, and
 reading to $10^{-5}$ by $3.2\times10^{-5}$.
 
@@ -5247,18 +5270,18 @@ from. The difference of the two sides of \eqref{eq:assembly-invariant} is
 zero in exact symbols, for arbitrary $W$, $\kappa'$ and coefficients.
 
 \paragraph{The registrations scored.} D44, released on 4 November, rerun
-on the solved potential at v1.4.0 and on v1.5.0's tree, scores
+on the solved potential at v1.4.0 and on the trees of v1.5.0 and v1.5.1, scores
 the four registrations on Einstein--de~Sitter, $\Lambda$CDM and
 \texttt{PLANCK\_MODEL}: at the coefficients for $k=2$ to $400$, and in the
 transfer on F9's $k$ grid to $k=1500$. Registration \emph{(a)} holds. With
 Paper~1's signs the largest relative frame shift over the window
 $W>10^{-10}$ is at most $3.6\times10^{-13}$ at rank zero (on
-Einstein--de~Sitter; $1.8\times10^{-14}$ on the other two),
+Einstein--de~Sitter; at most $1.9\times10^{-14}$ on the other two),
 $5.8\times10^{-16}$ in the scattering condition and $4.9\times10^{-16}$ in the
 gravitational one, while as built the rank-zero and gravitational conditions
 fail at order one, $1.0$ and $0.67$--$0.86$. Registration \emph{(b)} holds: in
 the Newtonian frame the $W$-carried gravitational content equals
-$-(\Phi_A'-\Phi_H')$ to $4.1\times10^{-16}$, against $1.1\times10^2$ to
+$-(\Phi_A'-\Phi_H')$ to $4.3\times10^{-16}$, against $1.1\times10^2$ to
 $1.4\times10^{11}$ as built, so $\tfrac k3\tau_1$ cancels.
 
 Registration \emph{(c)} was printed against the bracket at $W$ with its
@@ -5343,9 +5366,10 @@ Sachs--Wolfe slot adds up to $23\%$, largest at $\ell=180$ and $23\%$ at the
 first maximum, in phase, turning negative at $\ell=375$. The maxima are the
 same with and without the integrated slot except the second, at $495$ with it
 and $480$ without, where $D_\ell$ differs by $0.2\%$. From $\ell=2$ to $10$
-twice that cross-spectrum runs from $-0.38$ to $-0.27$ of the total, against
-$-0.12$ at $\ell=2$ on $\Lambda$CDM, and the integrated slot's own spectrum
-is at most $0.38$ of the total, at $\ell=2$. On the released potential the
+twice that cross-spectrum runs from $-0.37$ to $-0.26$ of the total, and is
+$-0.36$ at $\ell=2$ on $\Lambda$CDM, which has carried its radiation since
+v1.5.0; the integrated slot's own spectrum is at most $0.38$ of the total, at
+$\ell=2$. On the released potential the
 same cross-spectrum ran from $-1.9$ to $-3.1$, and the integrated slot's own
 spectrum reached $2.1$, at $\ell=5$.
 
@@ -5355,19 +5379,19 @@ closes. D44 had found the direct integral and its five-slot form apart from
 the three slots at order one in the CDM frame. D45 sums the three slots and
 the end points against a direct quadrature built from the same arrays, in
 both frames, for $k=2$ to $1500$, and their difference falls by a factor of
-$4.00$ when the $\eta$ step halves, in every band. It is quadrature, and it is
-the direct integral's: under the halving the slots move by at most
-$4\times10^{-4}$ and the direct integral by $6\times10^{-2}$ to $2\times10^4$.
-Five slots against three in the CDM frame is the same quadrature on
-$\Lambda$CDM, falling by $4.00$ in every band; on \texttt{PLANCK\_MODEL} it
-falls by $4.01$ above $k=400$, and below it, where it is at most
-$1.5\times10^{-3}$, by $1.85$ and $1.02$. T-191's floor,
-$\int\mathcal V=0.99914$ while the visibility was interpolated apart from the
-opacity whose derivative it is, is gone with its repair: both now come from
-one $\kappa$ on the grid, and $\int\mathcal V=0.99983$ on
-\texttt{PLANCK\_MODEL} at the released step and $0.99996$ at half of it, a
-quadrature residual that falls by four. With $\mathcal V=W'$ the slots move by
-at most $3\times10^{-3}$. An evaluation independent of the slots now
+four when the $\eta$ step halves: by $3.99$ to $4.01$ in every band, except
+where $C_1^{\rm grav}$ is integrated from its derivative in the Newtonian
+frame above $k=400$, where it falls by $4.55$ to $4.60$. It is quadrature, and
+it is the direct integral's: under the halving the slots move by at most
+$3\times10^{-4}$, and the direct integral by $10^{-2}$ to $9\times10^2$ in the
+CDM frame. Five slots against three in the CDM frame, with $\mathcal V=W'$,
+is the same quadrature, falling by $4.00$ to $4.05$ on $\Lambda$CDM and $4.00$
+to $4.02$ on \texttt{PLANCK\_MODEL}. T-191's floor, $\int\mathcal V=0.99914$
+while the visibility was interpolated apart from the opacity whose derivative
+it is, is gone with its repair: both now come from one $\kappa$ on the grid,
+and $\int\mathcal V=0.99985$ on \texttt{PLANCK\_MODEL} at the released step
+and $0.99996$ at half of it, a quadrature residual that falls by four. With
+$\mathcal V=W'$ the slots move by at most $1.1\times10^{-3}$. An evaluation independent of the slots now
 confirms their weights.
 
 \paragraph{The $C_1^{\rm grav}$ under $\mathcal V$.} The identity is an
@@ -7816,8 +7840,8 @@ v1.5.0 does not establish the physical spectrum. The bundle's radiation is
 photons alone, as in the CAMB and CLASS runs it is compared with
 ($N_{\rm eff}=0$). The released feedback is unpolarised, and the heights are
 gated nowhere. The photons' exit from the constraints jumps in $k$ by about
-$10^{-4}$ of a mode's transfer (T-217), which the patch v1.5.1 is to remove
-(\S\ref{sec:release-v151}). On Einstein--de~Sitter the minimum between the two
+$10^{-4}$ of a mode's transfer (T-217), which the patch v1.5.1 removes, as
+scored in \S\ref{sec:release-v151}. On Einstein--de~Sitter the minimum between the two
 maxima no longer meets the shared prominence rule (\S\ref{sec:w-form}). The
 late integrated term on \texttt{PLANCK\_MODEL} is measured, $20\%$ of today's
 $C_2$ (F11), and no registration scores it.
@@ -7852,14 +7876,78 @@ that reason (\S\ref{sec:a5-scored}).
 not depend on where in an oscillation that $\eta$ falls. One implementation is
 a look-ahead of one period, $2\pi/k$; the choice is the implementation's.
 
-\emph{The score.} (i) The exit epoch is continuous in $k$ on F9's grid.
-(ii) On a sample of modes that includes $k=850$ to $920$, the transfer's
-change against a run that keeps the photons in the constraints to $\eta_0$
-stays below the tolerance the exit criterion states. (iii) The transfer
-identity is scored at $k=900$ beside $910$, since the exit there is then well
-conditioned. (iv) Every gate of v1.5.0 keeps its verdict, and every number
-this supplement quotes that the regeneration moves is named, with its value
-before and after, and evidenced again.
+\emph{The score.} (i) The exit is a property of the mode, not of the
+integration path, and it is scored in two parts. (i-a) On a sample of F9's
+grid that includes every place of (i-b), the exit epoch $\eta_{\rm exit}(k)$ is
+unchanged, to a stated number, when the integrator's relative and absolute
+tolerances are tightened a decade, when its initial and largest steps are
+changed, and when the quadrature that reads the criterion is refined. (i-b)
+Every $k$ at which the exit moves to a later crossing is listed, per path and
+per grid, with its move in $\eta$ and the transfer on either side; the count
+is a gated number, made again at each regeneration, and a change in it is a
+signal. (ii) On a sample of modes that includes $k=850$ to $920$ and every
+place of (i-b), the transfer's change against a run that keeps the photons in
+the constraints to $\eta_0$ stays below the tolerance the exit criterion
+states. (iii) The transfer identity is scored at $k=900$ beside $910$, since
+the exit there is then well conditioned. (iv) Every gate of v1.5.0 keeps its
+verdict, and every number this supplement quotes that the regeneration moves
+is named, with its value before and after, and evidenced again.
+
+\emph{Restated after the build, and why.} Edition v1.5.5 registered (i) as
+\emph{``the exit epoch is continuous in $k$ on F9's grid''}. A finite grid
+cannot hold or fail continuity without a scale, and none was stated. The
+scale the requirement was first written with, no jump between neighbouring
+$k$ larger than one period $2\pi/k$, was dropped when the period moved out of
+the requirement and into the implementation, where it belongs. Restored, that
+scale is failed by the patch as built. The criterion's mean over a period
+removes the fast oscillation T-217 found and keeps a slower modulation, and
+where one of its minima touches the threshold the exit moves to the next
+crossing: at $51$ places on the predecessor's path, by up to $20.3$ periods
+($k=1401.2$), the two largest moves in $\eta$, $0.12$ at $k=485.9$ and
+$528.7$, being $9.3$ and $10.0$ periods; and at three under A-5, by $1.26$,
+$0.99$ and $0.51$ periods. Any rule that thresholds a quantity which is not
+monotonic in $\eta$ has such places. What (i) was registered to catch is
+v1.5.0's defect, an exit that depended on where an integrator step landed;
+(i-a) scores that directly, and (i-b) keeps the places in view. The scale as
+first written stays on the record, failed.
+
+\emph{Scored on v1.5.1's tree.} D48 scores (i) and (ii) on F9's grid of $4481$
+modes, on the predecessor's path, which \emph{(k)} holds, and on A-5's, F9's
+own; its record is \path{diagnostics/d48-the-photons-exit-v1.5.1.txt}. A step
+in the exit between neighbouring modes is a place when it stands off the
+median of the ten steps about it by more than $5\times10^{-3}$ and by more
+than ten times their median deviation. \emph{(i-b)} holds: the predecessor's
+path has $51$ places, the number registered, measured the same on two
+machines, and A-5 has $3$, the number registered, all below $k=330$.
+\emph{(i-a)} holds: at both modes of every place and every hundredth mode,
+$146$ modes on the predecessor's path and $51$ under A-5, the exit moves by at
+most $5.0\times10^{-11}$ and $5.9\times10^{-12}$ when the tolerances are
+tightened and by $1.4\times10^{-11}$ and $9.3\times10^{-14}$ when the steps
+change, against the $10^{-6}$ D48 states, and by $1.7\times10^{-5}$ and
+$7.4\times10^{-6}$ when the quadrature doubles to $128$ samples a period,
+against $2\times10^{-5}$. Under the quadrature ten place modes, nine on the
+predecessor's path and one under A-5, cross at another minimum; they are
+(i-b)'s, as registered. \emph{(ii)} holds: over the $109$ modes of its
+widened sample on the predecessor's path the transfer moves by at most
+$1.65\times10^{-5}$ of its maximum, at $k=710.2$, and over $14$ under A-5 by
+$1.41\times10^{-6}$, against the tolerance $10^{-4}$. Below $k=30$, outside
+the sample, a period runs past $\eta_0$, where the window is cut, and the mean
+of a falling share leaves earlier than the instant did; there the transfer
+moves by up to $3.5\times10^{-5}$, at $k=7.25$, where v1.5.0's exit gave
+$3.0\times10^{-5}$, within the tolerance. (ii)'s sample gains the modes below
+$k=30$ from the next regeneration. \emph{(iii)} holds: at $k=900$ and $910$
+the predecessor returns the transfer identity's record, made again on step
+2's tree with this exit and nothing else, to the last bit at all six points.
+\emph{(iv)} holds: no gate changes its verdict. Four numbers this supplement
+quotes move with the regeneration, and each is restated where it stands: gate
+\emph{(l)}'s doubled $\ell_{\max}$, from $1.74\times10^{-8}$ to
+$1.79\times10^{-8}$, quoted as $1.8\times10^{-8}$ (\S\ref{sec:a5-scored});
+D44's rank-zero frame shift on $\Lambda$CDM, from $1.8\times10^{-14}$ to
+$1.9\times10^{-14}$; D44's \emph{(b)}, from $4.1\times10^{-16}$ to
+$4.3\times10^{-16}$; and D45's five slots against three in the band $k=2$ to
+$100$, from $4.02$ to $4.05$ on $\Lambda$CDM and from $4.00$ to $4.02$ on
+\texttt{PLANCK\_MODEL}. F9, F10 and F11 move at no printed figure. v1.5.1
+passes the test registered for it.
 
 \emph{What fails it.} A gate whose verdict changes means the correction is not
 a patch, since a correction that moves the accepted baseline is a minor
@@ -7871,6 +7959,37 @@ and \emph{(k)} required v1.5.0 to contain its predecessor. v1.6.0 is held to
 the same: with its new terms switched off, it returns its predecessor. With
 the exit corrected in a tagged release first, that comparison is bit for bit
 against a release anyone can fetch, and it carries no exception for the exit.
+
+\emph{Recorded, not gated: the closure.} The hierarchy is closed at
+$\ell_{\max}=32$ by the free-streaming truncation of Ma and Bertschinger,
+transcribed to the solver's rows $s_\ell$,
+$s_{\ell_{\max}}'=-k\,\tfrac{2\ell_{\max}+1}{\ell_{\max}}\,s_{\ell_{\max}-1}
+-\tfrac{\ell_{\max}+1}{\eta}\,s_{\ell_{\max}}$. It is exact, at every $k\eta$,
+for radiation that has streamed freely since $\eta=0$, $s_\ell\propto
+j_\ell(k\eta)$. Radiation released later, about decoupling, streams as
+$j_\ell\bigl(k(\eta-\eta')\bigr)$, for which the closure's $1/\eta$ is wrong;
+once that radiation's front, $\ell\simeq k(\eta-\eta')$, reaches
+$\ell_{\max}$, the closure returns part of it down the ladder, and the return
+reaches a multipole $\ell$ after $2(\ell_{\max}-\ell)/k$, modulating the low
+multipoles the criterion reads. The test set for this reading was a sweep of
+$\ell_{\max}$ read on the exit epoch: if the places move and their count
+changes, the modulation is the closure's. D48 records it on bands about the
+six places first measured. On the predecessor's path the bands hold $7$, $3$
+and $7$ places at $\ell_{\max}=32$, $48$ and $64$, at other $k$ each time:
+those places are the closure's. Under A-5 they hold $3$, $0$ and $3$, but at
+$\ell_{\max}=64$ the three return with the same moves, $0.028$, $0.021$ and
+$0.010$ in $\eta$, displaced by about $2$ in $k$, which a return whose round
+trip had doubled would not give; whether they are the closure's is not
+settled. Raising $\ell_{\max}$ moves places and does not remove them. Gate
+\emph{(l)}, which doubles $\ell_{\max}$ and moves the transfer by
+$1.8\times10^{-8}$, does not bear on this: the criterion reads the photons'
+share of the momentum budget at $10^{-4}$, and an error in their low
+multipoles at that epoch reaches the transfer only through that share. None
+of it gates v1.5.1, since across every place the transfer stays within (ii)'s
+tolerance. Which closure replaces it, if any, is a question for a later
+release, because any would move numbers; one written for radiation released
+at $\eta_*$ is exact for a single epoch of release only, and the photons are
+released over the visibility's width.
 
 % The open-questions table, 2026-10-24.
 

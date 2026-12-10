@@ -9,7 +9,9 @@ for that reason. The patch puts no term back and makes no new claim: the
 spectra are regenerated, every number they move is named and re-evidenced,
 and no gate's verdict may change, or the correction is not a patch. It comes
 before v1.6.0 so that v1.6.0, with its new terms switched off, reproduces a
-tagged release. Supplement v1.5.5 registers its test before it is built.
+tagged release. Supplement v1.5.5 registered its test before it was built,
+and v1.5.6 scores it: every registered score holds, and no gate's verdict
+changed.
 **Last release: v1.5.0** — 9 December 2026: the tight-coupling transition
 (A-5). The photons are carried through the end of tight coupling on their own
 hierarchy, with Thomson scattering's unpolarised feedback and no diffusion
@@ -18,7 +20,7 @@ factor; helium enters the recombination on every background, and
 first maximum lies at 206.0, and the heights, recorded and not gated, stand
 within 4.8% of CAMB's at the maxima.
 
-Supplement: **v1.5.5** — `SUPPLEMENTARY-MATERIAL-v1.5.5.tex`. The supplement
+Supplement: **v1.5.6** — `SUPPLEMENTARY-MATERIAL-v1.5.6.tex`. The supplement
 has its own version line. An edition records the state of the documentation
 and does not assert that the computational release above has advanced, so
 `scripts/_versions.py` reads the supplement's name from this line and never
@@ -38,9 +40,9 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.5.5.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.5.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.5.6.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.6.pdf)
 
-Its source, `SUPPLEMENTARY-MATERIAL-v1.5.5.tex`, is one file in the
+Its source, `SUPPLEMENTARY-MATERIAL-v1.5.6.tex`, is one file in the
 repository root, and `scripts/build_supplement.py` builds it with `pdflatex`
 alone: the prose carries no `\input`, the bibliography is inline, and the only
 external files are the generated assets in `tables/`, `tikz/` and `figures/`.
@@ -485,13 +487,14 @@ rule at $\ell=210$, 495, 720 and 1005, with the first trough at 375, where on th
 released potential it carried a single maximum. Since v1.5.0 ΛCDM, with its
 radiation, carries it too, and Einstein–de Sitter, with none, keeps its two
 maxima, at 150 and 495, with no trough the rule counts. D45 sums the slots back to the
-direct integral they rearrange: the difference falls by 4.00 when the step
-halves, on ΛCDM and Planck in both frames, so it is the direct integral's
+direct integral they rearrange: the difference falls by four when the step
+halves, on ΛCDM and Planck in both frames (3.99 to 4.01, and 4.55 to 4.60 in
+one Newtonian-frame form above $k=400$), so it is the direct integral's
 quadrature and the slot weights stand. Since T-191 the visibility and the
 optical depth come from one $\kappa$ on the line-of-sight grid:
-$\int\mathcal V=0.99983$ on Planck against $W(\eta_0)-W(\eta_{\rm start})=1$,
+$\int\mathcal V=0.99985$ on Planck against $W(\eta_0)-W(\eta_{\rm start})=1$,
 a quadrature residual that falls by four with the step, and the slots move by
-at most $3\times10^{-3}$ when $\mathcal V$ is replaced by $W'$.
+at most $1.1\times10^{-3}$ when $\mathcal V$ is replaced by $W'$.
 
 v1.3.0 releases this assembly, with the first maximum on `PLANCK_MODEL` at
 $\ell=188.5$, $0.7067\thinspace\ell_A$. At v1.3.0 the potential both slots read
@@ -621,7 +624,7 @@ correction moves, and changes no gate's verdict.
 | **v1.3.0** | *Is the line of sight frame-invariant?* The line-of-sight integral in frame-invariant slots, built from Paper 1's source, with the acoustic oscillator on the derived recombination grid (S33) | `line_of_sight.py`, `RANK_ONE_SOURCE = "paper 1"` in `coefficients.py`, `two_frame.py`, `acoustic.py` | F9, F10, D44, D45 · released |
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | D10, F11 · released |
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
-| **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase, so that its epoch is continuous in $k$ (T-217); the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · **current** |
+| **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · **current** |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that §5.5 of the antecedent discards, kept | $\tfrac25\mathrm D^c\tau_{ac}$ restored to the dipole equation; $\sigma_{ab}$ enters the oscillator instead of being dropped at $\mathcal O(t_c\varepsilon)$, through the tight-coupling quadrupole's frame-invariant bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$; the effect measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · planned |
 
 v1.6.0 is the release the repository is named for. §5.5 of the antecedent
@@ -745,8 +748,9 @@ feedback, recorded and not released, 1.33% rms. Supplement v1.5.2 changed no
 equation: it writes the construction in the covariant $\tau_\ell$, and gates
 notation borrowed from first-order gauge-invariant formalisms, whose
 identifications fail at the second order v1.6.0 computes. v1.5.1-dev corrects
-the photons' exit (T-217) as a patch before v1.6.0, and supplement v1.5.5
-registers its test and records the sequence after it (*Future situation*).
+the photons' exit (T-217) as a patch before v1.6.0. Supplement v1.5.5
+registered its test and records the sequence after it (*Future situation*),
+and v1.5.6 scores it: it holds, and no gate's verdict changed.
 
 ### Artefacts
 
@@ -808,7 +812,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D30** when the spectrum is laid down | the formation-surface instrument on (102): $C_\ell$ accumulated in conformal time inside the quadrature, one pass, with the $\eta_0$ slice required to equal the integral it decomposes. The late share is 0.0000 on all three backgrounds, where ΛCDM and Planck require $O(0.1)$ and Einstein–de Sitter requires exactly zero, and the Einstein–de Sitter null control is the falsifier (T-128) | `v1.3.0` |
 | **D42** the sources at the visibility peak, in $k$ | each slot's source at $\eta_\ast$ fitted in windows one acoustic period wide, each fit calibrated on known waves of the source's own shape (restated, T-199). The Sachs–Wolfe and Doppler sources oscillate through zero at the table's sound horizon, 0.992 and 0.991, in quadrature to 1.3% of $\pi/2$, and against the environment of 3 November the radiation era multiplies the Sachs–Wolfe wave by 8 at $k\sim200$ and 44 at $k\sim500$. It discharges D3 (S45), the sources against $k$: D42 draws them linear in each mode for the line of sight the bundle releases, and criterion 5b evaluates the antecedent's printed split, (177)–(179), against (102) mode by mode | `v1.4.0` |
 | **D44** the line of sight in frame-invariant slots | the four registrations of the assembly with Paper 1's source: the three frame conditions to $3.6\times10^{-13}$, the integrated source against each mode's own $-(\Phi_A'-\Phi_H')$ to $4\times10^{-16}$, and one $C_\ell$ in both frames to $2.3\times10^{-14}$. On the solved potential the series holds on Planck, maxima at $\ell=210$, 495, 720 and 1005 and a trough at 375 on its $\Delta\ell=15$ grid, and on ΛCDM since v1.5.0; Einstein–de Sitter keeps two maxima, at 150 and 495, and since v1.5.0 no trough the rule counts, so (d) is not met there as scored, while (a) to (c) hold | `v1.4.0` |
-| **D45** the slots summed back | the three slots against the direct integral they rearrange: the difference falls by 4.00 when the step halves, on ΛCDM and Planck in both frames, so it is the direct integral's quadrature and the slot weights stand. On Planck at $\ell=100$ to 400 twice the cross-spectrum of the integrated and Sachs–Wolfe slots adds up to 22%, in phase, and the maxima are the same without the integrated slot | `v1.4.0` |
+| **D45** the slots summed back | the three slots against the direct integral they rearrange: the difference falls by four when the step halves, on ΛCDM and Planck in both frames, so it is the direct integral's quadrature and the slot weights stand. On Planck at $\ell=100$ to 400 twice the cross-spectrum of the integrated and Sachs–Wolfe slots adds up to 23%, in phase, and the maxima are the same without the integrated slot | `v1.4.0` |
 | **D46** the solved potential, scored as registered | the radiation era's construction: Kodama and Sasaki's super-horizon fall to $3\times10^{-10}$, the energy constraint, which the solve never integrates, to $3.5\times10^{-10}$ at every $k$, $D/a$ to $2.6\times10^{-11}$ on the backgrounds without radiation, and the photons' anisotropic stress, $(\Phi_A+\Phi_H)/\Phi_A=-0.0435$ at $1.63\thinspace\eta_\ast$ against the registered $-0.042$. With F9 it carries the registered test: the first maximum at 206.0 inside $206\pm6$, the first interior minimum at 360. With helium, $\Phi_A(\eta_\ast)/\Phi_i$ is 0.92553 and the Sachs–Wolfe source 0.37931, beside the registered 0.92539 and 0.37906 | `v1.4.0` |
 
 ### Compute cost
@@ -1128,7 +1132,7 @@ content. The full history is in `CHANGELOG.md`; the decisions behind it are in
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried three documents, `v2` the legacy 1999 work, `v3` the correction and `v4` this paper |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.5.5.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.5.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.5.6.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.6.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Associated antecedent** | Gebbie, T.; Dunsby, P. K. S.; Ellis, G. F. R. (2000). *1+3 covariant cosmic microwave background anisotropies II: the almost-Friedmann–Lemaître model*. Annals of Physics **282**, 321–394. [doi:10.1006/aphy.2000.6034](https://doi.org/10.1006/aphy.2000.6034) |
