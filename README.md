@@ -28,7 +28,7 @@ photons. Every registered gate held: on Planck the first maximum lay at
 206.0, and the heights, recorded and not gated, stood within 4.8% of CAMB's
 at the maxima.
 
-Supplement: **v1.5.6** — `SUPPLEMENTARY-MATERIAL-v1.5.6.tex`. The supplement
+Supplement: **v1.6.0** — `SUPPLEMENTARY-MATERIAL-v1.6.0.tex`. The supplement
 has its own version line. An edition records the state of the documentation
 and does not assert that the computational release above has advanced, so
 `scripts/_versions.py` reads the supplement's name from this line and never
@@ -48,9 +48,9 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.5.6.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.6.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.6.0.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.6.0.pdf)
 
-Its source, `SUPPLEMENTARY-MATERIAL-v1.5.6.tex`, is one file in the
+Its source, `SUPPLEMENTARY-MATERIAL-v1.6.0.tex`, is one file in the
 repository root, and `scripts/build_supplement.py` builds it with `pdflatex`
 alone: the prose carries no `\input`, the bibliography is inline, and the only
 external files are the generated assets in `tables/`, `tikz/` and `figures/`.
@@ -755,10 +755,11 @@ at the maxima and 3.67% rms over $30\le\ell\le990$; with the polarised
 feedback, recorded and not released, 1.33% rms. Supplement v1.5.2 changed no
 equation: it writes the construction in the covariant $\tau_\ell$, and gates
 notation borrowed from first-order gauge-invariant formalisms, whose
-identifications fail at the second order v1.6.0 computes. v1.5.1 corrects
-the photons' exit (T-217) as a patch before v1.6.0. Supplement v1.5.5
-registered its test and records the sequence after it (*Future situation*),
-and v1.5.6 scores it: it holds, and no gate's verdict changed.
+identifications fail at the second order v1.6.0 computes. v1.5.1, tagged
+on 10 December, corrects the photons' exit (T-217) as a patch before v1.6.0:
+supplement v1.5.5 registered its test, v1.5.6 scored it, and no gate's
+verdict changed. v1.6.0-dev is open, and supplement v1.6.0 records the
+sequence after it (*Future situation*).
 
 ### Artefacts
 
@@ -1140,7 +1141,7 @@ content. The full history is in `CHANGELOG.md`; the decisions behind it are in
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried three documents, `v2` the legacy 1999 work, `v3` the correction and `v4` this paper |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.5.6.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.5.6.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.0.pdf](supplementary-materials/SUPPLEMENTARY-MATERIAL-v1.6.0.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Associated antecedent** | Gebbie, T.; Dunsby, P. K. S.; Ellis, G. F. R. (2000). *1+3 covariant cosmic microwave background anisotropies II: the almost-Friedmann–Lemaître model*. Annals of Physics **282**, 321–394. [doi:10.1006/aphy.2000.6034](https://doi.org/10.1006/aphy.2000.6034) |

@@ -5,6 +5,20 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.0: the v1.6.0-dev line's first edition
+
+- **The *Current* and *Future situation* state v1.5.1 as released** on
+  10 December, and the v1.6.0-dev line as open; `sec:release-v151` records
+  the release beside its score. No equation's content changes.
+- **The second step's record in the radiation era says it is the record made
+  when the step was built.** Its numbers are that run's: (e) to
+  $3.2\times10^{-15}$, halving $\eta_i$ at $4.0\times10^{-7}$, the stress
+  extremum $-0.0432$, and the energy constraint failing at 2 to
+  $4\times10^{-4}$ with $\Phi_A=-\Phi_H$. Today's D46 reads
+  $1.86\times10^{-15}$, $1.49\times10^{-7}$, $-0.0435$ and 2.7 to
+  $5.7\times10^{-4}$, helium, A-5 and the photons' exit having moved them
+  since.
+
 ### Opening v1.6.0-dev
 
 - **v1.6.0-dev opens** (`scripts/bump_release.py --open 1.6.0`) on v1.5.1's

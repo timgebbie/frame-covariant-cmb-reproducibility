@@ -1,5 +1,16 @@
 % Computational supplement to the associated paper.
 %
+% v1.6.0, 2026-12-10.  The v1.6.0-dev line's first edition (P1-T), on v1.5.1's
+%   tag (d1067b8).  No equation's content changes.
+%   - Current and Future situation: v1.5.1 released on 10 December; the
+%     v1.6.0-dev line open.
+%   - sec:release-v151: v1.5.1 passes and is released.
+%   - The second step's record in the radiation era (sec:a3-construction)
+%     says it is the record made when the step was built: its numbers are
+%     that run's, and today's D46 reads differently, helium, A-5 and the
+%     photons' exit having moved them since (with Phi_A = -Phi_H the
+%     constraint fails at 2.7 to 5.7e-4 now, against the 2 to 4e-4 recorded).
+%
 % v1.5.6, 2026-12-10.  v1.5.1 scored on its regenerated tree (P1-T).
 %   - sec:release-v151: (i) restated after the build as (i-a), the exit
 %     unchanged under the integrator's tolerances, steps and quadrature, and
@@ -709,8 +720,8 @@
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.5.6 --- 10 December 2026\\
-  Paper~1 verification ledger and chapter layout; computational v1.5.1}
+\date{Supplement v1.6.0 --- 10 December 2026\\
+  Paper~1 verification ledger and chapter layout; computational v1.6.0-dev}
 
 \begin{document}
 \maketitle
@@ -841,9 +852,9 @@ are deliberately distinct.}
 \section{Current situation}
 \label{sec:current-situation}
 
-\texttt{v1.5.0} was tagged on 9 December 2026, and this supplement documents
-it; the \texttt{v1.5.1-dev} line is open for a patch, registered and scored
-in \S\ref{sec:release-v151}. The released Python reconstruction has progressed from
+\texttt{v1.5.1}, the patch registered and scored in \S\ref{sec:release-v151},
+was tagged on 10 December 2026, and this supplement documents it; the
+\texttt{v1.6.0-dev} line is open (\S\ref{sec:future-situation}). The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
@@ -1473,10 +1484,10 @@ beside it as a registered sensitivity. Carried through the transition, the
 hierarchy diffuses the photons itself, so A-5 removes the diffusion factor
 from the released path; T-21's scale survives as the envelope the hierarchy
 is scored against while tight coupling holds. v1.5.0 was released on
-9 December 2026 (\S\ref{sec:release-v150}). A patch, \texttt{v1.5.1}, comes
-first: the photons' exit from the constraints made independent of where in an
-oscillation it falls (T-217), registered in \S\ref{sec:release-v151}, so that
-v1.6.0, with its new terms switched off, returns a tagged release.
+9 December 2026 (\S\ref{sec:release-v150}), and the patch \texttt{v1.5.1} on
+10 December (\S\ref{sec:release-v151}): the photons' exit from the constraints
+made independent of where in an oscillation it falls (T-217), so that v1.6.0,
+with its new terms switched off, returns a tagged release.
 
 \texttt{v1.6.0} restores the nonlinear shear terms retained in the exact $1+3$
 hierarchy but absent from the linear oscillator, with the intended endpoint
@@ -3878,7 +3889,8 @@ $1.6\,\eta_*$, the value and the place each to within $20\%$, which is the
 allowance for the estimate's instantaneous decoupling. The second step is on
 the main line as well (D46). It carries the photons in the pair's phase at
 every rank, so \eqref{eq:stress-constraint} enters with the opposite sign, and
-it meets each registration: $\Phi(\eta_*)=0.92539\,\Phi_i$, the two-fluid value
+it meets each registration, as the record made when it was built reads:
+$\Phi(\eta_*)=0.92539\,\Phi_i$, the two-fluid value
 to $3\times10^{-10}$; the Sachs--Wolfe source at $k\to0$ is
 $0.37906\,\Phi_A(\eta_*)$ (both on the hydrogen-only recombination they were
 registered on, and scored there; with v1.5.0's helium they read $0.92553$ and
@@ -7947,7 +7959,7 @@ $1.9\times10^{-14}$; D44's \emph{(b)}, from $4.1\times10^{-16}$ to
 $4.3\times10^{-16}$; and D45's five slots against three in the band $k=2$ to
 $100$, from $4.02$ to $4.05$ on $\Lambda$CDM and from $4.00$ to $4.02$ on
 \texttt{PLANCK\_MODEL}. F9, F10 and F11 move at no printed figure. v1.5.1
-passes the test registered for it.
+passes the test registered for it, and was released on 10 December 2026.
 
 \emph{What fails it.} A gate whose verdict changes means the correction is not
 a patch, since a correction that moves the accepted baseline is a minor
