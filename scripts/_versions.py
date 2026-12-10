@@ -36,7 +36,45 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+#: **The split layout's master** (P1-T's plan of 9 December, section 4.2, with
+#: the guards of section 4.3). While this file is absent the supplement is one
+#: `.tex` at the root, one per edition (S36). Once it exists it *is* the
+#: document: its `\date{Supplement vX.Y.Z ...}` names the edition, its
+#: `\input`s name the rest, and the rendering is
+#: `SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf` at the root. **Every `\input` is read
+#: from the bundle root**, because the build runs `pdflatex` there; a piece's
+#: `\input` is not relative to the piece's own folder.
+SPLIT_MASTER = "supplementary-materials/main.tex"
+
+#: The edition, read where the title page prints it, so that the edition the
+#: tree reports and the edition a reader sees are one string.
+EDITION_IN_MASTER = re.compile(
+    r"\\date\{\s*Supplement\s+v([0-9]+\.[0-9]+\.[0-9]+)(?![0-9.])")
+
+#: A rendering of an edition at the root: the split layout's PDF. Spelled here,
+#: in the naming authority, so that the manifests and the hygiene gate ask
+#: rather than repeat it.
+_ROOT_RENDERING = re.compile(r"SUPPLEMENTARY-MATERIAL-v[0-9]+\.[0-9]+\.[0-9]+\.pdf")
+
+
+def split_layout(root: Path) -> bool:
+    """Whether the supplement is the split tree under `supplementary-materials/`."""
+    return (root / SPLIT_MASTER).is_file()
+
+
+def is_root_rendering(rel: str) -> bool:
+    """Whether `rel` (relative, POSIX) is an edition's PDF at the bundle root."""
+    return "/" not in rel and _ROOT_RENDERING.fullmatch(rel) is not None
+
+
+def _uncommented(text: str) -> str:
+    """`text` with every LaTeX comment removed, so a `%`-ed line says nothing."""
+    return re.sub(r"(?<!\\)%.*$", "", text, flags=re.MULTILINE)
+
 __all__ = [
+    "SPLIT_MASTER",
+    "is_root_rendering",
+    "split_layout",
     "readme_supplement_version",
     "release_line",
     "released_version",
@@ -137,6 +175,21 @@ def supplement_version(root: Path) -> str:
     moving the supplement now moves this with it in the same action.
     `tests/test_readme_artefacts.py` holds the README to it.
     """
+    if split_layout(root):
+        # **The split layout states its edition in the master** (P1T#78).
+        # The root then carries only the frozen single-file sources kept as
+        # history (v1.2.0 and the last before the split), and the highest of
+        # those is not the live edition, so the glob below would name the
+        # past. The edition is read where the title page prints it.
+        master = root / SPLIT_MASTER
+        stated = EDITION_IN_MASTER.search(
+            _uncommented(master.read_text(encoding="utf-8")))
+        if not stated:
+            raise RuntimeError(
+                f"{SPLIT_MASTER} states no edition. It carries the live "
+                "supplement in the split layout, and its title page is where "
+                "the edition is stated: `\\date{Supplement vX.Y.Z --- ...}`.")
+        return stated.group(1)
     found = sorted(
         (tuple(int(p) for p in m.group(1).split(".")), m.group(1))
         for path in root.glob("SUPPLEMENTARY-MATERIAL-v*.tex")
@@ -172,7 +225,10 @@ def readme_supplement_version(root: Path) -> str:
 
 
 def supplement_source(root: Path) -> Path:
-    """The `.tex` the live edition is written in, named for that edition."""
+    """The master `.tex` of the live edition: the root file named for the
+    edition, or `supplementary-materials/main.tex` in the split layout."""
+    if split_layout(root):
+        return root / SPLIT_MASTER
     return root / f"SUPPLEMENTARY-MATERIAL-v{supplement_version(root)}.tex"
 
 
@@ -185,6 +241,10 @@ def supplement_pdf(root: Path) -> Path:
     follows the source it was built from, which from v1.3.14 is the full
     `SUPPLEMENTARY-MATERIAL-` stem rather than the old `supplement-` one.
     """
+    if split_layout(root):
+        # In the split layout the rendering moves to the root, beside the
+        # README, as P1-T's section 4.2 and the PI's sketch have it.
+        return root / f"SUPPLEMENTARY-MATERIAL-v{supplement_version(root)}.pdf"
     return (root / "supplementary-materials"
             / f"SUPPLEMENTARY-MATERIAL-v{supplement_version(root)}.pdf")
 

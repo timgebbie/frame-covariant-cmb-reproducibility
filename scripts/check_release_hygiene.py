@@ -70,7 +70,10 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _bundle_files import BINARY_SUFFIXES, bundle_files, inside, nested_trees  # noqa: E402
+from _supplement import orphans, read_tree  # noqa: E402
 from _versions import (  # noqa: E402
+    is_root_rendering,
+    split_layout,
     supplement_figures,
     supplement_pdf,
     supplement_source,
@@ -137,6 +140,9 @@ def check_supplement_set(failures: list[str]) -> str:
             "is wrong rather than assuming they must agree.")
 
     directory = ROOT / "supplementary-materials"
+    # **And every edition's rendering at the root** (the split layout's
+    # place for it): one live rendering in the tree, in whichever place the
+    # layout puts it, and none left in the other.
     # **Every PDF here, not a stem-matched subset.** The glob used to be
     # `supplement-v*.pdf`, which stopped matching anything the day the build
     # output took the `SUPPLEMENTARY-MATERIAL-` stem: a gate that can only see
@@ -144,7 +150,7 @@ def check_supplement_set(failures: list[str]) -> str:
     # whole directory and refusing all but the expected file is the form that
     # survives a rename, and it is the same argument the grid register and the
     # frame registry make.
-    for found in sorted(directory.glob("*.pdf")):
+    for found in renderings():
         if found != supplement_pdf(ROOT):
             failures.append(
                 f"{found.relative_to(ROOT).as_posix()}: a build output left "
@@ -454,6 +460,54 @@ def check_generated_artefacts_are_current(failures: list[str]) -> str:
     return f"      theory audit covers {named}/{instruments} instruments."
 
 
+def renderings() -> list[Path]:
+    """Every supplement rendering in the tree: under `supplementary-materials/`,
+    and every edition's PDF at the root."""
+    found = set((ROOT / "supplementary-materials").glob("*.pdf"))
+    found |= {p for p in ROOT.glob("*.pdf") if is_root_rendering(p.name)}
+    return sorted(found)
+
+
+def check_supplement_tree(failures: list[str]) -> str:
+    r"""**The split's guards: no orphan, no dead `\input`, prose input by the
+    master only** (P1-T's plan of 9 December, section 4.3).
+
+    * **An orphan fails (T-50).** A `.tex` under `supplementary-materials/`
+      that the document never reads is the shape `figures-v1.0.0.tex` had
+      when it rode into the v1.2.0 archive.
+    * **A dead `\input` fails (T-174).** The build would die on it three passes
+      in; here it is named, with the file that names it.
+    * **Only the master inputs prose.** The seam rule of Part I, carried over
+      as a rule about files (section 4.2): a piece inputs generated assets and
+      nothing else, so the document's order is read in one place.
+
+    Before the split the master is the one root `.tex` and inputs only
+    generated assets, so the three hold trivially; they are here before the
+    move so that the move is gated by them.
+    """
+    master = supplement_source(ROOT)
+    tree = read_tree(ROOT, master)
+    for where, ref in tree.unresolved:
+        failures.append(
+            f"{where}: \\input or figure `{ref}` resolves to nothing from the "
+            "bundle root, where the build runs pdflatex (T-174).")
+    for where, piece in tree.nested_prose:
+        failures.append(
+            f"{where}: inputs the prose piece {piece}. Only the master inputs "
+            "prose; a piece inputs generated assets and nothing else (P1-T's "
+            "plan, section 4.2).")
+    for stray in orphans(ROOT, tree):
+        failures.append(
+            f"{stray.relative_to(ROOT).as_posix()}: under supplementary-materials/ "
+            "and read by nothing the master reaches. An unread fragment is how "
+            "a stale file entered a released archive (T-50); input it from "
+            "the master, or remove it.")
+    layout = "split" if split_layout(ROOT) else "single-file"
+    return (f"      supplement tree ({layout}): {len(tree.tex)} .tex and "
+            f"{len(tree.graphics)} figures from {master.relative_to(ROOT).as_posix()}; "
+            "every reference resolves, and no fragment is unread.")
+
+
 def document_inputs(master: Path) -> list[Path]:
     r"""What the document reads: the master, its `\input`s and the figures it
     draws, read from the master itself.
@@ -467,20 +521,17 @@ def document_inputs(master: Path) -> list[Path]:
     `\includegraphics` file changes what the PDF shows as surely as an edited
     table does, and the v1.3.0 release rebuilt the PDF by hand for exactly
     that reason.
+
+    **The whole document, not its first file --- the split's guard.** It read
+    the master's own `\input`s and figures, one file deep, which is all a
+    single-file supplement has. In the split a part's inputs are not in the
+    master, so the document is walked as LaTeX reads it
+    (`scripts/_supplement.py`); on the single file the two readings agree.
     """
     if not master.is_file():
         return []
-    text = master.read_text(encoding="utf-8")
-    found = [master]
-    for rel in re.findall(r"\\input\{([^}]+)\}", text):
-        q = ROOT / (rel if rel.endswith(".tex") else rel + ".tex")
-        if q.is_file():
-            found.append(q)
-    for rel in re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", text):
-        q = ROOT / rel
-        if q.is_file() and q not in found:
-            found.append(q)
-    return found
+    tree = read_tree(ROOT, master)
+    return list(tree.tex) + [g for g in tree.graphics if g not in tree.tex]
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess | None:
@@ -572,7 +623,7 @@ def check_built_artefacts_are_not_stale(failures: list[str]) -> str:
     untracked, which is the case the check was built for. Where git can speak
     about both files it is the verdict. See the note at the loop.
     """
-    notes, pdfs = [], sorted((ROOT / "supplementary-materials").glob("*.pdf"))
+    notes, pdfs = [], renderings()
     #: **The sources are what the document `\input`s, read from the document
     #: --- corrected 2026-10-26 by P1-B.**
     #:
@@ -794,6 +845,7 @@ def main() -> int:
     failures: list[str] = []
     checked = check_encoding(failures)
     note = check_supplement_set(failures)
+    tree_note = check_supplement_tree(failures)
     scanned = check_no_hardcoded_names(failures)
     stated = check_weight_is_stated(failures)
     one_factor = check_one_diffusion_factor(failures)
@@ -816,6 +868,7 @@ def main() -> int:
     print(f"PASS  {checked} text files are UTF-8 with no NUL bytes; "
           f"{scanned} scripts name no supplement directly")
     print(note)
+    print(tree_note)
     print(f"      {stated} released callers of build_environment name their "
           f"line-of-sight weight (A-1, T-57).")
     print(one_factor)

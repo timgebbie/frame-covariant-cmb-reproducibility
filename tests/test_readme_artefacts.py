@@ -265,10 +265,11 @@ def test_the_readme_and_the_supplement_name_the_same_tree_version():
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
-    from _versions import supplement_source
+    from _supplement import supplement_text
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    supplement = supplement_source(ROOT).read_text(encoding="utf-8")
+    # The whole document, in either layout (the split's guard).
+    supplement = supplement_text(ROOT)
 
     header = _tree_version_from(
         readme, r"^Version:\s+\*\*(v\d+\.\d+\.\d+(?:-dev)?)\*\*")
@@ -443,7 +444,20 @@ def test_the_supplement_version_is_read_from_the_tree_and_not_the_readme():
     """
     import re
 
-    from _versions import supplement_version
+    from _versions import EDITION_IN_MASTER, SPLIT_MASTER, split_layout, supplement_version
+
+    if split_layout(ROOT):
+        # **In the split layout the file is the master, and the edition is
+        # the one its title page states.** The root then keeps only frozen
+        # single-file sources as history, whose highest is not the live
+        # edition; reading them would be reading the past.
+        stated = EDITION_IN_MASTER.search(
+            (ROOT / SPLIT_MASTER).read_text(encoding="utf-8"))
+        assert stated, f"{SPLIT_MASTER} states no edition on its title page"
+        assert supplement_version(ROOT) == stated.group(1), (
+            "supplement_version did not return the edition the master's "
+            "title page states")
+        return
 
     on_disk = sorted(
         tuple(int(p) for p in m.group(1).split("."))

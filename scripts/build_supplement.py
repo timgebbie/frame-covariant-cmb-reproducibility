@@ -52,6 +52,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _versions import supplement_pdf, supplement_source  # noqa: E402
+from _supplement import read_tree  # noqa: E402
 
 #: The exit status when the build, and with it the overhang gate, did not run.
 SKIPPED = 3
@@ -127,15 +128,16 @@ def _errors(log: str) -> list[str]:
     return [l for l in log.splitlines() if l.startswith("!")]
 
 
-def main() -> int:
+def build(root: Path, source: Path, target: Path) -> int:
+    """Build `source` into `target`, from the tree at `root`."""
     if shutil.which("pdflatex") is None:
         print("SKIP  supplement build: pdflatex is not on PATH")
         print("      The build and its 35 pt overhang gate did not run. The")
         print("      supplement is built where LaTeX is, and the release route")
         print("      is run there.")
         return SKIPPED
-    if not SOURCE.exists():
-        print(f"FAIL  {SOURCE.name} is missing")
+    if not source.exists():
+        print(f"FAIL  {source.name} is missing")
         return 1
 
     # Build in a scratch directory so that .aux/.log/.out never land beside the
@@ -143,7 +145,6 @@ def main() -> int:
     # should not depend on what a build happened to leave behind.
     with tempfile.TemporaryDirectory(prefix="supplement-") as tmp:
         build = Path(tmp)
-        shutil.copy2(SOURCE, build / SOURCE.name)
         # **The staged set is read from the document --- finding T-174,
         # 2026-10-29.** It was the literal triple
         # `("tables", "figures", "supplementary-materials")`, and the
@@ -161,16 +162,35 @@ def main() -> int:
         # those were repaired by reading the document, and so is this. The
         # triple is kept as a **floor** rather than replaced, so the change can
         # only ever stage more, never less.
+        #
+        # **And it is read from the whole document, not its first file ---
+        # the split's guard (P1-T's plan, section 4.3).** The read above went
+        # one file deep, which held while the supplement was one file. In the
+        # split a part's `\input`s are not in the master, so the document is
+        # walked as LaTeX reads it (`scripts/_supplement.py`), and an
+        # `\input` that resolves to nothing stops the build here, by name,
+        # rather than as pdflatex's emergency stop three passes in.
+        tree = read_tree(root, source)
+        if tree.unresolved:
+            print(f"FAIL  {len(tree.unresolved)} reference(s) in the supplement "
+                  "resolve to nothing from the bundle root:")
+            for where, ref in tree.unresolved[:10]:
+                print(f"      {where}: {ref}")
+            return 1
         wanted = {"tables", "figures", "supplementary-materials"}
-        text = SOURCE.read_text(encoding="utf-8")
-        for ref in re.findall(r"\\(?:input|include)\{([^}]+)\}", text) + \
-                re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
-            head = PurePosixPath(ref.strip()).parts
+        for path in tree.tex + tree.graphics:
+            head = path.relative_to(root).parts
             if len(head) > 1:
                 wanted.add(head[0])
         for d in sorted(wanted):
-            if (ROOT / d).is_dir():
-                shutil.copytree(ROOT / d, build / d, dirs_exist_ok=True)
+            if (root / d).is_dir():
+                shutil.copytree(root / d, build / d, dirs_exist_ok=True)
+        # The master at its own path from the root, and pdflatex run at the
+        # root on that path, so every `\input` resolves from the root as the
+        # walk above read it. Its outputs land at the build root.
+        master = PurePosixPath(source.relative_to(root).as_posix())
+        (build / master).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, build / master)
 
         log = ""
         for i in range(PASSES):
@@ -180,12 +200,12 @@ def main() -> int:
                        SOURCE_DATE_EPOCH=SOURCE_DATE_EPOCH,
                        FORCE_SOURCE_DATE="1")
             proc = subprocess.run(
-                ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", SOURCE.name],
+                ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", str(master)],
                 cwd=build, capture_output=True, timeout=600, env=env,
             )
-            log = (build / f"{SOURCE.stem}.log").read_text(
+            log = (build / f"{source.stem}.log").read_text(
                 encoding="utf-8", errors="replace"
-            ) if (build / f"{SOURCE.stem}.log").exists() else proc.stdout.decode(
+            ) if (build / f"{source.stem}.log").exists() else proc.stdout.decode(
                 "utf-8", "replace"
             )
             errs = _errors(log)
@@ -195,21 +215,21 @@ def main() -> int:
                     print("      " + e)
                 return 1
 
-        produced = build / f"{SOURCE.stem}.pdf"
+        produced = build / f"{source.stem}.pdf"
         if not produced.exists():
             print("FAIL  pdflatex reported no errors but produced no PDF")
             return 1
 
-        pages = re.search(r"Output written on .*?\((\d+) pages", log)
+        pages = re.search(r"Output written on .*?\((\d+) pages?", log)
         over = sorted(_overfulls(log), reverse=True)
         worst = over[0] if over else 0.0
         vover = sorted(_vbox_overfulls(log), reverse=True)
         vworst = vover[0] if vover else 0.0
 
-        TARGET.parent.mkdir(exist_ok=True)
-        shutil.copy2(produced, TARGET)
+        target.parent.mkdir(exist_ok=True)
+        shutil.copy2(produced, target)
 
-        print(f"built {TARGET.relative_to(ROOT)}"
+        print(f"built {target.relative_to(root)}"
               f"  —  {pages.group(1) if pages else '?'} pages, 0 errors")
         print(f"  overfull hbox (right margin): {len(over)}, worst {worst:.1f}pt "
               f"(threshold {MAX_OVERFULL_PT:.0f}pt)")
@@ -236,6 +256,10 @@ def main() -> int:
             failed = True
         return 1 if failed else 0
 
+
+
+def main() -> int:
+    return build(ROOT, SOURCE, TARGET)
 
 if __name__ == "__main__":
     sys.exit(main())

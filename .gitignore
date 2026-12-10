@@ -21,6 +21,9 @@ venv/
 *.pdf
 !figures/*.pdf
 !supplementary-materials/*.pdf
+# The split layout's rendering, an edition's PDF at the root (P1-T's plan,
+# section 4.2). Anchored, so no other root PDF is let in.
+!/SUPPLEMENTARY-MATERIAL-v*.pdf
 
 # Release archives, written by scripts/make_release_archive.py. **This line is
 # finding T-1 again, caught before it bit rather than after.** The archive is a

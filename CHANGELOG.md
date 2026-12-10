@@ -5,6 +5,28 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The split's guards, before the move
+
+- **The supplement is read as LaTeX reads it** (`scripts/_supplement.py`): the
+  `\input` graph walked from the master, every path read from the bundle root,
+  where the build runs `pdflatex`, and commented lines skipped. The build stages
+  what the walk finds and stops on a dead `\input` by name (T-174's class, which
+  read one file deep). `supplement_text` gives the document as one string, each
+  prose piece inlined where it is read; on the single file it is that file, byte
+  for byte, and the readers of it in `tests/` now take it.
+- **The hygiene gate fails on an orphan, a dead `\input` and prose input by a
+  piece** (T-50's class; P1-T's seam rule, plan section 4.2). Its staleness check
+  reads the whole tree; on today's file it finds the same 22 inputs.
+- **The split layout's edition, master and rendering** (`scripts/_versions.py`):
+  once `supplementary-materials/main.tex` exists the edition is the one its
+  `\date{Supplement vX.Y.Z ...}` states, it is the master, and the rendering is
+  `SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf` at the root. `.gitignore` keeps that PDF
+  and no other root PDF, the manifests count it a rendering, and
+  `bump_release.py` edits the master by its path.
+- `tests/test_supplement_tree.py` builds both layouts in a temporary tree,
+  including a split document built end to end with `pdflatex`. The supplement's
+  own build is byte-identical before and after.
+
 ### Supplement v1.6.0: the v1.6.0-dev line's first edition
 
 - **The *Current* and *Future situation* state v1.5.1 as released** on
@@ -30,6 +52,10 @@ All notable changes to this bundle are recorded here. The version policy is in
   prose beside it).
 
 ## [1.5.1] — 2026-12-10
+
+Tag `v1.5.1` on `d1067b8`. Archive `frame-covariant-cmb-reproducibility-v1.5.1.zip`, 367 files, SHA-256
+`8faee4017f6a1336f28e5216d98e882711af864e6fa34cb305666d5c24c58c00`, the same file built on
+Windows and on Linux (T-218).
 
 ### The release commit
 

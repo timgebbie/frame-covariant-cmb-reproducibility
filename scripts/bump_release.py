@@ -241,7 +241,9 @@ def main() -> int:
     planned: list[tuple[Path, str]] = []
     failures: list[str] = []
     bodies: dict[str, str] = {}
-    supplement = supplement_source(ROOT).name
+    # By its path from the root: in the split layout the master is
+    # `supplementary-materials/main.tex`, and its name alone is not a path.
+    supplement = supplement_source(ROOT).relative_to(ROOT).as_posix()
     for name, pattern, replacement in _edits(args.to, previous, today, supplement):
         text = bodies.get(name) or (ROOT / name).read_text(encoding="utf-8")
         hits = len(re.findall(pattern, text, re.MULTILINE))

@@ -179,9 +179,9 @@ def test_the_supplement_prints_the_table_rather_than_describing_it():
     import sys
 
     sys.path.insert(0, str(ROOT / "scripts"))
-    from _versions import supplement_source
+    from _supplement import supplement_text
 
-    tex = supplement_source(ROOT).read_text(encoding="utf-8")
+    tex = supplement_text(ROOT)
     # **Matched on the stem, not the versioned filename.** It read
     # `"tables/translations-v1.0.0.tex" in tex` and went red when the table was
     # re-laid-out as `translations-layout-v1.3.5.tex` --- a change to how the

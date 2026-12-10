@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _bundle_files import bundle_files  # noqa: E402
+from _versions import is_root_rendering  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -163,6 +164,10 @@ def artefact_class(rel: str) -> str:
     by being put in the right directory.
     """
     if rel.endswith(RENDERED_SUFFIXES) and rel.startswith(RENDERED_PREFIXES):
+        return "rendered"
+    if is_root_rendering(rel):
+        # The split layout's PDF sits at the root, beside the README; it
+        # is the same rendering it was under supplementary-materials/.
         return "rendered"
     if rel.startswith("diagnostics/") and rel.endswith(".png"):
         return "rendered"
