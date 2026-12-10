@@ -38,6 +38,16 @@ All notable changes to this bundle are recorded here. The version policy is in
   $7\times10^{-10}$ of its maximum.
 - **The release status** carries v1.5.1's row at R, and v1.6.0 is scored
   against the A-5 baseline as v1.5.1 leaves it.
+- **D48 scores the exit as re-registered**: (i-a), the exit epoch unchanged
+  under `rtol` and `atol` tightened a decade, under the exit's integrator
+  started and held to other steps, and under 128 samples a period; (i-b), the
+  places on F9's grid where the exit moves to another crossing, counted on
+  both paths and gated against `config/photon-exit.toml`; (ii), widened to both
+  modes of every place; and, recorded, the places with the hierarchy closed at
+  48 and 64. Its parts run outside the tree and resume; it is in the harness
+  with `--replot`, and its CSV is stamped and in the hygiene gate. The place
+  rule is tested on epochs whose places are known
+  (`tests/test_d48_places.py`).
 
 ### The release archive is one file on every machine (T-218)
 

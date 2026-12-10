@@ -1038,3 +1038,12 @@ what = "the k grid D47's spectra are integrated on: F9's"
 status = "derived"
 note = """`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so (l) and the record are read on the quadrature the figure uses."""
+
+[[grid]]
+key = "scripts/diagnostic_d48_the_photons_exit.py::grid"
+what = "the k grid D48 scores the photons' exit on: F9's"
+status = "derived"
+note = """`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
+(T-56), so the places it counts are the places on the grid the figure is
+integrated on. `D48_K_STRIDE` thins it for a smoke run, whose counts are never
+the registered ones."""

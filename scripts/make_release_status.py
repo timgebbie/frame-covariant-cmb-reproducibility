@@ -410,11 +410,12 @@ ARTEFACTS: list[Artefact] = [
     Artefact("the photons' exit decided over a period, not at an instant", "R", "v1.5.1",
              module="functions.spectra.photon_exit",
              objects=("integrate_to_exit", "PHOTON_EXIT_FRACTION", "EXIT_TOLERANCE"),
-             script="scripts/diagnostic_d46_the_solved_potential.py",
+             script="scripts/diagnostic_d48_the_photons_exit.py",
              tests=("test_the_exit_moves_smoothly_where_it_fell_by_the_last_bit",
                     "test_the_exit_costs_the_transfer_less_than_the_tolerance",
                     "test_the_exit_at_900_is_no_longer_decided_by_the_last_bit",
-                    "test_the_predecessor_returns_the_step_before_it"),
+                    "test_the_predecessor_returns_the_step_before_it",
+                    "test_jumps_are_found_and_neighbouring_jumps_are_both_found"),
              note="T-217, T-219: the photons leave the constraints where their "
                   "share's mean over the coming period 2 pi/k falls below 1e-4, "
                   "in radiation_era and transition alike. Against the photons "

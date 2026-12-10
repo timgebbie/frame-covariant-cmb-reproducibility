@@ -688,6 +688,8 @@ STAMPED = (
      "scripts/diagnostic_d46_the_solved_potential.py"),
     ("diagnostics/d47-the-transition.csv",
      "scripts/diagnostic_d47_the_transition.py"),
+    ("diagnostics/d48-the-photons-exit.csv",
+     "scripts/diagnostic_d48_the_photons_exit.py"),
     # T-199 stamped D42; T-202 stamped the checkpoints D32 to D35 keep, which
     # are their tables. Listed so that a stale one is named, as the rest are.
     ("diagnostics/d42-does-the-source-oscillate-in-k.csv",

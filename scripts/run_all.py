@@ -402,6 +402,14 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # Nine Planck spectra, each checkpointed per mode outside the tree.
     ("D47 the tight-coupling transition, (l) and the record",
      "scripts/diagnostic_d47_the_transition.py --replot"),
+    # D48 is v1.5.1's registered score on the photons' exit (sec:release-v151):
+    # the places on F9's grid and their count, gated against
+    # config/photon-exit.toml; the transfer either side against the photons kept
+    # to eta_0; the exit under three changes to the integration; and the exit
+    # under the hierarchy closed at 48 and 64, recorded. Its parts checkpoint
+    # outside the tree; `--replot` refuses a stamp this tree did not compute.
+    ("D48 the photons' exit, decided over a period",
+     "scripts/diagnostic_d48_the_photons_exit.py --replot"),
 ]
 
 

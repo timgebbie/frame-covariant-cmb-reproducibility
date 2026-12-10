@@ -13575,3 +13575,19 @@ crosses the fraction once, and across each such place the transfer stays
 within $1.6\times10^{-5}$ of its maximum of the photons kept, below the
 $10^{-4}$ the criterion states. Score (i) of `sec:release-v151` is to be read
 against this.
+
+## T-220 — On Windows a resumed long computation stopped at its first checkpoint
+
+Raised 2026-12-10, in v1.5.1's regeneration on the PI's machine. F9, F10, D44,
+D46 and D47 resume by `held = np.load(cache)` and checkpoint by writing a
+temporary file and `os.replace`-ing it onto the cache. `np.load` keeps an
+`.npz` open until the object is collected, and `held` lives through the loop;
+Linux replaces an open file and Windows refuses it (WinError 5). So a job that
+started fresh ran for hours, and every job that resumed, after a restart by
+Windows Update, stopped at its first checkpoint, its cache intact. Nothing in
+the bundle resumed on Windows before, so nothing saw it. Worked around in the
+run package without touching a script: a `sitecustomize` the runner puts on
+its children's path reads an `.npz` into memory before loading it, the same
+bytes with no handle left open. The scripts are corrected, `with np.load(cache)
+as held:`, at the next regeneration: a change to a script changes the stamp of
+what it made, so correcting them now would discard v1.5.1's regeneration.

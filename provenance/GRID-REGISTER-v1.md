@@ -18,7 +18,7 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 31 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 32 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
 | **index** | 37 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 31
+## derived — 32
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -340,6 +340,15 @@ the cross-spectra add to the spectrum F9 draws.
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so (l) and the record are read on the quadrature the figure uses.
+
+### `grid` — the k grid D48 scores the photons' exit on: F9's
+
+`scripts/diagnostic_d48_the_photons_exit.py:124`, `np.linspace`
+
+`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
+(T-56), so the places it counts are the places on the grid the figure is
+integrated on. `D48_K_STRIDE` thins it for a smoke run, whose counts are never
+the registered ones.
 
 ### `k_com` — the k grid D4 integrates C_ell by rank on
 

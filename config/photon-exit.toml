@@ -1,0 +1,15 @@
+# The photons' exit, decided over a period: D48's registered numbers
+# (sec:release-v151, score (i-b); T-219).
+#
+# The number of places on F9's grid, per path, at which the exit moves to another
+# crossing of its share's period mean. D48 fails when the count it measures differs:
+# a change is a signal to read, not a number to re-tolerate. "unregistered" fails too,
+# until the first full count is entered here.
+#
+# held: the predecessor's path, step 2's configuration (gate (k)); 51 measured on
+#       9 December on the v1.5.1 code, all 4481 modes.
+# a5:   F9's own path; 3 measured below k = 460, the rest of the grid not yet run.
+
+[places]
+held = 51
+a5 = "unregistered"
