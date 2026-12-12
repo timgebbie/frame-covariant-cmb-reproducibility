@@ -1,0 +1,480 @@
+{
+  "paper": "TG-FrameCovariantCMBR-v1.2.2-arxiv",
+  "sha256": "4565f6bd245e130aac5015ffc5f9a05ad035844df79dd413f9bc719029985aa2",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "by_status": {
+    "PASS": 88,
+    "REJECTED": 11
+  },
+  "scope": [
+    "Synthetic endpoint and integration tests. D44 and D45 are external repository results.",
+    "Table I row sums test transcribed coefficients. PSTF generators are checked independently.",
+    "Finite ranks and prescribed spectra. No nonlinear hierarchy solve or measured spectrum."
+  ],
+  "checks": [
+    {
+      "check": "Direct lower shear energy integral, rank 2",
+      "status": "PASS",
+      "coefficient": 4.00000000000013
+    },
+    {
+      "check": "Direct lower shear energy integral, rank 4",
+      "status": "PASS",
+      "coefficient": 6.000000000000195
+    },
+    {
+      "check": "Direct lower shear energy integral, rank 9",
+      "status": "PASS",
+      "coefficient": 11.00000000000036
+    },
+    {
+      "check": "Reversed lower shear sign",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Table I, six row sums and five energy weights, ranks 4-300",
+      "status": "PASS"
+    },
+    {
+      "check": "Quadrupole shear coefficient",
+      "status": "PASS"
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 1",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 2",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 3",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Trace contamination",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 4",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 5",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Off-axis PSTF products, screen generators and rotation, rank 6",
+      "status": "PASS",
+      "identities": 7
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 1",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 2",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 3",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 4",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 5",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 6",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 7",
+      "status": "PASS"
+    },
+    {
+      "check": "Tensor norm, contraction and dimension, rank 8",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 1",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 2",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 3",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 4",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 5",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 6",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 7",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 8",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 9",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 10",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 11",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 12",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 13",
+      "status": "PASS"
+    },
+    {
+      "check": "Legendre recursion, generators, normalisation, rank 14",
+      "status": "PASS"
+    },
+    {
+      "check": "Aligned coefficients and weak-coupling weights J12, ranks 4-300",
+      "status": "PASS"
+    },
+    {
+      "check": "Unpolarised Thomson gain, ranks 0-12, Eq. (38)",
+      "status": "PASS"
+    },
+    {
+      "check": "Polarised value in the unpolarised quadrupole",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Explicit brightness velocity products, Eq. (40), ranks 4-200",
+      "status": "PASS"
+    },
+    {
+      "check": "C13b inverse boost on 20001 rays",
+      "status": "PASS",
+      "max_error": 4.440892098500626e-16
+    },
+    {
+      "check": "Appendix I Doppler fourth power on the same rays",
+      "status": "PASS"
+    },
+    {
+      "check": "Full linear temperature generator",
+      "status": "PASS",
+      "max_error": 5.003349290433334e-09
+    },
+    {
+      "check": "C13b raw rank 1 difference",
+      "status": "PASS",
+      "actual": -0.0019995203888762535,
+      "predicted": -0.00199952
+    },
+    {
+      "check": "C13b raw rank 2 difference",
+      "status": "PASS",
+      "actual": 3.1793828932000845e-06,
+      "predicted": 3.1809523809523807e-06
+    },
+    {
+      "check": "Acceleration boost expansion term, Eq. (8)",
+      "status": "PASS"
+    },
+    {
+      "check": "Projected shear and rotation, nine gradient basis matrices, Eq. (9)",
+      "status": "PASS",
+      "max_error": 7.429982783415911e-17
+    },
+    {
+      "check": "Energy-normalised brightness commutator",
+      "status": "PASS"
+    },
+    {
+      "check": "Omit the energy-normalisation term",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Synthetic linear three-term integration by parts, two representations",
+      "status": "PASS",
+      "max_error": 1.582067810090848e-15
+    },
+    {
+      "check": "Weight the integrated source by visibility",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Conformal Ricci Hessian [1, 2, -2]",
+      "status": "PASS"
+    },
+    {
+      "check": "Conformal Ricci Hessian [2, 0, 3]",
+      "status": "PASS"
+    },
+    {
+      "check": "Spatial connection and normalisation, rank 1",
+      "status": "PASS"
+    },
+    {
+      "check": "Spatial connection and normalisation, rank 2",
+      "status": "PASS"
+    },
+    {
+      "check": "Spatial connection and normalisation, rank 3",
+      "status": "PASS"
+    },
+    {
+      "check": "Spatial connection and normalisation, rank 4",
+      "status": "PASS"
+    },
+    {
+      "check": "Gauss substitution (54)-(55), six basis components",
+      "status": "PASS"
+    },
+    {
+      "check": "Growth factor, physical k=q/a, J9-J10",
+      "status": "PASS"
+    },
+    {
+      "check": "Free propagation of a cosine source",
+      "status": "PASS"
+    },
+    {
+      "check": "Unpropagated time integral",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Source-distance split H4, source fraction 0.2",
+      "status": "PASS"
+    },
+    {
+      "check": "Integrated efficiency, source fraction 0.2",
+      "status": "PASS"
+    },
+    {
+      "check": "Distance factor by parts, source fraction 0.2",
+      "status": "PASS"
+    },
+    {
+      "check": "Source-distance split H4, source fraction 0.5",
+      "status": "PASS"
+    },
+    {
+      "check": "Integrated efficiency, source fraction 0.5",
+      "status": "PASS"
+    },
+    {
+      "check": "Distance factor by parts, source fraction 0.5",
+      "status": "PASS"
+    },
+    {
+      "check": "Source-distance split H4, source fraction 0.8",
+      "status": "PASS"
+    },
+    {
+      "check": "Integrated efficiency, source fraction 0.8",
+      "status": "PASS"
+    },
+    {
+      "check": "Distance factor by parts, source fraction 0.8",
+      "status": "PASS"
+    },
+    {
+      "check": "Single kernel for every source",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Point-mass bending Fig. 1",
+      "status": "PASS"
+    },
+    {
+      "check": "Appendix C leading loss cancellation and derivative coefficients",
+      "status": "PASS"
+    },
+    {
+      "check": "Use the 3D spherical measure on the flat sky",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Correlated Gaussian fourth moment",
+      "status": "PASS"
+    },
+    {
+      "check": "Independent factorisation with nonzero correlation",
+      "status": "REJECTED"
+    },
+    {
+      "check": "C, power laws n=0..4 at r=0.025",
+      "status": "PASS",
+      "residuals": [
+        1.0000000000000064,
+        0.3125096058947379,
+        -3.4556614821800727e-15,
+        0.06250960692249384,
+        0.5002049897152282
+      ]
+    },
+    {
+      "check": "C, five rounded values at r=0.025",
+      "status": "PASS"
+    },
+    {
+      "check": "C, power laws n=0..4 at r=0.05",
+      "status": "PASS",
+      "residuals": [
+        1.0000000000000033,
+        0.3125384369470935,
+        3.7936808430528667e-16,
+        0.06253845340965142,
+        0.5008210132455253
+      ]
+    },
+    {
+      "check": "C, power laws n=0..4 at r=0.1",
+      "status": "PASS",
+      "residuals": [
+        1.0000000000000013,
+        0.31265396226336273,
+        -2.4595040188929535e-16,
+        0.06265422684017251,
+        0.5033010363123579
+      ]
+    },
+    {
+      "check": "C, power laws n=0..4 at r=0.2",
+      "status": "PASS",
+      "residuals": [
+        1.0000000000000007,
+        0.31311931860671116,
+        -3.949777262245935e-16,
+        0.0631236287114154,
+        0.5134833374518637
+      ]
+    },
+    {
+      "check": "C, power laws n=0..4 at r=0.4",
+      "status": "PASS",
+      "residuals": [
+        1.0000000000000002,
+        0.3150353688706725,
+        -6.376672259092729e-17,
+        0.06510970791808453,
+        0.558940554719351
+      ]
+    },
+    {
+      "check": "C, n=4 at r=0.4",
+      "status": "PASS"
+    },
+    {
+      "check": "C, doubled quadrature (portable tolerance 1e-11)",
+      "status": "PASS",
+      "maximum_change": 2.5979218776228663e-14,
+      "below_published_3e_14": true
+    },
+    {
+      "check": "C, Gaussian width 0.6",
+      "status": "PASS",
+      "deviation_percent": 0.9196574097884436
+    },
+    {
+      "check": "C, Gaussian width 0.06",
+      "status": "PASS",
+      "deviation_percent": 29.083799774423536
+    },
+    {
+      "check": "C, independent integrated gain and loss, cutoffs 4 and 8",
+      "status": "PASS",
+      "relative_residual_4": -0.0014207330957005022,
+      "relative_residual_8": -1.3778238335638296e-12
+    },
+    {
+      "check": "Omit loss in the variance integral",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 1",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 2",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 3",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 4",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 5",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 6",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 7",
+      "status": "PASS"
+    },
+    {
+      "check": "Real gradient and divergence phases, rank 8",
+      "status": "PASS"
+    },
+    {
+      "check": "Fig. 3, exact brackets and positive inset (74)-[(72)-(73)], all 1998 ranks",
+      "status": "PASS",
+      "scaled_inset": 0.4997504995631458,
+      "scaled_signed_residual": -0.4997504995631458
+    },
+    {
+      "check": "Reverse the sign of the inset",
+      "status": "REJECTED"
+    },
+    {
+      "check": "Fig. 3 large-rank coefficients and rank-preserving limit",
+      "status": "PASS"
+    },
+    {
+      "check": "TikZ styles and all three linked plots match the generated source",
+      "status": "PASS",
+      "inputs": [
+        "figures/styles.tex",
+        "figures/two_halves.tex",
+        "figures/efficiency.tex",
+        "figures/threadings_residual.tex"
+      ],
+      "mismatches": []
+    }
+  ]
+}

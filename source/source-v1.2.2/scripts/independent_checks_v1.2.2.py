@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Independent checks for TG-FrameCovariantCMBR v1.2.0-arxiv.
+"""Independent checks for TG-FrameCovariantCMBR v1.2.2-arxiv.
 
 Run from the source root with Python >= 3.10 and NumPy >= 1.24.
-    python scripts/independent_checks_v1.2.0.py
-    python scripts/independent_checks_v1.2.0.py --article TG-FrameCovariantCMBR-v1.2.0-arxiv.tex --json scripts/checked-with-tikz.json
+    python scripts/independent_checks_v1.2.2.py
+    python scripts/independent_checks_v1.2.2.py --article TG-FrameCovariantCMBR-v1.2.2-arxiv.tex --json scripts/checked-with-tikz.json
 
 The default report goes beside the script. The numerical checks run
 independently of TeX. With --article, the generated TikZ styles and plots
@@ -13,7 +13,7 @@ write a standalone figure proof source in the current directory.
 
 Based on Tim Gebbie's immutable source/source-v1.1.6/independent_checks_v1.1.6.py
 and the C13b synthetic boost in tests/frame/c13_endpoint_and_late_support.py,
-github.com/timgebbie/frame-covariant-cmb-reproducibility. Equation numbers follow the arXiv v1.2.0 source.
+github.com/timgebbie/frame-covariant-cmb-reproducibility. Equation numbers follow the arXiv v1.2.2 source.
 Each result is a test group. Finite ranges and prescribed spectra are stated.
 This is not a Boltzmann solver, a rerun of D44/D45 or an all-rank proof.
 """
@@ -482,7 +482,7 @@ def verify_article(article, plots):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--json', type=Path,default=Path(__file__).resolve().with_name('independent-results_v1.2.0.json'))
+    parser.add_argument('--json', type=Path,default=Path(__file__).resolve().with_name('independent-results_v1.2.2.json'))
     parser.add_argument('--figures',action='store_true')
     parser.add_argument('--article',type=Path)
     args = parser.parse_args()
@@ -495,9 +495,9 @@ def main():
     if args.article:
         verify_article(args.article, figures)
     if args.figures:
-        Path('CMBR-figures-v1.2.0.tex').write_text(proof(figures),encoding='utf8')
+        Path('CMBR-figures-v1.2.2.tex').write_text(proof(figures),encoding='utf8')
     count = Counter(row['status'] for row in results)
-    out = dict(paper='TG-FrameCovariantCMBR-v1.2.0-arxiv',
+    out = dict(paper='TG-FrameCovariantCMBR-v1.2.2-arxiv',
                sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                python=sys.version.split()[0],numpy=np.__version__,by_status=dict(count),
                scope=['Synthetic endpoint and integration tests. D44 and D45 are external repository results.',
