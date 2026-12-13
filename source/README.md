@@ -5,7 +5,7 @@ framework source paper.
 
 | | Holds | Frozen |
 |---|---|---|
-| `source-v1.1.6/` | Paper 1 at its v4 arXiv freeze, `v1.1.6-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip` — the `.tex`, `.bib`, `.bbl` and the three figure sources it builds from — and `independent_checks_v1.1.6.py`, the algebra check written against that edition | 2026-11-02 |
+| `source-v1.1.6/` | Paper 1 at its v4 arXiv freeze, `v1.1.6-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip` — the `.tex`, `.bib`, `.bbl` and the three figure sources it builds from — and `independent_checks_v1.1.6.py`, the algebra check written against that edition. This is the frozen source for development from tag v1.0.0 through to tag v2.0.0 | 2026-11-02 |
 | `source-v1.2.5/` | Paper 1 at its v5 arXiv freeze, `v1.2.5-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.2.5-arxiv.zip` — the `.tex`, `.bib`, `.bbl` with figures and tables, and script and outputs for `independent_checks_v1.2.5.py`, the algebra check written against that edition | 2026-12-13 |
 
 **A directory is named for the edition it freezes, and a check sits beside
