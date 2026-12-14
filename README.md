@@ -1011,10 +1011,17 @@ captions/                Standalone captions, and the figure plan for the set
 diagnostics/             Generated scientific acceptance checks
 docs/                    The theory audit the frame instruments write, and the self-assessment
 reference/               External reference spectra the figures draw as context
-source/source-v1.1.6/    Paper 1 at its arXiv freeze, and the algebra check written against it
+source/source-v1.1.6/    Paper 1 (arXiv v4), frozen 2 November 2026, with its algebra check
+source/source-v1.2.5/    Paper 1 (arXiv v5), frozen 13 December 2026, with its checks and results
 provenance/              Theory-to-code traceability and the corrections record
 supplementary-materials/ Compiled computational supplement
 ```
+
+The [original edition](source/source-v1.1.6/) and the [revised edition](source/source-v1.2.5/)
+retain separate source archives. The revised archive contains the article,
+bibliography, figures and tables. Its [scripts directory](source/source-v1.2.5/scripts/)
+contains the independent algebra check and the two recorded results.
+The manuscript versions are independent of the computational release numbers.
 
 Two suffix conventions operate here, and they are different rules. Figures and
 tables carry the release in which they were first drawn, not the one that
