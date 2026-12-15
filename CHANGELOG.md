@@ -5,6 +5,38 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Paper 1's v1.2.5 source, frozen (the PI, 12 to 15 December)
+
+- **`source/source-v1.2.5/`**: Paper 1 at its v5 arXiv freeze, the source
+  bundle `TG-FrameCovariantCMBR-v1.2.5-arxiv.zip` with its independent checks
+  (`scripts/independent_checks_v1.2.5.py`, its results and the TikZ-checked
+  record), registered in the immutable manifest beside v1.1.6's: six frozen
+  files.
+- **The source catalogue is no longer frozen.** `source/README.md` lists the
+  frozen editions and the computational lines each one is the basis of, and
+  is held by the ordinary manifests; only `source/source-vX.Y.Z/` is
+  immutable. `make_manifests.py` registers a new frozen file and refuses to
+  replace or remove a recorded one (`check_frozen_history`, tested in
+  `tests/test_portable_manifest.py`).
+
+### The gate and its test, under the split and the frozen v1.2.5 source
+
+- **The stale-rendering test leaves its file where a rendering is carried,
+  in both places.** It wrote beside the live rendering, which under the split
+  is the root, where `.gitignore` keeps every PDF but the edition's own stem
+  out of the bundle: the gate rightly had nothing to refuse, and the test
+  failed on the split (P1-T's v1.6.1, built on the guards). It now leaves an
+  old stem under `supplementary-materials/` and a stale edition at the root,
+  checks that each is carried, and asks the gate to refuse each, in either
+  layout. The gate's message no longer cites S36's root `.tex`.
+- **The no-hardcoded-names gate does not read frozen editions.** The frozen
+  v1.2.5 source added on 13 December writes the paper's own
+  `CMBR-figures-v1.2.5.tex`, which the pattern took for a supplement include,
+  so `main` failed hygiene from that commit. A file under
+  `source/source-vX.Y.Z/` is the paper as submitted and is never edited
+  (`make_manifests.is_immutable`), so it is not this gate's; the bundle's own
+  code is still held, and a test holds both sides.
+
 ### The split's guards, before the move
 
 - **The supplement is read as LaTeX reads it** (`scripts/_supplement.py`): the

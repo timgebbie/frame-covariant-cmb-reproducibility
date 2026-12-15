@@ -71,6 +71,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _bundle_files import BINARY_SUFFIXES, bundle_files, inside, nested_trees  # noqa: E402
 from _supplement import orphans, read_tree  # noqa: E402
+from make_manifests import is_immutable  # noqa: E402
 from _versions import (  # noqa: E402
     is_root_rendering,
     split_layout,
@@ -154,10 +155,10 @@ def check_supplement_set(failures: list[str]) -> str:
         if found != supplement_pdf(ROOT):
             failures.append(
                 f"{found.relative_to(ROOT).as_posix()}: a build output left "
-                f"behind when the build was repointed at v{live}. Under S36 "
-                "the frozen artefact is the `.tex`; the rendering of record "
-                "for an earlier release is its release asset and archived "
-                "DOI, not a stale file in this tree. Remove it.")
+                f"behind when the build was repointed at v{live}. The "
+                "rendering of record for an earlier edition is its release "
+                "asset and archived DOI, not a stale file in this tree. "
+                "Remove it.")
 
     # **The fragment set is retired and the gate says so rather than tracking
     # a live name.** From v1.3.14 the supplement is one file carrying its
@@ -186,6 +187,16 @@ def check_no_hardcoded_names(failures: list[str]) -> int:
     for path in sorted(bundle_files(ROOT)):
         rel = path.relative_to(ROOT).as_posix()
         if path.suffix != ".py" or rel in NAMING_AUTHORITY:
+            continue
+        # **A frozen edition is not read --- 15 December 2026.** The rule is
+        # about this bundle's own code naming its live supplement. A frozen
+        # source under `source/source-vX.Y.Z/` is the paper as submitted,
+        # recorded once in the immutable manifest and never edited, so a
+        # literal in it is history and cannot be repointed. v1.2.5's
+        # `independent_checks_v1.2.5.py` writes the paper's own
+        # `CMBR-figures-v1.2.5.tex`, which the pattern took for a supplement
+        # include, and `main` failed this gate from the day it was added.
+        if is_immutable(rel):
             continue
         scanned += 1
         try:

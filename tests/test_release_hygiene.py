@@ -24,6 +24,7 @@ GATE = ROOT / "scripts" / "check_release_hygiene.py"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from _bundle_files import bundle_files  # noqa: E402
 from _versions import (  # noqa: E402
     released_version,
     supplement_figures,
@@ -74,16 +75,36 @@ def test_a_utf16_source_is_refused():
         intruder.unlink()
 
 
-def test_a_stale_build_output_is_refused():
-    """`supplement-v1.0.0.pdf`: a rendering left behind when the build moved on."""
-    stale = supplement_pdf(ROOT).with_name("supplement" + "-v0.9.0.pdf")
+@pytest.mark.parametrize("place", ["supplementary-materials", "root"])
+def test_a_stale_build_output_is_refused(place):
+    """`supplement-v1.0.0.pdf`: a rendering left behind when the build moved on.
+
+    **In each place a rendering is carried, whichever layout the tree is in**
+    (the split's guard, P1T#79). Under `supplementary-materials/` `.gitignore`
+    keeps every `.pdf`, so an old stem there is carried; at the root it keeps
+    the edition's own stem and nothing else, for the split layout's rendering.
+    The test used to write beside the live rendering, which once the rendering
+    moved to the root put an old-stem name where `.gitignore` keeps it out of
+    the bundle: the gate had nothing to refuse, rightly, and the test failed
+    for the wrong reason. The stale file now goes where it would be carried,
+    and the test says so before it asks the gate.
+    """
+    if place == "root":
+        stale = ROOT / ("SUPPLEMENTARY-MATERIAL" + "-v0.9.0.pdf")
+    else:
+        stale = ROOT / "supplementary-materials" / ("supplement" + "-v0.9.0.pdf")
+    assert not stale.exists(), f"{stale.name} is already in the tree"
     stale.write_bytes(b"%PDF-1.4\n")
     try:
+        assert stale in bundle_files(ROOT), (
+            f"{stale.relative_to(ROOT).as_posix()} is not a file the bundle "
+            "carries, so the gate refusing it would test nothing")
         result = run_gate()
         assert result.returncode == 1, (
             "a supplement rendering named for a version the build is not "
             "pointed at passed the gate.\n" + result.stdout)
         assert "left behind" in result.stdout
+        assert stale.name in result.stdout
     finally:
         stale.unlink()
 
@@ -128,6 +149,35 @@ def test_a_hardcoded_supplement_name_is_refused():
             "defect, and the gate walks the AST to tell them apart.")
     finally:
         intruder.unlink()
+
+
+def test_a_frozen_edition_is_not_read_for_names():
+    """A frozen source is the paper as submitted: the same literal is history there.
+
+    `source/source-vX.Y.Z/` holds frozen editions, recorded once in the
+    immutable manifest and never edited, so a literal in one cannot be
+    repointed and is not this gate's to refuse. The same literal in the
+    bundle's own code still is (the test above). The frozen directory here is
+    made for the test and removed after it.
+    """
+    import shutil
+
+    from make_manifests import is_immutable
+
+    figures = "figures-v"
+    frozen = ROOT / "source" / "source-v0.0.0"
+    assert not frozen.exists(), f"{frozen} is already in the tree"
+    control = frozen / "frozen_control.py"
+    assert is_immutable(control.relative_to(ROOT).as_posix())
+    frozen.mkdir(parents=True)
+    control.write_text(f'NAME = "CMBR-{figures}0.0.0.tex"\n', encoding="utf-8", newline="\n")
+    try:
+        result = run_gate()
+        assert "frozen_control.py" not in result.stdout, (
+            "a literal in a frozen edition was refused, and a frozen edition "
+            "cannot be edited.\n" + result.stdout)
+    finally:
+        shutil.rmtree(frozen)
 
 
 # ---------------------------------------------------------------------------
