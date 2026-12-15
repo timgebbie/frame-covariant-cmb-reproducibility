@@ -327,8 +327,7 @@ ARTEFACTS: list[Artefact] = [
     Artefact("criterion 5b's context: this bundle against CAMB and CLASS",
              "C", "v1.2.0",
              script="scripts/make_reference_spectra.py",
-             tests=("test_camb_and_class_agree_with_each_other_and_that_sets_the_floor",
-                    "test_criterion_5b_is_not_quietly_skipped"),
+             tests=("test_camb_and_class_agree_with_each_other_and_that_sets_the_floor",),
              note="CAMB 2.0.5 and CLASS v3.4.1 specialised to N_eff=0, no "
                   "reionisation, no lensing, helium explicit; both report "
                   "z_eq=5756.0 and a first peak at l=206, which PLANCK_MODEL "

@@ -9,6 +9,7 @@ Theory-to-code traceability for this bundle.
 | `ANNALS-II-ANTECEDENT-AND-CORRECTIONS-v1.md` | the corrections record: every defect this reconstruction finds in its antecedent, classified and logged with published equation numbers |
 | `SOURCE-APPROXIMATIONS-v1.md` | deliberate approximations in the antecedent — choices, **not** defects, and kept apart so the corrections record is not padded with things that were never wrong |
 | `BUNDLE-DEFECTS-v1.md` | defects in **this bundle's own** machinery, kept apart for the same reason in the other direction |
+| `RETIRED-v1.md` | what has left the repository's tip, when, and the last tag that carries it; read by the hygiene gate, so a cited diagnostic is either run or found here. Rows are added, never rewritten |
 | `EQUATION-NUMBERS-ANNALS-II-v1.md` | the published equation numbers, resolved from the accepted manuscript rather than from memory or from arXiv |
 | `ANNALS-II-SOURCE-ASSEMBLY-EXTRACT.md` | the antecedent's source-assembly chain quoted **verbatim** from `sources/annals/cbrII.tex`, each block with its `\label` and line number. Extracted by Coordination 2026-10-18 because this bundle cannot reach that repository, and it carries no physics of its own: the quoted text is the evidence and the verdict on it is P1-B's. It is why **B-17 (i)** could be settled as a transcription defect between (98) and (102) rather than argued from the printed paper alone |
 | `DECISIONS-v1.0.0.md` | the numbered decisions `S-n`, each with what was decided, when, and why the alternative was rejected |

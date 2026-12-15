@@ -70,15 +70,17 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _bundle_files import BINARY_SUFFIXES, bundle_files, inside, nested_trees  # noqa: E402
-from _supplement import orphans, read_tree  # noqa: E402
+from _supplement import orphans, read_tree, supplement_text  # noqa: E402
 from make_manifests import is_immutable  # noqa: E402
 from _versions import (  # noqa: E402
     is_root_rendering,
+    released_version,
     split_layout,
     supplement_figures,
     supplement_pdf,
     supplement_source,
     supplement_version,
+    tree_version,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -852,6 +854,155 @@ def check_generated_files_are_stamped(failures: list[str]) -> str:
             f"{len(FROZEN)} frozen records keep the stamp of the code that wrote them.")
 
 
+#: What has left the tip, with the last tag that carries it (the PI's
+#: streamlining of 15 December 2026). Rows are added, never rewritten.
+RETIRED = ROOT / "provenance" / "RETIRED-v1.md"
+
+#: Where generated records live, each named for the tag of its generator.
+RECORD_DIRS = ("diagnostics", "outputs", "figures")
+_TAGGED = re.compile(r"([df])(\d+)-")
+
+#: **Generators awaiting P1-T's ruling** (P1B#69): cited by a current claim or
+#: read by a test, and not run by the harness. Each is wired in or retired by
+#: P1-T's ruling; until then the gate reports them, and **a release fails while
+#: any is here**, so none ships undecided. Meant to empty, not to grow.
+PENDING_RULING = {
+    "D36": "the supplement cites its record, diagnostics/d36-frame-invariance-by-weighting.csv",
+    "D41": "tests/test_first_acoustic_peak.py reads its record",
+}
+_CITED = re.compile(r"\b([DF])(\d{1,2})\b")
+
+
+def live_tags() -> dict[str, set[str]]:
+    """The diagnostics and figures the harness runs: tag -> the scripts it runs
+    for that tag, read from `run_all.py`'s stages rather than listed here."""
+    text = (ROOT / "scripts" / "run_all.py").read_text(encoding="utf-8")
+    found: dict[str, set[str]] = {}
+    for tag, script in re.findall(
+            r'\(\s*"([DF]\d+)\b[^"]*",\s*"(scripts/[A-Za-z0-9_]+\.py)', text):
+        found.setdefault(tag, set()).add(script)
+    return found
+
+
+def retired_items() -> set[str]:
+    """The first column of the retirement register: tags and paths."""
+    if not RETIRED.is_file():
+        return set()
+    items = set()
+    for line in RETIRED.read_text(encoding="utf-8").splitlines():
+        cell = re.match(r"\|\s*([^|]+?)\s*\|", line)
+        if cell:
+            item = cell.group(1).strip("` ")
+            if item and item != "item" and not set(item) <= set("-: "):
+                items.add(item)
+    return items
+
+
+def cited_tags(text: str) -> set[str]:
+    """Every D or F tag `text` names, as `D42` or `F9`."""
+    return {f"{a}{int(n)}" for a, n in _CITED.findall(text)}
+
+
+def check_the_tip_is_current(failures: list[str]) -> str:
+    r"""**The tip carries the current physics, its evidence and how to run it**
+    (the PI, 15 December 2026; `provenance/RETIRED-v1.md`).
+
+    * **Every diagnostic and figure generator runs in the harness.** One that
+      does not is either dead or evidence nobody regenerates.
+    * **Every tagged record belongs to a live generator**, or is a frozen
+      record the gate lists (`FROZEN`).
+    * **The root carries the current release's notes and the live source
+      only.** Earlier notes are kept together in `release-notes/`; an earlier
+      source is its release's tag, page and archive.
+    * **Every D or F tag the supplement or the README cites runs, or is in
+      the register**, so a reader can find it; and nothing in the register is
+      back at the tip.
+
+    Reported, not failed, until P1-T rules on them: the live diagnostics the
+    supplement cites nowhere by tag.
+    """
+    live = live_tags()
+    wired = {s for scripts in live.values() for s in scripts}
+    retired = retired_items()
+    releasing = not tree_version(ROOT).endswith("-dev")
+    frozen_tags = {f"{m.group(1).upper()}{int(m.group(2))}"
+                   for m in (_TAGGED.match(PurePosixPath(rel).name) for rel in FROZEN) if m}
+    pending = set(PENDING_RULING)
+    if releasing:
+        for tag, why in sorted(PENDING_RULING.items()):
+            failures.append(f"{tag}: still awaiting a ruling ({why}); a release "
+                            "carries none undecided.")
+
+    for path in sorted((ROOT / "scripts").glob("*.py")):
+        if path.name.startswith(("diagnostic_", "figure_")):
+            rel = path.relative_to(ROOT).as_posix()
+            tagged = re.match(r"(?:diagnostic|figure)_([df])(\d+)_", path.name)
+            tag = f"{tagged.group(1).upper()}{int(tagged.group(2))}" if tagged else None
+            if rel not in wired and tag not in pending:
+                failures.append(
+                    f"{rel}: a generator the harness does not run. Wire it into "
+                    "scripts/run_all.py if a current claim rests on it, or retire "
+                    "it to provenance/RETIRED-v1.md.")
+
+    for d in RECORD_DIRS:
+        for path in sorted((ROOT / d).iterdir()) if (ROOT / d).is_dir() else []:
+            rel = path.relative_to(ROOT).as_posix()
+            tagged = _TAGGED.match(path.name)
+            tag = f"{tagged.group(1).upper()}{int(tagged.group(2))}" if tagged else None
+            if tagged and tag not in live and tag not in frozen_tags and tag not in pending:
+                failures.append(
+                    f"{rel}: a record whose generator the harness does not run. "
+                    "Retire it with its generator, or list it as a frozen record.")
+
+    allowed = {f"RELEASE-NOTES-v{released_version(ROOT)}.md"}
+    if not tree_version(ROOT).endswith("-dev"):
+        allowed.add(f"RELEASE-NOTES-v{tree_version(ROOT)}.md")
+    for path in sorted(ROOT.glob("RELEASE-NOTES-v*.md")):
+        if path.name not in allowed:
+            failures.append(
+                f"{path.name}: an earlier release's notes at the root. The root "
+                "carries the current release's; move it to release-notes/.")
+    # **Earlier releases' notes live together in release-notes/** (the PI,
+    # 15 December): kept, and out of the root. The current one is not
+    # duplicated there, and nothing else is.
+    for path in sorted((ROOT / "release-notes").glob("*")) if (ROOT / "release-notes").is_dir() else []:
+        if not re.fullmatch(r"RELEASE-NOTES-v[0-9]+\.[0-9]+\.[0-9]+\.md", path.name):
+            failures.append(f"release-notes/{path.name}: release-notes/ holds earlier "
+                            "releases' notes and nothing else.")
+        elif path.name in allowed:
+            failures.append(f"release-notes/{path.name}: the current release's notes "
+                            "belong at the root, once.")
+    live_source = set() if split_layout(ROOT) else {supplement_source(ROOT).name}
+    for path in sorted(ROOT.glob("SUPPLEMENTARY-MATERIAL-v*.tex")):
+        if path.name not in live_source:
+            failures.append(
+                f"{path.name}: a supplement source at the root that is not the "
+                "live one. An earlier edition is its release's tag.")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    supplement = supplement_text(ROOT)
+    for tag in sorted(cited_tags(supplement) | cited_tags(readme),
+                      key=lambda t: (t[0], int(t[1:]))):
+        if tag not in live and tag not in retired and tag not in pending \
+                and tag not in frozen_tags:
+            failures.append(
+                f"{tag}: cited in the supplement or the README, run by nothing "
+                "and not in provenance/RETIRED-v1.md, so a reader cannot find it.")
+    for item in sorted(retired):
+        path = item.split("::")[0]
+        if "/" in path or path.endswith((".md", ".tex", ".py", ".csv")):
+            if (ROOT / path).exists() and "::" not in item:
+                failures.append(f"{path}: listed as retired and back at the tip.")
+
+    uncited = sorted((t for t in live if t.startswith("D")
+                      and t not in cited_tags(supplement)),
+                     key=lambda t: int(t[1:]))
+    return (f"      the tip is current: {len(live)} tags run, {len(retired)} items "
+            f"retired, {len(pending)} awaiting a ruling ({', '.join(sorted(pending))}); "
+            f"{len(uncited)} live diagnostics the supplement cites by no tag "
+            f"({', '.join(uncited)}), for P1-T to cite or retire.")
+
+
 def main() -> int:
     failures: list[str] = []
     checked = check_encoding(failures)
@@ -865,6 +1016,7 @@ def main() -> int:
     audited = check_generated_artefacts_are_current(failures)
     freshness = check_built_artefacts_are_not_stale(failures)
     stamps = check_generated_files_are_stamped(failures)
+    tip = check_the_tip_is_current(failures)
 
     if failures:
         print(f"FAIL  {len(failures)} release-hygiene problem(s):")
@@ -888,6 +1040,7 @@ def main() -> int:
     print(audited)
     print(freshness)
     print(stamps)
+    print(tip)
     return 0
 
 

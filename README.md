@@ -1011,8 +1011,10 @@ S36, amended at v1.3.14 to follow the house exemplar,
 `github.com/timgebbie/correlation-emergence-reproducibility`, and again at
 supplement v1.6.1, when the single file was split). An edition states its
 number on the supplement's title page, and the tag of each release freezes the
-source tree it carries; `SUPPLEMENTARY-MATERIAL-v1.2.0.tex`, the one frozen
-root source kept from before, is history and is not read. There is one
+source tree it carries, so no earlier source is kept beside the live one
+(`provenance/RETIRED-v1.md` lists what left the tree, and where to find it).
+Earlier releases' notes are kept together in `release-notes/`, and the root
+carries the current release's alone. There is one
 rendering in the tree at any time, `SUPPLEMENTARY-MATERIAL-vX.Y.Z.pdf` at the
 root, named for the edition the master states, because the rendering of record
 for an earlier release is its release asset and its archived DOI. Until
@@ -1075,7 +1077,7 @@ the run.
 |---|---|
 | the physics, against four external hierarchies and two independent routes | `pytest -q`; `tests/` |
 | the frame conditions, from instruments whose independence is checked rather than asserted | `python tests/frame/run_all.py`; `docs/THEORY-AUDIT.md` |
-| acceptance criteria, with criterion 5b itemised | `RELEASE-NOTES-v1.0.0.md`; `provenance/CRITERION-5B-v1.md` |
+| acceptance criteria, with criterion 5b itemised | `release-notes/RELEASE-NOTES-v1.0.0.md`; `provenance/CRITERION-5B-v1.md` |
 | every discretisation in the tree, by walking the AST | `provenance/GRID-REGISTER-v1.md` |
 | every generated CSV names the code that wrote it, and a stamp the tree no longer computes is listed for regeneration | `python scripts/check_release_hygiene.py` (T-197) |
 | the measured defects, including repairs attempted and withdrawn | `provenance/BUNDLE-DEFECTS-v1.md` |

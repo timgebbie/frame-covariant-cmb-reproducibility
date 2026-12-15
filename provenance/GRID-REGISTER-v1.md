@@ -18,10 +18,10 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 32 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 29 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 37 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 32
+## derived — 29
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -264,43 +264,6 @@ disagreement between them is a finding rather than a grid artefact. Derived at
 **The gate rides on this grid** --- the eta_0 slice against the released
 quadrature, measured at 3.8e-14 up to k = 1500 --- so aliasing voids the
 columns rather than loosening them.
-
-### `k_com` — the k grid D38 integrates Delta S over
-
-`scripts/diagnostic_d38_which_half_carries_the_residue.py:125`, `np.linspace`
-
-`required_k_points(K_MAX, span)`, K_MAX = 160, matching D35 exactly
-so the two instruments' residue numbers are comparable and a disagreement
-between them is a finding rather than a grid artefact. 160 and not D34's 460
-for D35's reason: this scores no peak and no position, only a ratio of an
-integral to itself, and carrying 460 would cost three times the k loop to
-sharpen a number the instrument does not read. Derived nonetheless, so the
-reduction is a stated choice rather than a truncation.
-
-### `k_com` — the k grid D39 integrates over
-
-`scripts/diagnostic_d39_eta_grid_convergence.py:121`, `np.linspace`
-
-`required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
-every refinement so the only thing moving is n_eta. 300 and not 1500 because
-the DERIVED count at 300 reproduces 12.0 samples per j_l zero spacing exactly
---- the band-edge condition a k_max = 1500 run sits at --- so the question is
-answered for the price of a 300 pass. Raising K_MAX here would change what is
-being measured, not sharpen it.
-
-### `k_com` — the k grid D40 integrates over
-
-`scripts/diagnostic_d40_recombination_grid_bias.py:156`, `np.linspace`
-
-`required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
-every refinement of the RECOMBINATION grid so the only thing moving is the one
-D39 held still. Matching D39's K_MAX exactly is the point rather than a
-convenience: the two instruments refine different grids and their numbers are
-only comparable if everything else is the same, and T-172's conclusion -- that
-the two errors are separate and distinguishable by their ell-dependence --
-rests on that comparison. 300 also cannot carry the multipoles the secondaries
-live at, which is stated here because the follow-up run T-172 calls for will
-need a different K_MAX and must therefore be a different row.
 
 ### `k_com` — the k grid D41 integrates over
 
@@ -675,7 +638,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 37
+## index — 36
 
 ### `phase` — the i^ell phase factor
 
@@ -839,20 +802,6 @@ To 340 so the first peak is on the axis for every background, because the
 Newtonian peak's existence (or absence, which is T-157's finding) is read
 from the same grid.
 
-### `sl` — the conformal times D38 reports Delta S's support at
-
-`scripts/diagnostic_d38_which_half_carries_the_residue.py:124`, `np.geomspace`
-
-`eta_* + geomspace(span*1e-4, span, 23)` with a zero prepended, **24
-slices and not D35's 12**. The extra resolution is load-bearing here and is
-not elsewhere: D35 reads a single abscissa, while this one asks WHERE the
-support of |Delta S| lies and so integrates the curve's shape across the
-visibility. The reported quantity is `max |Delta S| inside` against
-`|Delta S| total`, which needs the interior resolved rather than one point
-interpolated. Geometric for the usual reason --- the visibility is narrow and
-a linear grid would put every slice in the free-streaming era, which is
-exactly the region T-155 showed the movement is NOT in.
-
 ### `ELLS` — the fine ell grid D41 re-finds the Newtonian maximum on
 
 `scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:72`, `np.arange`
@@ -1012,7 +961,7 @@ grid still constrains a claim, and this is the row that says so.*
 
 ### `ell` — the multipoles the stamped CAMB and CLASS spectra are written at
 
-`scripts/make_reference_spectra.py:146`, `np.arange`
+`scripts/make_reference_spectra.py:144`, `np.arange`
 
 Every integer 2..2000. The external codes return per-multipole values; nothing is interpolated.
 

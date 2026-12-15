@@ -105,6 +105,7 @@ LEGACY_CATALOGUE_ENTRIES = {"source/README.md", "source/.gitkeep"}
 APPEND_ONLY = (
     "provenance/ANNALS-II-ANTECEDENT-AND-CORRECTIONS-v1.md",
     "provenance/BUNDLE-DEFECTS-v1.md",
+    "provenance/RETIRED-v1.md",
 )
 
 APPEND_GUARD = "provenance/append-guard.txt"

@@ -16,9 +16,7 @@ it is being checked against is not an independent reconstruction. So
   parameters --- never vendored source;
 * `tests/test_external_codes.py` reads the *installed codes* when they are
   present and this *stamped data* when they are not, so the comparison is
-  reproducible either way and
-  `test_criterion_5b_is_not_quietly_skipped` keeps the claim and the evidence
-  from drifting apart.
+  reproducible either way.
 
 **The specialisation, and why each piece of it.** Criterion 5b compares shapes,
 so the two sides must be the same cosmology, not merely similar ones. The

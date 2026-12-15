@@ -17,10 +17,12 @@ CAMB and CLASS are installed at the comparison stage, not carried as
 dependencies of the whole bundle --- a reader reproducing F1 should not need a
 Fortran toolchain. `pip install camb classy` turns this file on.
 
-What is *not* deliberate, and would be a defect, is a skip that passes silently
-in the release. `test_criterion_5b_is_not_quietly_skipped` fails whenever the
-codes are absent **and** the release notes claim 5b is met, so the two cannot
-drift apart.
+A test here used to read v1.0.0's release notes and fail if they claimed
+criterion 5b met while the codes were absent. 5b has been closed since v1.2.0
+on the bundle's own pipeline, (102) against (177)-(179), with CAMB and CLASS as
+context (S4c), so the codes were never its evidence again. v1.0.0's notes are
+history, kept in `release-notes/`, and the test was retired with the PI's
+streamlining of 15 December 2026 (`provenance/RETIRED-v1.md`).
 
 The canonical parameter set, the three $\\ell$ bands, and the reasons
 reionisation, lensing and massive neutrinos are switched off are in
@@ -81,29 +83,6 @@ def _band_difference(ell: np.ndarray, a: np.ndarray, b: np.ndarray, lo: int, hi:
 # ---------------------------------------------------------------------------
 # the gate that cannot be skipped
 # ---------------------------------------------------------------------------
-
-
-def test_criterion_5b_is_not_quietly_skipped():
-    """The release notes and the installed codes must agree about 5b's status.
-
-    Everything else in this file skips when CAMB and CLASS are absent. This does
-    not. If the release notes ever say 5b is **closed** while the codes are not
-    installed, the claim has no evidence behind it and this fails.
-    """
-    from pathlib import Path
-
-    notes = (Path(__file__).resolve().parents[1] / "RELEASE-NOTES-v1.0.0.md").read_text(
-        encoding="utf-8"
-    )
-    row = next((l for l in notes.splitlines() if l.strip().startswith("| 5b |")), "")
-    assert row, "criterion 5b has no row in the release notes"
-
-    claims_closed = "**closed**" in row
-    have_codes = _try_import("camb") is not None and _try_import("classy") is not None
-    assert not (claims_closed and not have_codes), (
-        "RELEASE-NOTES claims criterion 5b is closed, but CAMB and CLASS are not "
-        "installed in this environment, so nothing has been compared against them."
-    )
 
 
 def test_the_canonical_set_switches_off_what_this_bundle_does_not_model():

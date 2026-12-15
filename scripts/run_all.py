@@ -622,7 +622,7 @@ def main() -> int:
     outstanding = [l for l in pending["figures"] + pending["diagnostics"]
                    if l not in DEFERRED_TO_V1_1]
     if outstanding and args.strict:
-        print(f"NOT RELEASABLE — {len(outstanding)} pending; see RELEASE-NOTES-v1.0.0.md")
+        print(f"NOT RELEASABLE — {len(outstanding)} pending; see provenance/RELEASE-STATUS-v1.md")
         return 1
     print("CLEAN")
     return 0

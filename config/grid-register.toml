@@ -760,32 +760,6 @@ quadrature, measured at 3.8e-14 up to k = 1500 --- so aliasing voids the
 columns rather than loosening them."""
 
 [[grid]]
-key = "scripts/diagnostic_d38_which_half_carries_the_residue.py::sl"
-what = "the conformal times D38 reports Delta S's support at"
-status = "index"
-note = """`eta_* + geomspace(span*1e-4, span, 23)` with a zero prepended, **24
-slices and not D35's 12**. The extra resolution is load-bearing here and is
-not elsewhere: D35 reads a single abscissa, while this one asks WHERE the
-support of |Delta S| lies and so integrates the curve's shape across the
-visibility. The reported quantity is `max |Delta S| inside` against
-`|Delta S| total`, which needs the interior resolved rather than one point
-interpolated. Geometric for the usual reason --- the visibility is narrow and
-a linear grid would put every slice in the free-streaming era, which is
-exactly the region T-155 showed the movement is NOT in."""
-
-[[grid]]
-key = "scripts/diagnostic_d38_which_half_carries_the_residue.py::k_com"
-what = "the k grid D38 integrates Delta S over"
-status = "derived"
-note = """`required_k_points(K_MAX, span)`, K_MAX = 160, matching D35 exactly
-so the two instruments' residue numbers are comparable and a disagreement
-between them is a finding rather than a grid artefact. 160 and not D34's 460
-for D35's reason: this scores no peak and no position, only a ratio of an
-integral to itself, and carrying 460 would cost three times the k loop to
-sharpen a number the instrument does not read. Derived nonetheless, so the
-reduction is a stated choice rather than a truncation."""
-
-[[grid]]
 key = "scripts/figure_f10_formation_surface.py::LEVELS"
 what = "the filled contour levels of F10's panel (b)"
 status = "index"
@@ -812,31 +786,6 @@ as `LEVELS` is.** Added when F10 was regenerated on the one radiation-era start
 (T-197): from $\\ell=2$ to 25 the late term now cancels power, so a multipole
 stands above today's value between the visibility closing and today, and the
 panel's ceiling at 1 had hidden it. Equal to `LEVELS` when nothing exceeds 1."""
-
-[[grid]]
-key = "scripts/diagnostic_d39_eta_grid_convergence.py::k_com"
-what = "the k grid D39 integrates over"
-status = "derived"
-note = """`required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
-every refinement so the only thing moving is n_eta. 300 and not 1500 because
-the DERIVED count at 300 reproduces 12.0 samples per j_l zero spacing exactly
---- the band-edge condition a k_max = 1500 run sits at --- so the question is
-answered for the price of a 300 pass. Raising K_MAX here would change what is
-being measured, not sharpen it."""
-
-[[grid]]
-key = "scripts/diagnostic_d40_recombination_grid_bias.py::k_com"
-what = "the k grid D40 integrates over"
-status = "derived"
-note = """`required_k_points(K_MAX, span)` at K_MAX = 300, held fixed across
-every refinement of the RECOMBINATION grid so the only thing moving is the one
-D39 held still. Matching D39's K_MAX exactly is the point rather than a
-convenience: the two instruments refine different grids and their numbers are
-only comparable if everything else is the same, and T-172's conclusion -- that
-the two errors are separate and distinguishable by their ell-dependence --
-rests on that comparison. 300 also cannot carry the multipoles the secondaries
-live at, which is stated here because the follow-up run T-172 calls for will
-need a different K_MAX and must therefore be a different row."""
 
 [[grid]]
 key = "scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py::k_com"

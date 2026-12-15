@@ -5,6 +5,33 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The tip streamlined, the first pass (the PI, 15 December)
+
+- **The tip carries the current physics, its evidence and how to run it.**
+  Every release is a tag with an archived zip and a DOI, and this changelog,
+  `provenance/` and git keep the rest. What leaves the tip is listed in
+  `provenance/RETIRED-v1.md`, new and append-only, with the last tag that
+  carries it.
+- **Earlier releases' notes are kept together in `release-notes/`**, and the
+  root carries the current release's alone (the PI). At each release the
+  previous notes move there.
+- **Retired:** `SUPPLEMENTARY-MATERIAL-v1.2.0.tex`, kept at the root as
+  history; D38, D39 and D40, which the harness did not run and nothing cited,
+  with their records and grid entries; and the test that read v1.0.0's notes
+  for criterion 5b, closed on the bundle's own pipeline since v1.2.0 (S4c).
+  `run_all.py` points at the release status, not those notes.
+- **The rule is a check** (`check_the_tip_is_current`). Every diagnostic and
+  figure generator runs in the harness. Every tagged record belongs to a live
+  generator or a frozen record. The root carries the current release's notes
+  and the live source only, and `release-notes/` the earlier notes and nothing
+  else. Every D or F tag the supplement or the README
+  cites runs, or is in the register, and nothing in the register is back.
+  `tests/test_the_tip.py` plants each kind of clutter and the check refuses it.
+- **Awaiting P1-T's ruling:** D36 (the supplement cites its record) and D41 (a
+  test reads its record), neither run by the harness; reported now, and a
+  release fails while either is undecided. The check also lists the live
+  diagnostics the supplement cites by no tag, for P1-T to cite or retire.
+
 ### The README's opening, in its original form
 
 - **The opening paragraphs take their original form back**, with the shorter

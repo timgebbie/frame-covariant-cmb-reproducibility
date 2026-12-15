@@ -208,14 +208,22 @@ def test_the_two_version_statements_are_distinct_and_both_readable():
         f"and {supplement_source(ROOT).name} is not in the tree")
 
 
-def test_the_live_supplement_exists_and_the_frozen_ones_are_kept():
-    """**S36**: one source per release, previous ones kept, one rendering only."""
+def test_the_live_supplement_exists_and_the_root_carries_only_it():
+    """The live source exists, the root carries no older one, and one rendering only."""
     assert supplement_source(ROOT).exists(), (
         f"{supplement_source(ROOT).name} does not exist, and the README header "
         "says this tree is it")
 
+    # **The root carries the live source and nothing older** (the PI's
+    # streamlining, 15 December 2026): a frozen edition is its release's tag
+    # and archive, not a second file at the tip. In the split layout the root
+    # carries no source at all; the master is under supplementary-materials/.
+    from _versions import split_layout
+
     sources = sorted(p.name for p in ROOT.glob("SUPPLEMENTARY-MATERIAL-v*.tex"))
-    assert len(sources) >= 1, "no supplement source at all"
+    expected = [] if split_layout(ROOT) else [supplement_source(ROOT).name]
+    assert sources == expected, (
+        f"the root carries {sources} where the tree's layout puts {expected}")
 
     renderings = sorted(
         p.name for p in (ROOT / "supplementary-materials").glob("supplement-v*.pdf"))
