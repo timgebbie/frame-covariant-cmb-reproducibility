@@ -13,11 +13,11 @@ All notable changes to this bundle are recorded here. The version policy is in
   linked on its own line, its source, and the Lean certification linked in
   the same form.
 - **arXiv v5 is cited**, in the note and in the citation table's row for the
-  paper. It is Paper 1 revised, v1.2.5, frozen in `source/source-v1.2.5/`:
-  it adds the source-distance lensing bias and an exact covariant proof that
-  the two threadings give one sky. This release line computes from v4. The
-  Lean certification's second programme, in development, is written against
-  v5.
+  paper, after the versions before it and in their order. It is Paper 1
+  extended, not corrected: v1.2.5, frozen in `source/source-v1.2.5/`, adds
+  the source-distance lensing bias and an exact covariant proof that the two
+  threadings give one sky. This release line computes from v4. The Lean
+  certification's second programme, in development, is written against v5.
 
 ### The README lightened, and the Lean certification linked
 

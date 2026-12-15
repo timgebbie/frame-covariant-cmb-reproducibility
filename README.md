@@ -22,15 +22,14 @@ lensing in the exact $1+3$ covariant radiation hierarchy"* (Paper 1),
 University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 ([doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072)), submitted 2026-10-16, CC BY 4.0.
 
-> Cite the identifier with its version. `astro-ph/9912072` has carried three
-> documents: v1 and v2 (December 1999), the legacy work; v3 (3 October 2026),
-> the correction that withdrew the 1999 claim of a new effect; and v4
-> (21 October 2026) and v5, Paper 1 and its revision. v5 adds the
-> source-distance lensing bias, the misweighting a single lensing kernel
-> gives a secondary generated before last scattering, and an exact covariant
-> proof that the two threadings give one sky. Cite `v4` for the edition this
-> release line computes from, `v5` for the revision, `v3` for the correction
-> and `v2` for the legacy work. An unversioned reference now resolves to v5.
+> Cite the identifier with its version. `astro-ph/9912072` has carried five
+> versions, in this order: v1 and v2 (December 1999), the legacy work; v3
+> (3 October 2026), the correction that withdrew the 1999 claim of a new
+> effect; v4 (21 October 2026), Paper 1; and v5, Paper 1 extended by two
+> results, the source-distance lensing bias and an exact covariant proof that
+> the two threadings give one sky. Cite `v2` for the legacy work, `v3` for the
+> correction, `v4` for Paper 1, from which this release line computes, and
+> `v5` for its extension. An unversioned reference now resolves to v5.
 
 The supplementary-materials document is included here:
 
@@ -1127,7 +1126,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 
 | Item | Value |
 |---|---|
-| **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried three documents, `v2` the legacy 1999 work, `v3` the correction and `v4` this paper. `v5` is this paper revised (v1.2.5, frozen in `source/source-v1.2.5/`): it adds the source-distance lensing bias and an exact covariant proof of the threading equivalence. This release line computes from `v4` |
+| **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried, in order, `v2` the legacy 1999 work, `v3` the correction, `v4` this paper, and `v5` this paper extended by the source-distance lensing bias and an exact covariant proof of the threading equivalence (v1.2.5, frozen in `source/source-v1.2.5/`). This release line computes from `v4` |
 | **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.1.pdf](SUPPLEMENTARY-MATERIAL-v1.6.1.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
