@@ -5,6 +5,30 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The README lightened, and the Lean certification linked
+
+- **The header** states the release, the last release, the supplement and the
+  paper, in thirty lines where it took sixty-four. Process detail leaves the
+  README for the project's private planning record; the physics sections are
+  unchanged.
+- **v1.6.0 is described by its terms**, Paper 1's
+  $\mathcal O(\varepsilon^2\ell)$ couplings: the products of two first-order
+  quantities that the antecedent's linearisation drops. The header, the
+  release table's row, the paragraph after it and *Future situation* had
+  described it by $\tfrac25\mathrm D^c\tau_{ac}$ through the tight-coupling
+  quadrupole, which is first order in $\varepsilon$ and which v1.5.0's
+  tight-coupling transition already carries (`functions/spectra/transition.py`,
+  the dipole row's $-\tfrac4{15}k\tau_2$).
+- **Current situation** keeps each release's physics and loses the supplement
+  editions' bookkeeping; *Implementation status* moves the photons' exit,
+  fixed in v1.5.1, from the open list to the checked one.
+- **The Lean certification of Paper 1** is public at
+  `timgebbie/frame-covariant-cmb-lean`, and the header and the citation table
+  link it. Its first programme is proved against Paper 1 v1.1.6 (arXiv v4).
+  Nothing here rests on it.
+- The binding decisions stay summarised, as the README test requires: S19 in
+  one sentence, S27 in the list.
+
 ### Supplement v1.6.1: the split, a pure move
 
 - **The single file becomes `supplementary-materials/main.tex` and 35
