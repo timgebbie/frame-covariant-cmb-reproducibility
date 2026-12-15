@@ -1,17 +1,20 @@
 # source/
 
 Frozen reference material, one directory for each frozen edition of the
-target paper.
+framework source paper.
 
-| | Holds | Frozen |
+| Frozen edition | Holds | Frozen |
 |---|---|---|
-| `source-v1.1.6/` | Paper 1 at its arXiv freeze, `v1.1.6-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip` — the `.tex`, `.bib`, `.bbl` and the three figure sources it builds from — and `independent_checks_v1.1.6.py`, the algebra check written against that edition | 2026-11-02 |
+| `source-v1.1.6/` | Paper 1 at its v4 arXiv freeze, `v1.1.6-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.1.6-arxiv.zip` — the `.tex`, `.bib`, `.bbl` and the three figure sources it builds from — and `independent_checks_v1.1.6.py`, the algebra check written against that edition. This is the frozen source for the computational development line from tag v1.0.0 through to tag v2.0.0 (inclusive). | 2026-11-02 |
+| `source-v1.2.5/` | Paper 1 at its v5 arXiv freeze, `v1.2.5-arxiv`: the source bundle `TG-FrameCovariantCMBR-v1.2.5-arxiv.zip` — the `.tex`, `.bib`, `.bbl` with figures and tables, and script and outputs for `independent_checks_v1.2.5.py`, the algebra check written against that edition. This is the frozen source for the subsequent computational development line | 2026-12-13 |
 
 **A directory is named for the edition it freezes, and a check sits beside
 the source it checks.** A later edition arrives as a directory of its own and
 never alters this one: the accepted manuscript, with acceptance criterion 6,
-or a second paper. The version in each name is what makes an immutable prefix
-safe, since nothing here has to change when the paper moves on. The two files
+or a second paper. Each computational development line is tied to a specific
+frozen manuscript edition; a new edition does not change the source basis of
+earlier computational releases. Manuscript versions and computational release
+tags are distinct. The two files
 sat in separate directories, `source-v1/` and `source-v2/`, from 2 to
 3 November 2026, and were moved together on 3 November.
 
@@ -32,6 +35,10 @@ DOI-able from the start. Equation numbers are resolved from the published
 PDFs held outside this tree, and `provenance/` records which edition each
 number came from.
 
-Everything under `source/` is listed in `IMMUTABLE-MANIFEST-SHA256.txt`: once
-recorded, a change here is a release-blocking event. The move of 3 November
-is the one such change, made with the manifest in the same commit.
+All files within the versioned source directories are listed in
+`IMMUTABLE-MANIFEST-SHA256.txt`. Once recorded, modification or removal of a
+frozen file is a release-blocking event. New frozen editions may be registered
+without changing the recorded hashes of earlier editions. This README is a
+maintained catalogue of frozen editions and their computational development
+lines; it is tracked by the ordinary file and portable manifests, but is not
+itself frozen.

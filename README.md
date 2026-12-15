@@ -1022,6 +1022,12 @@ retain separate source archives. The revised archive contains the article,
 bibliography, figures and tables. Its [scripts directory](source/source-v1.2.5/scripts/)
 contains the independent algebra check and the two recorded results.
 The manuscript versions are independent of the computational release numbers.
+Each computational development line is tied to its own frozen manuscript
+edition: v1.1.6 (arXiv v4) is the source for computational tags v1.0.0 through
+v2.0.0, inclusive; v1.2.5 (arXiv v5) is the source for the subsequent
+development line. Earlier releases retain their original source basis.
+The [source catalogue](source/README.md) is maintained as editions are registered;
+the contents of the versioned source directories remain immutable.
 
 Two suffix conventions operate here, and they are different rules. Figures and
 tables carry the release in which they were first drawn, not the one that

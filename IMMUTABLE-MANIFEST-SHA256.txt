@@ -1,5 +1,3 @@
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  source/.gitkeep
-47ae6c5436e4e49f2e795ef74d3dcbd16e1eddbe5045609730297aa394985494  source/README.md
 a8b026b37ff3ada242a88b0a7e5bf00a97abd2a0da8c1d9b654b0e801aa2c4c3  source/source-v1.1.6/TG-FrameCovariantCMBR-v1.1.6-arxiv.zip
 5e2191b068f081ff8cee1f2e3e722c7374b7cceb05282cbbb512026596d7e516  source/source-v1.1.6/independent_checks_v1.1.6.py
 d0f90d4536136f1212be47cd332ea5b556514c8a3ff3b091a1062e659e50e851  source/source-v1.2.5/TG-FrameCovariantCMBR-v1.2.5-arxiv.zip

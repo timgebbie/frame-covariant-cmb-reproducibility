@@ -34,7 +34,9 @@ from make_manifests import (  # noqa: E402
     SIGNIFICANT_FIGURES,
     _canonicalise,
     artefact_class,
+    is_immutable,
 )
+import make_manifests
 
 PROBE = ROOT / "outputs" / "f4-correlation.csv"
 
@@ -174,3 +176,27 @@ def test_renderings_are_outside_the_binding_manifest():
     assert rendering not in portable
     # and the content half is still there
     assert "functions/frames.py" in portable
+
+
+def test_source_catalogue_is_not_frozen():
+    assert not is_immutable("source/README.md")
+    assert not is_immutable("source/.gitkeep")
+    assert is_immutable("source/source-v1.1.6/source.zip")
+    assert is_immutable("source/source-v1.2.5/scripts/check.py")
+    assert is_immutable("source/source-v9.0.0/source.zip")
+    for name in ("FILE-MANIFEST-SHA256.txt", "PORTABLE-MANIFEST-SHA256.txt"):
+        assert "  source/README.md\n" in (ROOT / name).read_text(encoding="utf-8")
+    assert "  source/README.md\n" not in (ROOT / "IMMUTABLE-MANIFEST-SHA256.txt").read_text(encoding="utf-8")
+
+
+def test_frozen_history_allows_additions_but_not_rewrites(tmp_path, monkeypatch):
+    manifest = tmp_path / "immutable.txt"
+    monkeypatch.setattr(make_manifests, "IMMUTABLE_MANIFEST", manifest)
+    original = f"{'a' * 64}  source/source-v1.1.6/source.zip\n"
+    new = f"{'b' * 64}  source/source-v1.2.5/source.zip\n"
+    legacy = f"{'c' * 64}  source/README.md\n{'d' * 64}  source/.gitkeep\n"
+    assert make_manifests.check_frozen_history(original)
+    manifest.write_text(legacy + original, encoding="utf-8")
+    assert make_manifests.check_frozen_history(original + new)
+    assert not make_manifests.check_frozen_history(new)
+    assert not make_manifests.check_frozen_history(original.replace("a" * 64, "e" * 64) + new)

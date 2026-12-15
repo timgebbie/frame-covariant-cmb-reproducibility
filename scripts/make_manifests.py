@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Regenerate FILE-MANIFEST-SHA256.txt and IMMUTABLE-MANIFEST-SHA256.txt.
+"""Regenerate the file, immutable and portable SHA-256 manifests.
 
-    python scripts/make_manifests.py            # rewrite both manifests
+    python scripts/make_manifests.py            # rewrite all three manifests
     python scripts/make_manifests.py --check    # verify, exit 1 on any drift
 
 `FILE-MANIFEST-SHA256.txt` covers every tracked file in the bundle. It is the
 release fingerprint.
 
 `IMMUTABLE-MANIFEST-SHA256.txt` covers only what must never change once
-recorded — frozen reference material under `source/`, and the provenance records
-of findings already raised. A change there is a release-blocking event, not a
-routine update, because it means a recorded finding or a frozen source moved.
+recorded — frozen reference material within versioned source directories.
+The source catalogue is maintained separately and is not frozen. Existing
+frozen hashes cannot be replaced or removed by routine regeneration; new
+frozen files may be registered. Provenance records use the append-only guard.
 
 **Which files count is not decided here.** It comes from
 `scripts/_bundle_files.py`, shared with the portability gate, and it honours
@@ -89,7 +90,11 @@ EXCLUDE_FILES = {FILE_MANIFEST.name, IMMUTABLE_MANIFEST.name, PORTABLE_MANIFEST.
 
 #: Paths frozen once recorded, relative to the repository root. Frozen reference
 #: material only: anything here changing at all is a release-blocking event.
-IMMUTABLE_PREFIXES = ("source/",)
+IMMUTABLE_PREFIXES = ("source/source-v",)
+
+# These two historical entries were catalogue metadata, not frozen artefacts.
+# Permit their removal when migrating a manifest made under the old rule.
+LEGACY_CATALOGUE_ENTRIES = {"source/README.md", "source/.gitkeep"}
 
 #: Paths that may only GROW. The corrections record has to take new findings, so
 #: freezing its hash would raise a release-blocking alarm every time the bundle
@@ -120,6 +125,23 @@ def tracked_files() -> list[Path]:
 
 def is_immutable(rel: str) -> bool:
     return any(rel == pre or rel.startswith(pre) for pre in IMMUTABLE_PREFIXES)
+
+
+def check_frozen_history(frozen: str) -> bool:
+    """Allow additions, but never replace or remove a recorded frozen hash."""
+    if not IMMUTABLE_MANIFEST.exists():
+        return True  # initial registration
+    recorded = dict(reversed(line.split("  ", 1)) for line in
+                    IMMUTABLE_MANIFEST.read_text(encoding="utf-8").splitlines() if line)
+    proposed = dict(reversed(line.split("  ", 1)) for line in frozen.splitlines() if line)
+    ok = True
+    for rel, digest in recorded.items():
+        if rel in LEGACY_CATALOGUE_ENTRIES and rel not in proposed:
+            continue
+        if proposed.get(rel) != digest:
+            print(f"FAIL  {rel}: recorded frozen file modified or removed")
+            ok = False
+    return ok
 
 
 def write_append_guard() -> None:
@@ -240,6 +262,10 @@ def main() -> int:
     files = tracked_files()
 
     if not args.check:
+        frozen = render([p for p in files if is_immutable(p.relative_to(ROOT).as_posix())])
+        if not check_frozen_history(frozen):
+            print("        ^ RELEASE-BLOCKING: immutable history would change")
+            return 1
         write_append_guard()
         # the guard is itself a tracked file, so recompute after writing it
         files = tracked_files()
