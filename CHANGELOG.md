@@ -5,6 +5,19 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.5: (t1) restated before the build
+
+- **(t1), restated beside its original.** As registered it fails for
+  standard lensing itself: where $\Delta C_\ell$ changes sign the second order
+  in $C^\psi_L$ is comparable with the first, and the floor of $10^{-3}C_\ell$
+  does not exclude those multipoles. On CAMB's own spectra for Planck's
+  parameters, all orders, halving $\psi$ moves $\Delta C_\ell$ from a quarter by
+  up to 17% at $\ell=730$, beside a zero at 735. Restated against the change's
+  own size in $D_\ell$, so that the acoustic scales set it: the largest
+  departure below 5% of the largest quarter-change over $2\le\ell\le1000$.
+  The same spectra give 3.0%. In $C_\ell$ the maximum would fall at $\ell=2$
+  and the test would not see the acoustic scales.
+
 ### Supplement v1.6.4: three readings of v1.6.0's test, before the build
 
 - **(w1) is scored through the remapping's linearity** in the unlensed
