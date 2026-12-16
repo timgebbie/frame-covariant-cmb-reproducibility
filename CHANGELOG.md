@@ -5,6 +5,39 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.2: v1.6.0's test, registered before any of it is built
+
+- **`sec:v160-construction`**, a new piece in
+  `supplementary-materials/part-II-physics/a-temperature/`, read against Paper
+  1 v1.1.6. It tells apart the two things the antecedent's §5.5 discards:
+  the $\mathcal O(t_c\varepsilon)$ term of the oscillator, which v1.5.0's
+  transition carries, and the products of two first-order quantities, which
+  are v1.6.0's. It writes the operator, Paper 1's Eqs. (19)–(22), with the
+  sections' half of the deflection, Eqs. (57), (61) and (67). It divides it
+  into the drift, taken as a remapping with both halves, and the bounded
+  remainder, carried in the hierarchy. It states the three steps and the
+  null, Paper 1 Sec. VII, and registers gates (n) to (w): the coefficients,
+  containment, bilinearity, the deflection counted once, the two halves,
+  frame covariance at one receiver, the null in $C_\ell$, polarisation held
+  fixed, the closure, and S24's interface applying the lensing after $A_s$.
+  Each gate carries its tolerance and its control, and the section says what
+  a failure would mean.
+- **`tests/frame/c18_second_order_operator.py`**, gate (n): the six kinematic
+  coefficients of Paper 1's Eq. (16) derived from the Liouville operator by
+  the Fischer decomposition on the sphere, at ranks 1 to 8 on every PSTF
+  component and in closed form in a symbolic rank. MGE99's printed
+  $-(\ell+2)$ is refused at every rank. It passes; `docs/THEORY-AUDIT.md`
+  now reads 153 assertions across 18 instruments.
+- **`sec:release-v160`** records the registration in the release sequence.
+- **Paper 1's editions are stated once**, in *Current situation*: v1.2.5,
+  arXiv v5, extends v1.1.6 by two results and corrects nothing, and is the
+  source for the line after v2.0.0. *Purpose*, the scope and the Lean
+  paragraph point there. The Lean certification is public and linked.
+- **v1.6.0 is described by its terms** in *Future situation*; the
+  frames section says v1.6.0 with its terms off returns v1.5.1, not v1.0.0.
+- **The links show.** The contents, the cross-references and the citations
+  are coloured links, and the repository and archive addresses are active.
+
 ### The tip streamlined, the first pass (the PI, 15 December)
 
 - **The tip carries the current physics, its evidence and how to run it.**

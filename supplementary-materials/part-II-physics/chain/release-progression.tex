@@ -449,3 +449,15 @@ release, because any would move numbers; one written for radiation released
 at $\eta_*$ is exact for a single epoch of release only, and the photons are
 released over the visibility's width.
 
+\subsection{v1.6.0: the second order in the shear, registered}
+\label{sec:release-v160}
+v1.6.0 puts back Paper~1's $\mathcal O(\varepsilon^2\ell)$ couplings: the
+acceleration, the shear and the vorticity acting on the first-order
+multipoles, with coefficients that grow with $\ell$. Its test is registered in
+\S\ref{sec:v160-construction} on 15 December 2026, before any of it is built.
+The coefficients are derived in index algebra by \texttt{c18}, which passes on
+that edition. Containment against v1.5.1, the deflection counted once with
+both its halves, frame covariance at second order at one receiver, and the
+null, standard lensing and nothing beyond it, each carry a tolerance and a
+control. It is built in three steps and scored against v1.5.1 at
+$\bar f_2=\tfrac1{10}$ and $\tfrac14$.

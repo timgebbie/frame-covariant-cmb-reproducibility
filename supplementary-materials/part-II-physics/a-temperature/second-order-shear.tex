@@ -1,0 +1,343 @@
+% ---------------------------------------------------------------------------
+% The second order in the shear (v1.6.0): construction and registered test.
+%
+% Written 2026-12-15 by the Paper 1 stream (P1-T), before any part of it is
+% built.  Frozen source: Paper 1 v1.1.6 (arXiv v4), source/source-v1.1.6/,
+% the edition the source catalogue ties to tags v1.0.0 to v2.0.0; equation,
+% section and table numbers are that edition's.  The rulings it rests on
+% (9 December): the effect measured as a difference at fixed fbar_2; the null
+% registered with the term; the deflection counted once, by the divided route.
+% Instrument: c18 (the operator's coefficients, index algebra).
+% ---------------------------------------------------------------------------
+\section{The second order in the shear}
+\label{sec:v160-construction}
+
+\emph{This section is the registration of 15 December 2026, written before
+any part of v1.6.0 is built. Its frozen source is Paper~1 v1.1.6 (arXiv v4),
+the edition the source catalogue ties to the computational line from v1.0.0
+to v2.0.0, and the equation, section and table numbers it cites are that
+edition's. Its baseline is v1.5.1.}
+
+The linear chain drops every product of two first-order quantities. Among
+them are the kinematic couplings of the exact hierarchy, Paper~1's
+Eq.~(16): the acceleration, the shear and the vorticity acting on the
+brightness multipoles, with coefficients that grow with $\ell$. About a
+Friedmann--Lema\^{\i}tre background each coupling is a product of a
+first-order kinematic quantity and a first-order multipole, so the
+linearised hierarchy has none of them. v1.6.0 puts them back. They are the
+$1+3$ hierarchy's own route to gravitational lensing, so what v1.6.0 is
+expected to find is standard lensing and nothing beyond it
+(\S\ref{sec:v160-null}).
+
+\subsection{The two discards}
+\label{sec:v160-discards}
+
+The antecedent discards two different things in its \S5.5, and only one of
+them is v1.6.0's.
+
+\emph{The term the oscillator drops at $\mathcal O(t_c\varepsilon)$.} The
+oscillator derivation discards
+$-\tfrac25t_c(1+R)^{-1}\mathrm D^b\mathrm D_{\langle a}u^m_{b\rangle}$ on the
+grounds that the matter shear is already first order
+(\S\ref{sec:scattering-expansion}). It is first order in $\varepsilon$ and
+first order in the scattering time, and v1.5.0 carries it. A-5's
+tight-coupling quadrupole, \eqref{eq:a5-quadrupole-covariant}, has the
+frame-invariant bracket $\sigma_{ab}+\mathrm D_{\langle a}v^B_{b\rangle}$, and
+the hierarchy's dipole row, \eqref{eq:a5-hierarchy}, carries
+$-\tfrac4{15}k\tau_2$, which is $\tfrac25\mathrm D^c\tau_{ac}$ in the mode
+form. Nothing of it is left for v1.6.0. Until this edition the
+\emph{Future situation} and the bundle's README described v1.6.0 by this
+term, and both are restated. The remark in \S\ref{sec:a5-construction} that
+the tight-coupling quadrupole \emph{``is where v1.6.0's couplings act''}
+holds while tight coupling lasts, when the photons carry nothing above
+$\ell=2$ in the baryon frame and every second-order coupling is bounded. The
+part of the couplings that grows with $\ell$ acts after decoupling, on the
+free-streamed multipoles.
+
+\emph{The products of two first-order quantities.} The antecedent's
+almost-Friedmann--Lema\^{\i}tre linearisation, its \S5.5.1, discards the
+quadratic parts of the Boltzmann equation, and with them the kinematic
+couplings. Those are v1.6.0's terms.
+
+\subsection{The operator}
+\label{sec:v160-operator}
+
+The couplings come from the Liouville operator, Paper~1's Eqs.~(19)--(21):
+\begin{equation}
+  \dot\Pi+e^a\mathrm D_a\Pi
+  = -4\Big(\tfrac13\Theta+A_ae^a+\sigma_{ab}e^ae^b\Big)\Pi
+    + K^a_\perp\,\frac{\partial\Pi}{\partial e^a}+C[\Pi],
+  \qquad
+  K^a = A^a+\sigma^a{}_be^b+\varepsilon^a{}_{bc}e^b\omega^c ,
+  \label{eq:v160-liouville}
+\end{equation}
+with $K^a_\perp=(h^a{}_b-e^ae_b)K^b$. The first term on the right is the
+redshift and the second the aberration; both come from the one contraction
+$p^b\nabla_bu^a$. Reduced onto
+the PSTF multipoles, the operator gives each coupling of Paper~1's Eq.~(16)
+as a redshift part, bounded in $\ell$, plus an aberration part, which carries
+every coefficient that grows with $\ell$ (Paper~1, Table~I). Its
+$\mathcal O(\ell)$ part, in an arbitrary threading, is Paper~1's Eq.~(22):
+\begin{equation}
+\begin{split}
+  \big(\delta\dot\tau\big)^{A_\ell}_{\rm NL}
+  \simeq \ell\Big[&\tfrac14\sigma_{bc}\tau^{bcA_\ell}
+  -\sigma^{\langle a_\ell a_{\ell-1}}\tau^{A_{\ell-2}\rangle}\\
+  &-A^{\langle a_\ell}\tau^{A_{\ell-1}\rangle}
+  +\tfrac12A_b\tau^{bA_\ell}
+  +\omega^b\varepsilon_{bc}{}^{\langle a_\ell}\tau^{A_{\ell-1}\rangle c}\Big].
+\end{split}
+  \label{eq:v160-source}
+\end{equation}
+In the Newtonian threading, $\sigma_{ab}=0=\omega_a$ and $A_a=\mathrm
+D_a\Phi_A$, the whole $\mathcal O(\ell)$ source is the acceleration pair,
+Paper~1's Eq.~(53). In the CDM threading, $A_a=0$, it is the shear pair of
+the triple of Eq.~(72), whose third term preserves the rank and is
+$\mathcal O(1)$. For scalar modes the vorticity vanishes in both threadings,
+so its term is carried for completeness and is zero on this bundle's modes.
+
+The free-streaming term carries the second half of the deflection. On
+perturbed sections the derivative $\mathrm D_b$ differs from the background's
+by the connection difference, one term for each index of the multipole, so
+on a first-order multipole it is $\mathcal O(\varepsilon^2\ell)$ as well
+(Paper~1, Eq.~(57)). In the Newtonian threading the sections are conformally
+flat, and the term is exactly an aberration operator (Paper~1, Eqs.~(61)
+and~(67)):
+\begin{equation}
+  \delta\big(e^b\mathrm D_b\Pi\big)
+  = \big(\mathrm D^a\Phi_C\big)\frac{\partial\Pi}{\partial e^a},
+  \qquad \Phi_C=\Phi_H .
+  \label{eq:v160-sections}
+\end{equation}
+Its transverse part is the spatial-curvature half of the deflection, and its
+longitudinal part is the derivative of a normalisation, absent for
+multipoles labelled by the background's directions (Paper~1, Eq.~(70)). A
+hierarchy whose free-streaming term is linearised loses this half and keeps
+the other. v1.6.0 carries both.
+
+\emph{The division.} Integrated along the ray, the part of the operator that
+grows with $\ell$ is not a source but the generator of a remapping of
+directions: it composes into one finite remapping, and the $\ell$ survives
+only where that remapping meets a transverse gradient, as lensing (Paper~1,
+Sec.~V~G). The division is made in the Newtonian threading, where it is clean.
+\emph{The drift} is the transverse aberration operator, explicit and from the
+sections, with its exact coefficients: the generator of the remapping by
+$\boldsymbol\alpha=\nabla_{\!\theta}\psi$, with both halves,
+$\Phi_A-\Phi_H$. \emph{The bounded remainder} is everything else the
+operator does at second order: the redshift parts, the normalisation, the
+Thomson term's second-order parts, which are counted in $v_B$, and the
+aberration at emission, whose coupling is $\mathcal O(1)$ because the
+emitted field carries $\ell\le2$ in the baryon frame (Paper~1, Eq.~(55)).
+Its contribution to $C_\ell$ is $\mathcal O(\varepsilon^4\ell^0)$; it belongs
+to the second-order integrated Sachs--Wolfe and Rees--Sciama terms (Paper~1,
+Sec.~V~H).
+
+\subsection{The three steps}
+\label{sec:v160-steps}
+
+v1.6.0 is built in three steps, each scored against the one before, as
+v1.4.0 and v1.5.0 were.
+
+\emph{Step 1, the operator in the hierarchy.} The second-order hierarchy
+carries the couplings of \eqref{eq:v160-liouville} and the sections' term
+of \eqref{eq:v160-sections}, acting on the first-order multipoles the
+bundle already solves, in the Newtonian threading. For a pair of first-order
+modes the second-order field obeys the hierarchy with a source bilinear in
+the two. Carried whole on a reduced range of $\ell$, where the hierarchy
+converges, this is the seamless route, kept as a control.
+
+\emph{Step 2, the deflection as a remapping.} The production computation takes
+the drift as a remapping of the sky the hierarchy computes, by the lensing
+potential of Paper~1's Eq.~(87) with both halves,
+\begin{equation}
+\begin{gathered}
+  \psi(\boldsymbol\theta)
+  = -\int_0^{\chi_*}\!\mathrm d\chi\,
+    \frac{\chi_*-\chi}{\chi_*\,\chi}\,(\Phi_A-\Phi_H)(\chi\boldsymbol\theta,\eta_0-\chi),
+  \\
+  \tau_R=\tau^{(1)}+\alpha^a\nabla_{\!a}\tau^{(1)}
+   +\tfrac12\alpha^a\alpha^b\nabla_{\!a}\nabla_{\!b}\tau^{(1)}+\dots ,
+  \qquad \boldsymbol\alpha=\nabla_{\!\theta}\psi ,
+\end{gathered}
+  \label{eq:v160-remap}
+\end{equation}
+and carries the bounded remainder in the hierarchy. The remapping is
+applied to the whole sky, not to its expansion, so its terms beyond the
+first are formed too. A source generated at $\chi_s<\chi_*$ is lensed by its
+own kernel, $(\chi_s-\chi)/\chi_s$ (Paper~1, Eqs.~(54)--(55)), where a single
+remapping by the recombination kernel lenses every source alike; the
+difference is the source-distance bias of
+\S\ref{sec:source-distance-lensing}, and it is recorded.
+
+\emph{Step 3, the relabelling at one receiver.} The two threadings carry one
+operator and differ by a pointwise relabelling of the direction label,
+Paper~1's Eq.~(75),
+\begin{equation}
+  \tau^{\scriptscriptstyle C}_{A_\ell}-\tau^{\scriptscriptstyle N}_{A_\ell}
+  = -(\ell-1)\,v^{\scriptscriptstyle C}_{\langle a_\ell}\tau_{A_{\ell-1}\rangle}
+    +\frac{(\ell+1)(\ell+2)}{2\ell+3}\,v_{\scriptscriptstyle C}^{\,b}\tau_{bA_\ell},
+  \qquad \ell\ge2 ,
+  \label{eq:v160-relabel}
+\end{equation}
+which is the Newtonian source's operator with $A^a\to v^a_{\scriptscriptstyle C}$.
+What the sky depends on is the transformation between the endpoint frames,
+and nothing between them. The receiver is the CDM frame at reception, the
+frame the observer is in (\S\ref{sec:frames-specialisation}), and the
+emitter is the baryon frame at emission. Both threadings' skies are carried
+to that receiver and compared there.
+
+\subsection{The null}
+\label{sec:v160-null}
+
+The aberration source is a product of two first-order fields, so
+$\delta\tau^{\rm NL}\propto\Phi\Phi$ and its contribution to $C_\ell$ is
+quartic in $\Phi$, where the linear spectrum is quadratic (Paper~1,
+Sec.~VII). The two fourth-order terms are
+\begin{equation}
+\begin{split}
+  \Delta C_\ell
+  &= \big\langle|\delta\tau^{\rm NL}|^2\big\rangle_\ell
+   + 2\big\langle\tau^{(1)}\tau^{(3)}\big\rangle_\ell\\
+  &= \int\!\frac{\mathrm d^2\ell'}{(2\pi)^2}
+    \big[\boldsymbol\ell'\!\cdot(\boldsymbol\ell-\boldsymbol\ell')\big]^2
+    C^\psi_{|\boldsymbol\ell-\boldsymbol\ell'|}\,C_{\ell'}
+   -\ell^2R\,C_\ell ,
+  \qquad R=\tfrac12\langle|\boldsymbol\alpha|^2\rangle ,
+\end{split}
+  \label{eq:v160-dCl}
+\end{equation}
+Paper~1's Eq.~(90). Each alone grows as $\ell^2$, and the two cancel: a
+uniform deflection moves the sky rigidly and leaves its spectrum alone.
+What survives, where the deflection's power sits at $L\ll\ell$, is the
+remainder of Paper~1's Eq.~(91),
+\begin{equation}
+  \Delta C_\ell\simeq\frac1{2\pi}\int\!\mathrm dL\,L^5C^\psi_L
+  \Big[\tfrac3{16}\ell^2C_\ell''+\tfrac{17}{16}\ell C_\ell'+C_\ell\Big],
+  \label{eq:v160-remainder}
+\end{equation}
+and the variance is conserved, $\int\mathrm d^2\ell\,\Delta C_\ell=0$. The cross term $\langle\tau^{(1)}\delta\tau^{\rm NL}\rangle$ is a
+three-point function and vanishes when the deflection is independent of the
+primary.
+
+Two consequences shape the test. First, the cancellation needs $\tau^{(3)}$,
+which is $\mathcal O(\varepsilon^3)$ and is not formed by a calculation
+carried to $\mathcal O(\varepsilon^2)$. A $C_\ell$ formed from the control's
+second-order field alone keeps the uncancelled $+\ell^2RC_\ell$ and is not
+lensing, so the control is compared with the remapping at the field and
+never in $C_\ell$. Second, the expected result is a null: v1.6.0's change to
+$C_\ell$ is standard lensing, quartic in $\Phi$, and a residual beyond it,
+the source-distance bias and the bounded remainder aside, is a finding to be
+adjudicated before it is a result.
+
+\subsection{The registered test}
+\label{sec:v160-test}
+
+Each step is gated on the physics it changes and scored against the step
+before it. Registered, on 15 December 2026, before any step is built:
+
+\emph{(n)} The coefficients, in index algebra, before the build. The
+operator \eqref{eq:v160-liouville}, acting on a brightness of one rank with
+every PSTF component free and projected onto every rank by the Fischer
+decomposition on the sphere, returns the six kinematic coefficients of
+Paper~1's Eq.~(16) at every rank computed and in closed form in a symbolic
+rank, each as a bounded redshift part plus an aberration part. The
+aberration parts alone are Eqs.~(53) and~(72), and their large-$\ell$ limits
+are \eqref{eq:v160-source}. The negative control is MGE99's printed
+rank-lowering shear coefficient, $-(\ell+2)$ on the left-hand side, which
+must be refused at every rank. Instrument \texttt{c18}; it passes on this
+edition, at ranks 1 to 8 and in closed form.
+
+\emph{(o)} Containment. With the second-order terms switched off, the
+operator, the sections' term and the remapping, v1.6.0 returns v1.5.1's
+spectra and every record v1.5.1's gates read, bit for bit against records
+made on the same machine, and every gate of v1.5.1 keeps its verdict. The
+switch is the computation's, and the test reads it at every regeneration.
+
+\emph{(p)} Bilinearity, and the background. The second-order source vanishes
+to the last bit when either factor is set to zero: the kinematics or the
+first-order anisotropy. It scales as $\lambda\mu$ when the two are scaled by
+$\lambda$ and $\mu$, to rounding. On a background with no perturbation every
+second-order term vanishes identically. The vorticity term is zero on this
+bundle's scalar modes.
+
+\emph{(q)} The deflection counted once. On a control of pairs of first-order
+modes, a lens mode and a temperature mode at several angles, named by the
+computation before it is run and including a pair in the regime $L\ll\ell$,
+the second-order field of Step~1 with the drift switched on, less the same
+field with it switched off, equals the remapping's first term,
+$\alpha^a\nabla_{\!a}\tau^{(1)}$, with each source lensed by its own kernel,
+to $1\%$ of the drift's maximum on the control's range of $\ell$. The
+negative control is the deflection counted twice: the drift carried in the
+hierarchy and the remapping applied on top. It must fail by the drift's own
+size.
+
+\emph{(r)} The two halves. On the same control, the explicit aberration
+alone gives the $\Phi_A$ part of the remapping's first term, and the
+sections' transverse term alone gives the $\Phi_H$ part, each to $1\%$ of the
+drift's maximum. With the anisotropic stress set to zero, $\Phi_H=-\Phi_A$
+and the two halves are equal, to the same tolerance.
+
+\emph{(s)} Frame covariance at second order. On the same control, Step~1
+carried in the CDM threading, through the shear triple and its sections, and
+relabelled at the receiver by \eqref{eq:v160-relabel}, returns the Newtonian
+threading's field to $1\%$ of the drift's maximum. Without the relabelling
+the two differ by the endpoint transformation, and the test must find that
+difference, which is its control. The production spectra computed in the two
+frames agree as D44's do, below $10^{-12}$ of $C_\ell$.
+
+\emph{(t)} The null in $C_\ell$, on the production route. (t1) The change is
+quartic: with $\psi$ scaled by $\lambda=\tfrac12$, $\Delta C_\ell$ scales as
+$\lambda^2$, to $5\%$ wherever $|\Delta C_\ell|>10^{-3}C_\ell$. (t2) The variance
+is conserved: $\sum_\ell(2\ell+1)\Delta C_\ell$ over the full range of the
+remapping's inputs is below $10^{-3}$ of $\sum_\ell(2\ell+1)C_\ell$. (t3) It is
+standard lensing: the lensed spectrum agrees with the one the standard
+full-sky correlation-function method returns from the same unlensed spectrum
+and the same $C^\psi_L$, to $10^{-3}$ of $C_\ell$ over $2\le\ell\le1000$.
+
+\emph{(u)} Polarisation held fixed. The change against v1.5.1 is measured at
+$\bar f_2=\tfrac1{10}$ and at $\tfrac14$, each against v1.5.1 at the same
+$\bar f_2$. The remapping is linear in the unlensed spectrum, so the
+difference between the two changes equals the remapping applied to the
+difference between the two unlensed spectra, with one $C^\psi_L$, to
+$10^{-10}$ of $C_\ell$. How $C^\psi_L$ itself moves with $\bar f_2$ is recorded.
+
+\emph{(v)} The closure. Doubling $\ell_{\max}$ moves the control's
+second-order field by less than $1\%$ of its maximum on the control's range,
+which is chosen so. The remapping's inputs, the first-order spectrum and
+$C^\psi_L$, move by less than \emph{(l)}'s $10^{-4}$.
+
+\emph{(w)} The interface. The lensed spectrum is not linear in the
+primordial amplitude: \eqref{eq:v160-dCl} is quadratic in $A_s$, through
+$C^\psi_L$ times $C_{\ell'}$, and both carry $n_s$ at different scales. The
+factorised interface of S24 therefore stores the first-order transfers of
+the temperature and of the lensing potential, and applies the lensing only
+after $A_s$ and $n_s$ are set. Its lensed spectrum at $2A_s$, less twice that
+at $A_s$, equals twice the change at $A_s$, to $10^{-10}$ of $C_\ell$.
+
+Restated only with the reason on the record, as \S\ref{sec:a5-construction}
+was: a tolerance found wrong after the build is restated beside its
+original, which stays.
+
+Recorded and not gated: the change $\Delta D_\ell$ against v1.5.1 at both
+$\bar f_2$, beside CAMB's lensed-less-unlensed spectrum for matched inputs; the
+bundle's $C^\psi_L$ beside CAMB's; the source-distance bias of Step~2, with
+the expectation that it stays below $10^{-3}$ of $C_\ell$, because the late
+integrated Sachs--Wolfe term lies where lensing is weak and the early one
+near $\chi_*$; the bounded remainder's field on the control, with its
+contribution to $C_\ell$ expected at $\mathcal O(\varepsilon^4\ell^0)$; the
+aberration at emission; \eqref{eq:v160-dCl} against the remainder
+\eqref{eq:v160-remainder}, where $L\ll\ell$; and the observer's aberration at reception, which
+leaves the full-sky $C_\ell$ unchanged at first order in a fixed velocity.
+
+What a failure would mean. If \emph{(n)} fails, the operator's coefficients
+are not Paper~1's and nothing after it can be read. If \emph{(o)} fails, the
+new path does not contain the old, which is an implementation defect to be
+found before any number. If \emph{(q)} fails, the deflection is counted twice
+or not at all; the negative control says which. If \emph{(r)} fails with
+\emph{(q)} holding, the halves are divided wrongly between the operator and
+the sections, which is the first place to look in the sections' term. If
+\emph{(s)} fails, the relabelling is not the whole of the threading
+dependence, and that is a result about Paper~1, to be adjudicated before it
+is written. If \emph{(t)} fails, the remapping is not standard lensing on the
+bundle's own inputs, and the implementation is read first. A residual that
+survives all of them is the finding the null was registered to expose.

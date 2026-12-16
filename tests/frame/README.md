@@ -1,9 +1,9 @@
-# Frame checks — seventeen instruments, for `tests/`
+# Frame checks — eighteen instruments, for `tests/`
 
 **P1-T, 2026-10-19; count corrected and `c9` added 2026-10-26; `c10` and `c11`
 added 2026-10-26; `c12` added 2026-10-29; `c13` and `c14` added 2026-11-11;
-`c15` added 2026-11-24; `c16` and `c17` added 2026-11-26.** Seventeen
-self-contained instruments behind the frame-covariance conditions and the
+`c15` added 2026-11-24; `c16` and `c17` added 2026-11-26; `c18` added
+2026-12-15.** Eighteen self-contained instruments behind the frame-covariance conditions and the
 constructions that must keep them, plus the generator that turns them into
 `docs/THEORY-AUDIT.md`. Until 26 November this paragraph counted thirteen
 and the table below stopped at `c12`; the title had been corrected and
@@ -141,6 +141,7 @@ construction. Requires `numpy`, `scipy`, `sympy`.
 | `c15_temperature_row.py` | **the temperature row of the acoustic pair**: the $1+3$ equations give $\delta T'=-\Phi_H'+\tfrac k3\tau_1$ without (153)'s $-H\Phi_A$, whose commutator term the lapse term cancels; the released `expansion_coupling=False` is the equation, not an approximation |
 | `c16_thomson_rank2_weight.py` | **the Thomson in-scattering weight at every rank, in index algebra.** With the sphere moments in their pairing form, a term of the in-scattering survives only when every index of the PSTF brightness pairs with one of the phase function's two $e$-indices, so ranks other than 0 and 2 vanish at every $\ell$ and the survivors are $\tau_0+\tfrac1{10}\tau_{ab}e^ae^b$: $\bar f_2=\tfrac1{10}$ and Kaiser's $f_2=1-\bar f_2=\tfrac9{10}$, derived rather than imported. The negative control carries $\bar f_2=\tfrac9{10}$, the number printed throughout the tree, to a damping coefficient nine times too large |
 | `c17_tight_coupling_transition.py` | **the tight-coupling transition, A-5, before it is built.** With c16's weight, the first-order slip and quadrupole damp the acoustic root at T-21's rate, $\tfrac89$ on the released path and $\tfrac{16}{15}$ polarised, which the full hierarchy's slow eigenvalue meets to $O(x^2)$; the quadrupole enters the stress constraint with the ruled sign and the line of sight as a fourth, frame-invariant slot |
+| `c18_second_order_operator.py` | **the second-order operator's coefficients at every rank, in index algebra.** The Liouville operator's redshift and aberration act on a brightness of one rank with every PSTF component free, and the Fischer decomposition on the sphere reads each rank: the six kinematic coefficients of Paper 1's Eq. (16) at ranks 1 to 8 and in closed form, the aberration parts as Eqs. (53) and (72), and MGE99's printed $-(\ell+2)$ refused at every rank |
 
 ## Five things to read before trusting the output
 
@@ -481,3 +482,23 @@ unmoved by a boost at first order, so the slot and the slip are
 frame-invariant; an exact Lorentz transformation of a test brightness
 confirms it, moving the dipole by the boost and the quadrupole only at
 second order.
+
+## c18 — the second-order operator's coefficients
+
+`c18_second_order_operator.py`, added 2026-12-15 with supplement v1.6.2,
+where `sec:v160-construction` registers it as gate (n), before any of v1.6.0
+is built. v1.6.0 puts back the kinematic couplings of Paper 1's Eq. (16), and
+their coefficients are $\ell$-weights, so §3b settles them in index algebra.
+The tool is the Fischer decomposition: a PSTF tensor of rank $n$ contracted
+with $e^{A_n}$ is a harmonic polynomial of degree $n$, and a function on the
+sphere has one harmonic piece of each degree, read by the Laplacian alone.
+C18a checks that projection at every degree it uses. C18b applies the
+redshift and the aberration of Paper 1's Eq. (20) to every one of the $2n+1$
+components of a brightness of rank $n$ and every component of the acceleration,
+the shear and the vorticity, so by linearity to the general tensor, off any
+axis. C18c reads each coefficient against a structure built from its own
+contraction, and checks the parity zeros. C18d gives the same coefficients in
+closed form in a symbolic rank, from the Laplacian chains C18b verifies, and
+C18e compares them with Table I, Eq. (16), Eqs. (53) and (72) and the
+brackets of Eq. (22) at large $\ell$. The negative control is MGE99's printed rank-lowering
+shear coefficient, $-(\ell+2)$, refused at every rank.

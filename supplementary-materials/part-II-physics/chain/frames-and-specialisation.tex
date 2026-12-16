@@ -303,10 +303,9 @@ cannot show a total common to them, because the total (102) builds is not
 frame-invariant (T-59). The common total is the assembly of
 \S\ref{sec:w-form}, one $C_\ell$ in both frames (D44).
 
-The same distinction fixes the status of v1.6.0. Because v1.0.0 is the
-general case, v1.6.0's restricted case is a recovery and a check --- it
-must return v1.0.0's numbers, and that requirement is the regression test rather
-than a new result.
+The same distinction fixes what v1.6.0 must do with its new terms switched
+off: return its predecessor, v1.5.1, bit for bit. That is gate \emph{(o)} of
+\S\ref{sec:v160-test}, a regression test rather than a new result.
 
 \paragraph{Symbolic covariance.} Acceptance criterion~2 asks that a change
 of frame $u^a\to\tilde u^a=u^a+v^a$ return the rank-one bracket unchanged up

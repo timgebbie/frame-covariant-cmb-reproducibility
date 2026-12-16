@@ -2,9 +2,9 @@
 
 > **Generated, not transcribed. Do not edit by hand.**
 >
-> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-08 17:01 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
+> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-16 08:25 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
 
-**Status: ALL CHECKS PASS** — 140 assertions across 17 instruments.
+**Status: ALL CHECKS PASS** — 153 assertions across 18 instruments.
 
 ## What this document does not establish — read first
 
@@ -480,11 +480,41 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 
 *Instrument: `tests/frame/c17_tight_coupling_transition.py`, sha256 `6b72deb7ba14…`*
 
+### The second-order operator's coefficients at every rank
+
+The Liouville operator, redshift $-4(\tfrac13\Theta+A_ae^a+\sigma_{ab}e^ae^b)\Pi$ and aberration $K_\perp^a\partial\Pi/\partial e^a$ with $K^a=A^a+\sigma^a{}_be^b+\varepsilon^a{}_{bc}e^b\omega^c$, acts on a brightness of one rank with every PSTF component free, and its part at rank $\ell$ is read by the Fischer decomposition of polynomials on the sphere, with no harmonic basis, plane wave or aligned configuration. It returns the six kinematic coefficients of Paper~1's Eq.~(16), each as a redshift part bounded in $\ell$ plus an aberration part, at every rank computed and in closed form in a symbolic rank: the rank-lowering shear coupling is $+(\ell+2)$ on the left-hand side, and MGE99's printed $-(\ell+2)$ is refused at every rank. The aberration parts alone are the Newtonian pair and the CDM triple, Eqs.~(53) and (72), and their limits at large $\ell$ are the brackets of Eq.~(22). Every coefficient that grows with $\ell$ is aberration.
+
+| assertion | verdict |
+|---|---|
+| C18  the harmonic basis | **PASS** — 2n+1 independent harmonic polynomials at every degree 0..11 |
+| C18  the rank projection | **PASS** — 10973 projections, each harmonic, each remainder divisible by r^2 |
+| C18  one coefficient per structure, on every component | **PASS** — 47 (field, n, l) entries, each the same exact rational on all components of the brightness and of the kinematics |
+| C18  the parity zeros | **PASS** — A reaches l +- 1 only, sigma l and l +- 2, omega l only, at every rank computed |
+| C18  the Laplacian chains | **PASS** — Lap((A.e)P) = 2 A.grad P; Lap(sigma_ee P) = 4X; Lap X = 2Y; Lap Y = 0, on every component |
+| C18  the closed forms meet every rank computed | **PASS** — 47 entries at l = 1..8 |
+| C18  Eq. (16): all six coefficients, in closed form | **PASS** — A n=l+1: -(l - 2)*(l + 1)/(2*l + 3); A n=l-1: l + 3; sigma n=l+2: -(l - 1)*(l + 1)*(l + 2)/((2*l + 3)*(2*l + 5)); sigma n=l+0: 5*l/(2*l + 3); sigma n=l-2: l + 2; omega n=l+0: -l |
+| C18  Eqs. (53), (72): the aberration alone | **PASS** — the Newtonian pair, the CDM triple with c_2 = (l+1)(l+2)/((2l+3)(2l+5)), and omega |
+| C18  Eq. (75): the relabelling carries (53)'s coefficients | **PASS** — the relabelling is (53) with A -> v_C, so its coefficients are the A row's |
+| C18  the redshift column is bounded in l | **PASS** — 4r stays finite as l -> oo in every row: every O(l) coefficient is aberration |
+| C18  Eq. (22): the large-l brackets | **PASS** — l[1/4 sigma tau_{l+2} - sigma tau_{l-2} - A tau_{l-1} + 1/2 A tau_{l+1} + omega tau_l] |
+| C18  the vorticity row has no redshift part | **PASS** — eps_bcd e^b e^c omega^d vanishes identically |
+| C18  the misprint is refused at every rank | **PASS** — derived +(l+2) on the left-hand side at l = 2..8 and in closed form; -(l+2) differs at every rank |
+
+| measured | value |
+|---|---|
+| `ranks` | 1..8 |
+| `entries` | 47 |
+| `projections` | 10973 |
+| `c2` | (l + 1)*(l + 2)/((2*l + 3)*(2*l + 5)) |
+| `shear_rank_lowering_lhs` | l + 2 |
+
+*Instrument: `tests/frame/c18_second_order_operator.py`, sha256 `6a0f0520ad4c…`*
+
 ## Provenance
 
 | | |
 |---|---|
-| generated | 2026-12-08 17:01 UTC |
+| generated | 2026-12-16 08:25 UTC |
 | python | 3.13.18 |
 | numpy | 2.5.3 |
 | scipy | 1.18.1 |

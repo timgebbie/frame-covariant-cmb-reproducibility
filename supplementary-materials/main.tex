@@ -1,5 +1,28 @@
 % Computational supplement to the associated paper.
 %
+% v1.6.2, 2026-12-15.  v1.6.0's test registered, before any of it is built
+%   (P1-T), with c18; content only.
+%   - sec:v160-construction, a new piece, part-II-physics/a-temperature/
+%     second-order-shear.tex: the two discards of the antecedent's Sec. 5.5
+%     told apart (the O(t_c eps) term is v1.5.0's, carried by A-5; the
+%     products of two first-order quantities are v1.6.0's); the operator,
+%     Paper 1's Eqs. (19)-(22), with the sections' half, Eqs. (57), (61),
+%     (67); the division into the drift and the bounded remainder; the three
+%     steps; the null, Paper 1 Sec. VII; gates (n) to (w) and what a failure
+%     would mean.  Read against Paper 1 v1.1.6 (arXiv v4), whose numbers it
+%     cites.
+%   - sec:release-v160: the registration recorded in the release sequence.
+%   - Current situation states Paper 1's editions once: v1.2.5 (arXiv v5),
+%     Paper 1 extended, frozen for the line after v2.0.0; Purpose, the scope
+%     and the Lean paragraph point there.  The Lean certification public,
+%     with its address.  Future situation describes v1.6.0 by its
+%     second-order terms, not by the O(t_c eps) term v1.5.0 carries.
+%   - sec:frames-specialisation: v1.6.0 with its terms off returns its
+%     predecessor, v1.5.1, not v1.0.0.
+%   - Links: hyperref's links shown in a quiet colour, so the contents, the
+%     cross-references and the citations read as links; repository
+%     addresses made active.
+%
 % v1.6.1, 2026-12-10.  The split (P1-T): a pure move, and nothing else.  The
 %   single file v1.6.0 becomes this master and 35 pieces under
 %   supplementary-materials/: common/ (front matter, the AI-use disclosure, the
@@ -735,11 +758,11 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage{xurl} % permit wraps in preserved file, object and test names
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!55!black,filecolor=blue!45!black}
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
 \author{Tim Gebbie}
-\date{Supplement v1.6.1 --- 10 December 2026\\
+\date{Supplement v1.6.2 --- 15 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.6.0-dev}
 
 \begin{document}
@@ -757,6 +780,7 @@
 \input{supplementary-materials/part-II-physics/chain/acoustic-oscillator}
 \input{supplementary-materials/part-II-physics/a-temperature/first-acoustic-peak}
 \input{supplementary-materials/part-II-physics/a-temperature/tight-coupling-transition}
+\input{supplementary-materials/part-II-physics/a-temperature/second-order-shear}
 \input{supplementary-materials/part-II-physics/chain/free-streaming}
 \input{supplementary-materials/part-II-physics/chain/integration-by-parts}
 \input{supplementary-materials/part-II-physics/chain/transport-assembly}

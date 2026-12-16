@@ -31,15 +31,17 @@ is scored against while tight coupling holds. v1.5.0 was released on
 made independent of where in an oscillation it falls (T-217), so that v1.6.0,
 with its new terms switched off, returns a tagged release.
 
-\texttt{v1.6.0} restores the nonlinear shear terms retained in the exact $1+3$
-hierarchy but absent from the linear oscillator, with the intended endpoint
+\texttt{v1.6.0} restores the kinematic couplings retained in the exact $1+3$
+hierarchy and absent from the linearised one: Paper~1's
+$\mathcal O(\varepsilon^2\ell)$ terms, the acceleration, the shear and the
+vorticity acting on the first-order multipoles, with the intended endpoint
 being an implementation of the full \emph{in-scope} physics introduced in
 Paper~1, using antecedent equations subject to the corrections documented
-here. $\tfrac25\mathrm D^c\tau_{ac}$ returns to the dipole equation, and
-$\sigma_{ab}$ enters the oscillator through the tight-coupling quadrupole of
-\eqref{eq:a5-tight}, whose bracket $\sigma_{ab}+\mathrm D_{\langle
-a}v^B_{b\rangle}$ is frame-invariant. Its test is registered in an edition of
-its own before any of it is built, under three rules. First, its effect is
+here. The $\mathcal O(t_c\varepsilon)$ term the antecedent's oscillator
+drops, $\tfrac25\mathrm D^c\tau_{ac}$ through the tight-coupling quadrupole,
+is first order and is v1.5.0's (\S\ref{sec:v160-discards}). v1.6.0's test is
+registered in \S\ref{sec:v160-construction}, before any of it is built, under
+three rules. First, its effect is
 measured as a difference against its predecessor at a fixed treatment of
 polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$, so that the
 coupled polarisation of Part~B cannot later invalidate it. Second, the null
@@ -138,20 +140,20 @@ here and none is implied. What is claimed is that the residue is not known to
 be zero, and that a calculation carried along a single physical threading,
 with the order of operations declared, is what would settle it.
 
-\paragraph{Lean certification.} The Lean certification is a separate
-repository and is not yet public. The machine-checked certification of Paper~1 is being prepared at
-\texttt{timgebbie/frame-covariant-cmb-lean}, which is a repository in its own
-right and not a directory of this bundle. It is private as this edition is
-written, so no address is given, nothing in this document cites it, and no
-claim here rests on it. Editions before v1.3.19 described a \texttt{lean/}
+\paragraph{Lean certification.} The machine-checked certification of
+Paper~1 is a separate public repository,
+\href{https://github.com/timgebbie/frame-covariant-cmb-lean}{\texttt{timgebbie/frame-covariant-cmb-lean}},
+a repository in its own right and not a directory of this bundle, written
+against the frozen editions of \S\ref{sec:current-situation}. No claim here
+rests on it, and none of its certificates is recorded here as checked. Editions before v1.3.19 described a \texttt{lean/}
 directory inside the v1.3.0 workstream; the sources are not there. The
 certification supplements, and does not replace, the Python instruments or the
 Paper~1-to-antecedent provenance network. Lean is not a separate physics
 milestone and cannot change the repository's version sequence. A claim is
 recorded as machine-certified only after its exact theorem statement,
 hypotheses, compilation and correspondence to Paper~1 have been checked.
-Proposed certificates and unverified pilot accounts confer no certification,
-and a repository a reader cannot open is a proposed certificate.
+Proposed certificates and unverified pilot accounts confer no
+certification.
 
 \paragraph{Final editorial verification.}
 After the scientific and provenance gates, a separate final review of

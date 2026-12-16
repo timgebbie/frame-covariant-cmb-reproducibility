@@ -9,7 +9,8 @@
 
 \texttt{v1.5.1}, the patch registered and scored in \S\ref{sec:release-v151},
 was tagged on 10 December 2026, and this supplement documents it; the
-\texttt{v1.6.0-dev} line is open (\S\ref{sec:future-situation}). The released Python reconstruction has progressed from
+\texttt{v1.6.0-dev} line is open, and v1.6.0's test is registered in
+\S\ref{sec:v160-construction}, before any of it is built. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
@@ -19,7 +20,8 @@ in three registered steps (\S\ref{sec:a3-construction}), and to the
 tight-coupling transition in v1.5.0, A-5, with helium in the recombination
 and \textsc{lcdm}'s radiation, again in three steps registered before any was
 built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
-second order in the shear is v1.6.0 (\S\ref{sec:future-situation}). The pinned README revision
+second order in the shear is v1.6.0 (\S\ref{sec:future-situation},
+\S\ref{sec:v160-construction}). The pinned README revision
 this section cites was \texttt{v1.3.0-dev}, with \texttt{v1.2.0} the last
 tagged release named there.
 At v1.3.0 oscillations had been recovered and the physical spectrum had
@@ -385,6 +387,19 @@ directory of its own and never alters this one, and the version in each name
 is what makes an immutable prefix safe. The edition of 2 November carried the
 two files in separate directories, \path{source-v1/} and \path{source-v2/};
 they were moved together on 3 November.
+
+\paragraph{The second frozen edition.} Paper~1 v1.2.5, arXiv v5, is frozen in
+\path{source/source-v1.2.5/} since 13 December 2026, with its own algebra
+check and the check's recorded results. It extends v1.1.6 by two results and
+corrects nothing: the source-distance lensing bias, whose subject is
+\S\ref{sec:source-distance-lensing}, and an exact covariant proof that the two
+threadings give one sky. v1.1.6 is the source for tags v1.0.0 to v2.0.0, and
+v1.2.5 for the line after; a later edition does not move an earlier release's
+source. The ninety labelled equations the two editions share agree after
+notation, except the collision term, where v1.2.5 writes $\bar f_1=1$ and
+$\bar f_2=\tfrac1{10}$, the values \texttt{c16} derives. This is the one
+place this supplement states the editions; elsewhere it cites Paper~1 by
+v1.1.6's numbers.
 
 \paragraph{Contents of the algebra check.}
 \path{independent_checks_v1.1.6.py} takes Paper~1's coefficients and identities
