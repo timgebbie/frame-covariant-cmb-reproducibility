@@ -89,7 +89,7 @@ harness entry is missing fails the script instead of appearing here.
 |---|---|---|
 | **S** | the photons' exit decided over a period, not at an instant | `functions.spectra.photon_exit`; `scripts/diagnostic_d48_the_photons_exit.py`; `test_the_exit_moves_smoothly_where_it_fell_by_the_last_bit`; `test_the_exit_costs_the_transfer_less_than_the_tolerance`; `test_the_exit_at_900_is_no_longer_decided_by_the_last_bit`; `test_the_predecessor_returns_the_step_before_it`; `test_jumps_are_found_and_neighbouring_jumps_are_both_found`; T-217, T-219: the photons leave the constraints where their share's mean over the coming period 2 pi/k falls below 1e-4, in radiation_era and transition alike. Against the photons kept to eta_0 the transfer moves by at most 1.6e-5 of its maximum, where v1.5.0's instant moved it by 2.0e-4; gate (k) scores k = 900 beside 910 on a record made again on the step-2 tree with this exit. The registered test passes (D48): (i-a), the exit moved by at most 5.0e-11 under tolerances, 1.4e-11 under steps and 1.7e-5 under 128 samples; (i-b), 51 and 3 places, as registered; (ii), 1.65e-5 and 1.41e-6 against 1e-4; (iii); (iv), no verdict changed |
 
-## v1.6.0 — 2×P
+## v1.6.0 — 1×C, 1×P
 
 - **Gate:** Paper 1 (S2)
 - **Gate:** v1.2.0, because a correction can only be read where the thing it corrects is already right
@@ -97,8 +97,8 @@ harness entry is missing fails the script instead of appearing here.
 
 | | artefact | evidence |
 |---|---|---|
+| **C** | the factorised interface of S24 (named bundle1-v1.5.0 there) | `functions.spectra.interface`; `test_the_transfer_is_the_released_line_of_sight`; `test_a_s_enters_exactly_linearly`; `test_a_k_grid_short_of_the_damping_scale_is_refused`; option (a): transfer once per background, spectrum per (A_s, n_s), with certificate, envelope, configuration and provenance on every result; **blocked:** the quartic waits for v1.6.0's lensing, which acts after the primordial step; **blocked:** exercised at release scale when F9 draws through it |
 | **P** | the quartic contribution and the nonlinear couplings | **blocked:** gated on Paper 1 (S2); **blocked:** the interface spec S24 is accepted but not frozen (S25); **blocked:** scored against the A-5 baseline as v1.5.1 leaves it |
-| **P** | the factorised interface of S24 (named bundle1-v1.5.0 there) | **blocked:** S24 accepted as option (a); the contract is not yet code |
 
 ## How to read this
 

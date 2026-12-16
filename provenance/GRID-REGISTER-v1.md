@@ -18,7 +18,7 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 29 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 30 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
 | **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 29
+## derived — 30
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -48,6 +48,16 @@ v1.2.0 tag. v1.2.0 ships it as a stated limit.
 oscillation, the same rate as the eta grid, and deliberately so: the two grids
 resolve one function and there is no reason for them to disagree about how
 finely.
+
+### `k` — the k grid S24's transfer is computed on
+
+`functions/spectra/interface.py:265`, `np.linspace`
+
+F9's grid as a call: linear from 0.05 to `k_max`, its count from
+`required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
+output, not assumed: `spectrum` raises where dropping the top 10% of the grid
+moves any C_l by more than 1e-3 (T-16), which a grid short of the diffusion
+scale does even at l = 2.
 
 ### `eta` — the line-of-sight integration grid for C_ell
 

@@ -42,8 +42,15 @@ from __future__ import annotations
 
 import hashlib
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# The walk of `functions/` is defined once, beside the code it names, so a
+# stamp and an interface result cannot disagree about which code that is.
+from functions.provenance import update_with_package  # noqa: E402
 
 
 #: The first line of every generated CSV: the digest of the code that wrote it.
@@ -84,9 +91,7 @@ def source_fingerprint(script: pathlib.Path | str) -> str:
     is the bug one layer down.
     """
     digest = hashlib.sha256()
-    for path in sorted((ROOT / "functions").rglob("*.py")):
-        digest.update(str(path.relative_to(ROOT).as_posix()).encode("utf-8"))
-        digest.update(path.read_bytes())
+    update_with_package(digest)
     script = pathlib.Path(script).resolve()
     digest.update(script.name.encode("utf-8"))
     digest.update(script.read_bytes())

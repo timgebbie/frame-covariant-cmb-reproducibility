@@ -5,6 +5,37 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### S24's interface, in code (option (a), the PI, 12 October)
+
+- **The released spectrum as two calls**, `functions/spectra/interface.py`:
+  `transfer(model, configuration=, ells=, k_max=)` solves once per background,
+  and `spectrum(transfer, a_s=, n_s=)` is (188)'s quadrature against a stored
+  transfer, under a millisecond. $A_s$ and $n_s$ enter nowhere in the solve, so
+  a fit that holds the background fixed pays for it once.
+- **Every result carries what produced it.** A certificate measured on the run:
+  the $k$ and $\eta$ grids' samples per period (T-56, T-3), the diffusion
+  weight left at $k_{\max}$, and the two frames' agreement from one solve, the
+  assembly's own falsifier. A configuration required at the call, `RELEASED`
+  being F9's path, with the computation modules' run-time controls recorded
+  beside it and the diagnostic ones refused (V14). Provenance: the digest of
+  `functions/`, the commit, the configuration's digest.
+- **An envelope that raises**: multipoles 2 to 1000, $0.80\le n_s\le1.40$, a
+  positive finite $A_s$, the three backgrounds F9 validates, and a $k$ grid
+  converged over the multipoles asked for, measured on the output by dropping
+  its top 10% (T-16).
+- **The quartic has its place and waits for v1.6.0's lensing.** Lensing makes
+  the observed $C_\ell$ quadratic in $A_s$, so it acts after the primordial step:
+  `spectrum` returns the quadratic, the quartic and their sum, formed here.
+  Until v1.6.0 computes it the quartic is `None`.
+- **A checkpoint closed before it is replaced.** A transfer can save its modes
+  and resume when the code and the configuration match; the file is read with
+  `with`, so Windows can replace it (T-220's cause, not repeated here).
+- **One definition of the code.** `functions/provenance.py` holds the walk of
+  `functions/` that the stamps and the interface both digest;
+  `scripts/_fingerprint.py` now calls it, the digest unchanged in definition.
+- **Every stamp moves**, as any change under `functions/` moves them: this
+  lands with v1.6.0's regeneration. `tests/test_interface.py`, 27 checks.
+
 ### The tip streamlined, the first pass (the PI, 15 December)
 
 - **The tip carries the current physics, its evidence and how to run it.**
