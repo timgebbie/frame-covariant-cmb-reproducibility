@@ -5,6 +5,17 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### T-220 corrected where it lives: every resumed cache is closed before it is replaced
+
+- F9, F10, D44, D46 and D47 resume from a cache and checkpoint by replacing
+  it. Each now reads the cache inside `with np.load(cache) as held:`, so no
+  handle is open when the replace comes and a run restarted on Windows carries
+  on past its first checkpoint. D44's report reads its cache the same way.
+- The run package's `sitecustomize`, which read each `.npz` into memory to
+  work around this without touching a script, is no longer needed by these
+  five. The correction waited for this regeneration because a changed script
+  changes the stamp of what it made.
+
 ### S24's interface, in code (option (a), the PI, 12 October)
 
 - **The released spectrum as two calls**, `functions/spectra/interface.py`:

@@ -192,10 +192,10 @@ def run_background(index: int) -> Path:
     data["identity_frame"] = np.full(k_com.size, np.nan)
     start = 0
     if cache.exists():
-        held = np.load(cache)
-        if held["sw_N"].shape == shape:
-            data = {n: held[n].copy() for n in data}
-            start = int(held["done"])
+        with np.load(cache) as held:              # closed before any replace (T-220)
+            if held["sw_N"].shape == shape:
+                data = {n: held[n].copy() for n in data}
+                start = int(held["done"])
     print(f"    {label}: {k_com.size} modes to k = {K_MAX:.0f}, {ELLS.size} "
           f"multipoles, source {SOURCE!r}; from mode {start} ({cache.name})",
           flush=True)
@@ -274,11 +274,15 @@ def _measured() -> dict | None:
         _label, env = _env(index)
         k_com = _grid(env)
         cache = _cache_path(index, k_com)
-        if not cache.exists() or int(np.load(cache)["done"]) != k_com.size:
+        if not cache.exists():
             print(f"   {name}: no completed run; run --background {name}")
             return None
-        held = np.load(cache)
-        tr = _transfers(held)
+        with np.load(cache) as held:
+            done = int(held["done"])
+            tr = _transfers(held)
+        if done != k_com.size:
+            print(f"   {name}: no completed run; run --background {name}")
+            return None
         power = primordial_power(k_com, n_s=PLANCK_N_S, amplitude=1.0)
         cl = {n: np.array([cl_covariant_route(int(l), k_com, t[i], power)
                            for i, l in enumerate(ELLS)])

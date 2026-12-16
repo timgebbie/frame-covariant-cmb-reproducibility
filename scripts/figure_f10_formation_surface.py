@@ -194,10 +194,10 @@ def _accumulate():
     start = 0
     if cache.exists():
         try:
-            held = np.load(cache)
-            if held["cdm"].shape == acc["cdm"].shape:
-                acc = {f: held[f].copy() for f in FRAMES}
-                start, gate = int(held["done"]), float(held["gate"])
+            with np.load(cache) as held:          # closed before any replace (T-220)
+                if held["cdm"].shape == acc["cdm"].shape:
+                    acc = {f: held[f].copy() for f in FRAMES}
+                    start, gate = int(held["done"]), float(held["gate"])
                 print(f"      resuming at mode {start} of {k_com.size} ({cache.name})",
                       flush=True)
         except Exception as exc:     # a bad cache is a recompute, not an error

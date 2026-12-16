@@ -201,11 +201,11 @@ def spectrum(background, omega_b_h2: float,
     start = 0
     if cache.exists():
         try:
-            held = np.load(cache)
-            if held["newtonian"].shape == transfer["newtonian"].shape:
-                transfer = {"newtonian": held["newtonian"].copy(),
-                            "cdm": held["cdm"].copy()}
-                start = int(held["done"])
+            with np.load(cache) as held:          # closed before any replace (T-220)
+                if held["newtonian"].shape == transfer["newtonian"].shape:
+                    transfer = {"newtonian": held["newtonian"].copy(),
+                                "cdm": held["cdm"].copy()}
+                    start = int(held["done"])
                 print(f"      resuming at mode {start} of {k_com.size} "
                       f"({cache.name})", flush=True)
         except Exception as exc:      # a bad cache is a recompute, not an error
