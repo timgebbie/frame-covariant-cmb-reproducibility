@@ -293,6 +293,12 @@ remapping's inputs is below $10^{-3}$ of $\sum_\ell(2\ell+1)C_\ell$. (t3) It is
 standard lensing: the lensed spectrum agrees with the one the standard
 full-sky correlation-function method returns from the same unlensed spectrum
 and the same $C^\psi_L$, to $10^{-3}$ of $C_\ell$ over $2\le\ell\le1000$.
+The reference is CAMB's implementation of that method, in its all-orders
+form, run on the bundle's own unlensed spectrum and $C^\psi_L$ as context code,
+as criterion 5b runs CAMB and CLASS. Its inputs are converted at the site: at
+first order $\Phi_A-\Phi_H$, which no change of threading moves, is twice
+CAMB's Weyl potential, so $\psi$ is CAMB's lensing potential, and $C^\psi_L$
+is quadratic in $\psi$, so its sign does not enter.
 
 \emph{(u)} Polarisation held fixed. The change against v1.5.1 is measured at
 $\bar f_2=\tfrac1{10}$ and at $\tfrac14$, each against v1.5.1 at the same
@@ -304,7 +310,12 @@ $10^{-10}$ of $C_\ell$. How $C^\psi_L$ itself moves with $\bar f_2$ is recorded.
 \emph{(v)} The closure. Doubling $\ell_{\max}$ moves the control's
 second-order field by less than $1\%$ of its maximum on the control's range,
 which is chosen so. The remapping's inputs, the first-order spectrum and
-$C^\psi_L$, move by less than \emph{(l)}'s $10^{-4}$.
+$C^\psi_L$, move by less than \emph{(l)}'s $10^{-4}$. Those inputs extend
+beyond the output's $\ell=1000$, since a lensed multipole draws on unlensed
+multipoles as far from it as the lensing potential has power, and the lensed
+spectrum over $2\le\ell\le1000$ moves by less than $10^{-4}$ of $C_\ell$ when
+the top of the input range is raised by half. \emph{(t3)} cannot see a short
+input range, because its reference takes the same inputs.
 
 \emph{(w)} The interface. The lensed spectrum is not linear in the
 primordial amplitude: \eqref{eq:v160-dCl} is quadratic in $A_s$, through
@@ -336,7 +347,14 @@ control is the lensing applied at $A_s$ and carried into the transfer, for
 which the difference vanishes, and it must fail by $2\Delta C_\ell$.
 \emph{(w3)} On the whole-sky remapping the same difference departs from
 $2\Delta C_\ell$ by the remapping's higher orders. It is recorded, and
-\emph{(t1)} bounds it.
+\emph{(t1)} bounds it. \emph{(w1)} is scored through the remapping's
+linearity in the unlensed spectrum, which makes it exact on the production
+route with no second route to compare: the lensed spectrum at $2A_s$ equals
+twice the remapping, by $C^\psi_L$ at $2A_s$, of the unlensed spectrum at
+$A_s$, to $10^{-10}$ of $C_\ell$. A lensing folded into the transfer at $A_s$
+fails it by the change $C^\psi_L$ makes between $A_s$ and $2A_s$. Its second
+leg is that $n_s$ enters the temperature's spectrum and the lensing
+potential's only through $\mathcal P(k)$.
 
 Restated only with the reason on the record, as \S\ref{sec:a5-construction}
 was: a tolerance found wrong after the build is restated beside its

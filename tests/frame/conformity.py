@@ -30,8 +30,8 @@ ROOT = HERE.parents[1]
 # The supplement is read as LaTeX reads it, through P1-B's readers, so that F
 # and G read the whole document in either layout: the single root file, or the
 # split tree under `supplementary-materials/` whose master is `main.tex`
-# (P1B#66). A root glob would find, after the move, the single file kept as
-# history and gate the past.
+# (the split's guards, `438740e`). A root glob would find, after the move, the
+# single file kept as history and gate the past.
 sys.path.insert(0, str(ROOT / 'scripts'))
 from _supplement import supplement_text  # noqa: E402
 from _versions import supplement_source  # noqa: E402

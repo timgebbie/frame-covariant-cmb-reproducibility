@@ -5,6 +5,24 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.4: three readings of v1.6.0's test, before the build
+
+- **(w1) is scored through the remapping's linearity** in the unlensed
+  spectrum, which makes it exact on the production route with no second
+  route: the lensed spectrum at $2A_s$ equals twice the remapping, by
+  $C^\psi_L$ at $2A_s$, of the unlensed spectrum at $A_s$, to $10^{-10}$ of
+  $C_\ell$. A lensing folded into the transfer fails it.
+- **(t3)'s reference is named**: CAMB's full-sky correlation-function method,
+  in its all-orders form, run on the bundle's own unlensed spectrum and
+  $C^\psi_L$ as context code, as criterion 5b runs CAMB and CLASS. The
+  identification of $\psi$ with CAMB's lensing potential is stated with its
+  order.
+- **(v) gains the input range.** The remapping's inputs extend beyond
+  $\ell=1000$, and the lensed spectrum over $2\le\ell\le1000$ moves by less
+  than $10^{-4}$ of $C_\ell$ when their top is raised by half. (t3) cannot see
+  a short input range, because its reference takes the same inputs.
+- `tests/frame/conformity.py`: a comment cites the split's guards by commit.
+
 ### Supplement v1.6.3: (w) restated before the build, and D41 beside D36
 
 - **Gate (w), restated beside its original, before any of v1.6.0 is built.**
