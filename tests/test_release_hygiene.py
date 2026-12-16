@@ -80,7 +80,7 @@ def test_a_stale_build_output_is_refused(place):
     """`supplement-v1.0.0.pdf`: a rendering left behind when the build moved on.
 
     **In each place a rendering is carried, whichever layout the tree is in**
-    (the split's guard, P1T#79). Under `supplementary-materials/` `.gitignore`
+    (the split's guard). Under `supplementary-materials/` `.gitignore`
     keeps every `.pdf`, so an old stem there is carried; at the root it keeps
     the edition's own stem and nothing else, for the split layout's rendering.
     The test used to write beside the live rendering, which once the rendering

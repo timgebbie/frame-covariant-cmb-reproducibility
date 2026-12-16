@@ -868,7 +868,7 @@ RETIRED = ROOT / "provenance" / "RETIRED-v1.md"
 RECORD_DIRS = ("diagnostics", "outputs", "figures")
 _TAGGED = re.compile(r"([df])(\d+)-")
 
-#: **Generators awaiting P1-T's ruling** (P1B#69): cited by a current claim or
+#: **Generators awaiting P1-T's ruling:** cited by a current claim or
 #: read by a test, and not run by the harness. Each is wired in or retired by
 #: P1-T's ruling; until then the gate reports them, and **a release fails while
 #: any is here**, so none ships undecided. Meant to empty, not to grow.

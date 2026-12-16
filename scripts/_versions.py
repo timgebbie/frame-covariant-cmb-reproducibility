@@ -176,7 +176,7 @@ def supplement_version(root: Path) -> str:
     `tests/test_readme_artefacts.py` holds the README to it.
     """
     if split_layout(root):
-        # **The split layout states its edition in the master** (P1T#78).
+        # **The split layout states its edition in the master.**
         # The root then carries only the frozen single-file sources kept as
         # history (v1.2.0 and the last before the split), and the highest of
         # those is not the live edition, so the glob below would name the
