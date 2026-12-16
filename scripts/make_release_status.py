@@ -436,8 +436,18 @@ ARTEFACTS: list[Artefact] = [
              blocks=("gated on Paper 1 (S2)",
                      "the interface spec S24 is accepted but not frozen (S25)",
                      "scored against the A-5 baseline as v1.5.1 leaves it")),
-    Artefact("the factorised interface of S24 (named bundle1-v1.5.0 there)", "P", "v1.6.0",
-             blocks=("S24 accepted as option (a); the contract is not yet code",)),
+    Artefact("the factorised interface of S24 (named bundle1-v1.5.0 there)", "C", "v1.6.0",
+             module="functions.spectra.interface",
+             objects=("transfer", "spectrum", "RELEASED", "Certificate", "Provenance"),
+             tests=("test_the_transfer_is_the_released_line_of_sight",
+                    "test_a_s_enters_exactly_linearly",
+                    "test_a_k_grid_short_of_the_damping_scale_is_refused"),
+             note="option (a): transfer once per background, spectrum per "
+                  "(A_s, n_s), with certificate, envelope, configuration and "
+                  "provenance on every result",
+             blocks=("the quartic waits for v1.6.0's lensing, which acts after "
+                     "the primordial step",
+                     "exercised at release scale when F9 draws through it")),
 ]
 
 #: What each release is waiting on, beyond its own artefacts.
