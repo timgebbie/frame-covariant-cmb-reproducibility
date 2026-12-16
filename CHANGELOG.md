@@ -5,6 +5,25 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.3: (w) restated before the build, and D41 beside D36
+
+- **Gate (w), restated beside its original, before any of v1.6.0 is built.**
+  As registered it asked the lensed spectrum at $2A_s$, less twice that at
+  $A_s$, to equal twice the change at $A_s$, to $10^{-10}$ of $C_\ell$. That
+  holds only for a change exactly quadratic in $A_s$, which the remapping
+  carried to second order in the deflection is. The production route remaps the whole sky
+  and is held to the correlation-function method, so its change carries
+  $A_s^3$ and higher powers, and a correct build would fail the original by
+  the third order. (w1) now scores the factorisation against the production
+  route at $2A_s$ and at a second $n_s$; (w2) scores the quadratic scaling on
+  that truncation, with the lensing folded into the transfer as
+  its negative control; (w3) records the higher orders, which (t1) bounds.
+- **D41's answer beside D36's measurement** (T-179). The Newtonian maximum of
+  the (102) assembly survives a step of one multipole, at 59.81 against 60.65
+  on D36's grid, with the CDM-frame peak unchanged to six figures. The
+  sentence that left the question open is replaced, and both records stay
+  frozen.
+
 ### The tip streamlined, the second pass (P1-T's rulings, 16 December)
 
 - **D33 and D34 retire**, generators, records and grid entries: neither the

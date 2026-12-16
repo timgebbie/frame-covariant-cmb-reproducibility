@@ -73,8 +73,17 @@ $\Lambda\mathrm{CDM}$ while the CDM-frame peak moves by $60.0$\%. A feature
 that does not track the acoustic scale is not an acoustic peak, so the two
 frames are not carrying the same object, and a fractional residual near unity
 follows from dividing one by the other. That measurement is recorded in
-\texttt{diagnostics/d36-frame-invariance-by-weighting.csv}; whether the
-$\ell\simeq68$ feature survives a finer multipole grid is not yet excluded.
+\texttt{diagnostics/d36-frame-invariance-by-weighting.csv} (D36). The feature
+survives a finer multipole grid. On \texttt{PLANCK\_MODEL}, where D36 places
+the Newtonian maximum at $\ell=60.65$, D41 computes the same spectrum at a
+step of one multipole instead of fifteen and finds it at $59.81$, inside the
+finder's resolution of $2.5$ multipoles, while the CDM-frame peak stays at
+$183.417$ to six figures (T-179). The maximum is broad: normalised to its
+peak, $D_\ell$ reads $0.9972$, $1.0000$ and $0.9969$ at $\ell=56$, $60$ and
+$64$. D41's record is
+\texttt{diagnostics/d41-newtonian-maximum-fine-grid.csv}. Both records
+measured the (102) assembly that v1.3.0 replaced, and both are kept as
+frozen records.
 
 \subsection{Excluded sites}
 Triage A lists the sites the discrepancy cannot come from. Each row names the
