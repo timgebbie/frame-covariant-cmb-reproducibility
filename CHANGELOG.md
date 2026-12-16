@@ -5,6 +5,27 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.6: Step 1 clarified before it is built
+
+- **What the drift acts on.** After decoupling the drift reads the
+  first-order field's direction dependence at the time of the ray, up to
+  $\ell\simeq k(\eta-\eta_*)$. The bundle's hierarchy, closed at
+  $\ell_{\max}=32$, returns the released radiation's front down the ladder
+  once it reaches $\ell_{\max}$, so Step 1 reads the integral solution at the
+  time of the ray, or a hierarchy carried well above $k\eta_0$, never the
+  closed hierarchy's own late multipoles.
+- **The remainder's scope.** Step 2 leaves the bounded remainder to the
+  hierarchy: its products of two first-order quantities are recorded on the
+  control, and production forms no $\mathcal O(\varepsilon^4\ell^0)$
+  contribution to $C_\ell$. The second-order kinematics on the background
+  brightness, the second-order integrated Sachs–Wolfe and Rees–Sciama terms,
+  need the second-order field equations and lie outside v1.6.0.
+- **(q) and (r).** The drift, integrated along the ray, gives the
+  remapping's first term and the aberration at emission (Paper 1's
+  Eqs. (55) and (68)); switching it moves both. (q)'s target now includes the
+  aberration at emission, and (r)'s each half's two terms; as first written a
+  correct build could fail (q) at the control's lowest multipoles.
+
 ### Supplement v1.6.5: (t1) restated before the build
 
 - **(t1), restated beside its original.** As registered it fails for
