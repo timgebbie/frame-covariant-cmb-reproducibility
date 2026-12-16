@@ -5,6 +5,18 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The README states Paper 1's versions once
+
+- **How to cite the versions** is the opening note, in one sentence, in
+  order: v1 and v2 the legacy work, v3 the correction, v4 Paper 1, v5 Paper 1
+  extended.
+- **Which edition each release line computes from** is the paragraph beside
+  `source/` under *Repository structure*, with what the extended edition adds,
+  and that the sources of later lines are frozen there as each is
+  registered.
+- The Lean certification's two links and the citation table's row for the
+  paper say no more than the link and the pointer.
+
 ### Supplement v1.6.2: v1.6.0's test, registered before any of it is built
 
 - **`sec:v160-construction`**, a new piece in

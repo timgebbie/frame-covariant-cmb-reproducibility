@@ -22,14 +22,10 @@ lensing in the exact $1+3$ covariant radiation hierarchy"* (Paper 1),
 University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 ([doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072)), submitted 2026-10-16, CC BY 4.0.
 
-> Cite the identifier with its version. `astro-ph/9912072` has carried five
-> versions, in this order: v1 and v2 (December 1999), the legacy work; v3
-> (3 October 2026), the correction that withdrew the 1999 claim of a new
-> effect; v4 (21 October 2026), Paper 1; and v5, Paper 1 extended by two
-> results, the source-distance lensing bias and an exact covariant proof that
-> the two threadings give one sky. Cite `v2` for the legacy work, `v3` for the
-> correction, `v4` for Paper 1, from which this release line computes, and
-> `v5` for its extension. An unversioned reference now resolves to v5.
+> Cite the identifier with its version: `v1` and `v2` (December 1999) are the
+> legacy work, `v3` (3 October 2026) the correction that withdrew the 1999
+> claim of a new effect, `v4` (21 October 2026) Paper 1, and `v5` Paper 1
+> extended. An unversioned reference resolves to the newest.
 
 The supplementary-materials document is included here:
 
@@ -45,7 +41,7 @@ claim.
 
 The machine-checked certification of Paper 1 is a separate public repository:
 
-> [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean): its first programme is proved against Paper 1 v1.1.6 (arXiv v4), the edition this release line computes from, and its second, in development, against v1.2.5 (arXiv v5). Nothing here rests on it.
+> [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean). Nothing here rests on it.
 
 
 ## Key figure: the formation surface, with the radiation era solved
@@ -990,15 +986,18 @@ provenance/              Theory-to-code traceability and the corrections record
 supplementary-materials/ The computational supplement's source: main.tex and its pieces
 ```
 
-The [original edition](source/source-v1.1.6/) and the [revised edition](source/source-v1.2.5/)
-retain separate source archives. The revised archive contains the article,
-bibliography, figures and tables. Its [scripts directory](source/source-v1.2.5/scripts/)
+The [original edition](source/source-v1.1.6/) and the [extended edition](source/source-v1.2.5/)
+retain separate source archives. The extended edition adds two results, the
+source-distance lensing bias and an exact covariant proof that the two
+threadings give one sky, and its archive contains the article, bibliography,
+figures and tables. Its [scripts directory](source/source-v1.2.5/scripts/)
 contains the independent algebra check and the two recorded results.
 The manuscript versions are independent of the computational release numbers.
 Each computational development line is tied to its own frozen manuscript
 edition: v1.1.6 (arXiv v4) is the source for computational tags v1.0.0 through
 v2.0.0, inclusive; v1.2.5 (arXiv v5) is the source for the subsequent
-development line. Earlier releases retain their original source basis.
+development line. Earlier releases retain their original source basis, and
+the sources of later lines are frozen here as each is registered.
 The [source catalogue](source/README.md) is maintained as editions are registered;
 the contents of the versioned source directories remain immutable.
 
@@ -1128,11 +1127,11 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 
 | Item | Value |
 |---|---|
-| **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with the version suffix: the bare identifier has carried, in order, `v2` the legacy 1999 work, `v3` the correction, `v4` this paper, and `v5` this paper extended by the source-distance lensing bias and an exact covariant proof of the threading equivalence (v1.2.5, frozen in `source/source-v1.2.5/`). This release line computes from `v4` |
+| **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
 | **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.2.pdf](SUPPLEMENTARY-MATERIAL-v1.6.2.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
-| **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1, its first programme proved against v1.1.6 (arXiv v4) |
+| **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |
 | **Associated antecedent** | Gebbie, T.; Dunsby, P. K. S.; Ellis, G. F. R. (2000). *1+3 covariant cosmic microwave background anisotropies II: the almost-Friedmann–Lemaître model*. Annals of Physics **282**, 321–394. [doi:10.1006/aphy.2000.6034](https://doi.org/10.1006/aphy.2000.6034) |
 | **Code license** | MIT, see [`LICENSE`](LICENSE) |
 | **Supplement, text, figures and tables** | CC BY 4.0, see [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md) |
