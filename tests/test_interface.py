@@ -70,18 +70,37 @@ def test_the_transfer_is_the_released_line_of_sight(coarse):
 
 def test_a_s_enters_exactly_linearly(coarse, relaxed):
     held, _ = coarse
-    one = s24.spectrum(held, a_s=1.0, n_s=PLANCK_N_S).quadratic
-    other = s24.spectrum(held, a_s=3.7, n_s=PLANCK_N_S).quadratic
+    one = s24.spectrum(held, a_s=2.1e-9, n_s=PLANCK_N_S).quadratic
+    other = s24.spectrum(held, a_s=7.77e-9, n_s=PLANCK_N_S).quadratic
     assert np.allclose(other, 3.7 * one, rtol=1e-14, atol=0.0)
 
 
 def test_n_s_enters_only_through_the_primordial_power(coarse, relaxed):
     held, _ = coarse
-    got = s24.spectrum(held, a_s=2.0, n_s=0.9).quadratic
-    power = primordial_power(held.k, n_s=0.9, amplitude=2.0)
+    got = s24.spectrum(held, a_s=2.0e-9, n_s=0.9).quadratic
+    amplitude = s24.primordial_amplitude(2.0e-9, 0.9, s24.MODELS["PLANCK"].hubble_h)
+    power = primordial_power(held.k, n_s=0.9, amplitude=amplitude)
     want = [cl_covariant_route(int(l), held.k, held.values[i], power)
             for i, l in enumerate(held.ell)]
     assert np.array_equal(got, want)
+
+
+def test_the_amplitude_is_plancks(coarse, relaxed):
+    """(186)'s amplitude from Planck's A_s, and C_2 in (dT/T)^2 against CAMB's.
+
+    The coarse grid stops at k = 20, where the l = 2 integral still lacks about
+    2%; a factor in the normalisation (4 for the brightness, 2 pi, 25/9) is
+    far outside 3%.
+    """
+    h = s24.MODELS["PLANCK"].hubble_h
+    k_pivot = 0.05 * 2997.92458 / h
+    assert s24.primordial_amplitude(2.1e-9, 0.9649, h) == pytest.approx(
+        2.0 * math.pi**2 * (3.0 / 5.0) ** 2 * 2.1e-9 * k_pivot ** (1.0 - 0.9649),
+        rel=1e-15)
+    held, _ = coarse
+    c2 = s24.spectrum(held, a_s=2.1e-9, n_s=0.9649).quadratic[0]
+    camb_c2 = 1.059591125302e+03 / 2.7255e6 ** 2      # reference/camb-tt-v1.2.0.csv, l = 2
+    assert abs(c2 / camb_c2 - 1.0) < 0.03
 
 
 def test_the_quartic_waits_for_v160s_lensing(coarse, relaxed):

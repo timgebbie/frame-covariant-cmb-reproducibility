@@ -30,6 +30,14 @@ All notable changes to this bundle are recorded here. The version policy is in
   being F9's path, with the computation modules' run-time controls recorded
   beside it and the diagnostic ones refused (V14). Provenance: the digest of
   `functions/`, the commit, the configuration's digest.
+- **$A_s$ is Planck's**, the curvature amplitude at the pivot
+  $0.05\,{\rm Mpc}^{-1}$: the transfer's potentials are $\Phi=1$ in the matter
+  era as $k\to0$, $\tfrac35$ of the curvature perturbation, and its $k$ is in
+  $H_0/c$, so (186)'s amplitude is $2\pi^2(\tfrac35)^2A_sk_p^{1-n_s}$
+  (`primordial_amplitude`). Measured, not assumed: a release-scale PLANCK
+  transfer at $A_s=2.1\times10^{-9}$ gives $C_\ell$ in $(\delta T/T)^2$ within
+  $10^{-3}$ of CAMB's reference spectrum at $\ell=2$ to 30. Lensing needs the
+  physical amplitude, because its size is the potentials' own.
 - **An envelope that raises**: multipoles 2 to 1000, $0.80\le n_s\le1.40$, a
   positive finite $A_s$, the three backgrounds F9 validates, and a $k$ grid
   converged over the multipoles asked for, measured on the output by dropping
@@ -45,7 +53,7 @@ All notable changes to this bundle are recorded here. The version policy is in
   `functions/` that the stamps and the interface both digest;
   `scripts/_fingerprint.py` now calls it, the digest unchanged in definition.
 - **Every stamp moves**, as any change under `functions/` moves them: this
-  lands with v1.6.0's regeneration. `tests/test_interface.py`, 27 checks.
+  lands with v1.6.0's regeneration. `tests/test_interface.py`, 28 checks.
 
 ### Supplement v1.6.13: the remainder's record named before it is built
 - **The variable:** the brightness against the background monopole,

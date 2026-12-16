@@ -46,10 +46,14 @@ binds across platforms at nine significant figures; a cache key, regression
 check or convergence test built on the bytes of these arrays fails on the other
 machine.
 
-**The amplitude is the bundle's.** $\mathcal P(k)=A_sk^{n_s-4}$ in (186)'s
-convention (`pipeline.primordial_power`), on the transfer's own normalisation of
-the potentials. Its mapping to a curvature amplitude at a pivot is a calibration
-question, not this release's.
+**$A_s$ is Planck's**: the curvature amplitude at the pivot $0.05\,{\rm Mpc}^{-1}$,
+as CAMB and CLASS take it. The transfer's potentials are normalised to $\Phi=1$ in
+the matter era as $k\to0$, which is $\tfrac35$ of the curvature perturbation, and
+its $k$ is in units of $H_0/c$, so (186)'s $\mathcal P(k)=Ak^{n_s-4}$ carries
+$A=2\pi^2(\tfrac35)^2A_s\,k_p^{1-n_s}$ with $k_p=0.05\,{\rm Mpc}^{-1}\times
+c/H_0$ (`primordial_amplitude`). Measured on a release-scale PLANCK transfer at
+$A_s=2.1\times10^{-9}$: $C_\ell$ within $10^{-3}$ of CAMB's reference spectrum,
+`reference/camb-tt-v1.2.0.csv`, at $\ell=2$ to 30, in $\delta T/T$.
 """
 
 from __future__ import annotations
@@ -135,6 +139,11 @@ TRUNCATION_DROP = 0.1
 TRUNCATION_TOLERANCE = 1e-3
 #: Modes between checkpoint writes.
 CHECKPOINT_EVERY = 50
+#: Planck's pivot for $A_s$ and $n_s$, in Mpc$^{-1}$.
+PIVOT_MPC = 0.05
+#: The matter era's $\Phi$ per unit curvature perturbation, $k\to0$: what the
+#: transfer's normalisation, $\Phi=1$ there, is in units of $A_s$'s variable.
+PHI_PER_CURVATURE = 3.0 / 5.0
 
 #: Run-time controls of the computation modules. Each moves the numbers, so each
 #: is recorded with every transfer and enters its configuration digest.
@@ -222,6 +231,17 @@ def controls() -> dict[str, object]:
             for module, names in _RECORDED for name in names}
 
 
+def primordial_amplitude(a_s: float, n_s: float, hubble_h: float) -> float:
+    r"""(186)'s $A$ in $\mathcal P(k)=Ak^{n_s-4}$, from Planck's $A_s$ at the pivot.
+
+    $A=2\pi^2\,(\tfrac35)^2A_s\,k_p^{1-n_s}$, with $k_p$ the pivot in the transfer's
+    units, $H_0/c$: $0.05\,{\rm Mpc}^{-1}\times 2997.92458/h\,$Mpc.
+    """
+    k_pivot = PIVOT_MPC * _two_frame.HUBBLE_RADIUS_MPC / float(hubble_h)
+    return 2.0 * math.pi**2 * PHI_PER_CURVATURE**2 * float(a_s) \
+        * k_pivot ** (1.0 - float(n_s))
+
+
 def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
              checkpoint: str | os.PathLike | None = None) -> Transfer:
     r"""$T_\ell(k)$ on a linear grid to `k_max`, both frames, the Newtonian kept.
@@ -303,7 +323,7 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
-    r"""$C_\ell$ from a stored transfer at $(A_s, n_s)$, by (188)'s route.
+    r"""$C_\ell$ in $(\delta T/T)^2$ from a stored transfer at Planck's $(A_s, n_s)$, by (188).
 
     Raises outside the envelope, and where dropping the top `TRUNCATION_DROP`
     of the $k$ grid moves any $C_\ell$ by more than `TRUNCATION_TOLERANCE`.
@@ -318,7 +338,8 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
     keep = int(round(k.size * (1.0 - TRUNCATION_DROP)))
     if keep < 8:
         raise ValueError("too few k modes to measure convergence on")
-    power = primordial_power(k, n_s=n_s, amplitude=a_s)
+    power = primordial_power(k, n_s=n_s, amplitude=primordial_amplitude(
+        a_s, n_s, MODELS[transfer.model].hubble_h))
     quadratic = _quadrature(ell, k, values, power)
     cut = _quadrature(ell, k[:keep], values[:, :keep], power[:keep])
     change = np.abs(cut - quadratic) / np.maximum(np.abs(quadratic), 1e-300)
