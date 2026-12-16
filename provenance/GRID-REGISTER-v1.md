@@ -223,8 +223,9 @@ columns rather than loosen them.
 
 `scripts/diagnostic_d35_which_term_accumulates.py:118`, `np.linspace`
 
-`required_k_points(K_MAX, span)`, K_MAX = 160 --- far below D34's
-460, and deliberately. D35 scores NO peak and NO position: it reports the late
+`required_k_points(K_MAX, span)`, K_MAX = 160 --- far below the
+460 carried by the retired D34, whose row left the register with it at
+`e25575f` (the instrument is in `v1.5.1`), and deliberately. D35 scores NO peak and NO position: it reports the late
 share at three multipoles with one bracket term blanked at a time, and the
 late share is a ratio of the same integral to itself. Carrying 460 would cost
 three times the k loop to sharpen a number the instrument does not read.
@@ -694,7 +695,9 @@ same object.
 
 `scripts/diagnostic_d35_which_term_accumulates.py:117`, `np.geomspace`
 
-As D33's and D34's, 12 slices. D35 asks only which bracket term
+Twelve slices on the one abscissa, the construction D33 and
+D34 shared before both retired at `e25575f`; their rows left the register with
+them, and the instruments are in `v1.5.1`. D35 asks only which bracket term
 survives to the right of the visibility, so the abscissa is the same single
 one and the grid carries no more weight here than in the two instruments it
 suppresses terms inside of.
