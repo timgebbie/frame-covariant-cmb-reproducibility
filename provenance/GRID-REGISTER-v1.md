@@ -51,7 +51,7 @@ finely.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:285`, `np.linspace`
+`functions/spectra/interface.py:309`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the

@@ -128,6 +128,13 @@ RELEASED = Configuration(f_2=_decoupling.F2_DEFAULT, line_of_sight_weight="print
 
 #: The multipoles this release computes and compares: F9's range, criterion 5b's.
 ELL_RANGE = (2, 1000)
+#: The lensing potential's multipoles: what lensing the temperature to
+#: $\ell=1000$ reads, with room beyond it.
+LENSING_L_RANGE = (2, 3000)
+#: The lensing kernel weights the observer's end, $1/\chi$, where $x=k\chi$ is
+#: small and the temperature's table, 12 points per period, is good to only
+#: $10^{-3}$ for $j_2$; four times finer is good to $10^{-5}$ there.
+LENSING_POINTS_PER_PERIOD = 48
 #: Where a stored transfer was measured sufficient for the primordial step.
 N_S_RANGE = (0.80, 1.40)
 #: The k grid starts where F9's does and is linear to `k_max`, its spacing
@@ -206,6 +213,10 @@ class Transfer:
     values: np.ndarray
     certificate: Certificate
     provenance: Provenance
+    #: The lensing potential's transfer $T^\psi_L(k)$ at `lensing_ell`, from the
+    #: same modes' $\Phi_A-\Phi_H$, where `transfer` was asked for it.
+    lensing_ell: np.ndarray | None = None
+    lensing: np.ndarray | None = None
 
 
 @dataclass(frozen=True, eq=False)
@@ -223,6 +234,11 @@ class Spectrum:
     truncation_sensitivity: float
     certificate: Certificate
     provenance: Provenance
+    #: $C^\psi_L$ at the same $(A_s, n_s)$, and its truncation sensitivity,
+    #: recorded rather than refused until the remapping reads it.
+    lensing_ell: np.ndarray | None = None
+    lensing_potential: np.ndarray | None = None
+    lensing_truncation_sensitivity: float | None = None
 
 
 def controls() -> dict[str, object]:
@@ -243,8 +259,15 @@ def primordial_amplitude(a_s: float, n_s: float, hubble_h: float) -> float:
 
 
 def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
+             lensing_ells=None,
              checkpoint: str | os.PathLike | None = None) -> Transfer:
     r"""$T_\ell(k)$ on a linear grid to `k_max`, both frames, the Newtonian kept.
+
+    `lensing_ells`, if given, asks also for the lensing potential's transfer,
+    Paper 1's (87) with both halves, from each mode's own potentials:
+    $T^\psi_L(k)=-\int d\eta\,\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)\,j_L(k\chi)$,
+    $\chi=\eta_0-\eta$, between the observer and last scattering. Each mode is
+    solved once, so the temperature and the lensing are the same mode's.
 
     `checkpoint`, if given, is a file the modes are saved to every
     `CHECKPOINT_EVERY` and resumed from when the code and the configuration
@@ -260,6 +283,7 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
                         "released path")
     spec = MODELS[model]
     ell = _ells(ells)
+    lens = None if lensing_ells is None else _ells(lensing_ells, LENSING_L_RANGE)
     k_max = float(k_max)
     if not (math.isfinite(k_max) and k_max > K_MIN):
         raise ValueError(f"k_max must be finite and above {K_MIN}")
@@ -287,26 +311,42 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     provenance = Provenance(
         code=package_digest(), commit=git_commit(),
         configuration=_digest(_record(model, configuration, ell, k_max, k.size,
-                                      recorded)),
+                                      recorded, lens)),
         controls=dict(recorded))
 
     needed = required_multipoles(ell)
-    table = BesselTable.build(ell_max=int(needed.max()), ells=needed,
-                              x_max=float(k[-1] * (eta_0 - env.eta[0])) + 20.0)
-    newtonian = np.zeros((ell.size, k.size))
-    cdm = np.zeros_like(newtonian)
+    x_max = float(k[-1] * (eta_0 - env.eta[0])) + 20.0
+    table = BesselTable.build(ell_max=int(needed.max()), ells=needed, x_max=x_max)
+    if lens is not None:
+        lens_table = BesselTable.build(ell_max=int(lens.max()), ells=lens, x_max=x_max,
+                                       points_per_period=LENSING_POINTS_PER_PERIOD)
+    blocks = {"newtonian": np.zeros((ell.size, k.size))}
+    blocks["cdm"] = np.zeros_like(blocks["newtonian"])
+    if lens is not None:
+        blocks["lensing"] = np.zeros((lens.size, k.size))
+        chi = eta_0 - env.eta
+        weight = _lensing_weight(chi, eta_0 - float(env.eta_star))
     key = provenance.code + provenance.configuration
-    start = _resume(checkpoint, key, newtonian, cdm)
+    start = _resume(checkpoint, key, blocks)
     for j in range(start, k.size):
         kj = float(k[j])
         kernels = kernel_set(ell, kj, eta=env.eta, eta_0=eta_0, table=table)
-        for block, coefficients in zip((newtonian, cdm),
-                                       _two_frame.covariant_coefficient_sets(kj, env)):
+        # One solve per mode, shared by the temperature in both frames and the
+        # lensing potential, so the two are the same mode's.
+        history = _two_frame.mode_history(kj, env)
+        for name, coefficients in zip(("newtonian", "cdm"), _two_frame.coefficient_sets(
+                kj, env, source="paper 1", history=history)):
             sources, damping = _two_frame.line_of_sight_inputs(kj, coefficients, env)
-            block[:, j] = three_slots(kernels, sources).transfer(damping)
+            blocks[name][:, j] = three_slots(kernels, sources).transfer(damping)
+        if lens is not None:
+            weyl = (history.phi_a - history.phi_h) * weight
+            for i, big_l in enumerate(lens):
+                blocks["lensing"][i, j] = -np.trapezoid(
+                    weyl * lens_table(int(big_l), kj * chi), env.eta)
         if checkpoint is not None and ((j + 1) % CHECKPOINT_EVERY == 0
                                        or j + 1 == k.size):
-            _save(checkpoint, key, newtonian, cdm, j + 1)
+            _save(checkpoint, key, blocks, j + 1)
+    newtonian, cdm = blocks["newtonian"], blocks["cdm"]
 
     certificate = Certificate(
         ell_min=int(ell[0]), ell_max=int(ell[-1]),
@@ -319,7 +359,9 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     )
     return Transfer(model=model, configuration=configuration, ell=_frozen(ell),
                     k=_frozen(k), values=_frozen(newtonian),
-                    certificate=certificate, provenance=provenance)
+                    certificate=certificate, provenance=provenance,
+                    lensing_ell=None if lens is None else _frozen(lens),
+                    lensing=None if lens is None else _frozen(blocks["lensing"]))
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
@@ -350,24 +392,34 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
             f"dropping its top {TRUNCATION_DROP:.0%} moves C_l by up to {worst:.1e}, "
             f"above {TRUNCATION_TOLERANCE:.0e}; compute the transfer to a larger k_max")
     quadratic = _frozen(quadratic)
+    lensing = sensitivity = None
+    if transfer.lensing is not None:
+        lensing = _quadrature(transfer.lensing_ell, k, transfer.lensing, power)
+        lens_cut = _quadrature(transfer.lensing_ell, k[:keep], transfer.lensing[:, :keep],
+                               power[:keep])
+        sensitivity = float(np.max(np.abs(lens_cut - lensing)
+                                   / np.maximum(np.abs(lensing), 1e-300)))
+        lensing = _frozen(lensing)
     return Spectrum(ell=ell, quadratic=quadratic, quartic=None, total=quadratic,
                     a_s=a_s, n_s=n_s, truncation_sensitivity=worst,
-                    certificate=transfer.certificate, provenance=transfer.provenance)
+                    certificate=transfer.certificate, provenance=transfer.provenance,
+                    lensing_ell=transfer.lensing_ell, lensing_potential=lensing,
+                    lensing_truncation_sensitivity=sensitivity)
 
 
-def _ells(ells) -> np.ndarray:
+def _ells(ells, bounds: tuple[int, int] = ELL_RANGE) -> np.ndarray:
     ell = np.asarray(ells)
     if ell.ndim != 1 or ell.size == 0 or not np.issubdtype(ell.dtype, np.integer):
         raise ValueError("ells must be a non-empty one-dimensional array of integers")
     ell = np.unique(ell).astype(int)
-    if ell[0] < ELL_RANGE[0] or ell[-1] > ELL_RANGE[1]:
-        raise ValueError(f"multipoles {ELL_RANGE[0]} to {ELL_RANGE[1]} are this "
+    if ell[0] < bounds[0] or ell[-1] > bounds[1]:
+        raise ValueError(f"multipoles {bounds[0]} to {bounds[1]} are this "
                          f"release's envelope, not {int(ell[0])} to {int(ell[-1])}")
     return ell
 
 
 def _record(model: str, configuration: Configuration, ell: np.ndarray,
-            k_max: float, n_k: int, recorded: dict) -> dict:
+            k_max: float, n_k: int, recorded: dict, lens=None) -> dict:
     """Everything a transfer's numbers depend on beyond the code itself."""
     spec = MODELS[model]
     return {
@@ -378,6 +430,7 @@ def _record(model: str, configuration: Configuration, ell: np.ndarray,
         "configuration": dataclasses.asdict(configuration),
         "ell": [int(l) for l in ell], "k": [K_MIN, float(k_max), int(n_k)],
         "controls": recorded,
+        "lensing_ell": None if lens is None else [int(l) for l in lens],
     }
 
 
@@ -397,24 +450,34 @@ def _frozen(array) -> np.ndarray:
     return out
 
 
-def _resume(checkpoint, key: str, newtonian: np.ndarray, cdm: np.ndarray) -> int:
-    """Fill both blocks from a matching checkpoint; return the first mode to compute."""
+def _resume(checkpoint, key: str, blocks: dict) -> int:
+    """Fill every block from a matching checkpoint; return the first mode to compute."""
     if checkpoint is None or not Path(checkpoint).exists():
         return 0
     try:
         with np.load(Path(checkpoint)) as held:
-            if str(held["key"]) != key or held["newtonian"].shape != newtonian.shape:
+            if str(held["key"]) != key or any(
+                    name not in held.files or held[name].shape != block.shape
+                    for name, block in blocks.items()):
                 return 0
-            newtonian[...] = held["newtonian"]
-            cdm[...] = held["cdm"]
+            for name, block in blocks.items():
+                block[...] = held[name]
             return int(held["done"])
     except (OSError, ValueError, KeyError, zipfile.BadZipFile):
         return 0          # an unreadable checkpoint is a recompute, not an error
 
 
-def _save(checkpoint, key: str, newtonian: np.ndarray, cdm: np.ndarray,
-          done: int) -> None:
+def _save(checkpoint, key: str, blocks: dict, done: int) -> None:
     path = Path(checkpoint)
     partial = path.with_name(path.name + ".partial.npz")
-    np.savez(partial, newtonian=newtonian, cdm=cdm, done=done, key=np.array(key))
+    np.savez(partial, done=done, key=np.array(key), **blocks)
     os.replace(partial, path)
+
+
+def _lensing_weight(chi: np.ndarray, chi_star: float) -> np.ndarray:
+    r"""$(\chi_*-\chi)/(\chi_*\chi)$ between the observer and last scattering, zero
+    beyond it and at the observer, where $j_L(k\chi)/\chi\to0$ for $L\ge2$."""
+    weight = np.zeros_like(chi)
+    inside = (chi > 0.0) & (chi <= chi_star)
+    weight[inside] = (chi_star - chi[inside]) / (chi_star * chi[inside])
+    return weight

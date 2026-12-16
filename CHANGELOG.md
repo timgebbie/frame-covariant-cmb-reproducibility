@@ -5,6 +5,26 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 2 begun: the lensing potential from the bundle's own potentials
+
+- **`transfer(..., lensing_ells=)`** computes the lensing potential's transfer
+  beside the temperature's, Paper 1's (87) with both halves:
+  $T^\psi_L(k)=-\int d\eta\,\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)j_L(k\chi)$
+  between the observer and last scattering. Each mode is solved once and the
+  solve is shared (`coefficient_sets(..., history=)`), so the temperature and
+  the lensing are the same mode's; the temperature is unchanged, bit for bit,
+  against F9's path.
+- **Its own Bessel table, four times finer.** The kernel's $1/\chi$ weights
+  the observer's end, where $x=k\chi$ is small and the temperature's table is
+  good to $10^{-3}$ for $j_2$; at 48 points per period it is good to $10^{-5}$,
+  checked against direct evaluation.
+- **`spectrum` returns $C^\psi_L$** at the same $(A_s,n_s)$ with its own
+  truncation sensitivity, recorded and not yet refused: the remapping that
+  reads it is next. Against CAMB 2.0.5's linear $C^{\phi\phi}_L$ for the
+  reference cosmology, a prototype on $k\le200$ gives 0.994 at $L=2$ and 0.87
+  at $L=100$, and the deficit is the grid: the value still rises 0.8% and 12%
+  between $k\le150$ and $k\le200$. The release grid runs to 1500.
+
 ### T-220 corrected where it lives: every resumed cache is closed before it is replaced
 
 - F9, F10, D44, D46 and D47 resume from a cache and checkpoint by replacing

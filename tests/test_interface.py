@@ -27,6 +27,7 @@ from functions.spectra.pipeline import ETA_POINTS_PER_PERIOD, primordial_power
 from functions.spectra.transfer import shape_parameter
 
 ELLS = [2, 4]
+LENSING_ELLS = [2, 10, 40]
 K_MAX = 20.0
 
 
@@ -34,7 +35,7 @@ K_MAX = 20.0
 def coarse(tmp_path_factory):
     checkpoint = tmp_path_factory.mktemp("s24") / "planck.npz"
     held = s24.transfer("PLANCK", configuration=s24.RELEASED, ells=ELLS,
-                        k_max=K_MAX, checkpoint=checkpoint)
+                        k_max=K_MAX, lensing_ells=LENSING_ELLS, checkpoint=checkpoint)
     return held, checkpoint
 
 
@@ -66,6 +67,45 @@ def test_the_transfer_is_the_released_line_of_sight(coarse):
         sources, damping = two_frame.line_of_sight_inputs(k, newtonian, env)
         assert np.array_equal(three_slots(kernels, sources).transfer(damping),
                               held.values[:, j])
+
+
+def test_the_lensing_potential_is_the_weyl_potential_projected(coarse):
+    """(87) with both halves, recomputed for three modes from their histories."""
+    from scipy.special import spherical_jn
+
+    held, _ = coarse
+    model = s24.MODELS["PLANCK"]
+    bg = model.background
+    env = two_frame.build_environment(
+        K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        omega_b_h2=model.omega_b_h2,
+        transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
+        hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
+        acoustic_start="radiation era", potential="solved", transition="a5")
+    eta_0 = float(env.background.eta_0)
+    chi, chi_star = eta_0 - env.eta, eta_0 - float(env.eta_star)
+    inside = (chi > 0) & (chi <= chi_star)
+    weight = np.where(inside, (chi_star - chi) / (chi_star * np.where(inside, chi, 1.0)), 0.0)
+    assert list(held.lensing_ell) == LENSING_ELLS
+    for j in (1, held.k.size // 2, held.k.size - 1):
+        k = float(held.k[j])
+        history = two_frame.mode_history(k, env)
+        weyl = (history.phi_a - history.phi_h) * weight
+        direct = [-np.trapezoid(weyl * spherical_jn(L, k * chi), env.eta)
+                  for L in LENSING_ELLS]
+        scale = np.max(np.abs(held.lensing), axis=1)     # each L's own size
+        assert np.all(np.abs(held.lensing[:, j] - direct) <= 1e-5 * np.abs(direct)
+                      + 1e-9 * scale), (held.lensing[:, j], direct)
+
+
+def test_the_lensing_potential_scales_as_the_temperature_does(coarse, relaxed):
+    held, _ = coarse
+    one = s24.spectrum(held, a_s=2.1e-9, n_s=PLANCK_N_S)
+    two = s24.spectrum(held, a_s=4.2e-9, n_s=PLANCK_N_S)
+    assert np.allclose(two.lensing_potential, 2.0 * one.lensing_potential,
+                       rtol=1e-14, atol=0.0)
+    assert one.lensing_truncation_sensitivity is not None
+    assert list(one.lensing_ell) == LENSING_ELLS
 
 
 def test_a_s_enters_exactly_linearly(coarse, relaxed):
@@ -176,6 +216,7 @@ def test_the_configuration_digest_moves_with_what_moves_the_numbers():
     assert base == s24._digest(s24._record("PLANCK", s24.RELEASED, ell, K_MAX, 60,
                                            dict(controls)))
     others = [
+        s24._record("PLANCK", s24.RELEASED, ell, K_MAX, 60, controls, np.array([2, 10])),
         s24._record("LCDM", s24.RELEASED, ell, K_MAX, 60, controls),
         s24._record("PLANCK", s24.Configuration(0.75, "printed", "radiation era",
                                                 "solved", "a5"), ell, K_MAX, 60,
@@ -209,11 +250,12 @@ def test_a_checkpoint_resumes_its_own_run_and_nothing_else(coarse, monkeypatch,
     held, checkpoint = coarse
     monkeypatch.setattr(s24, "kernel_set", _refuse_to_compute)
     again = s24.transfer("PLANCK", configuration=s24.RELEASED, ells=ELLS,
-                         k_max=K_MAX, checkpoint=checkpoint)
+                         k_max=K_MAX, lensing_ells=LENSING_ELLS, checkpoint=checkpoint)
     assert np.array_equal(again.values, held.values)
+    assert np.array_equal(again.lensing, held.lensing)
 
     with np.load(checkpoint) as saved:
-        arrays = {name: saved[name] for name in ("newtonian", "cdm", "done")}
+        arrays = {name: saved[name] for name in ("newtonian", "cdm", "lensing", "done")}
     foreign = tmp_path / "foreign.npz"
     np.savez(foreign, key=np.array("not this run"), **arrays)
     garbage = tmp_path / "garbage.npz"
@@ -221,4 +263,4 @@ def test_a_checkpoint_resumes_its_own_run_and_nothing_else(coarse, monkeypatch,
     for path in (foreign, garbage):
         with pytest.raises(_Recomputed):
             s24.transfer("PLANCK", configuration=s24.RELEASED, ells=ELLS,
-                         k_max=K_MAX, checkpoint=path)
+                         k_max=K_MAX, lensing_ells=LENSING_ELLS, checkpoint=path)
