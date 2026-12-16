@@ -5,6 +5,16 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.7: (v)'s input range restated before the build
+
+- **(v)'s input range, beside v1.6.4's statement.** At $10^{-4}$ standard
+  lensing fails it at every range tried: on CAMB's Planck spectra, all
+  orders, raising the top of the inputs by half moves the lensed spectrum over
+  $2\le\ell\le1000$ by $1.7$, $1.8$ and $1.6\times10^{-4}$ of $C_\ell$ from 2000,
+  2500 and 3000, mostly from the deflection's power above the cut. Restated:
+  less than $5\times10^{-4}$, half of (t3)'s tolerance, the half (t3) cannot
+  see; the production's value recorded.
+
 ### Supplement v1.6.6: Step 1 clarified before it is built
 
 - **What the drift acts on.** After decoupling the drift reads the

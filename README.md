@@ -12,8 +12,8 @@ photons' exit from the potential's constraints is decided over a period, so
 that it no longer depends on where in an oscillation it falls (T-217); every
 registered score holds, and no gate's verdict changed.
 
-Supplement: **v1.6.6** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.6.6.pdf`. The supplement has its own version line.
+Supplement: **v1.6.7** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.6.7.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -29,7 +29,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.6.6.pdf](SUPPLEMENTARY-MATERIAL-v1.6.6.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.6.7.pdf](SUPPLEMENTARY-MATERIAL-v1.6.7.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -1128,7 +1128,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.6.pdf](SUPPLEMENTARY-MATERIAL-v1.6.6.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.7.pdf](SUPPLEMENTARY-MATERIAL-v1.6.7.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

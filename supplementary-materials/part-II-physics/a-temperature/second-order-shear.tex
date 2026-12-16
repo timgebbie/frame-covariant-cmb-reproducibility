@@ -368,6 +368,21 @@ spectrum over $2\le\ell\le1000$ moves by less than $10^{-4}$ of $C_\ell$ when
 the top of the input range is raised by half. \emph{(t3)} cannot see a short
 input range, because its reference takes the same inputs.
 
+\emph{(v)'s input range, restated on 16 December 2026, before the build.} As
+first stated, at $10^{-4}$, standard lensing fails it at every range tried,
+as the remapping found when it was first built. On CAMB's own spectra for
+Planck's parameters, with CAMB's all-orders method, raising the top of the
+inputs by half moves the lensed spectrum over $2\le\ell\le1000$ by
+$1.7\times10^{-4}$ of $C_\ell$ from $2000$ to $3000$, $1.8\times10^{-4}$ from
+$2500$ to $3750$ and $1.6\times10^{-4}$ from $3000$ to $4500$: the deflection's
+power above the cut still smooths the spectrum below $1000$
+($2.3\times10^{-4}$ from the deflection alone between $2000$ and $3000$,
+$1.2\times10^{-4}$ from the temperature alone), and it falls slowly with $L$.
+Restated: raising the top of the input range by half moves the lensed
+spectrum over $2\le\ell\le1000$ by less than $5\times10^{-4}$ of $C_\ell$, half
+of \emph{(t3)}'s tolerance, the half \emph{(t3)} cannot see; the value at the
+production's range is recorded.
+
 \emph{(w)} The interface. The lensed spectrum is not linear in the
 primordial amplitude: \eqref{eq:v160-dCl} is quadratic in $A_s$, through
 $C^\psi_L$ times $C_{\ell'}$, and both carry $n_s$ at different scales. The
