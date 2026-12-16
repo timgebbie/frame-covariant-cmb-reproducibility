@@ -18,10 +18,10 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 29 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 25 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 30 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 29
+## derived — 25
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -219,28 +219,6 @@ first peak is being looked at. **The gate is on this grid** --- the eta_0
 slice against the released quadrature --- so an aliased grid would void the
 columns rather than loosen them.
 
-### `k_com` — the k grid D33 integrates the plateau and the peak over
-
-`scripts/diagnostic_d33_w_path_integral.py:124`, `np.linspace`
-
-`required_k_points(K_MAX, span)`, K_MAX = 420. Derived at 3 samples
-per `j_ell^2` oscillation and raising if the scale cannot be met. K_MAX is
-above the first peak because prediction 3 is a statement about the peak's
-position, and a k grid truncated below it would answer that question by
-construction. **The gate rides on this grid** --- the eta_0 slice against the
-released quadrature --- so aliasing voids the columns rather than loosening
-them.
-
-### `k_com` — the k grid D34 integrates the bump, the plateau and the peak over
-
-`scripts/diagnostic_d34_split_by_parts.py:130`, `np.linspace`
-
-`required_k_points(K_MAX, span)`, K_MAX = 460 --- the largest in the
-bundle, and higher than D33's 420 because the peak is predicted to MOVE here
-and a truncation that clipped its new position would be indistinguishable from
-the prediction failing. Derived, raising if 3 samples per oscillation cannot
-be met.
-
 ### `k_com` — the k grid D35 integrates the term-by-term late share over
 
 `scripts/diagnostic_d35_which_term_accumulates.py:118`, `np.linspace`
@@ -252,28 +230,6 @@ late share is a ratio of the same integral to itself. Carrying 460 would cost
 three times the k loop to sharpen a number the instrument does not read.
 Derived nonetheless, so the reduction is a stated choice rather than a
 truncation.
-
-### `k_com` — the k grid the frame gap is integrated over
-
-`scripts/diagnostic_d36_frame_invariance_by_weighting.py:164`, `np.linspace`
-
-`required_k_points(K_MAX, span)`, K_MAX = 460, matching D34 so the
-two instruments measure the same configurations on the same quadrature and a
-disagreement between them is a finding rather than a grid artefact. Derived at
-3 samples per `j_ell^2` oscillation and raising if the scale cannot be met.
-**The gate rides on this grid** --- the eta_0 slice against the released
-quadrature, measured at 3.8e-14 up to k = 1500 --- so aliasing voids the
-columns rather than loosening them.
-
-### `k_com` — the k grid D41 integrates over
-
-`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:100`, `np.linspace`
-
-`required_k_points(K_MAX, span)` at K_MAX = 460, D36's exactly. The
-point of this instrument is that ONE thing differs from D36 -- the ell grid --
-so that a disagreement is the grid and not the band. Raising K_MAX would
-sharpen nothing here: the question is whether a maximum exists at ell near 60,
-which is far inside the band 460 already carries.
 
 ### `k_com` — the k grid of D44's spectra
 
@@ -638,7 +594,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 36
+## index — 30
 
 ### `phase` — the i^ell phase factor
 
@@ -734,53 +690,6 @@ abscissa (1% of the span past eta_*), so the slice count sets how finely the
 curve is interpolated there and nothing else. D30 runs 24 and F10 16 on the
 same object.
 
-### `ELLS` — the multipoles the (98) W-weighted path integral is scored on
-
-`scripts/diagnostic_d33_w_path_integral.py:91`, `np.arange`
-
-Dense below 30, then `arange(40, 321, 20)`. The pre-registration
-asks three questions of three different parts of this axis: the late share at
-the quadrupole, the plateau as `D_2/D_30`, and whether the first peak moves.
-Prediction 3 is the one the step size constrains --- at 20 the peak is located
-to half a step, which is enough to say *moved* or *did not move* but not
-enough to quote a position. D34 steps by 10 for precisely that reason.
-
-### `sl` — the conformal times D33 reports the late share at
-
-`scripts/diagnostic_d33_w_path_integral.py:123`, `np.geomspace`
-
-Same construction as D30's at 12 slices --- `eta_* +
-geomspace(span*1e-4, span, 11)` with a zero prepended. It SELECTS and does not
-compute: the accumulation is the released quadrature in one pass, read at one
-abscissa (1% of the span past eta_*), so the slice count sets how finely that
-single interpolation is resolved and nothing else. Geometric because the
-visibility is narrow and a linear grid would put every slice in the
-free-streaming era.
-
-### `ELLS` — the multipoles P1-T's split by-parts is scored on
-
-`scripts/diagnostic_d34_split_by_parts.py:87`, `np.arange`
-
-Dense at the plateau (2--30) then `arange(40, 341, 10)`.
-**The step is 10 and not 20 because prediction 2 is `236.6 +/- 5`**: a grid
-that cannot resolve 5 multipoles cannot score it, and the peak is read by
-parabolic interpolation through three samples rather than by argmax, so the
-quoted position is finer than the step. Dense below 30 because prediction 3 is
-the `ell ~ 7` bump against `D_30`, which needs both ends present. To 340 so
-that a peak which ran PAST 236.6 --- the outcome fixed as a different finding
---- would still be on the grid rather than falling off it.
-
-### `sl` — the conformal times D34 reports the late share at
-
-`scripts/diagnostic_d34_split_by_parts.py:129`, `np.geomspace`
-
-As D33's, 12 slices, same construction and the same argument. The
-late share is the EdS null control, read at one abscissa; the slice count sets
-the interpolation there. It is worth saying plainly that this grid is not what
-made the null read 1.0000 --- T-155 measured the share to be a quotient whose
-denominator the repair collapsed, which is an arithmetic property of the
-metric and not of the abscissae it is read at.
-
 ### `sl` — the conformal times D35 reports the late share at
 
 `scripts/diagnostic_d35_which_term_accumulates.py:117`, `np.geomspace`
@@ -789,31 +698,6 @@ As D33's and D34's, 12 slices. D35 asks only which bracket term
 survives to the right of the visibility, so the abscissa is the same single
 one and the grid carries no more weight here than in the two instruments it
 suppresses terms inside of.
-
-### `ELLS` — the multipoles the frame gap is scored over
-
-`scripts/diagnostic_d36_frame_invariance_by_weighting.py:116`, `np.arange`
-
-Dense through the plateau (2--30), then `arange(40, 341, 15)`. The
-scored quantity is the MEDIAN frame gap over this axis, so the step sets how
-the median is weighted between the plateau and the acoustic band and nothing
-else --- a frame gap of order unity does not need resolving to a multipole.
-To 340 so the first peak is on the axis for every background, because the
-Newtonian peak's existence (or absence, which is T-157's finding) is read
-from the same grid.
-
-### `ELLS` — the fine ell grid D41 re-finds the Newtonian maximum on
-
-`scripts/diagnostic_d41_newtonian_maximum_on_a_fine_grid.py:72`, `np.arange`
-
-`arange(28, 141, 1)` through the band D36's claim lives in, with
-`arange(145, 341, 15)` above it and D36's plateau points below. Step ONE where
-D36 steps fifteen, which is the entire instrument: D36 reports a Newtonian
-maximum at ell = 60.65 from samples at 55, 70 and 85, and the parabola's vertex
-lands 0.62 of a grid step from the sample it was fitted around -- a finder on a
-node rather than on a peak, which is D24's shape. D36's own grid is IMPORTED
-rather than reproduced, so the coarse comparison runs on the registered array
-and not on a copy of it.
 
 ### `ELLS` — the multipoles D46's spectrum part is evaluated at: F9's
 

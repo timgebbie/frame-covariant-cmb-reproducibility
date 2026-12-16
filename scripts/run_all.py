@@ -348,24 +348,6 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # on the same quadrature.
     ("D32 the ISW discriminator",
      "scripts/diagnostic_d32_isw_discriminator.py"),
-    # D33 is (98) as the antecedent prints it: e^{-kappa} on gravitational
-    # sources where (102) carries V on everything. SUPERSEDED in its (98)
-    # branch by D34 --- P1-T withdrew the separate ISW-at-W change when the
-    # split by-parts turned out to put the ISW at W as a by-product --- and
-    # kept because T-144 cites its numbers and because its third prediction,
-    # that the peak does not move under a weight change alone, is the control
-    # D34's moving peak is read against.
-    ("D33 (98)'s W-weighted path integral",
-     "scripts/diagnostic_d33_w_path_integral.py"),
-    # D34 is P1-T's repair scored on their four pre-registered predictions,
-    # and it is the first instrument in this bundle to move the plateau bump
-    # (down 30--50x) and the Planck peak (266 -> 183) at once. It FAILS its
-    # own EdS null control, which by the outcome fixed before it ran makes
-    # nothing in it evidence --- and T-155 then measured that the failing
-    # number is a ratio whose denominator the repair collapsed, so the
-    # absolute residue is 8.3% and the bump and the peak are live again.
-    ("D34 the split by-parts, on P1-T's four predictions",
-     "scripts/diagnostic_d34_split_by_parts.py"),
     # D35 asks the one question D34's null control raised: which term in the
     # W-bracket accumulates on Einstein-de Sitter, where Phi is constant and
     # nothing should. It suppresses one term at a time inside the released

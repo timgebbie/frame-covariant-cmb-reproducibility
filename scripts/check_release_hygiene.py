@@ -754,16 +754,12 @@ STAMPED = (
      "scripts/diagnostic_d47_the_transition.py"),
     ("diagnostics/d48-the-photons-exit.csv",
      "scripts/diagnostic_d48_the_photons_exit.py"),
-    # T-199 stamped D42; T-202 stamped the checkpoints D32 to D35 keep, which
+    # T-199 stamped D42; T-202 stamped the checkpoints D32 and D35 keep, which
     # are their tables. Listed so that a stale one is named, as the rest are.
     ("diagnostics/d42-does-the-source-oscillate-in-k.csv",
      "scripts/diagnostic_d42_does_the_source_oscillate_in_k.py"),
     ("diagnostics/d32-isw-discriminator.csv",
      "scripts/diagnostic_d32_isw_discriminator.py"),
-    ("diagnostics/d33-w-path-integral.csv",
-     "scripts/diagnostic_d33_w_path_integral.py"),
-    ("diagnostics/d34-split-by-parts.csv",
-     "scripts/diagnostic_d34_split_by_parts.py"),
     ("diagnostics/d35-which-term-accumulates.csv",
      "scripts/diagnostic_d35_which_term_accumulates.py"),
 )
@@ -786,6 +782,16 @@ STAMPED_DOCUMENTS = (
 FROZEN = (
     "diagnostics/d15-f9-b-slot-repair.csv",
     "diagnostics/d37-f9-split-by-parts.csv",
+)
+
+#: **Frozen records written before stamps were.** D36 and D41 measured the (102)
+#: assembly v1.3.0 replaced; the supplement cites D36's record and
+#: `tests/test_first_acoustic_peak.py` reads D41's, so both stay as records and
+#: neither generator runs (P1-T's ruling, 16 December). They carry no stamp,
+#: and none is invented for them.
+FROZEN_UNSTAMPED = (
+    "diagnostics/d36-frame-invariance-by-weighting.csv",
+    "diagnostics/d41-newtonian-maximum-fine-grid.csv",
 )
 
 #: A generated CSV computed from another generated CSV names the stamp it read.
@@ -866,10 +872,7 @@ _TAGGED = re.compile(r"([df])(\d+)-")
 #: read by a test, and not run by the harness. Each is wired in or retired by
 #: P1-T's ruling; until then the gate reports them, and **a release fails while
 #: any is here**, so none ships undecided. Meant to empty, not to grow.
-PENDING_RULING = {
-    "D36": "the supplement cites its record, diagnostics/d36-frame-invariance-by-weighting.csv",
-    "D41": "tests/test_first_acoustic_peak.py reads its record",
-}
+PENDING_RULING: dict[str, str] = {}
 _CITED = re.compile(r"\b([DF])(\d{1,2})\b")
 
 
@@ -926,7 +929,8 @@ def check_the_tip_is_current(failures: list[str]) -> str:
     retired = retired_items()
     releasing = not tree_version(ROOT).endswith("-dev")
     frozen_tags = {f"{m.group(1).upper()}{int(m.group(2))}"
-                   for m in (_TAGGED.match(PurePosixPath(rel).name) for rel in FROZEN) if m}
+                   for m in (_TAGGED.match(PurePosixPath(rel).name)
+                             for rel in FROZEN + FROZEN_UNSTAMPED) if m}
     pending = set(PENDING_RULING)
     if releasing:
         for tag, why in sorted(PENDING_RULING.items()):
@@ -994,13 +998,20 @@ def check_the_tip_is_current(failures: list[str]) -> str:
             if (ROOT / path).exists() and "::" not in item:
                 failures.append(f"{path}: listed as retired and back at the tip.")
 
-    uncited = sorted((t for t in live if t.startswith("D")
-                      and t not in cited_tags(supplement)),
+    # A live diagnostic earns its place by a citation in the supplement or the
+    # README (P1-T's ruling of 16 December: the README's tables cite 21 that
+    # the supplement does not). One cited by neither is reported for a ruling.
+    cited = cited_tags(supplement) | cited_tags(readme)
+    uncited = sorted((t for t in live if t.startswith("D") and t not in cited),
                      key=lambda t: int(t[1:]))
-    return (f"      the tip is current: {len(live)} tags run, {len(retired)} items "
-            f"retired, {len(pending)} awaiting a ruling ({', '.join(sorted(pending))}); "
-            f"{len(uncited)} live diagnostics the supplement cites by no tag "
-            f"({', '.join(uncited)}), for P1-T to cite or retire.")
+    note = (f"      the tip is current: {len(live)} tags run, {len(retired)} items "
+            f"retired, {len(FROZEN) + len(FROZEN_UNSTAMPED)} frozen records")
+    if pending:
+        note += f", {len(pending)} awaiting a ruling ({', '.join(sorted(pending))})"
+    if uncited:
+        note += (f"; {len(uncited)} live diagnostics cited by neither the supplement "
+                 f"nor the README ({', '.join(uncited)}), for P1-T to cite or retire")
+    return note + "."
 
 
 def main() -> int:

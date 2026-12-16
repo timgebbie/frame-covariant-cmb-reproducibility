@@ -191,8 +191,9 @@ def test_no_second_copy_of_the_finder_survives_in_scripts() -> None:
         f"scripts/_peak.py: {offenders}")
 
 
-def test_the_four_call_sites_now_share_one_definition() -> None:
-    """D24, D34, D36 and criterion-5b must not drift apart again.
+def test_the_call_sites_share_one_definition() -> None:
+    """D24 and criterion 5b must not drift apart again. D34 and D36, two of the
+    four call sites this test was written for, retired on 16 December.
 
     **The rule that two copies be kept in step is kept only by someone
     remembering**, and this bundle has lost that bet four times --- the three
@@ -202,8 +203,6 @@ def test_the_four_call_sites_now_share_one_definition() -> None:
     """
     import compare_criterion_5b as c5b
     import diagnostic_d24_phi_prime_sweep as d24
-    import diagnostic_d34_split_by_parts as d34
-    import diagnostic_d36_frame_invariance_by_weighting as d36
 
     ell = np.array([2.0, 4, 7, 11, 16, 22, 30, 60, 120, 180, 230, 265, 300, 360])
     d = np.array([0.7, 2.6, 9.6, 5.6, 2.6, 1.5, 1.0, 1.2, 1.9, 2.4, 2.6, 2.7,
@@ -211,8 +210,6 @@ def test_the_four_call_sites_now_share_one_definition() -> None:
     shared, _ = first_acoustic_peak(ell, d)
 
     assert d24.peak_position(ell, d)[0] == pytest.approx(shared)
-    assert d34._peak(ell, d) == pytest.approx(shared)
-    assert d36._peak(ell, d) == pytest.approx(shared)
     assert c5b.peak_position(ell, d) == int(round(shared))
 
 

@@ -5,6 +5,21 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The tip streamlined, the second pass (P1-T's rulings, 16 December)
+
+- **D33 and D34 retire**, generators, records and grid entries: neither the
+  supplement nor the README cites them, and D35 names D34 in prose and reads
+  nothing of it. The harness runs two diagnostics fewer.
+- **D36 and D41 become frozen records.** Both measured the (102) assembly
+  v1.3.0 replaced; the supplement cites D36's record and a test reads D41's,
+  so the records stay and their generators retire. They predate stamps, so the
+  gate lists them as frozen and unstamped (`FROZEN_UNSTAMPED`) rather than
+  invent a stamp for them. Nothing now awaits a ruling.
+- **A live diagnostic is cited by the supplement or the README.** The README's
+  tables cite the 21 the supplement does not, and the gate now counts both; one
+  cited by neither is reported for a ruling. `provenance/RETIRED-v1.md` has the
+  four new rows.
+
 ### The README states Paper 1's versions once
 
 - **How to cite the versions** is the opening note, in one sentence, in

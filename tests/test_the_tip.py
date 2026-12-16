@@ -53,10 +53,10 @@ def test_the_real_tip_is_current():
 
 
 def test_no_ruling_is_left_pending_at_a_release(monkeypatch):
+    monkeypatch.setattr(gate, "PENDING_RULING", {"D99": "planted by the test"})
+    assert not any(f.startswith("D99:") for f in _tip_failures())
     monkeypatch.setattr(gate, "tree_version", lambda root: "9.9.9")
-    failures = _tip_failures()
-    for tag in gate.PENDING_RULING:
-        assert any(f.startswith(f"{tag}: still awaiting a ruling") for f in failures), failures
+    assert any(f.startswith("D99: still awaiting a ruling") for f in _tip_failures())
 
 
 @pytest.mark.parametrize("planted, said", [
