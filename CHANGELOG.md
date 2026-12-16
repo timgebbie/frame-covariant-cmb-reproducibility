@@ -7,6 +7,24 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ### v1.6.0, Step 2 begun: the lensing potential from the bundle's own potentials
 
+- **The remapping**, `functions/spectra/lensing.py`: the temperature
+  spectrum lensed on the full sky through the correlation functions, exact in
+  the deflection's dispersion $\sigma^2(\beta)$ and to second order in its
+  anisotropic part, the change integrated back on Gauss--Legendre nodes over
+  the whole sphere with the unlensed part subtracted first. Every Wigner $d$
+  comes from its recurrence. **It is CAMB's method, independently written:** on
+  the same inputs (the reference cosmology's unlensed $C_\ell$ and linear
+  $C^{\phi\phi}_L$ to 1500), it agrees with `camb.correlations.lensed_cls` on the
+  whole sphere to $1.6\times10^{-10}$ of $C_\ell$ at $2\le\ell\le1000$.
+- **Measured on those inputs:** the variance, $\sum(2\ell+1)\Delta C_\ell$ over
+  the inputs' range, is $-9.8\times10^{-4}$ of $\sum(2\ell+1)C_\ell$ with inputs to
+  1500, $-5.7\times10^{-4}$ to 2000 and $-2.8\times10^{-4}$ to 2500, the power
+  carried past the top; inputs to 2000 move the change at $\ell\le1000$ by
+  $1.1\times10^{-4}$ of $C_\ell$ against 2500, inputs to 1500 by
+  $9.6\times10^{-4}$. Halving $\psi$ moves the change from a quarter by at most
+  0.49% of its largest value, and pointwise by up to 29% where it crosses zero,
+  near $\ell=648$: the next order in $C^\psi$ there is as large as the first.
+
 - **`transfer(..., lensing_ells=)`** computes the lensing potential's transfer
   beside the temperature's, Paper 1's (87) with both halves:
   $T^\psi_L(k)=-\int d\eta\,\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)j_L(k\chi)$

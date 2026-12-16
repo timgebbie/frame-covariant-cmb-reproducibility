@@ -425,6 +425,14 @@ the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis."""
 
 [[grid]]
+key = "functions/spectra/lensing.py::ell"
+what = "every multipole from 0 to the inputs' top, which the remapping sums over"
+status = "index"
+note = """Exact integers: the correlation functions sum over every l. Their
+Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the
+agreement with CAMB's own implementation, below 1e-9 of C_l at l <= 1000."""
+
+[[grid]]
 key = "functions/spectra/interface.py::k"
 what = "the k grid S24's transfer is computed on"
 status = "derived"

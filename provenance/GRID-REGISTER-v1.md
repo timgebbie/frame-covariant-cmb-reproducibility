@@ -21,7 +21,7 @@ being possible.
 | **derived** | 26 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 30 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 31 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -605,7 +605,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 30
+## index — 31
 
 ### `phase` — the i^ell phase factor
 
@@ -624,6 +624,14 @@ Consecutive integers. There is no resolution to get wrong.
 `functions/spectra/kernels.py:119`, `np.arange`
 
 Set by the transform length, not chosen. The FFT's own grid is the k grid of its caller.
+
+### `ell` — every multipole from 0 to the inputs' top, which the remapping sums over
+
+`functions/spectra/lensing.py:60`, `np.arange`
+
+Exact integers: the correlation functions sum over every l. Their
+Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the
+agreement with CAMB's own implementation, below 1e-9 of C_l at l <= 1000.
 
 ### `master` — the grid Phi_A and Phi_H are splined on, shared by every mode
 
