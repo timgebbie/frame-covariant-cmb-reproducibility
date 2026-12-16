@@ -161,10 +161,10 @@ def spectrum(name: str, envs: dict) -> tuple[np.ndarray, tuple | None]:
     start = 0
     if cache.exists():
         try:
-            held = np.load(cache)
-            if held["transfer"].shape == transfer.shape and all(n in held.files for n in kept):
-                transfer, start = held["transfer"].copy(), int(held["done"])
-                kept = {n: held[n].copy() for n in kept}
+            with np.load(cache) as held:          # closed before any replace (T-220)
+                if held["transfer"].shape == transfer.shape and all(n in held.files for n in kept):
+                    transfer, start = held["transfer"].copy(), int(held["done"])
+                    kept = {n: held[n].copy() for n in kept}
                 print(f"      {name}: resuming at mode {start} of {k_com.size}", flush=True)
         except Exception as exc:      # a bad cache is a recompute, not an error
             print(f"      {name}: cache unreadable ({exc}); recomputing", flush=True)

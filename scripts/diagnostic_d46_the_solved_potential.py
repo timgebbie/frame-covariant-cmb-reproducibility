@@ -323,10 +323,10 @@ def the_start_halved(env) -> dict:
     transfer = {n: np.zeros((ELLS.size, k_com.size)) for n in names}
     start = 0
     if cache.exists():
-        held = np.load(cache)
-        if held[names[0]].shape == transfer[names[0]].shape:
-            transfer = {n: held[n].copy() for n in names}
-            start = int(held["done"])
+        with np.load(cache) as held:              # closed before any replace (T-220)
+            if held[names[0]].shape == transfer[names[0]].shape:
+                transfer = {n: held[n].copy() for n in names}
+                start = int(held["done"])
             print(f"      resuming at mode {start} of {k_com.size}", flush=True)
     t0 = time.time()
     for j, k in enumerate(k_com):
