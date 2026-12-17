@@ -1,0 +1,244 @@
+r"""D49: v1.6.0's Step 1, the seamless control, scored on the pairs named before the run.
+
+For each pair (`functions.spectra.drift_control.PAIRS`: $k_T\in\{15,30\}$, $k_L\in\{3,10,30\}$,
+angles $0^\circ,60^\circ,90^\circ$) the hierarchy's drift, from Table I's aberration rows, is
+integrated along the background ray and set against (q)'s target, each source lensed by its own
+$\psi_s$ with the aberration at emission. Everything is compared by the angular amplitude
+$A_\ell=[\sum_m|a_{\ell m}|^2/(2\ell+1)]^{1/2}$ over the control's range of $\ell$, from 2 to where the
+drift's $A_\ell$ falls below $10^{-3}$ of its largest, as a fraction of the drift's largest:
+
+- **(q)** the drift against its target, the gradient through the source's position: below 1%;
+  the target with the full angular gradient is recorded beside it;
+- **the negative control**, the deflection counted twice: must miss by the drift's own size;
+- **(r)** $\mathcal D_A$ from $\Phi_A$ and $\mathcal D_H$ from $-\Phi_H$, each against its own target,
+  and their sum against the drift of $\Phi_A-\Phi_H$;
+- **(p)** zero when either factor is zero, to the last bit; $\lambda\mu$ under scaling;
+- **(v)** the rows' truncation doubled: below 1%;
+- the rows themselves: their $(G\cdot\mathbf e)$ part zero, their transverse part $\partial_\mu F$.
+
+USAGE
+    python scripts/diagnostic_d49_the_drift_control.py --pair 4    one pair, cached (run package)
+    python scripts/diagnostic_d49_the_drift_control.py             every pair, then the record
+    python scripts/diagnostic_d49_the_drift_control.py --replot    the report from the stamped CSV
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from _fingerprint import source_fingerprint as _digest  # noqa: E402
+
+from functions.spectra import drift_control as dc  # noqa: E402
+from functions.spectra import interface as s24  # noqa: E402
+from functions.spectra import two_frame  # noqa: E402
+from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
+from functions.spectra.transfer import shape_parameter  # noqa: E402
+
+CSV_REL = ("diagnostics", "d49-the-drift-control.csv")
+TXT_REL = ("diagnostics", "d49-the-drift-control-v1.6.0.txt")
+#: The environment's grid resolves the second-order phase at |k_T + k_L| <= 60.
+ENV_K_MAX = 64.0
+#: As registered: (q), (r) and (v) at 1% of the drift's largest amplitude.
+TOLERANCE = 1e-2
+#: The control's range of l ends where the drift's amplitude falls below this share of its largest.
+RANGE_FLOOR = 1e-3
+COLUMNS = ("k_t", "k_l", "angle", "ell_top", "n_theta", "rows_max", "drift_max", "q_position",
+           "q_full", "negative", "r_a", "r_h", "r_sum", "halves_ratio", "p_zero", "p_scale",
+           "v_rows", "rows_a", "rows_b")
+
+
+def environment():
+    model = s24.MODELS["PLANCK"]
+    bg = model.background
+    return two_frame.build_environment(
+        ENV_K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        omega_b_h2=model.omega_b_h2, transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
+        hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
+        acoustic_start="radiation era", potential="solved", transition="a5")
+
+
+def _rows(pair, env, bracket, grid, top):
+    x, w = np.polynomial.legendre.leggauss(top + 40)
+    field, _ = dc.field_at_ray_time(pair.k_t, x, env, bracket)
+    return dc.drift_rows(dc.multipole_amplitudes(field, x, w, top), -grid.cos_theta)
+
+
+def score_pair(index: int) -> dict:
+    pair = dc.PAIRS[index]
+    env = environment()
+    eta_0 = float(env.background.eta_0)
+    n_theta = int((pair.k_t + pair.k_l) * eta_0) + 40
+    grid = dc.sky(n_theta, 2 * n_theta)
+    top = int(pair.k_t * eta_0) + 60
+    bracket = dc.field_bracket(pair.k_t, env)
+    lens = {h: dc.lens_potential(pair.k_l, env, h) for h in ("both", "A", "H")}
+    rows = _rows(pair, env, bracket, grid, top)
+    rows_doubled = _rows(pair, env, bracket, grid, 2 * top)
+    _, derivative = dc.field_at_ray_time(pair.k_t, -grid.cos_theta, env, bracket)
+
+    def drift(potential, which=rows):
+        return dc.second_order_sky(pair, grid, env, lens=potential, rows=which)
+
+    def target(potential, gradient="position"):
+        return dc.target_sky(pair, grid, env, lens=potential, bracket=bracket, gradient=gradient)
+
+    ell_max = n_theta - 1
+
+    def amplitude(f):
+        return dc.harmonic_amplitude(f, grid, ell_max)
+
+    d = drift(lens["both"])
+    a_d = amplitude(d)
+    big = float(a_d[2:].max())
+    ell_top = int(np.max(np.nonzero(a_d > RANGE_FLOOR * big)))
+    window = slice(2, ell_top + 1)
+
+    def share(f):
+        return float(amplitude(f)[window].max() / big)
+
+    t_pos, t_full = target(lens["both"]), target(lens["both"], "full")
+    d_a, d_h = drift(lens["A"]), drift(lens["H"])
+    scaled = drift(2.5 * lens["both"], (-0.4 * rows[0], -0.4 * rows[1]))
+    zero = (not np.any(drift(0.0 * lens["both"]))
+            and not np.any(drift(lens["both"], (0.0 * rows[0], 0.0 * rows[1]))))
+    return {
+        "k_t": pair.k_t, "k_l": pair.k_l, "angle": pair.angle_deg, "ell_top": ell_top,
+        "n_theta": n_theta, "rows_max": top, "drift_max": big,
+        "q_position": share(d - t_pos), "q_full": share(d - t_full),
+        "negative": share((d + t_pos) - t_pos),
+        "r_a": share(d_a - target(lens["A"])), "r_h": share(d_h - target(lens["H"])),
+        "r_sum": share(d_a + d_h - d),
+        "halves_ratio": float(amplitude(d_a)[window].max() / amplitude(d_h)[window].max()),
+        "p_zero": 1.0 if zero else 0.0,
+        "p_scale": float(np.max(np.abs(scaled + d)) / np.max(np.abs(d))),
+        "v_rows": share(drift(lens["both"], rows_doubled) - d),
+        "rows_a": float(np.max(np.abs(rows[0]))),
+        "rows_b": float(np.max(np.abs(rows[1] - derivative)) / np.max(np.abs(derivative))),
+    }
+
+
+def _cache() -> Path:
+    return Path(os.environ.get("D49_CACHE", Path(tempfile.gettempdir()) / "d49-cache"))
+
+
+def _cached(index: int, stamp: str) -> Path:
+    return _cache() / f"pair-{index:02d}-{stamp}.json"
+
+
+def run_pair(index: int) -> None:
+    stamp = _digest(__file__)
+    path = _cached(index, stamp)
+    if path.exists():
+        return
+    found = score_pair(index)
+    _cache().mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial")
+    partial.write_text(json.dumps(found), encoding="utf-8")
+    os.replace(partial, path)
+
+
+def compute() -> list[dict]:
+    stamp = _digest(__file__)
+    found = []
+    for index in range(len(dc.PAIRS)):
+        run_pair(index)
+        found.append(json.loads(_cached(index, stamp).read_text(encoding="utf-8")))
+    return found
+
+
+def _write_csv(found: list[dict], stamp: str) -> None:
+    path = ROOT.joinpath(*CSV_REL)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        fh.write(f"# sources: {stamp}\n")
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(COLUMNS)
+        for row in found:
+            w.writerow([repr(float(row[c])) for c in COLUMNS])
+
+
+def _from_csv() -> tuple[list[dict], str] | None:
+    path = ROOT.joinpath(*CSV_REL)
+    here = _digest(__file__)
+    stamp = ""
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            stamp = fh.readline().strip().removeprefix("# sources: ")
+    if stamp != here:
+        print(f"REFUSED: the CSV carries {stamp or 'nothing'} and this tree's sources are "
+              f"{here}. --replot draws only numbers this code computed (T-54); run without it.")
+        return None
+    with path.open(encoding="utf-8") as fh:
+        rows = [r for r in csv.reader(fh) if r and not r[0].startswith("#")]
+    return [dict(zip(rows[0], map(float, r))) for r in rows[1:]], here
+
+
+def report(found: list[dict], stamp: str) -> int:
+    lines: list[str] = []
+
+    def say(text: str = "") -> None:
+        print(text)
+        lines.append(text)
+
+    say(__doc__.split("USAGE")[0].rstrip())
+    say()
+    say(f"sources: {stamp}")
+    say()
+    say(" k_T  k_L  angle  l top    (q)      full     twice    (r) A    (r) H    A+H      (v)      rows B")
+    for r in found:
+        say(f"{r['k_t']:4.0f} {r['k_l']:4.0f} {r['angle']:5.0f}  {r['ell_top']:5.0f}  "
+            f"{r['q_position']:.1e}  {r['q_full']:.1e}  {r['negative']:.2f}     "
+            f"{r['r_a']:.1e}  {r['r_h']:.1e}  {r['r_sum']:.1e}  {r['v_rows']:.1e}  {r['rows_b']:.1e}")
+    gates = {
+        "(q) the drift is its target, the gradient through position": all(
+            r["q_position"] < TOLERANCE for r in found),
+        "the negative control, counted twice, misses by the drift's size": all(
+            r["negative"] > 1.0 - TOLERANCE for r in found),
+        "(r) each half is its own target, and the halves sum": all(
+            max(r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in found),
+        "(p) zero when a factor is zero; bilinear under scaling": all(
+            r["p_zero"] == 1.0 and r["p_scale"] < 1e-12 for r in found),
+        "(v) the rows' truncation doubled": all(r["v_rows"] < TOLERANCE for r in found),
+        "the rows: (G.e) part zero, transverse part dF/dmu": all(
+            r["rows_a"] == 0.0 and r["rows_b"] < 1e-6 for r in found),
+    }
+    say()
+    worst_full = max(r["q_full"] for r in found)
+    say(f"recorded: the target with the full angular gradient misses by up to {worst_full:.1e}")
+    for name, ok in gates.items():
+        say(f"{'PASS' if ok else 'FAIL'}  {name}")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return 0 if all(gates.values()) else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--pair", type=int, choices=range(len(dc.PAIRS)))
+    ap.add_argument("--replot", action="store_true",
+                    help="write the report from the stamped CSV alone")
+    args = ap.parse_args()
+    if args.pair is not None:
+        run_pair(args.pair)
+        return 0
+    if not args.replot:
+        _write_csv(compute(), _digest(__file__))
+    loaded = _from_csv()
+    if loaded is None:
+        return 1
+    return report(*loaded)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

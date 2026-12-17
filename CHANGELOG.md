@@ -5,6 +5,36 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 1: the seamless control, built and scored (D49)
+
+- **`functions/spectra/drift_control.py`.** The pair's first-order field at the
+  time of the ray is the integral solution in direction space, the released
+  three slots with the end-point moved from $\eta_0$ to $\eta_r$: its Legendre
+  projection is `three_slots` at $\eta_r$ to $10^{-9}$, and it never reads the
+  hierarchy's late multipoles, which its closure at $\ell_{\max}=32$ spoils
+  after the free-streaming front passes. In the Newtonian threading $C_2\equiv0$,
+  so the slots' end-point terms are a monopole the drift cannot see.
+- **The drift from Table I's aberration rows**, Eq. (53) with $A\to G$, on the
+  field's PSTF amplitudes and contracted back to direction space. The rows'
+  $(G\cdot\mathbf e)$ parts cancel order by order and their transverse parts sum to
+  $\partial_\mu F$: the multipole form is $G_\perp\cdot\partial_\mathbf e\tau$. The
+  PSTF identity the rows are reduced by is checked against a spherical-harmonic
+  projection.
+- **The second-order field** is the drift's integral solution along the ray,
+  and **(q)'s target** each source lensed by its own $\psi_s$ with the
+  aberration at emission. Exchanging the two integrals makes them one, with the
+  first term's gradient through the source's position; the full angular
+  gradient adds $-\boldsymbol\alpha_s\cdot\partial_\mathbf e\tau_s|_{\rm intrinsic}$
+  and misses by 1 to 5% (recorded; the reading is P1-T's).
+- **D49**, `scripts/diagnostic_d49_the_drift_control.py`, scores the eighteen
+  pairs named before the run ($k_T\in\lbrace15,30\rbrace$, $k_L\in\lbrace3,10,30\rbrace$, three
+  angles) on (p), (q), (r), (v) and the negative control, by the angular
+  amplitude over the control's range of $\ell$. Its pairs checkpoint outside the
+  tree, so the run package spreads them over the workers.
+- `tests/test_drift_control.py`, six checks on a small pair.
+- **Every stamp moves**: this rides v1.6.0's regeneration with the rest of the
+  held stack. The remainder (§1b) and Step 3 follow.
+
 ### F6's third series named for what it measures: B-18's cost
 
 - `scripts/figure_f6_approximations.py`: the series that drops (153)'s

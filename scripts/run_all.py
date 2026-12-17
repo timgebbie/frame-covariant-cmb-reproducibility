@@ -392,6 +392,14 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # outside the tree; `--replot` refuses a stamp this tree did not compute.
     ("D48 the photons' exit, decided over a period",
      "scripts/diagnostic_d48_the_photons_exit.py --replot"),
+    # D49 is v1.6.0's Step 1, the seamless control (sec:v160-construction): the
+    # hierarchy's drift integrated along the ray against each source lensed by
+    # its own psi with the aberration at emission, on the eighteen pairs named
+    # before the run; gates (p), (q), (r) and (v) and the negative control. Its
+    # pairs checkpoint outside the tree; `--replot` refuses a stamp this tree did
+    # not compute.
+    ("D49 v1.6.0's Step 1, the seamless control",
+     "scripts/diagnostic_d49_the_drift_control.py --replot"),
 ]
 
 

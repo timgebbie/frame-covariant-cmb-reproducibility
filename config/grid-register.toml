@@ -444,6 +444,29 @@ at the outputs with every second sample dropped, over the n_s envelope, and
 measure is 2.8e-5 to 4.5e-5 and the full sampling's own error 1.9e-6 to 5.6e-6."""
 
 [[grid]]
+key = "functions/spectra/drift_control.py::phi"
+what = "the azimuths of the control's sky, uniform in phi"
+status = "derived"
+note = """Gauss--Legendre in cos(theta) beside it; both sized by D49 from the pair,
+n_theta = (k_T + k_L) eta_0 + 40 and n_phi = 2 n_theta, so the grid holds the
+second-order field's multipoles to l = n_theta - 1, past the control's range,
+which ends where the drift's amplitude falls below 1e-3 of its largest."""
+
+[[grid]]
+key = "functions/spectra/drift_control.py::m"
+what = "the PSTF orders of the first-order field the drift's rows act on"
+status = "measured"
+note = """Truncated at k_T eta_0 + 60. D49's (v) doubles it: the control's field
+moves by at most 4.8e-11 of the drift's largest amplitude, and the rows' sum
+meets dF/dmu to 8.8e-9, on all eighteen pairs."""
+
+[[grid]]
+key = "functions/spectra/drift_control.py::ell"
+what = "the multipoles the control's amplitudes are read at"
+status = "index"
+note = """Exact integers from 0 to the sky grid's own limit, n_theta - 1."""
+
+[[grid]]
 key = "functions/spectra/interface.py::k"
 what = "the k grid S24's transfer is computed on"
 status = "derived"

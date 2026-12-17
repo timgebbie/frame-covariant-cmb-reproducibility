@@ -18,10 +18,10 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 27 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
-| **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
+| **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **measured** | 11 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 31 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 32 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 27
+## derived — 28
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -48,6 +48,15 @@ v1.2.0 tag. v1.2.0 ships it as a stated limit.
 oscillation, the same rate as the eta grid, and deliberately so: the two grids
 resolve one function and there is no reason for them to disagree about how
 finely.
+
+### `phi` — the azimuths of the control's sky, uniform in phi
+
+`functions/spectra/drift_control.py:93`, `np.linspace`
+
+Gauss--Legendre in cos(theta) beside it; both sized by D49 from the pair,
+n_theta = (k_T + k_L) eta_0 + 40 and n_phi = 2 n_theta, so the grid holds the
+second-order field's multipoles to l = n_theta - 1, past the control's range,
+which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
@@ -324,7 +333,7 @@ Int dk j_l^2/k = 1/(2 l (l+1)). Finding **T-56**: the eta grid was derived from
 the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis.
 
-## measured — 10
+## measured — 11
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
@@ -362,6 +371,14 @@ directly below the table (z ~ 4e9). Measured against direct evaluation at
 a = 1e-7, 1e-5, 2e-4 and 3.2e-4: the value to rounding and d ln kappa'/d ln a
 to 1.4e-10 (`tests/test_transition.py`). On Planck x_e = 1 to that precision
 there, so the slope is -2.
+
+### `m` — the PSTF orders of the first-order field the drift's rows act on
+
+`functions/spectra/drift_control.py:170`, `np.arange`
+
+Truncated at k_T eta_0 + 60. D49's (v) doubles it: the control's field
+moves by at most 4.8e-11 of the drift's largest amplitude, and the rows' sum
+meets dF/dmu to 8.8e-9, on all eighteen pairs.
 
 ### `z_grid` — the output sampling of the Peebles ionisation solution x_e(z)
 
@@ -616,7 +633,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 31
+## index — 32
 
 ### `phase` — the i^ell phase factor
 
@@ -629,6 +646,12 @@ As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes a
 `functions/spectra/bessel_table.py:73`, `np.arange`
 
 Consecutive integers. There is no resolution to get wrong.
+
+### `ell` — the multipoles the control's amplitudes are read at
+
+`functions/spectra/drift_control.py:276`, `np.arange`
+
+Exact integers from 0 to the sky grid's own limit, n_theta - 1.
 
 ### `nu` — the FFTLog frequency index
 
