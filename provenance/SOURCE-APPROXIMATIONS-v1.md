@@ -308,10 +308,15 @@ appeal to smallness in general.**
 ### What is wrong here, which is the bundle and not the paper
 
 **Nothing in this bundle records that a term was dropped.** `acoustic.py`
-implements the pair and recovers (154) from it; `expansion_coupling=False`
-makes the *small-scale* approximation measurable, which is §5.5.4, *Small and Large Scales*. The
-$\mathcal O(t_c\epsilon)$ shear coupling has no such switch, no entry here, and
-**no trace in the code at all** — a reader of `solve_acoustic` cannot tell that
+implements the pair and recovers (154) from it. Its `expansion_coupling=False`
+drops (153)'s $-aH\Phi_A$, and this record once read that as making the
+*small-scale* approximation measurable, §5.5.4, *Small and Large Scales*. **It is
+not an approximation** (restated 17 December 2026): B-18 rules the term out of
+the $1+3$ equations, since the commutator's $H\tilde A_a$ in (147) is cancelled by
+the lapse term in the expansion gradient, so the step (153)→(154) is exact, and
+what the switch measures, F6's third series, is the cost of a printed error,
+B-18's, not of a choice. The $\mathcal O(t_c\epsilon)$ shear coupling has no
+switch at all, no entry here, and **no trace in the code at all** — a reader of `solve_acoustic` cannot tell that
 (mom-flux) is a post-drop form. A-1, A-2 and A-3 each name a choice the bundle
 makes about a *weight* or a *driving*; this is the only place a **dynamical
 term** is discarded, and it was the only one unnamed.

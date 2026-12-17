@@ -5,6 +5,17 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### A-4 restated: `expansion_coupling=False` measures B-18's cost, not an approximation
+
+- `provenance/SOURCE-APPROXIMATIONS-v1.md`, A-4: the switch that drops (153)'s
+  $-aH\Phi_A$ was recorded as making the small-scale approximation (§5.5.4)
+  measurable. B-18 rules the term out of the $1+3$ equations (the commutator's
+  $H\tilde A_a$ in (147) is cancelled by the lapse term in the expansion
+  gradient), so (153)→(154) is exact and the switch measures the cost of a
+  printed error. The measurement stands; its name does not. F6's caption
+  follows in the supplement's next edition, which regenerates the evidence
+  pages from it, and F6's legend with v1.6.0's regeneration.
+
 ### Supplement v1.6.7: (v)'s input range restated before the build
 
 - **(v)'s input range, beside v1.6.4's statement.** At $10^{-4}$ standard
