@@ -312,6 +312,31 @@ alone, and a correct build could fail it at the control's lowest
 multipoles, where the endpoint, which does not grow with $\ell$, is largest
 against the tolerance.
 
+\emph{(q)'s first term, clarified on 17 December 2026, before the build.}
+Exchanging the drift's integral along the ray with the integrals over the
+sources behind each of its points gives the switched field exactly as
+\[
+  \sum_s\Big\{\boldsymbol\alpha_s\cdot\nabla^{\rm pos}_{\!\theta}\tau_s
+  -\Delta e_\perp(\chi_s)\cdot\partial_e\tau_s\big|_{\rm intrinsic}\Big\},
+\]
+where the first gradient acts through the source's position at a fixed
+direction of propagation and the second derivative through the source's own
+direction dependence at a fixed position. The remapping of
+\eqref{eq:v160-remap} turns the whole sky, so its first term,
+$\alpha^a\nabla_{\!a}\tau^{(1)}$, moves both dependences by $\boldsymbol\alpha_s$.
+Written against it, the same field is the remapping's first term plus
+$-(\Delta e_\perp-\boldsymbol\alpha_s)\cdot\partial_e\tau_s|_{\rm intrinsic}$.
+Either form is \emph{(q)}'s target, and each half's two terms in either
+form are \emph{(r)}'s. The second form is the aberration at emission as the
+production route carries it in the remainder: the bending at emission that
+the whole-sky remapping does not already apply. Read with the remapping's
+first term and $-\Delta e_\perp$ together, as the clarification of 16
+December allowed, the target applies $\boldsymbol\alpha_s$ twice to the
+Doppler dipole and the quadrupole. On three of the control's pairs,
+measured on a prototype before the build, a correct field misses that
+target by $2.0$, $5.0$ and $0.96\%$ of the drift's maximum, and meets the
+target as stated here to $2\times10^{-14}$.
+
 \emph{(s)} Frame covariance at second order. On the same control, Step~1
 carried in the CDM threading, through the shear triple and its sections, and
 relabelled at the receiver by \eqref{eq:v160-relabel}, returns the Newtonian
@@ -476,3 +501,43 @@ fails, the interface stores something that moves with $A_s$ or $n_s$; if
 \emph{(w2)} fails with \emph{(w1)} holding, the lensing acts before the
 primordial step, and the negative control says so. A residual that survives
 all of them is the finding the null was registered to expose.
+
+\emph{The key figure, registered on 17 December 2026, before it is drawn.}
+v1.6.0's results are drawn as one figure in five panels, the release's key
+figure, and what each may claim is fixed here. None of it is a new prediction: the expected result
+is the null, and each panel reproduces what standard lensing, or the first
+order's frame equivalence, already says. What is this work's is the route.
+(a)~$D_\ell$ from the three slots, unlensed and lensed, beside CAMB and
+CLASS. Its inset is the frame equivalence. At first order the three slots'
+spectra in the Newtonian and CDM threadings agree to rounding,
+$5.5\times10^{-15}$ on \texttt{PLANCK\_MODEL} (D44): every Boltzmann code
+assumes it, and it is exhibited here in a $1+3$ line of sight. Beside it is
+the antecedent's (102) as built, frame-dependent at order one (D44's
+coefficients; F5), or, if that record does not reach these multipoles, the
+five-term assembly, whose $2.7\times10^{-4}$ is quadrature and falls by four
+as the step halves (D45); either is labelled for what it is. At the release
+the inset adds the lensed spectrum in both threadings, \emph{(s)}'s
+production clause, the one place the figure shows v1.6.0's own frame claim.
+(b)~The unlensed spectrum against CAMB at $\bar f_2=\tfrac1{10}$ and
+$\tfrac14$, inside the floor CLASS against CAMB sets. It is v1.5.1's, not
+v1.6.0's. To $\ell\simeq720$ the excess is the unpolarised return, Part~A's
+stated limit (\S\ref{sec:a5-scored}); above it $\bar f_2=\tfrac14$ still
+leaves $+3.09\%$ at $\ell=840$, and that cause is open. The panel names none.
+(c)~The change $\Delta D_\ell$ from the remapping on the bundle's inputs,
+beside CAMB's on its own. The inset is their difference, which is the
+inputs': on one set of inputs the remapping meets the full-sky
+correlation-function method to $1.6\times10^{-10}$ of $C_\ell$, \emph{(t3)}.
+The hierarchy's own second-order field meets the remapping at field level
+on the control, \emph{(q)} and \emph{(r)}, which the panel does not draw.
+(d)~One Gaussian realisation of a $10^\circ$ patch, the temperature drawn
+from (a)'s unlensed spectrum and the deflection from (e)'s $C^\psi_L$,
+independently and on a flat sky. It illustrates and claims nothing.
+(e)~$C^\psi_L$ from $\Phi_A$ alone and from $-\Phi_H$ alone, in the Newtonian
+threading, beside both together and CAMB's. There the first half is the
+explicit aberration's, $A_a=\mathrm D_a\Phi_A$, and the second the
+sections', as \emph{(r)} names them. The split is the threading's: in the
+CDM threading the observers are geodesic, the aberration is the shear's
+(Paper~1's Eq.~(22)), and the same $\psi$ divides differently. Only the sum
+is invariant, which \emph{(s)} tests. The strip is the halves' ratio;
+without neutrinos the only anisotropic stress is the photons', and the
+ratio's distance from one is recorded, not gated.

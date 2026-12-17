@@ -5,6 +5,25 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.9: (q)'s first term clarified and the key figure registered, before either is built
+
+- **(q)'s first term.** Exchanging the drift's integral along the ray with the
+  sources' gives the switched field as $\boldsymbol\alpha_s\cdot\nabla^{\rm pos}_\theta\tau_s
+  -\Delta e_\perp\cdot\partial_e\tau_s|_{\rm intrinsic}$, the first gradient through
+  the source's position. Against the whole-sky remapping, which moves the
+  source's direction dependence by $\boldsymbol\alpha_s$ too, the second term is
+  $-(\Delta e_\perp-\boldsymbol\alpha_s)\cdot\partial_e\tau_s|_{\rm intrinsic}$, and that is
+  the aberration at emission the remainder carries. Read with the remapping's
+  first term and $-\Delta e_\perp$ together, the target counted $\boldsymbol\alpha_s$
+  twice on the Doppler dipole and the quadrupole: on three of the control's
+  pairs a correct field misses it by 2.0, 5.0 and 0.96% of the drift's
+  maximum, against $2\times10^{-14}$ as now stated.
+- **The key figure, registered before it is drawn:** what each of its
+  five panels shows and may claim, and which gate it displays. None is a new
+  prediction; (a)'s inset is first order until (s)'s production clause joins
+  it at the release; (b) is v1.5.1's unlensed recovery, with no cause named
+  above $\ell\simeq720$; (e)'s halves are the Newtonian threading's split.
+
 ### Supplement v1.6.8: (v)'s baseline and its inputs named before the build
 
 - **The inputs of v1.6.7's readings, named.** They are CAMB's
