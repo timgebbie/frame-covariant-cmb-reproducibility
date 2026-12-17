@@ -433,6 +433,17 @@ Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the
 agreement with CAMB's own implementation, below 1e-9 of C_l at l <= 1000."""
 
 [[grid]]
+key = "functions/spectra/interface.py::multipole"
+what = "every multipole from 2 to the remapping's top, 2000, its inputs splined onto"
+status = "derived"
+note = """Exact integers; what is derived is the sampling they are splined from,
+`TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
+D_l and [L(L+1)]^2 C^psi_L. Measured, not assumed: `transfer` records the change
+at the outputs with every second sample dropped, over the n_s envelope, and
+`spectrum` raises above 2e-4 of C_l at the A_s asked for. On CAMB's spectra the
+measure is 2.8e-5 to 4.5e-5 and the full sampling's own error 1.9e-6 to 5.6e-6."""
+
+[[grid]]
 key = "functions/spectra/interface.py::k"
 what = "the k grid S24's transfer is computed on"
 status = "derived"

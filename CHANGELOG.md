@@ -5,6 +5,45 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 2 in S24: the spectrum lensed after the primordial step
+
+- **`spectrum` lenses** where the transfer carries the lensing potential, and
+  returns three spectra, named as the registration reads them: `unlensed`;
+  `lensed`, the remapping to all orders in the deflection's dispersion, the
+  production route; and `second_order_change`, Eq. (90)'s change, first order in
+  $C^\psi$. One remapping gives both changes (`lensing.remap`, one pass;
+  `lensed_change` and `second_order_change` read it). `quadratic`, `quartic`
+  and `total` are gone: only the second-order change is quadratic in $A_s$, so
+  the old names said something false of the lensed spectrum.
+- **The remapping's inputs** at every multipole to 2000, splined in $D_\ell$ and
+  $[L(L+1)]^2C^\psi_L$ from the transfer's samples, `TEMPERATURE_SAMPLE` (every
+  15 above $\ell=40$; 147) and `LENSING_SAMPLE` (every 25; 95). With the lensing
+  potential, `transfer` takes temperature multipoles to 3000
+  (`LENSING_L_RANGE`); those above 1000 are the remapping's inputs only, and
+  `spectrum` returns nothing there.
+- **The interpolation measured, not assumed.** `transfer` records in the
+  certificate, as `lensing_interpolation`, the change at the outputs with every
+  second sample of both inputs dropped, worst over $n_s=0.80$, Planck's and
+  1.40 at $A_s=2.1\times10^{-9}$; `spectrum` scales it to the $A_s$ asked for,
+  since the lensing's share of $C_\ell$ is linear in $A_s$, and raises above
+  $2\times10^{-4}$ of $C_\ell$. On CAMB's spectra over that range the measure is
+  $2.8$ to $4.5\times10^{-5}$ and the full sampling's own error $1.9$ to
+  $5.6\times10^{-6}$: the measure overstates it eight- to fourteenfold.
+- **Gates (w1) and (w2) are identities of the code, tested.** The lensed
+  spectrum at $2A_s$ is twice the remapping, by $C^\psi$ at $2A_s$, of the
+  unlensed spectrum at $A_s$, to $10^{-10}$ of $C_\ell$: the remapping is linear in
+  the temperature's spectrum. The second-order change at $2A_s$ is four times
+  that at $A_s$: it is bilinear. (w3), the higher orders, is the lensed less
+  the unlensed less the second-order change, recorded.
+- **Cost:** a lensed `spectrum` call takes about 2 s, the remapping to 2000; an
+  unlensed one, milliseconds.
+- The certificate's `damping_at_k_max` is described as what it is, the
+  envelope's estimate of the diffusion the hierarchy has done by the grid's top,
+  applied nowhere. The $n_s$ test covers $C^\psi$.
+- **Every stamp moves**, as any change under `functions/` moves them: this rides
+  v1.6.0's regeneration with the rest of the held stack.
+  `tests/test_interface.py`, 40 checks; `tests/test_lensing.py`, 9.
+
 ### v1.6.0, Step 2 begun: the lensing potential from the bundle's own potentials
 
 - **The remapping**, `functions/spectra/lensing.py`: the temperature
@@ -27,7 +66,7 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 - **`transfer(..., lensing_ells=)`** computes the lensing potential's transfer
   beside the temperature's, Paper 1's (87) with both halves:
-  $T^\psi_L(k)=-\int d\eta\,\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)j_L(k\chi)$
+  $T^\psi_L(k)=-\int d\eta\thinspace\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)j_L(k\chi)$
   between the observer and last scattering. Each mode is solved once and the
   solve is shared (`coefficient_sets(..., history=)`), so the temperature and
   the lensing are the same mode's; the temperature is unchanged, bit for bit,
@@ -69,7 +108,7 @@ All notable changes to this bundle are recorded here. The version policy is in
   beside it and the diagnostic ones refused (V14). Provenance: the digest of
   `functions/`, the commit, the configuration's digest.
 - **$A_s$ is Planck's**, the curvature amplitude at the pivot
-  $0.05\,{\rm Mpc}^{-1}$: the transfer's potentials are $\Phi=1$ in the matter
+  $0.05\thinspace{\rm Mpc}^{-1}$: the transfer's potentials are $\Phi=1$ in the matter
   era as $k\to0$, $\tfrac35$ of the curvature perturbation, and its $k$ is in
   $H_0/c$, so (186)'s amplitude is $2\pi^2(\tfrac35)^2A_sk_p^{1-n_s}$
   (`primordial_amplitude`). Measured, not assumed: a release-scale PLANCK

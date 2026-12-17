@@ -1,7 +1,11 @@
 r"""S24: the released spectrum as two calls, so $A_s$ and $n_s$ cost a quadrature.
 
     transfer(model, configuration=..., ells=..., k_max=...)  ->  Transfer   once per background
-    spectrum(transfer, a_s=..., n_s=...)                      ->  Spectrum   under a millisecond
+    spectrum(transfer, a_s=..., n_s=...)                      ->  Spectrum   per (A_s, n_s)
+
+`spectrum` costs quadratures, milliseconds (0.64 ms at v1.0.0's scale, 27 ms
+over the remapping's 147 temperature samples), and with the lensing potential one
+remapping to `REMAPPING_TOP` besides, about two seconds.
 
 **Why two calls (S24, option (a), accepted by the PI on 12 October).** $A_s$ and
 $n_s$ enter nowhere in the solve. They appear only in $\mathcal P(k)$, inside
@@ -33,13 +37,28 @@ the transfer once and the quadrature at every point. Measured at v1.0.0's scale:
   stamps' own definition (`functions.provenance`), the git commit where there is
   one, and the digest of the configuration.
 
-**The quartic.** v1.6.0 adds lensing, computed from the hierarchy. Lensing makes
-the observed $C_\ell$ quadratic in $A_s$, because the lensing potential's spectrum
-scales with $A_s$ as the temperature's does, so it acts after the primordial
-step and is never folded into a transfer. `spectrum` returns the quadratic
-$C_\ell^{(2)}$, the quartic $C_\ell^{(4)}$ and their sum, formed here so the two
-cannot be recombined wrongly downstream. Until v1.6.0 computes it, `quartic` is
-`None` and `total` is the quadratic alone.
+**Lensing** (v1.6.0, Step 2). The lensing potential's spectrum scales with $A_s$
+as the temperature's does, so the remapping acts after the primordial step and
+is never folded into a transfer. Where the transfer carries the lensing
+potential, `spectrum` returns three spectra: `unlensed`; `lensed`, the
+temperature remapped by the deflection to all orders in its dispersion, the
+production route; and `second_order_change`, Eq. (90)'s change, first order in
+$C^\psi$. Only the second-order change is quadratic in $A_s$; the lensed
+spectrum carries every higher power, which the difference of the two records
+(gate (w3)). They are formed here, from one remapping, so they cannot be
+recombined wrongly downstream.
+
+**The remapping's inputs.** It reads the temperature and the lensing potential at
+every multipole to `REMAPPING_TOP`, 2000, to return $\ell\le1000$: inputs to 2000
+move the change at $\ell\le1000$ by $1.1\times10^{-4}$ of $C_\ell$ against 2500,
+measured on CAMB's spectra. The transfer holds samples (`TEMPERATURE_SAMPLE`,
+`LENSING_SAMPLE`); $D_\ell$ and $[L(L+1)]^2C^\psi_L$, both smooth, are splined to
+every multipole. The interpolation is measured on the run, not assumed: with
+every second sample dropped the change at the outputs must move by no more than
+`INTERPOLATION_TOLERANCE` of $C_\ell$, over the $n_s$ envelope
+(`Certificate.lensing_interpolation`, at `REFERENCE_A_S`, scaled to the $A_s$
+asked for). The temperature above $\ell=1000$ is an
+input to the remapping and nothing else: no spectrum is returned there.
 
 **Compare at nine significant figures, never by hash.** The portable manifest
 binds across platforms at nine significant figures; a cache key, regression
@@ -68,12 +87,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 from functions.background.flrw import (
     CDM_MODEL,
     LCDM_MODEL,
     PLANCK_H,
     PLANCK_MODEL,
+    PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
     Background,
 )
@@ -87,6 +108,7 @@ from functions.spectra import two_frame as _two_frame
 from functions.spectra.angular import cl_covariant_route
 from functions.spectra.bessel_table import BesselTable
 from functions.spectra.integral_solution import required_multipoles
+from functions.spectra.lensing import remap
 from functions.spectra.line_of_sight import kernel_set, three_slots
 from functions.spectra.pipeline import primordial_power, required_k_points
 from functions.spectra.transfer import shape_parameter
@@ -128,9 +150,28 @@ RELEASED = Configuration(f_2=_decoupling.F2_DEFAULT, line_of_sight_weight="print
 
 #: The multipoles this release computes and compares: F9's range, criterion 5b's.
 ELL_RANGE = (2, 1000)
-#: The lensing potential's multipoles: what lensing the temperature to
-#: $\ell=1000$ reads, with room beyond it.
+#: The remapping's inputs, the temperature's multipoles and the lensing
+#: potential's, where a transfer carries lensing: what lensing to $\ell=1000$
+#: reads, with room for gate (v) to raise the top by half.
 LENSING_L_RANGE = (2, 3000)
+#: The production remapping reads its inputs at every multipole to here.
+REMAPPING_TOP = 2000
+#: The samples a lensing transfer holds, splined to every multipole. On CAMB's
+#: spectra over the $n_s$ envelope they put the change at $\ell\le1000$ within
+#: $6\times10^{-6}$ of $C_\ell$ of the change from exact inputs, and the
+#: measure, every second sample dropped, within $5\times10^{-5}$.
+_LOW = (2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 17, 20, 24, 28, 33)
+TEMPERATURE_SAMPLE = np.array(_LOW + tuple(range(40, REMAPPING_TOP, 15)) + (REMAPPING_TOP,))
+LENSING_SAMPLE = np.array(_LOW + tuple(range(40, REMAPPING_TOP, 25)) + (REMAPPING_TOP,))
+#: The interpolation's measure allowed, as a fraction of $C_\ell$. The measure is
+#: the change with every second sample dropped, which overstates the error of the
+#: full sampling eight- to fourteenfold (CAMB's spectra, $n_s$ from 0.80 to 1.40),
+#: so this bounds the error itself near $2\times10^{-5}$.
+INTERPOLATION_TOLERANCE = 2e-4
+#: The $A_s$ the interpolation is measured at, Planck's near enough. The error is
+#: the lensing's, whose share of $C_\ell$ is linear in $A_s$, so `spectrum` scales
+#: the measure by $A_s$ over this before it compares.
+REFERENCE_A_S = 2.1e-9
 #: The lensing kernel weights the observer's end, $1/\chi$, where $x=k\chi$ is
 #: small and the temperature's table, 12 points per period, is good to only
 #: $10^{-3}$ for $j_2$; four times finer is good to $10^{-5}$ there.
@@ -181,11 +222,18 @@ class Certificate:
     k_samples_per_period: float
     #: Samples per period $\pi/k_{\max}$ of $j_\ell(k(\eta_0-\eta))$ along $\eta$ (T-3).
     eta_samples_per_period: float
-    #: $\exp[-(k_{\max}/k_D)^2]$, the diffusion weight left where the grid stops.
+    #: $\exp[-(k_{\max}/k_D)^2]$: the envelope's estimate of the diffusion damping
+    #: the hierarchy has done by the grid's top, so of how little the modes past it
+    #: would add. An estimate for the certificate; this code applies it nowhere.
     damping_at_k_max: float
     #: $\max|T^{\rm N}-T^{\rm CDM}|/\max|T^{\rm N}|$: both frames from one solve,
     #: which for $\ell\ge2$ agree, so this is the assembly's own falsifier.
     frame_difference: float
+    #: The remapping's sensitivity to its inputs' sampling: with every second
+    #: sample of both dropped, the worst change at the outputs, as a fraction of
+    #: $C_\ell$, over the $n_s$ envelope at `REFERENCE_A_S`. `None` where the
+    #: transfer carries no lensing inputs to `REMAPPING_TOP`.
+    lensing_interpolation: float | None = None
 
 
 @dataclass(frozen=True)
@@ -221,21 +269,26 @@ class Transfer:
 
 @dataclass(frozen=True, eq=False)
 class Spectrum:
-    """$C_\\ell$ at one $(A_s, n_s)$, with the transfer's certificate and provenance."""
+    """$C_\\ell$ at one $(A_s, n_s)$, with the transfer's certificate and provenance.
+
+    `ell` is the transfer's multipoles within `ELL_RANGE`; the samples above it
+    are the remapping's inputs and are not returned. `lensed` and
+    `second_order_change` are `None` for a transfer without the lensing potential.
+    """
 
     ell: np.ndarray
-    quadratic: np.ndarray
-    quartic: np.ndarray | None
-    total: np.ndarray
+    unlensed: np.ndarray
+    lensed: np.ndarray | None
+    second_order_change: np.ndarray | None
     a_s: float
     n_s: float
-    #: The worst relative change over `ell` with the top `TRUNCATION_DROP` of
-    #: the k grid removed.
+    #: The worst relative change over every computed multipole, the remapping's
+    #: inputs included, with the top `TRUNCATION_DROP` of the k grid removed.
     truncation_sensitivity: float
     certificate: Certificate
     provenance: Provenance
-    #: $C^\psi_L$ at the same $(A_s, n_s)$, and its truncation sensitivity,
-    #: recorded rather than refused until the remapping reads it.
+    #: $C^\psi_L$ at the transfer's lensing samples and the same $(A_s, n_s)$,
+    #: and its truncation sensitivity.
     lensing_ell: np.ndarray | None = None
     lensing_potential: np.ndarray | None = None
     lensing_truncation_sensitivity: float | None = None
@@ -267,7 +320,11 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     Paper 1's (87) with both halves, from each mode's own potentials:
     $T^\psi_L(k)=-\int d\eta\,\frac{\chi_*-\chi}{\chi_*\chi}(\Phi_A-\Phi_H)\,j_L(k\chi)$,
     $\chi=\eta_0-\eta$, between the observer and last scattering. Each mode is
-    solved once, so the temperature and the lensing are the same mode's.
+    solved once, so the temperature and the lensing are the same mode's. With
+    it, `ells` may run to `LENSING_L_RANGE`: the samples above `ELL_RANGE` are
+    the remapping's inputs (`TEMPERATURE_SAMPLE`, `LENSING_SAMPLE`), and where
+    both reach `REMAPPING_TOP` the interpolation's effect is measured into the
+    certificate.
 
     `checkpoint`, if given, is a file the modes are saved to every
     `CHECKPOINT_EVERY` and resumed from when the code and the configuration
@@ -282,7 +339,7 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
         raise TypeError("configuration must be a Configuration; RELEASED is the "
                         "released path")
     spec = MODELS[model]
-    ell = _ells(ells)
+    ell = _ells(ells, ELL_RANGE if lensing_ells is None else LENSING_L_RANGE)
     lens = None if lensing_ells is None else _ells(lensing_ells, LENSING_L_RANGE)
     k_max = float(k_max)
     if not (math.isfinite(k_max) and k_max > K_MIN):
@@ -356,6 +413,9 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
         damping_at_k_max=float(np.exp(-(k_max / env.damping_k) ** 2)),
         frame_difference=float(np.max(np.abs(newtonian - cdm))
                                / max(float(np.max(np.abs(newtonian))), 1e-300)),
+        lensing_interpolation=(
+            _interpolation_error(ell, newtonian, k, lens, blocks["lensing"], spec.hubble_h)
+            if lens is not None and _reaches(ell) and _reaches(lens) else None),
     )
     return Transfer(model=model, configuration=configuration, ell=_frozen(ell),
                     k=_frozen(k), values=_frozen(newtonian),
@@ -365,10 +425,13 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
-    r"""$C_\ell$ in $(\delta T/T)^2$ from a stored transfer at Planck's $(A_s, n_s)$, by (188).
+    r"""$C_\ell$ in $(\delta T/T)^2$ from a stored transfer at Planck's $(A_s, n_s)$, by (188),
+    and, where the transfer carries the lensing potential, the lensed spectrum.
 
-    Raises outside the envelope, and where dropping the top `TRUNCATION_DROP`
-    of the $k$ grid moves any $C_\ell$ by more than `TRUNCATION_TOLERANCE`.
+    Raises outside the envelope; where dropping the top `TRUNCATION_DROP` of the
+    $k$ grid moves any computed $C_\ell$ by more than `TRUNCATION_TOLERANCE`; and,
+    for a lensing transfer, where its samples stop short of `REMAPPING_TOP` or the
+    interpolation it was measured to need exceeds `INTERPOLATION_TOLERANCE`.
     """
     a_s, n_s = float(a_s), float(n_s)
     if not (math.isfinite(a_s) and a_s > 0.0):
@@ -382,29 +445,45 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
         raise ValueError("too few k modes to measure convergence on")
     power = primordial_power(k, n_s=n_s, amplitude=primordial_amplitude(
         a_s, n_s, MODELS[transfer.model].hubble_h))
-    quadratic = _quadrature(ell, k, values, power)
+    computed = _quadrature(ell, k, values, power)
     cut = _quadrature(ell, k[:keep], values[:, :keep], power[:keep])
-    change = np.abs(cut - quadratic) / np.maximum(np.abs(quadratic), 1e-300)
+    change = np.abs(cut - computed) / np.maximum(np.abs(computed), 1e-300)
     worst = float(np.max(change))
     if worst > TRUNCATION_TOLERANCE:
         raise ValueError(
             f"the k grid has not converged at l = {ell[change > TRUNCATION_TOLERANCE].tolist()}: "
             f"dropping its top {TRUNCATION_DROP:.0%} moves C_l by up to {worst:.1e}, "
             f"above {TRUNCATION_TOLERANCE:.0e}; compute the transfer to a larger k_max")
-    quadratic = _frozen(quadratic)
-    lensing = sensitivity = None
+    out = ell <= ELL_RANGE[1]
+    lensing = sensitivity = lensed = second = None
     if transfer.lensing is not None:
         lensing = _quadrature(transfer.lensing_ell, k, transfer.lensing, power)
         lens_cut = _quadrature(transfer.lensing_ell, k[:keep], transfer.lensing[:, :keep],
                                power[:keep])
         sensitivity = float(np.max(np.abs(lens_cut - lensing)
                                    / np.maximum(np.abs(lensing), 1e-300)))
+        measured = transfer.certificate.lensing_interpolation
+        if measured is None:
+            raise ValueError(
+                f"the remapping reads the temperature and the lensing potential at every "
+                f"multipole to {REMAPPING_TOP}; this transfer's samples stop at l = "
+                f"{int(ell[-1])} and L = {int(transfer.lensing_ell[-1])}")
+        interpolation = measured * a_s / REFERENCE_A_S
+        if interpolation > INTERPOLATION_TOLERANCE:
+            raise ValueError(
+                f"the remapping's inputs are sampled too sparsely: with every second sample "
+                f"dropped its change moves by {interpolation:.1e} of C_l at this A_s, above "
+                f"{INTERPOLATION_TOLERANCE:.0e}; sample as TEMPERATURE_SAMPLE and "
+                "LENSING_SAMPLE do, or denser")
+        full, full_2 = remap(*_remapping_inputs(ell, computed, transfer.lensing_ell, lensing))
+        lensed = _frozen(computed[out] + full[ell[out]])
+        second = _frozen(full_2[ell[out]])
         lensing = _frozen(lensing)
-    return Spectrum(ell=ell, quadratic=quadratic, quartic=None, total=quadratic,
-                    a_s=a_s, n_s=n_s, truncation_sensitivity=worst,
-                    certificate=transfer.certificate, provenance=transfer.provenance,
-                    lensing_ell=transfer.lensing_ell, lensing_potential=lensing,
-                    lensing_truncation_sensitivity=sensitivity)
+    return Spectrum(ell=_frozen(ell[out]), unlensed=_frozen(computed[out]), lensed=lensed,
+                    second_order_change=second, a_s=a_s, n_s=n_s,
+                    truncation_sensitivity=worst, certificate=transfer.certificate,
+                    provenance=transfer.provenance, lensing_ell=transfer.lensing_ell,
+                    lensing_potential=lensing, lensing_truncation_sensitivity=sensitivity)
 
 
 def _ells(ells, bounds: tuple[int, int] = ELL_RANGE) -> np.ndarray:
@@ -472,6 +551,51 @@ def _save(checkpoint, key: str, blocks: dict, done: int) -> None:
     partial = path.with_name(path.name + ".partial.npz")
     np.savez(partial, done=done, key=np.array(key), **blocks)
     os.replace(partial, path)
+
+
+def _reaches(sample: np.ndarray) -> bool:
+    """Whether samples cover the remapping's inputs, from 2 to `REMAPPING_TOP`."""
+    return int(sample[0]) == LENSING_L_RANGE[0] and int(sample[-1]) >= REMAPPING_TOP
+
+
+def _remapping_inputs(ell, cl, lens_ell, cl_psi, *, every: int = 1,
+                      top: int = REMAPPING_TOP) -> tuple[np.ndarray, np.ndarray]:
+    r"""The temperature's and the lensing potential's spectra at every multipole to
+    `top`, splined in $D_\ell$ and in $[L(L+1)]^2C^\psi_L$ through every `every`-th
+    sample, the first and the last always kept; zero below 2."""
+    return (_every_multipole(ell, cl, 1, every, top),
+            _every_multipole(lens_ell, cl_psi, 2, every, top))
+
+
+def _every_multipole(sample, values, power: int, every: int, top: int) -> np.ndarray:
+    sample = np.asarray(sample, dtype=float)
+    values = np.asarray(values, dtype=float)
+    keep = np.zeros(sample.size, dtype=bool)
+    keep[::every] = True
+    keep[-1] = True
+    weight = (sample[keep] * (sample[keep] + 1.0)) ** power
+    multipole = np.arange(2, top + 1, dtype=float)
+    out = np.zeros(top + 1)
+    out[2:] = (CubicSpline(sample[keep], values[keep] * weight)(multipole)
+               / (multipole * (multipole + 1.0)) ** power)
+    return out
+
+
+def _interpolation_error(ell, values, k, lens_ell, lensing, hubble_h: float) -> float:
+    """With every second sample of both inputs dropped, the worst change in the
+    remapping at the outputs, as a fraction of $C_\\ell$, over the $n_s$ envelope."""
+    out = ell <= ELL_RANGE[1]
+    worst = 0.0
+    for n_s in (N_S_RANGE[0], PLANCK_N_S, N_S_RANGE[1]):
+        power = primordial_power(k, n_s=n_s, amplitude=primordial_amplitude(
+            REFERENCE_A_S, n_s, hubble_h))
+        cl = _quadrature(ell, k, values, power)
+        cl_psi = _quadrature(lens_ell, k, lensing, power)
+        full = remap(*_remapping_inputs(ell, cl, lens_ell, cl_psi))[0]
+        half = remap(*_remapping_inputs(ell, cl, lens_ell, cl_psi, every=2))[0]
+        worst = max(worst, float(np.max(np.abs(full[ell[out]] - half[ell[out]])
+                                        / np.abs(cl[out]))))
+    return worst
 
 
 def _lensing_weight(chi: np.ndarray, chi_star: float) -> np.ndarray:

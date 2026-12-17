@@ -18,7 +18,7 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 26 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **derived** | 27 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 10 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
 | **index** | 31 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 26
+## derived — 27
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -51,13 +51,24 @@ finely.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:309`, `np.linspace`
+`functions/spectra/interface.py:366`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
 output, not assumed: `spectrum` raises where dropping the top 10% of the grid
 moves any C_l by more than 1e-3 (T-16), which a grid short of the diffusion
 scale does even at l = 2.
+
+### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
+
+`functions/spectra/interface.py:577`, `np.arange`
+
+Exact integers; what is derived is the sampling they are splined from,
+`TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
+D_l and [L(L+1)]^2 C^psi_L. Measured, not assumed: `transfer` records the change
+at the outputs with every second sample dropped, over the n_s envelope, and
+`spectrum` raises above 2e-4 of C_l at the A_s asked for. On CAMB's spectra the
+measure is 2.8e-5 to 4.5e-5 and the full sampling's own error 1.9e-6 to 5.6e-6.
 
 ### `eta` — the line-of-sight integration grid for C_ell
 
@@ -627,7 +638,7 @@ Set by the transform length, not chosen. The FFT's own grid is the k grid of its
 
 ### `ell` — every multipole from 0 to the inputs' top, which the remapping sums over
 
-`functions/spectra/lensing.py:60`, `np.arange`
+`functions/spectra/lensing.py:70`, `np.arange`
 
 Exact integers: the correlation functions sum over every l. Their
 Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the

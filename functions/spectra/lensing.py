@@ -26,6 +26,15 @@ remapping carries past its top: gate (t2). The change is first order in
 $C^\psi$ at small deflection and exact in $\sigma^2$, so halving $\psi$ quarters it
 up to the next order: gate (t1).
 
+**Eq. (90)'s second-order change** is the same sum linearised in $C^\psi$:
+$X_\ell^2\to1-\tfrac12\ell(\ell+1)\sigma^2$ and the $C_{\rm gl,2}$ term to its first
+order, the $C_{\rm gl,2}^2$ term dropped. Both $\sigma^2$ and $C_{\rm gl,2}$ are linear in
+$C^\psi$, so it is exactly bilinear in the two spectra, and quadratic in $A_s$
+(gate (w2)); the remapping is linear in the temperature's spectrum at fixed
+$C^\psi$ (gate (w1)); the remapping less it is the higher orders (w3). `remap`
+forms both in one pass: the deflection's correlations and the Wigner functions
+are shared, and they are most of the cost.
+
 Every Wigner $d$ comes from its three-term recurrence in $\ell$ at fixed $m,m'$,
 vectorised over the nodes; nothing is tabulated.
 """
@@ -40,14 +49,15 @@ import numpy as np
 NODES_PER_MULTIPOLE = 1.4
 
 
-def lensed_change(cl: np.ndarray, cl_psi: np.ndarray, *,
-                  nodes: int | None = None) -> np.ndarray:
-    r"""$\Delta C_\ell=\tilde C_\ell-C_\ell$ for $\ell=0\ldots\ell_{\max}$.
+def remap(cl: np.ndarray, cl_psi: np.ndarray, *,
+          nodes: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    r"""The remapping's change $\tilde C_\ell-C_\ell$ to all orders in $\sigma^2$, and
+    Eq. (90)'s second-order change, for $\ell=0\ldots\ell_{\max}$.
 
     `cl` and `cl_psi` are the raw temperature and lensing-potential spectra,
     indexed by $\ell$ from 0, of one length $\ell_{\max}+1$; their $\ell<2$
-    entries are not read. The result near $\ell_{\max}$ lacks the power the
-    remapping would bring from beyond it, so it is read well below the top.
+    entries are not read. Both results near $\ell_{\max}$ lack the power the
+    remapping would bring from beyond it, so they are read well below the top.
     """
     cl = np.asarray(cl, dtype=float)
     cl_psi = np.asarray(cl_psi, dtype=float)
@@ -71,8 +81,10 @@ def lensed_change(cl: np.ndarray, cl_psi: np.ndarray, *,
             sigma2 += weight_psi[l] * (1.0 - d11)
             cg2 += weight_psi[l] * dm11
 
-    # 2. The change in the correlation function, the unlensed part subtracted.
+    # 2. The change in the correlation function, the unlensed part subtracted: to
+    #    all orders in sigma^2, and its first order in C^psi, Eq. (90).
     dxi = np.zeros(n)
+    dxi_2 = np.zeros(n)
     for l, p, dm11, d2m2 in zip(range(lmax + 1), _d(0, 0, lmax, x), _d(1, -1, lmax, x),
                                 _d(2, -2, lmax, x)):
         if weight_t[l] == 0.0:
@@ -82,14 +94,31 @@ def lensed_change(cl: np.ndarray, cl_psi: np.ndarray, *,
         dxi += weight_t[l] * (np.expm1(-llp1[l] * sigma2 / 2.0) * p
                               + x2 * c2 * dm11
                               + x2 * c2 * c2 * (p + d2m2) / 4.0)
+        dxi_2 += weight_t[l] * (-llp1[l] * sigma2 / 2.0 * p + c2 * dm11)
 
     # 3. Back to multipoles.
     out = np.zeros(lmax + 1)
+    out_2 = np.zeros(lmax + 1)
     weighted = 2.0 * math.pi * w * dxi
+    weighted_2 = 2.0 * math.pi * w * dxi_2
     for l, p in zip(range(lmax + 1), _d(0, 0, lmax, x)):
         out[l] = float(np.dot(weighted, p))
+        out_2[l] = float(np.dot(weighted_2, p))
     out[:2] = 0.0
-    return out
+    out_2[:2] = 0.0
+    return out, out_2
+
+
+def lensed_change(cl: np.ndarray, cl_psi: np.ndarray, *,
+                  nodes: int | None = None) -> np.ndarray:
+    r"""$\Delta C_\ell=\tilde C_\ell-C_\ell$, the remapping to all orders in $\sigma^2$ (`remap`)."""
+    return remap(cl, cl_psi, nodes=nodes)[0]
+
+
+def second_order_change(cl: np.ndarray, cl_psi: np.ndarray, *,
+                        nodes: int | None = None) -> np.ndarray:
+    r"""Eq. (90)'s change, first order in $C^\psi$ (`remap`)."""
+    return remap(cl, cl_psi, nodes=nodes)[1]
 
 
 def _d(m: int, mp: int, lmax: int, x: np.ndarray):

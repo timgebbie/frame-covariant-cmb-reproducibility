@@ -12,7 +12,7 @@ import math
 import numpy as np
 import pytest
 
-from functions.spectra.lensing import _d, lensed_change
+from functions.spectra.lensing import _d, lensed_change, remap, second_order_change
 
 
 def _toy(lmax: int):
@@ -89,3 +89,36 @@ def test_it_is_cambs_correlation_function_lensing():
     mine = lensed_change(tt, pp)
     window = slice(2, 1001)
     assert np.max(np.abs(mine[window] - theirs[window]) / tt[window]) < 1e-9
+
+
+def test_the_second_order_change_is_the_remappings_first_order():
+    """Eq. (90)'s change is the remapping's first order in C^psi: scale the deflection
+    by eps and the remapping, divided by eps, meets it as eps goes to zero."""
+    cl, cpsi = _toy(1200)
+    eps = 1e-3
+    window = slice(2, 801)
+    second = second_order_change(cl, cpsi)
+    scaled = lensed_change(cl, eps * cpsi) / eps
+    assert np.max(np.abs(scaled[window] - second[window])) < 3e-3 * np.max(np.abs(second[window]))
+    assert np.max(np.abs(second[window] / cl[window])) > 1e-3          # it is not empty
+
+
+def test_the_second_order_change_is_bilinear():
+    """Linear in each spectrum, so at 2A_s it is four times the change at A_s: (w2)."""
+    cl, cpsi = _toy(1200)
+    one, both = second_order_change(cl, cpsi), second_order_change(2.0 * cl, 3.0 * cpsi)
+    assert np.max(np.abs(both - 6.0 * one)) <= 1e-12 * np.max(np.abs(one))
+
+
+def test_the_remapping_is_linear_in_the_temperature():
+    """At fixed C^psi the remapping is linear in the unlensed spectrum: (w1)'s identity."""
+    cl, cpsi = _toy(1200)
+    one, three = lensed_change(cl, cpsi), lensed_change(3.0 * cl, cpsi)
+    assert np.max(np.abs(three - 3.0 * one)) <= 1e-12 * np.max(np.abs(one))
+
+
+def test_one_pass_gives_both_changes():
+    cl, cpsi = _toy(600)
+    both = remap(cl, cpsi)
+    assert np.array_equal(both[0], lensed_change(cl, cpsi))
+    assert np.array_equal(both[1], second_order_change(cl, cpsi))
