@@ -27,10 +27,12 @@ alike:
    ray. Worth under $0.1\%$ across the claimed range and about $5\%$ by
    $\ell=400$. This one **vindicates the release**: the cheap choice costs
    nothing where the release makes claims.
-3. **The small-scale approximation** — dropping $-aH\Phi_A$ from (153), which is
-   exactly the step that turns the acoustic pair into the printed oscillator
-   (154). Worst at *large* scales, which is what "small-scale approximation"
-   predicts, and the curve says so by departing from 1 most at low $\ell$.
+3. **B-18's cost, not an approximation** — dropping $-aH\Phi_A$ from (153), the
+   step that turns the acoustic pair into the printed oscillator (154). It was
+   named the small-scale approximation; B-18 rules the term out of the $1+3$
+   equations (the commutator's $H\tilde A_a$ in (147) is cancelled by the lapse
+   term in the expansion gradient), so (153)->(154) is exact and this series is
+   what the printed term costs. It departs from 1 most at low $\ell$.
 
 **A correction to the comparison itself, kept because it nearly became a
 figure.** Series 2 was first computed with $k_D(\eta)$ evaluated along the whole
@@ -87,7 +89,7 @@ VARIANTS = [
      {"weighting": Weighting.ANNALS_II}),
     (r"$k_D$ stipulated at $\eta_*$", 2,
      {"weighting": Weighting.STANDARD_ISW, "damping_epoch": "star"}),
-    ("small-scale approximation\n($-aH\\Phi_A$ dropped from (153))", 3,
+    ("B-18's cost: the printed term\n($-aH\\Phi_A$ dropped from (153))", 3,
      {"weighting": Weighting.STANDARD_ISW, "expansion_coupling": False}),
 ]
 
@@ -124,7 +126,7 @@ def draw(rows: list[dict]) -> plt.Figure:
     ax.axhline(1.0, color=INK["muted"], lw=0.9, ls=(0, (2, 2)), zorder=2)
 
     # **The axis is the data's (T-197).** It was clipped at 1e-3, which drew the
-    # small-scale approximation as a flat line where it sits at 1e-9.
+    # third series (B-18's cost) as a flat line where it sits at 1e-9.
     lowest = min(float(np.min(row["ratio"][row["ratio"] > 0])) for row in rows)
     highest = max(float(np.max(row["ratio"])) for row in rows)
     floor = lowest / 3.0

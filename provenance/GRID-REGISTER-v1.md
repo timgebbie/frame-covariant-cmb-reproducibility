@@ -606,7 +606,7 @@ As F2, raised to 1900 by finding T-32.
 
 ### `K_COM` — the k quadrature grid for the approximation-impact figure
 
-`scripts/figure_f6_approximations.py:82`, `np.arange`
+`scripts/figure_f6_approximations.py:84`, `np.arange`
 
 As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configuration, and a ratio taken across two grids measures the grids.
 
@@ -853,7 +853,7 @@ Selection only.
 
 ### `ELLS` — the multipoles F6 is drawn at
 
-`scripts/figure_f6_approximations.py:81`, `np.logspace`
+`scripts/figure_f6_approximations.py:83`, `np.logspace`
 
 Selection only.
 

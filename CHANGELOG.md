@@ -5,6 +5,14 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### F6's third series named for what it measures: B-18's cost
+
+- `scripts/figure_f6_approximations.py`: the series that drops (153)'s
+  $-aH\Phi_A$ is labelled B-18's cost, not the small-scale approximation, since
+  B-18 rules the term out of the $1+3$ equations and (153)→(154) is exact. The
+  measurement is unchanged. A changed generator moves F6's stamp, so this rides
+  v1.6.0's regeneration; A-4 and F6's caption say the same.
+
 ### v1.6.0, Step 2 in S24: the spectrum lensed after the primordial step
 
 - **`spectrum` lenses** where the transfer carries the lensing potential, and
