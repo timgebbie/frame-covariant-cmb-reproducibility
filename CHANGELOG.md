@@ -5,6 +5,27 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.8: (v)'s baseline and its inputs named before the build
+
+- **The inputs of v1.6.7's readings, named.** They are CAMB's
+  correlation-function method on Planck 2018's parameters with CAMB's
+  defaults: $\tau=0.0544$, one massive neutrino and halofit's nonlinear
+  $C^{\phi\phi}_L$. On the bundle's reference inputs, which carry none of the
+  three, the same method gives $1.92$, $2.15$ and $1.62\times10^{-4}$, and the
+  remapping gives the same: one method, two sets of inputs.
+- **(v)'s baseline.** Raising the top by half is scored from the production
+  range, whose top the record states as a number: the readings do not fall
+  over the three tops tried, so the baseline is part of the criterion.
+- **Recorded:** with the nonlinear $C^{\phi\phi}_L$ on the reference inputs the
+  reading is $3.9$ to $4.7\times10^{-4}$, inside $5\times10^{-4}$ narrowly; it
+  is for the release that brings nonlinear lensing, since v1.6.0's potentials
+  are linear.
+- **F6's caption lands, and the evidence page with it.** Restated in
+  `captions/F6-approximations.md` beside A-4: its third series, once named the
+  small-scale approximation, is the cost of (153)'s printed $-aH\Phi_A$, which
+  B-18 rules out of the $1+3$ equations. The README's row says the same. The
+  figure's own legend and title change with v1.6.0's regeneration.
+
 ### A-4 restated: `expansion_coupling=False` measures B-18's cost, not an approximation
 
 - `provenance/SOURCE-APPROXIMATIONS-v1.md`, A-4: the switch that drops (153)'s

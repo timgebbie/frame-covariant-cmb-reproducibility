@@ -383,6 +383,30 @@ spectrum over $2\le\ell\le1000$ by less than $5\times10^{-4}$ of $C_\ell$, half
 of \emph{(t3)}'s tolerance, the half \emph{(t3)} cannot see; the value at the
 production's range is recorded.
 
+\emph{(v)'s baseline and its inputs, named on 17 December 2026, before the
+build.} The readings above are CAMB's correlation-function method on
+Planck~2018's parameters with CAMB's defaults: reionisation at $\tau=0.0544$,
+one massive neutrino, and the nonlinear correction to $C^{\phi\phi}_L$ that
+CAMB applies when the lensing potential is asked for accurately. The
+bundle's reference inputs carry none of the three: no neutrinos and no
+reionisation until v1.8.0 and v1.9.0, and a lensing potential from the
+linear potentials. On those inputs, with $Y_P=0.245$, the same method gives
+$1.92$, $2.15$ and $1.62\times10^{-4}$ from the three tops, and $3.16$ and
+$1.14\times10^{-4}$ from the deflection alone and the temperature alone
+between $2000$ and $3000$; the remapping, which is that method written
+independently, gives the same. ``It falls slowly with $L$'' names the
+deflection's power above the cut. The readings themselves do not fall over
+the three tops, on either set of inputs, so the operation needs the top it
+starts from. Stated with it: \emph{from the production range, whose top the
+record states as a number, raising that top by half moves the lensed
+spectrum over $2\le\ell\le1000$ by less than $5\times10^{-4}$ of $C_\ell$.}
+The baseline is part of the criterion, not the implementation's to choose.
+With the nonlinear $C^{\phi\phi}_L$ on the bundle's reference inputs the same
+check reads $4.1$, $4.7$ and $3.9\times10^{-4}$: inside the tolerance,
+narrowly. v1.6.0's potentials are linear, so that reading is recorded for
+the release that brings nonlinear lensing, where the input range or the
+tolerance is to be revisited.
+
 \emph{(w)} The interface. The lensed spectrum is not linear in the
 primordial amplitude: \eqref{eq:v160-dCl} is quadratic in $A_s$, through
 $C^\psi_L$ times $C_{\ell'}$, and both carry $n_s$ at different scales. The

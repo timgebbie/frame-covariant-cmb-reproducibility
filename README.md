@@ -12,8 +12,8 @@ photons' exit from the potential's constraints is decided over a period, so
 that it no longer depends on where in an oscillation it falls (T-217); every
 registered score holds, and no gate's verdict changed.
 
-Supplement: **v1.6.7** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.6.7.pdf`. The supplement has its own version line.
+Supplement: **v1.6.8** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.6.8.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -29,7 +29,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.6.7.pdf](SUPPLEMENTARY-MATERIAL-v1.6.7.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.6.8.pdf](SUPPLEMENTARY-MATERIAL-v1.6.8.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -756,7 +756,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **F3** angular spectrum, both routes | criteria 3 and 4: (186) by the mode route and the covariant route, agreeing exactly since T-17 put the combined coefficients in $\mathbb Q$ | `v1.0.0` |
 | **F4** real-space correlation | the round trip $C_\ell\to C(\theta)\to C_\ell$, residual $1.24\times10^{-13}$ on ΛCDM, at 0.62 of the bound derived at each multipole, $N\varepsilon\kappa_\ell$ | `v1.0.0` |
 | **F5** source decomposition, two frames | (102) as built, decomposed by rank (S28). (102)'s frame disagreement is total: median 89%, worst 99.9% over $2\le\ell\le400$ (T-59); D44 measures the assembly that replaced it | `v1.2.0` |
-| **F6** the cost of each approximation | A-1, the stipulated $k_D$ and the small-scale approximation as ratios over fifteen decades: one is a different calculation, one is free, one is worst at large scales | `v1.1.0` |
+| **F6** the cost of each approximation | A-1, the stipulated $k_D$ and (153)'s printed $-aH\Phi_A$ as ratios over fifteen decades: one is a different calculation, one is free, and the third, once named the small-scale approximation, is the cost of a term the $1+3$ equations do not carry (B-18) | `v1.1.0` |
 | **F7** frame specialisation | the generic $u^a$ carried through (102) and the frame chosen at the end. The dipole was expected to stand an order of magnitude apart and lands on each curve instead, worst ratio 1.00, because (102) builds every $\ell$ from the same three coefficients (T-31) | `v1.2.0` |
 | **F8** coupling schematic | a structural statement, not a measurement: which couplings exist at which order | `v1.1.0` |
 | **F9** angular spectrum with the acoustic peaks | the release's deliverable: $D_\ell$ for CDM, ΛCDM and the Planck set, shape-normalised at $\ell=30$, from the frame-invariant assembly, against CAMB and CLASS as context (S4c). Every mode starts deep in the radiation era, and on Planck its potential is solved with the CDM, the baryons and the photons (steps 2 and 3). Since v1.5.0 the photons pass through the tight-coupling transition (A-5) and ΛCDM carries its radiation. First maxima at 153.4, 204.0 and 206.0, against CAMB's 206.1, and on Planck the maxima and the first minimum fall where CAMB's do; the two frames agree to $1.9\times10^{-14}$ | `v1.4.0` |
@@ -1128,7 +1128,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.7.pdf](SUPPLEMENTARY-MATERIAL-v1.6.7.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.8.pdf](SUPPLEMENTARY-MATERIAL-v1.6.8.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |
