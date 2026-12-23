@@ -1,6 +1,6 @@
 +++
 id = "F11"
-order = 0
+order = 11
 title = "The angular autocorrelation as it forms, with the radiation era solved"
 script = "scripts/figure_f10_formation_surface.py"
 artefact = "figures/f11-formation-surface-v1.4.0.pdf"

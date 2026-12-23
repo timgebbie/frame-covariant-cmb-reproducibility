@@ -9,24 +9,35 @@ caption = """
 v1.6.0's principal figure. (a) The temperature spectrum, 1+3 covariant, against
 CAMB and CLASS: the unlensed and the lensed spectrum at Planck's $(A_s,n_s)$, with
 CAMB's and CLASS's unlensed spectra for the same cosmology, without neutrinos or
-reionisation. The inset is frame equivalence at first order,
-$|C_\\ell^{\\rm Newtonian}-C_\\ell^{\\rm CDM}|/C_\\ell$: Paper~1's three slots
-(D44), equal to rounding, and the lensed spectrum at second order, gate (s);
-beside them the five-term assembly, whose difference is quadrature, falling by
-four as the step halves (D45). (b) Against CAMB, unlensed: what is recovered, and
-what is not yet, at $\\bar f_2=\\tfrac1{10}$ and $\\tfrac14$, against the floor of
-CLASS against CAMB; above $\\ell\\simeq720$ the polarised return does not close it,
-and that is open. (c) The change lensing makes: the remapping of the 1+3
-covariant spectrum by its own lensing potential, to all orders in the
-deflection, beside CAMB's; the inset is the difference of the two curves. The
-remapping agrees with CAMB's on identical inputs to gate (t3)'s measure (D52), so
-the difference drawn is the inputs'. (d) The sky: a $10^\\circ$ patch simulated
-from (a) and (e), one Gaussian realisation on a flat sky: unlensed, the lensing
-potential with its deflection, lensed, and lensed less unlensed. (e) The two
-halves of the deflection, in the Newtonian threading: the lensing potential from
-$\\Phi_A$ alone, the aberration, and from $-\\Phi_H$ alone, the sections, each drawn
-as the spectrum of twice the half so that it lies on the total; the strip is
-their ratio. Without neutrinos the only anisotropic stress is the photons'.
+reionisation. The inset is frame equivalence,
+$|C_\\ell^{\\rm Newtonian}-C_\\ell^{\\rm CDM}|/C_\\ell$: Paper~1's three slots at
+first order (D44), equal to rounding, and the lensed spectrum in both threadings,
+gate (s)'s production clause and the one place the figure shows v1.6.0's own
+frame claim; beside them the five-term assembly, whose difference is quadrature,
+falling by four as the step halves (D45). (b) The unlensed spectrum against CAMB
+at $\\bar f_2=\\tfrac1{10}$ and $\\tfrac14$, inside the floor CLASS against CAMB
+sets. It is v1.5.1's spectrum, not v1.6.0's. To $\\ell\\simeq720$ the excess is
+the unpolarised return, Part A's stated limit; above it $\\bar f_2=\\tfrac14$ does
+not close it, and that cause is open. (c) The change lensing makes: the
+remapping of the 1+3 covariant spectrum by its own lensing potential, to all
+orders in the deflection, beside CAMB's on its own inputs; the inset is the
+difference of the two curves. On identical inputs the remapping meets CAMB's
+full-sky correlation-function method far inside gate (t3)'s $10^{-3}$ of
+$C_\\ell$ (D52 records the value), so the difference drawn is the inputs'. The
+hierarchy's own second-order field meets the remapping at field level on the
+control, gates (q) and (r), which the panel does not draw. (d) One Gaussian
+realisation of a $10^\\circ$ patch on a flat sky, the temperature drawn from (a)'s
+unlensed spectrum and the deflection from (e)'s $C^\\psi_L$, independently:
+unlensed, the lensing potential with its deflection, lensed, and lensed less
+unlensed. It illustrates and claims nothing. (e) $C^\\psi_L$ from $\\Phi_A$ alone,
+the explicit aberration's half, and from $-\\Phi_H$ alone, the sections', in the
+Newtonian threading, each drawn as the spectrum of twice the half so that it lies
+on the total, beside both together and CAMB's. The split is the threading's: in
+the CDM threading the observers are geodesic, the aberration is the shear's
+(Paper~1's Eq.~(22)), and the same $\\psi$ divides differently; only the sum is
+invariant, which gate (s) tests. The strip is the halves' ratio; without
+neutrinos the only anisotropic stress is the photons', and the ratio's distance
+from one is recorded, not gated.
 """
 +++
 
