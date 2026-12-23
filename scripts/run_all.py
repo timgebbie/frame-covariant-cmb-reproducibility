@@ -400,6 +400,12 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # not compute.
     ("D49 v1.6.0's Step 1, the seamless control",
      "scripts/diagnostic_d49_the_drift_control.py --replot"),
+    # D50 is v1.6.0's source-distance record (sec:v160-construction, Step 2,
+    # recorded and not gated): each part of the sky lensed by its own kernel,
+    # against the production's single remapping. Its chunks checkpoint outside
+    # the tree; `--replot` refuses a stamp this tree did not compute.
+    ("D50 v1.6.0's source-distance record",
+     "scripts/diagnostic_d50_the_source_distance.py --replot"),
 ]
 
 

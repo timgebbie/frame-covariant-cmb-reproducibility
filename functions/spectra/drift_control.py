@@ -77,6 +77,10 @@ class Pair:
 #: 16 and 47, three angles including 0 and 90 degrees.
 PAIRS = tuple(Pair(k_t, k_l, a) for k_t in (15.0, 30.0) for k_l in (3.0, 10.0, 30.0)
               for a in (0.0, 60.0, 90.0))
+#: The same pairs with the roles swapped: the drift's second ordering, the temperature mode's
+#: $G$ on the lens mode's $\partial_e\tau$. A slip that reads the wrong mode's potential passes
+#: one ordering and not both.
+PAIRS_SECOND = tuple(Pair(p.k_l, p.k_t, p.angle_deg) for p in PAIRS)
 
 
 @dataclass(frozen=True)
@@ -223,9 +227,17 @@ def second_order_sky(pair: Pair, grid: Sky, env, *, lens: np.ndarray, rows) -> n
 def target_sky(pair: Pair, grid: Sky, env, *, lens: np.ndarray, bracket,
                gradient: str = "position") -> np.ndarray:
     r"""(q)'s target on `grid`: each source lensed by its own $\psi_s$, and the aberration at
-    emission. `gradient` is `"position"` or `"full"` (see the module's notes)."""
-    if gradient not in ("position", "full"):
-        raise ValueError("gradient is 'position' or 'full'")
+    emission. `gradient`:
+
+    - `"position"`, as registered: the gradient through the source's position, with
+      $-\Delta\mathbf e_\perp$ on the intrinsic direction dependence;
+    - `"second"`, the registered second form: the whole sky's gradient, with
+      $-(\Delta\mathbf e_\perp-\boldsymbol\alpha_s)$; it equals the first to rounding;
+    - `"full"`, the reading v1.6.9 withdrew: the whole sky's gradient with
+      $-\Delta\mathbf e_\perp$, which applies $\boldsymbol\alpha_s$ twice to the intrinsic part.
+    """
+    if gradient not in ("position", "second", "full"):
+        raise ValueError("gradient is 'position', 'second' or 'full'")
     a0, a1, a2 = bracket
     eta = np.asarray(env.eta, dtype=float)
     chi = float(env.background.eta_0) - eta
@@ -244,9 +256,13 @@ def target_sky(pair: Pair, grid: Sky, env, *, lens: np.ndarray, bracket,
         alpha, bend = alpha[:, ::-1], bend[:, ::-1]
         source = a0 + a1 * ik * mu_t + a2 * (ik * mu_t) ** 2
         intrinsic = a1 * ik + 2.0 * a2 * ik * ik * mu_t
-        terms = alpha * (1j * pair.k_t * chi * source)[None, :] - bend * intrinsic[None, :]
-        if gradient == "full":
-            terms = terms - alpha * intrinsic[None, :]
+        position = alpha * (1j * pair.k_t * chi * source)[None, :]
+        if gradient == "position":
+            terms = position - bend * intrinsic[None, :]
+        else:
+            whole = position - alpha * intrinsic[None, :]
+            emission = bend if gradient == "full" else bend - alpha
+            terms = whole - emission * intrinsic[None, :]
         out[i] = (cos_beta - mu_t * mu_l) * np.trapezoid(
             np.exp(1j * np.outer(kt_n, chi)) * terms, eta, axis=1)
     return out

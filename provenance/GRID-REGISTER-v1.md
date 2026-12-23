@@ -19,9 +19,9 @@ being possible.
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
-| **measured** | 11 | a chosen literal whose convergence has been measured, with the number stated. |
+| **measured** | 13 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 32 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 36 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -51,7 +51,7 @@ finely.
 
 ### `phi` — the azimuths of the control's sky, uniform in phi
 
-`functions/spectra/drift_control.py:93`, `np.linspace`
+`functions/spectra/drift_control.py:97`, `np.linspace`
 
 Gauss--Legendre in cos(theta) beside it; both sized by D49 from the pair,
 n_theta = (k_T + k_L) eta_0 + 40 and n_phi = 2 n_theta, so the grid holds the
@@ -60,7 +60,7 @@ which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:366`, `np.linspace`
+`functions/spectra/interface.py:499`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
@@ -70,7 +70,7 @@ scale does even at l = 2.
 
 ### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
 
-`functions/spectra/interface.py:577`, `np.arange`
+`functions/spectra/interface.py:591`, `np.arange`
 
 Exact integers; what is derived is the sampling they are splined from,
 `TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
@@ -333,7 +333,7 @@ Int dk j_l^2/k = 1/(2 l (l+1)). Finding **T-56**: the eta grid was derived from
 the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis.
 
-## measured — 11
+## measured — 13
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
@@ -374,7 +374,7 @@ there, so the slope is -2.
 
 ### `m` — the PSTF orders of the first-order field the drift's rows act on
 
-`functions/spectra/drift_control.py:170`, `np.arange`
+`functions/spectra/drift_control.py:174`, `np.arange`
 
 Truncated at k_T eta_0 + 60. D49's (v) doubles it: the control's field
 moves by at most 4.8e-11 of the drift's largest amplitude, and the rows' sum
@@ -410,6 +410,23 @@ closed by Ma and Bertschinger's free-streaming truncation. Measured on
 PLANCK_MODEL against 128: the three-slot transfer moves by at most 6e-5 of the
 mode's own maximum, at k >= 500 where the damping factor is below 0.45; 9e-6
 at k = 200 and 5e-14 at k = 30. D46 repeats the comparison on the potential.
+
+### `late` — the far edges of the late shells, equal in chi from the recombination shell's edge to the observer
+
+`functions/spectra/source_distance.py:95`, `np.arange`
+
+At the finest of LEVELS, 4, 8 and 16 late shells; the coarser are sums of the
+finest. D50 records the source-distance record at each level and their
+differences, so what the split costs is measured, not assumed. The shells are
+the line of sight's own accumulation and sum back to the released transfer to
+rounding (D50 and tests/test_source_distance.py).
+
+### `middles` — each late shell's lensing distance, its middle in chi
+
+`functions/spectra/source_distance.py:78`, `np.arange`
+
+The split's one approximation: a shell's sources are lensed at its middle.
+Measured with the shells' edges, by D50's three levels.
 
 ### `grid` — the acoustic grid D10 scopes A-3 on, and measures the inadequacy of
 
@@ -633,7 +650,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 32
+## index — 36
 
 ### `phase` — the i^ell phase factor
 
@@ -649,7 +666,7 @@ Consecutive integers. There is no resolution to get wrong.
 
 ### `ell` — the multipoles the control's amplitudes are read at
 
-`functions/spectra/drift_control.py:276`, `np.arange`
+`functions/spectra/drift_control.py:292`, `np.arange`
 
 Exact integers from 0 to the sky grid's own limit, n_theta - 1.
 
@@ -661,7 +678,7 @@ Set by the transform length, not chosen. The FFT's own grid is the k grid of its
 
 ### `ell` — every multipole from 0 to the inputs' top, which the remapping sums over
 
-`functions/spectra/lensing.py:70`, `np.arange`
+`functions/spectra/lensing.py:156`, `np.arange`
 
 Exact integers: the correlation functions sum over every l. Their
 Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the
@@ -688,6 +705,24 @@ Exact integer orders of the binomial series of sqrt(1+y). Used below
 y = 0.1, where the first omitted term is below 1e-16 and the closed form's
 cancellation costs under 2e-13, so the two branches meet where both are
 well conditioned.
+
+### `ell` — the record's multipoles
+
+`functions/spectra/source_distance.py:278`, `np.arange`
+
+Exact integers from 2 to the temperature's last sample, at most 1000 (RECORD_ELL).
+
+### `multipole` — every multipole the cross spectra are splined to
+
+`functions/spectra/source_distance.py:222`, `np.arange`
+
+Exact integers from 2 to the last sample, as the interface's remapping inputs.
+
+### `todo` — the modes a chunk of the shells' transfers computes
+
+`functions/spectra/source_distance.py:169`, `np.arange`
+
+Indices into the interface's own grid of modes; a chunk takes every n-th.
 
 ### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
 
@@ -767,6 +802,12 @@ the spectrum F9 draws. Each ell is an independent quadrature.
 
 F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
 draws; l = 840 is on it. Each ell is an independent quadrature.
+
+### `st` — the modes one chunk of D50 computes
+
+`scripts/diagnostic_d50_the_source_distance.py:80`, `np.arange`
+
+Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ELLS` — the multipoles criterion 5a is stated over
 

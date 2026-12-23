@@ -12,7 +12,8 @@ import math
 import numpy as np
 import pytest
 
-from functions.spectra.lensing import _d, lensed_change, remap, second_order_change
+from functions.spectra.lensing import (_d, cross_second_order_change, deflection_variance,
+                                      lensed_change, remap, second_order_change)
 
 
 def _toy(lmax: int):
@@ -122,3 +123,22 @@ def test_one_pass_gives_both_changes():
     both = remap(cl, cpsi)
     assert np.array_equal(both[0], lensed_change(cl, cpsi))
     assert np.array_equal(both[1], second_order_change(cl, cpsi))
+
+
+def test_one_source_lensed_by_its_own_potential_is_the_second_order_change():
+    cl, cpsi = _toy(800)
+    own = cross_second_order_change(cl, cpsi, deflection_variance(cpsi))
+    assert np.max(np.abs(own - second_order_change(cl, cpsi))) \
+        <= 1e-12 * np.max(np.abs(own))
+
+
+def test_the_cross_change_reads_the_cross_deflection_at_the_separation_and_each_own_variance():
+    """Lensed by psi and by lambda psi: the gradient term, bilinear in the two deflections, scales as
+    lambda; the two curvature terms, each source's own variance at zero lag, as (1 + lambda^2)/2."""
+    cl, cpsi = _toy(800)
+    lam = 0.6
+    gradient = cross_second_order_change(cl, cpsi, 0.0)
+    curvature = second_order_change(cl, cpsi) - gradient
+    got = cross_second_order_change(cl, lam * cpsi, 0.5 * (1.0 + lam ** 2) * deflection_variance(cpsi))
+    want = lam * gradient + 0.5 * (1.0 + lam ** 2) * curvature
+    assert np.max(np.abs(got - want)) <= 1e-12 * np.max(np.abs(want))

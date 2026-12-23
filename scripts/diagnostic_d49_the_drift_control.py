@@ -8,13 +8,20 @@ $A_\ell=[\sum_m|a_{\ell m}|^2/(2\ell+1)]^{1/2}$ over the control's range of $\el
 drift's $A_\ell$ falls below $10^{-3}$ of its largest, as a fraction of the drift's largest:
 
 - **(q)** the drift against its target, the gradient through the source's position: below 1%;
-  the target with the full angular gradient is recorded beside it;
+  beside it the registered second form, the whole sky's gradient with
+  $-(\Delta\mathbf e_\perp-\boldsymbol\alpha_s)$, and the reading v1.6.9 withdrew, the whole
+  sky's gradient with $-\Delta\mathbf e_\perp$;
 - **the negative control**, the deflection counted twice: must miss by the drift's own size;
 - **(r)** $\mathcal D_A$ from $\Phi_A$ and $\mathcal D_H$ from $-\Phi_H$, each against its own target,
   and their sum against the drift of $\Phi_A-\Phi_H$;
 - **(p)** zero when either factor is zero, to the last bit; $\lambda\mu$ under scaling;
 - **(v)** the rows' truncation doubled: below 1%;
 - the rows themselves: their $(G\cdot\mathbf e)$ part zero, their transverse part $\partial_\mu F$.
+
+Every pair is scored in both orderings: as named, and with the roles swapped
+(`drift_control.PAIRS_SECOND`), the temperature mode's $G$ on the lens mode's $\partial_e\tau$.
+(q) and (r) are registered on the first; the second is recommended, and is the drift's second
+ordering the remainder is compared with.
 
 USAGE
     python scripts/diagnostic_d49_the_drift_control.py --pair 4    one pair, cached (run package)
@@ -56,7 +63,7 @@ TOLERANCE = 1e-2
 #: The control's range of l ends where the drift's amplitude falls below this share of its largest.
 RANGE_FLOOR = 1e-3
 COLUMNS = ("k_t", "k_l", "angle", "ell_top", "n_theta", "rows_max", "drift_max", "q_position",
-           "q_full", "negative", "r_a", "r_h", "r_sum", "halves_ratio", "p_zero", "p_scale",
+           "q_second", "q_full", "ordering", "negative", "r_a", "r_h", "r_sum", "halves_ratio", "p_zero", "p_scale",
            "v_rows", "rows_a", "rows_b")
 
 
@@ -76,8 +83,11 @@ def _rows(pair, env, bracket, grid, top):
     return dc.drift_rows(dc.multipole_amplitudes(field, x, w, top), -grid.cos_theta)
 
 
+ALL_PAIRS = dc.PAIRS + dc.PAIRS_SECOND
+
+
 def score_pair(index: int) -> dict:
-    pair = dc.PAIRS[index]
+    pair = ALL_PAIRS[index]
     env = environment()
     eta_0 = float(env.background.eta_0)
     n_theta = int((pair.k_t + pair.k_l) * eta_0) + 40
@@ -118,6 +128,8 @@ def score_pair(index: int) -> dict:
         "k_t": pair.k_t, "k_l": pair.k_l, "angle": pair.angle_deg, "ell_top": ell_top,
         "n_theta": n_theta, "rows_max": top, "drift_max": big,
         "q_position": share(d - t_pos), "q_full": share(d - t_full),
+        "q_second": share(d - target(lens["both"], "second")),
+        "ordering": 1.0 if index < len(dc.PAIRS) else 2.0,
         "negative": share((d + t_pos) - t_pos),
         "r_a": share(d_a - target(lens["A"])), "r_h": share(d_h - target(lens["H"])),
         "r_sum": share(d_a + d_h - d),
@@ -153,7 +165,7 @@ def run_pair(index: int) -> None:
 def compute() -> list[dict]:
     stamp = _digest(__file__)
     found = []
-    for index in range(len(dc.PAIRS)):
+    for index in range(len(ALL_PAIRS)):
         run_pair(index)
         found.append(json.loads(_cached(index, stamp).read_text(encoding="utf-8")))
     return found
@@ -196,18 +208,24 @@ def report(found: list[dict], stamp: str) -> int:
     say()
     say(f"sources: {stamp}")
     say()
-    say(" k_T  k_L  angle  l top    (q)      full     twice    (r) A    (r) H    A+H      (v)      rows B")
+    say("ord  k_T  k_L  angle  l top    (q)      second   withdrawn twice    (r) A    (r) H    "
+        "A+H      (v)      rows B")
     for r in found:
-        say(f"{r['k_t']:4.0f} {r['k_l']:4.0f} {r['angle']:5.0f}  {r['ell_top']:5.0f}  "
-            f"{r['q_position']:.1e}  {r['q_full']:.1e}  {r['negative']:.2f}     "
-            f"{r['r_a']:.1e}  {r['r_h']:.1e}  {r['r_sum']:.1e}  {r['v_rows']:.1e}  {r['rows_b']:.1e}")
+        say(f"{r['ordering']:3.0f} {r['k_t']:4.0f} {r['k_l']:4.0f} {r['angle']:5.0f}  "
+            f"{r['ell_top']:5.0f}  {r['q_position']:.1e}  {r['q_second']:.1e}  {r['q_full']:.1e}  "
+            f"{r['negative']:.2f}     {r['r_a']:.1e}  {r['r_h']:.1e}  {r['r_sum']:.1e}  "
+            f"{r['v_rows']:.1e}  {r['rows_b']:.1e}")
+    first = [r for r in found if r["ordering"] == 1.0]
+    second = [r for r in found if r["ordering"] == 2.0]
     gates = {
         "(q) the drift is its target, the gradient through position": all(
-            r["q_position"] < TOLERANCE for r in found),
+            r["q_position"] < TOLERANCE for r in first),
         "the negative control, counted twice, misses by the drift's size": all(
             r["negative"] > 1.0 - TOLERANCE for r in found),
         "(r) each half is its own target, and the halves sum": all(
-            max(r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in found),
+            max(r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in first),
+        "(q) and (r) on the second ordering, the roles swapped (recommended)": bool(second) and all(
+            max(r["q_position"], r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in second),
         "(p) zero when a factor is zero; bilinear under scaling": all(
             r["p_zero"] == 1.0 and r["p_scale"] < 1e-12 for r in found),
         "(v) the rows' truncation doubled": all(r["v_rows"] < TOLERANCE for r in found),
@@ -216,7 +234,10 @@ def report(found: list[dict], stamp: str) -> int:
     }
     say()
     worst_full = max(r["q_full"] for r in found)
-    say(f"recorded: the target with the full angular gradient misses by up to {worst_full:.1e}")
+    worst_second = max(abs(r["q_second"] - r["q_position"]) for r in found)
+    say(f"recorded: the registered second form, the whole sky's gradient with -(De_perp - alpha_s), "
+        f"scores as the first to {worst_second:.1e}")
+    say(f"recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to {worst_full:.1e}")
     for name, ok in gates.items():
         say(f"{'PASS' if ok else 'FAIL'}  {name}")
     ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -225,7 +246,7 @@ def report(found: list[dict], stamp: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--pair", type=int, choices=range(len(dc.PAIRS)))
+    ap.add_argument("--pair", type=int, choices=range(len(ALL_PAIRS)))
     ap.add_argument("--replot", action="store_true",
                     help="write the report from the stamped CSV alone")
     args = ap.parse_args()

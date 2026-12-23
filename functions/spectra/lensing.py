@@ -41,6 +41,7 @@ vectorised over the nodes; nothing is tabulated.
 
 from __future__ import annotations
 
+import functools
 import math
 
 import numpy as np
@@ -119,6 +120,60 @@ def second_order_change(cl: np.ndarray, cl_psi: np.ndarray, *,
                         nodes: int | None = None) -> np.ndarray:
     r"""Eq. (90)'s change, first order in $C^\psi$ (`remap`)."""
     return remap(cl, cl_psi, nodes=nodes)[1]
+
+
+def deflection_variance(cl_psi: np.ndarray) -> float:
+    r"""$C_{\rm gl}(0)=\sum_L\frac{2L+1}{4\pi}L(L+1)C^\psi_L$, the deflection's variance per axis
+    times two: the zero lag of its correlation."""
+    cl_psi = np.asarray(cl_psi, dtype=float)
+    ell = np.arange(cl_psi.size, dtype=float)
+    use = ell >= 2
+    return float(np.sum(np.where(use, (2.0 * ell + 1.0) / (4.0 * math.pi)
+                                 * ell * (ell + 1.0) * cl_psi, 0.0)))
+
+
+def cross_second_order_change(cl: np.ndarray, cl_psi: np.ndarray, zero_lag: float, *,
+                              nodes: int | None = None) -> np.ndarray:
+    r"""Eq. (90)'s change for two sources lensed by two potentials, $\psi_s$ and $\psi_{s'}$.
+
+    `cl` is the sources' cross spectrum $C^{ss'}_\ell$ and `cl_psi` the deflections' cross
+    spectrum $C^{\psi_s\psi_{s'}}_L$; `zero_lag` is
+    $\tfrac12[C^{ss}_{\rm gl}(0)+C^{s's'}_{\rm gl}(0)]$, each source's own deflection variance
+    (`deflection_variance`). Expanding $T_s(\mathbf n+\boldsymbol\alpha_s)T_{s'}(\mathbf n'+
+    \boldsymbol\alpha_{s'})$ to second order in the deflections, with the deflections independent of
+    the temperature: the cross gradient term reads the deflections' cross correlation at the
+    separation, $C^{ss'}_{\rm gl}(\beta)$ and $C^{ss'}_{\rm gl,2}(\beta)$, and the two curvature terms
+    each source's own variance at zero lag. With $s=s'$ it is `second_order_change`.
+    """
+    cl = np.asarray(cl, dtype=float)
+    cl_psi = np.asarray(cl_psi, dtype=float)
+    if cl.ndim != 1 or cl.shape != cl_psi.shape or cl.size < 3:
+        raise ValueError("cl and cl_psi must be one-dimensional, of one length, "
+                         "and reach l = 2")
+    lmax = cl.size - 1
+    n = int(nodes) if nodes is not None else int(NODES_PER_MULTIPOLE * lmax) + 1
+    w, d00, d11, d1m1 = _rotation_matrices(lmax, n)
+    ell = np.arange(lmax + 1, dtype=float)
+    llp1 = ell * (ell + 1.0)
+    use = ell >= 2
+    weight_psi = np.where(use, (2.0 * ell + 1.0) / (4.0 * math.pi) * llp1 * cl_psi, 0.0)
+    weight_t = np.where(use, (2.0 * ell + 1.0) / (4.0 * math.pi) * llp1 * cl, 0.0)
+    cgl = weight_psi @ d11
+    cg2 = weight_psi @ d1m1
+    sigma2 = float(zero_lag) - cgl
+    dxi = -sigma2 / 2.0 * (weight_t @ d00) + cg2 / 2.0 * (weight_t @ d1m1)
+    out = d00 @ (2.0 * math.pi * w * dxi)
+    out[:2] = 0.0
+    return out
+
+
+@functools.lru_cache(maxsize=2)
+def _rotation_matrices(lmax: int, nodes: int):
+    """Gauss--Legendre weights and $d^\ell_{00}$, $d^\ell_{11}$, $d^\ell_{1-1}$ at the nodes, as
+    matrices over $\ell$, held for the calls of one record."""
+    x, w = np.polynomial.legendre.leggauss(nodes)
+    return (w, np.array(list(_d(0, 0, lmax, x))), np.array(list(_d(1, 1, lmax, x))),
+            np.array(list(_d(1, -1, lmax, x))))
 
 
 def _d(m: int, mp: int, lmax: int, x: np.ndarray):

@@ -935,3 +935,44 @@ note = """`required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the places it counts are the places on the grid the figure is
 integrated on. `D48_K_STRIDE` thins it for a smoke run, whose counts are never
 the registered ones."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::late"
+what = "the far edges of the late shells, equal in chi from the recombination shell's edge to the observer"
+status = "measured"
+note = """At the finest of LEVELS, 4, 8 and 16 late shells; the coarser are sums of the
+finest. D50 records the source-distance record at each level and their
+differences, so what the split costs is measured, not assumed. The shells are
+the line of sight's own accumulation and sum back to the released transfer to
+rounding (D50 and tests/test_source_distance.py)."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::middles"
+what = "each late shell's lensing distance, its middle in chi"
+status = "measured"
+note = """The split's one approximation: a shell's sources are lensed at its middle.
+Measured with the shells' edges, by D50's three levels."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::todo"
+what = "the modes a chunk of the shells' transfers computes"
+status = "index"
+note = """Indices into the interface's own grid of modes; a chunk takes every n-th."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::multipole"
+what = "every multipole the cross spectra are splined to"
+status = "index"
+note = """Exact integers from 2 to the last sample, as the interface's remapping inputs."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::ell"
+what = "the record's multipoles"
+status = "index"
+note = """Exact integers from 2 to the temperature's last sample, at most 1000 (RECORD_ELL)."""
+
+[[grid]]
+key = "scripts/diagnostic_d50_the_source_distance.py::st"
+what = "the modes one chunk of D50 computes"
+status = "index"
+note = """Every CHUNKS-th index of the interface's grid of modes, from the chunk's own."""

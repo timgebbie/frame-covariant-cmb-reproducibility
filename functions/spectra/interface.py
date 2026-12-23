@@ -352,18 +352,10 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
                                "configuration")
     recorded = controls()
 
-    background = spec.background
-    env = _two_frame.build_environment(
-        k_max, omega_m=background.omega_m, omega_lambda=background.omega_lambda,
-        omega_r=background.omega_r, omega_b_h2=spec.omega_b_h2,
-        transfer_gamma=shape_parameter(background.omega_m, spec.hubble_h),
-        hubble_h=spec.hubble_h, f_2=configuration.f_2,
-        line_of_sight_weight=configuration.line_of_sight_weight,
-        acoustic_start=configuration.acoustic_start,
-        potential=configuration.potential, transition=configuration.transition)
+    env = environment(model, configuration, k_max)
     eta_0 = float(env.background.eta_0)
     r_theta = eta_0 - float(env.eta_star)
-    k = np.linspace(K_MIN, k_max, required_k_points(k_max, r_theta))
+    k = mode_grid(env, k_max)
 
     provenance = Provenance(
         code=package_digest(), commit=git_commit(),
@@ -382,7 +374,7 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     if lens is not None:
         blocks["lensing"] = np.zeros((lens.size, k.size))
         chi = eta_0 - env.eta
-        weight = _lensing_weight(chi, eta_0 - float(env.eta_star))
+        weight = lensing_weight(chi, eta_0 - float(env.eta_star))
     key = provenance.code + provenance.configuration
     start = _resume(checkpoint, key, blocks)
     for j in range(start, k.size):
@@ -484,6 +476,28 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
                     truncation_sensitivity=worst, certificate=transfer.certificate,
                     provenance=transfer.provenance, lensing_ell=transfer.lensing_ell,
                     lensing_potential=lensing, lensing_truncation_sensitivity=sensitivity)
+
+
+def environment(model: str, configuration: Configuration, k_max: float):
+    """The two-frame environment a transfer of `model` under `configuration` is computed in."""
+    spec = MODELS[model]
+    background = spec.background
+    return _two_frame.build_environment(
+        k_max, omega_m=background.omega_m, omega_lambda=background.omega_lambda,
+        omega_r=background.omega_r, omega_b_h2=spec.omega_b_h2,
+        transfer_gamma=shape_parameter(background.omega_m, spec.hubble_h),
+        hubble_h=spec.hubble_h, f_2=configuration.f_2,
+        line_of_sight_weight=configuration.line_of_sight_weight,
+        acoustic_start=configuration.acoustic_start,
+        potential=configuration.potential, transition=configuration.transition)
+
+
+def mode_grid(env, k_max: float) -> np.ndarray:
+    """The linear grid of modes to `k_max`, dense enough for the acoustic period at last
+    scattering."""
+    r_theta = float(env.background.eta_0) - float(env.eta_star)
+    k = np.linspace(K_MIN, float(k_max), required_k_points(float(k_max), r_theta))
+    return k
 
 
 def _ells(ells, bounds: tuple[int, int] = ELL_RANGE) -> np.ndarray:
@@ -598,7 +612,7 @@ def _interpolation_error(ell, values, k, lens_ell, lensing, hubble_h: float) -> 
     return worst
 
 
-def _lensing_weight(chi: np.ndarray, chi_star: float) -> np.ndarray:
+def lensing_weight(chi: np.ndarray, chi_star: float) -> np.ndarray:
     r"""$(\chi_*-\chi)/(\chi_*\chi)$ between the observer and last scattering, zero
     beyond it and at the observer, where $j_L(k\chi)/\chi\to0$ for $L\ge2$."""
     weight = np.zeros_like(chi)

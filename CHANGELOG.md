@@ -5,6 +5,40 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 2's source-distance record (D50), and D49 in both orderings
+
+- **`functions/spectra/lensing.py`: Eq. (90) for two sources lensed by two
+  potentials.** `cross_second_order_change` takes the sources' cross spectrum,
+  the deflections' cross spectrum and each source's own deflection variance at
+  zero lag (`deflection_variance`): the gradient term reads the deflections'
+  cross correlation at the separation, the two curvature terms each source's
+  own variance. With one source and one potential it is
+  `second_order_change` to $10^{-14}$; its rotation matrices are held for the
+  calls of one record, so a call costs a hundredth of the remapping's.
+- **`functions/spectra/source_distance.py`.** The sky split by where the line
+  of sight lays it down: the recombination shell, to where all but $10^{-2}$ of
+  the visibility is behind ($\chi=3.08$, within 1.5% of $\chi_*$), lensed at
+  $\chi_*$ as the production lenses it; then late shells equal in $\chi$ to the
+  observer, each lensed by its own $\psi_s$ at its middle, at three levels,
+  4, 8 and 16. The shells are `three_slots`' own accumulation in the Newtonian
+  threading and sum back to the released transfer to $10^{-14}$; one solve per
+  mode serves the shells and every lensing distance.
+- **D50**, `scripts/diagnostic_d50_the_source_distance.py`, records the
+  difference from the production's single remapping over $\ell=2$ to 1000 as a
+  share of $C_\ell$, registered as recorded and not gated, expected below
+  $10^{-3}$; beside it the split's three levels, the top tenth of the modes left
+  out, and the late shells' spectra cut at $\ell=600$. Its chunks run on the
+  PI's machine.
+- **D49 in both orderings.** The eighteen pairs are scored also with the roles
+  swapped (`drift_control.PAIRS_SECOND`), the drift's second ordering;
+  (q) and (r) are registered on the first, the second recommended. The row
+  that read the whole sky's gradient with $-\Delta\mathbf e_\perp$ is labelled the
+  reading v1.6.9 withdrew, and the registered second form, the whole sky's
+  gradient with $-(\Delta\mathbf e_\perp-\boldsymbol\alpha_s)$, is recorded beside
+  it.
+- **`interface.environment` and `interface.mode_grid`**: the transfer's
+  environment and grid of modes, now shared with the record.
+
 ### v1.6.0, Step 1: the seamless control, built and scored (D49)
 
 - **`functions/spectra/drift_control.py`.** The pair's first-order field at the
