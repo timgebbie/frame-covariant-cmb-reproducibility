@@ -5,6 +5,24 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.10: (s) clarified before Step 3 is built
+- **The CDM threading's sections have two parts.** Carried in the chart the
+  first-order field is computed in, the CDM drift is the shear's aberration
+  (all three rows of Paper 1's Eq. (72)), the sections' conformal factor
+  $\Phi_H+HV$ from the Gauss relation with the CDM shear, and the tilt of the
+  CDM rest spaces against the chart, $-v_\perp\cdot\mathrm D\tau$, which has no
+  row because it is a term of the chart. Without the tilt a correct build
+  fails (s) by about the relabelling's size.
+- **The input** is the Newtonian first-order field for both drifts; the CDM
+  frame's dipole brings terms bounded in $\ell$ but not in amplitude
+  ($|v_c|=1.117\thinspace k|\Phi_A|$ today), which cancel only with the rest of the
+  second-order transformation.
+- **The target is exact:** the receiver's relabelling less the emitter's, the
+  second near $10^{-4}$ of the drift. **The control** must find the
+  receiver's term, $0.298$ of the coherent deflection at every $k$ on the
+  bundle's modes; the tilt and the sections' $HV$ switched off are recorded
+  as two further controls.
+
 ### Supplement v1.6.9: (q)'s first term clarified and the key figure registered, before either is built
 
 - **(q)'s first term.** Exchanging the drift's integral along the ray with the

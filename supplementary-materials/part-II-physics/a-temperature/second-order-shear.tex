@@ -345,6 +345,70 @@ the two differ by the endpoint transformation, and the test must find that
 difference, which is its control. The production spectra computed in the two
 frames agree as D44's do, below $10^{-12}$ of $C_\ell$.
 
+\emph{(s), clarified on 23 December 2026, before Step~3 is built.} Four
+readings are fixed. \emph{The chart and the sections.} Step~3 is carried in
+the chart the first-order field is computed in, where the Newtonian
+threading's sections are the coordinate slices, so the frame changes and the
+points do not. With $v^a$ the CDM's velocity relative to the Newtonian frame
+and $v_a=\mathrm D_aV$, the CDM threading's drift then has three parts on the
+right of the equation for $\tau$: the shear's aberration,
+$((e\cdot\mathrm D)v)_\perp\cdot\partial_e\tau
+=(\sigma^{\scriptscriptstyle C}e)_\perp\cdot\partial_e\tau$, whose rows are
+all three of Paper~1's Eq.~(72); the conformal part of its sections,
+$-\mathrm D_\perp\Phi_C\cdot\partial_e\tau$ with $\Phi_C=\Phi_H+HV$, which is
+Paper~1's Eq.~(66) with the CDM shear in place, its
+$-\tfrac13\Theta\sigma^{\scriptscriptstyle C}_{ab}$ giving the $HV$; and the
+tilt of its sections against the chart's slices, $-v_\perp\cdot\mathrm
+D\tau$, since a photon carried by its CDM direction crosses the chart along
+its Newtonian one, $e+v_\perp$ (Paper~1's Eq.~(D2)). The third has no row
+of Table~I: it is a term of the chart, not a coefficient of the hierarchy on
+the sections themselves. With the CDM's equation of motion,
+$\dot v_a+Hv_a=-\mathrm D_a\Phi_A$, the drift differs from the Newtonian
+threading's by $(\mathrm dv/\mathrm dt)_\perp\cdot\partial_e\tau-v_\perp\cdot
+\mathrm D\tau$: the $Hv_\perp$ of Paper~1's Eq.~(9) cancels against the
+sections' conformal factor --- it is in the screens, as Paper~1 says after
+its Eq.~(76) --- and what is left of the angular part is the rate of the
+relabelling, Eq.~(76) itself. The test builds
+the drift from its three parts and never as the Newtonian drift plus this
+difference, which is what it tests. \emph{The input.} Both drifts act on
+one first-order field, the Newtonian threading's, read at the time of the
+ray. Above $\ell=1$ the two threadings carry the same multipoles (Paper~1's
+Eq.~(74)); the CDM frame's dipole, $-v_ae^a$, meets the operator only
+through coefficients bounded in $\ell$, but it is not small: on the bundle's
+modes the CDM velocity today is $1.117\,k|\Phi_A|$, and the terms it brings
+cancel only against the rest of the second-order transformation, the
+modulation and the redshift parts, which v1.6.0 does not compute. That is
+why the division is made in the Newtonian threading. \emph{The target.}
+Integrated along the ray and by parts, with the first-order equation,
+$W'=\kappa'W$ and $\partial_e(e\cdot\mathrm D\tau)=e\cdot\mathrm
+D\,\partial_e\tau+\mathrm D_\perp\tau$, the difference is exactly
+\[
+  \tau^{\scriptscriptstyle C}_{\rm drift}-\tau^{\scriptscriptstyle N}_{\rm drift}
+  = v_\perp(x_0)\cdot\partial_e\tau^{(1)}(x_0)
+   -\int_0^{\eta_0}\!W\,v_\perp\cdot\partial_eS\big|_{\rm intrinsic}\,
+   \mathrm d\eta ,
+\]
+the relabelling at the receiver, \eqref{eq:v160-relabel} with the Newtonian
+input on the right, less the relabelling at emission of the source's own
+direction dependence. The second term is the difference between the two
+threadings' emitters, each the baryons' emission relabelled by its own
+velocity relative to them, and its coupling is $\mathcal O(1)$; the CDM
+velocity at recombination is near $0.04$ of today's, which puts the term
+near $10^{-4}$ of the drift's maximum. \emph{(s)}'s target is the right-hand
+side, so the test is scored to the quadrature's error, and the residual
+against the receiver's term alone is recorded. \emph{The control.} Without
+the relabelling the difference must be the right-hand side. On the bundle's
+modes the CDM velocity today is $0.298$ of the coherent deflection,
+$\int_0^{\chi_*}(\chi_*-\chi)/\chi_*\,k(\Phi_A-\Phi_H)\,\mathrm d\chi$, at
+every $k$ from $3$ to $30$, so where both peak the control is near $0.3$ of
+the drift's first term, thirty times the tolerance. Two further controls are
+recorded, not gated: the tilt switched off misses by
+$\int W\,v_\perp\cdot\mathrm D\tau\,\mathrm d\eta$, and the Newtonian
+sections used in the CDM threading by
+$\int W\,Hv_\perp\cdot\partial_e\tau\,\mathrm d\eta$. Without the tilt a
+correct build would fail \emph{(s)} by about the relabelling's own size,
+which is why it is named here.
+
 \emph{(t)} The null in $C_\ell$, on the production route. (t1) The change is
 quartic: with $\psi$ scaled by $\lambda=\tfrac12$, $\Delta C_\ell$ scales as
 $\lambda^2$, to $5\%$ wherever $|\Delta C_\ell|>10^{-3}C_\ell$. (t2) The variance
