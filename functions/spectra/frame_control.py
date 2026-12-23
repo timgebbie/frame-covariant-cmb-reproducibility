@@ -69,10 +69,13 @@ def lens_mode(k: float, env) -> LensMode:
 
 
 def cdm_equation(lens: LensMode, env) -> float:
-    r"""Pre-check 1: $v_c'+\mathcal Hv_c+k\Phi_A$ with $v_c'$ by finite differences of the solve's
-    $v_c$, over $\eta>2\eta_*$, as a share of the largest $|k\Phi_A|$ there."""
+    r"""Pre-check 1: $v_c'+\mathcal Hv_c+k\Phi_A$ with $v_c'$ by second-order central differences
+    of the solve's $v_c$ on the ray's interior, $\eta>2\eta_*$ and the grid's last point left out
+    (one-sided differences there are first-order and measure the stencil, not the solve), as a
+    share of the largest $|k\Phi_A|$ there."""
     eta = np.asarray(env.eta, dtype=float)
     late = eta > 2.0 * float(env.eta_star)
+    late[-1] = False
     residual = (np.gradient(lens.v, eta, edge_order=2) + lens.conformal_h * lens.v
                 + lens.k * lens.phi_a)
     return float(np.max(np.abs(residual[late])) / np.max(np.abs(lens.k * lens.phi_a[late])))

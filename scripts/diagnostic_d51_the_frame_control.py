@@ -250,7 +250,15 @@ def report(found: list[dict], stamp: str) -> int:
     say(f"recorded: the CDM drift on the temperature mode's CDM dipole, up to "
         f"{max(r['dipole'] for r in pairs):.2f} of the drift (the remainder's)")
     say(f"pre-check: the solve's v_c against the CDM's equation, up to "
-        f"{max(r['cdm_equation'] for r in pairs):.1e} of |k Phi_A| (eta > 2 eta_*)")
+        f"{max(r['cdm_equation'] for r in pairs):.1e} of |k Phi_A|: second-order central "
+        "differences on the ray's interior, eta > 2 eta_* and the last point left out")
+    short = [r for r in pairs if r["control"] <= 10.0 * TOLERANCE]
+    say("the control, each pair's unrelabelled miss beside its R_obs: in the table's "
+        "'control' and 'R_obs' columns")
+    for r in short:
+        say(f"FLAGGED: ordering {r['ordering']:.0f}, k_T = {r['k_t']:.0f}, k_L = {r['k_l']:.0f}, "
+            f"{r['angle']:.0f} degrees: unrelabelled miss {r['control']:.3f}, below ten times "
+            f"the tolerance; R_obs {r['relabelling']:.3f}")
     if refined and base:
         say(f"quadrature: (s) on pair {REFINED_PAIR}, {base[0]['s']:.1e} on {base[0]['n_eta']:.0f} "
             f"times, {refined[0]['s']:.1e} on {refined[0]['n_eta']:.0f}")
