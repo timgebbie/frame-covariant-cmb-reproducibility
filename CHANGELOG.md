@@ -5,6 +5,33 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0's remainder, recorded beside the drift (D53)
+
+- **`scripts/diagnostic_d53_the_remainder.py`**, against P1-T's specification
+  registered in supplement v1.6.13; its operator is in the diagnostic, so no
+  file under `functions/` moves and the regeneration's stamps hold. On Step 1's
+  eighteen pairs, in both orderings and summed: the time delay L3, the
+  expansion L1, the redshift L2, the Thomson products T1--T6 and the observer's
+  conversion, carried in $Y$ with its monopole and projected along the ray with
+  $W$, each as a share of the drift's largest angular amplitude, the total split
+  at $2\eta_*$. Recorded, not gated.
+- **The first-order field with its monopole**: $Y=-(F+\Phi_A)$, the three
+  slots' field less its by-parts end point. Measured: the restored monopole
+  meets the solve's $\delta T$ to $8\times10^{-4}$, weighted by the visibility;
+  its dipole is $i\tau_1\hat{\mathbf k}$ and its quadrupole the solve's $\tau_2$, and
+  $\mathbf v_B=iv_b\hat{\mathbf k}$. The record's drift is D49's to $4\times10^{-11}$ in
+  both orderings.
+- **What it records.** The time delay leads, as the page expected: summed over
+  the orderings, the remainder is L3 to within $4\times10^{-3}$ to
+  $7\times10^{-2}$ of the drift, and L3 runs from $4\times10^{-3}$ (the
+  shortest lens mode, aligned) to $1.2$ (the longest, at right angles). The
+  products that depend on the variable are large one ordering at a time (L2
+  to $1.2$, the conversion to $0.34$) and cancel in the sum. T1--T6 reach
+  $2\times10^{-2}$, and the conversion $0.34$: both above the page's estimates.
+- **`tests/test_remainder.py`**: T1--T5 are the boosted Thomson term's mixed
+  second difference (P1-T's check, replayed), and the table D53 integrates is
+  those products on a plane wave. Wired into `run_all`.
+
 ### v1.6.0's regeneration list: (o) at full scale, D48's sample and quote, F6's title
 
 - **`scripts/check_containment.py`, gate (o) at full scale.** S24's interface

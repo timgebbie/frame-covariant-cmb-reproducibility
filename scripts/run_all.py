@@ -427,6 +427,14 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # compute.
     ("D52 v1.6.0's lensed spectrum on the production route",
      "scripts/diagnostic_d52_the_lensed_spectrum.py --replot"),
+    # D53 is v1.6.0's remainder (sec:v160-construction, Step 1, recorded and not
+    # gated): every other product of two first-order quantities the second-order
+    # operator applies to the first-order field, L1-L3 and T1-T6 with the
+    # observer's conversion, in Y with its monopole, on Step 1's pairs in both
+    # orderings, as shares of the drift. Its pairs checkpoint outside the tree;
+    # `--replot` refuses a stamp this tree did not compute.
+    ("D53 v1.6.0's remainder, beside the drift",
+     "scripts/diagnostic_d53_the_remainder.py --replot"),
 ]
 
 
