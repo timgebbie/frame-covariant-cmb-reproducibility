@@ -66,6 +66,13 @@ STAGES: list[tuple[str, str]] = [
     # redraws from it.
     ("F11 formation surface with the radiation era",
      "scripts/figure_f10_formation_surface.py --radiation-era --replot"),
+    # **F12 is v1.6.0's principal figure**: the spectrum, lensed and unlensed,
+    # with its frame inset; what is recovered; the change lensing makes; the
+    # sky; the deflection's two halves. It draws D52's stamped record, refused
+    # if D52's stamp is not this tree's, and fails on any label that touches a
+    # line (its furniture check).
+    ("F12 v1.6.0's principal figure",
+     "scripts/figure_f12_principal_figure.py"),
 ]
 
 #: Deferred to v1.1.0. A control is not evidence, so the diagnostics here are

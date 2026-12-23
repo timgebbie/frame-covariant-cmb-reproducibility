@@ -268,6 +268,9 @@ class Transfer:
     #: Where `transfer` was asked for them, the two halves of `lensing` at the same
     #: samples: from $\Phi_A$ alone and from $-\Phi_H$ alone, which sum to it.
     lensing_halves: tuple[np.ndarray, np.ndarray] | None = None
+    #: The CDM frame's $T_\ell(k)$, which `certificate.frame_difference` measures
+    #: against `values`: (s)'s production clause reads the lensed spectrum in both.
+    values_cdm: np.ndarray | None = None
 
 
 @dataclass(frozen=True, eq=False)
@@ -509,7 +512,7 @@ def _certified(plan: _Plan, blocks: dict) -> Transfer:
                     lensing_ell=None if lens is None else _frozen(lens),
                     lensing=None if lens is None else _frozen(blocks["lensing"]),
                     lensing_halves=(_frozen(blocks["lensing_a"]), _frozen(blocks["lensing_h"]))
-                    if plan.halves else None)
+                    if plan.halves else None, values_cdm=_frozen(cdm))
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:

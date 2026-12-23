@@ -68,7 +68,7 @@ SETTINGS = {
 }
 OUT = (2, 1000)
 TOLERANCE = {"t1": 0.05, "t2": 1e-3, "t3": 1e-3, "u": 1e-10, "v": 5e-4, "w1": 1e-10,
-             "w2": 1e-10}
+             "w2": 1e-10, "s_production": 1e-12}
 #: The second n_s (w1) reads, inside the envelope.
 SECOND_N_S = 1.0
 
@@ -111,6 +111,7 @@ def _production(tr: s24.Transfer) -> s24.Transfer:
     keep, lens = tr.ell <= TOP, tr.lensing_ell <= TOP
     halves = None if tr.lensing_halves is None else tuple(h[lens] for h in tr.lensing_halves)
     return dataclasses.replace(tr, ell=tr.ell[keep], values=tr.values[keep],
+                               values_cdm=tr.values_cdm[keep],
                                lensing_ell=tr.lensing_ell[lens], lensing=tr.lensing[lens],
                                lensing_halves=halves)
 
@@ -149,6 +150,10 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
         cl, cpsi = _spectra(tr, PLANCK_A_S, PLANCK_N_S)
         rows += [["T", setting, float(l), float(c)] for l, c in zip(tr.ell, cl)]
         rows += [["psi", setting, float(l), float(c)] for l, c in zip(tr.lensing_ell, cpsi)]
+        if setting == "released":
+            cdm = dataclasses.replace(tr, values=tr.values_cdm)
+            rows += [["T_cdm", setting, float(l), float(c)]
+                     for l, c in zip(tr.ell, _spectra(cdm, PLANCK_A_S, PLANCK_N_S)[0])]
         if tr.lensing_halves is not None:
             power = s24.primordial_power(tr.k, n_s=PLANCK_N_S, amplitude=s24.primordial_amplitude(
                 PLANCK_A_S, PLANCK_N_S, s24.MODELS[MODEL].hubble_h))
@@ -207,6 +212,12 @@ def gates(rows, found) -> dict:
     raised, _ = remap(*s24._remapping_inputs(tr_ell, clr, pr_ell, cpsir, top=RAISED))
     out["v"] = float(np.max(np.abs(raised[:TOP + 1] - full)[window] / c_every[window]))
     out["w1"], out["w2"] = found["w1"], found["w2"]
+    # (s)'s production clause: the lensed spectra in the two threadings, as D44's agree.
+    tc_ell, cl_cdm = _read(rows, "T_cdm", "released", TOP)
+    c_cdm, _ = s24._remapping_inputs(tc_ell, cl_cdm, p_ell, cpsi)
+    full_cdm, _ = remap(c_cdm, p_every)
+    out["s_production"] = float(np.max(np.abs((c_cdm + full_cdm) - (c_every + full))[window]
+                                       / c_every[window]))
     if any(r[0] == "psi_a" for r in rows):
         _, ca = _read(rows, "psi_a", "released", TOP)
         _, ch = _read(rows, "psi_h", "released", TOP)
@@ -238,7 +249,7 @@ def _from_csv():
         stamp = fh.readline().strip().removeprefix("# sources: ")
         summary = ast.literal_eval(fh.readline().strip().removeprefix("# summary: "))
         rows = [(r[0], r[1], float(r[2]), float(r[3])) for r in csv.reader(fh)
-                if r and r[0] in ("T", "psi", "psi_a", "psi_h")]
+                if r and r[0] in ("T", "T_cdm", "psi", "psi_a", "psi_h")]
     if stamp != here:
         print(f"REFUSED: the CSV carries {stamp or 'nothing'} and this tree's sources are "
               f"{here}. --replot draws only numbers this code computed (T-54); run without it.")
@@ -273,7 +284,8 @@ def report(rows, found, stamp: str) -> int:
              "t3": "(t3) CAMB's correlation-function method on the same inputs",
              "u": "(u) the two settings' changes, one C^psi", "v": "(v) the top raised by half",
              "w1": "(w1) the interface against the direct route",
-             "w2": "(w2) Eq. (90) quadratic in A_s"}
+             "w2": "(w2) Eq. (90) quadratic in A_s",
+             "s_production": "(s) production: the lensed spectrum in the two threadings"}
     sound = True
     for key, name in names.items():
         value = g[key]

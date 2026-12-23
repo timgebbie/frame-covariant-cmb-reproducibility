@@ -998,3 +998,37 @@ note = """Exact integers from 0 to the remapping's top; the samples themselves a
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
 setting by the same steps of 15 and 25, whose interpolation the certificate
 measures."""
+
+[[grid]]
+key = "scripts/figure_f12_principal_figure.py::ell"
+what = "the multipoles F12 draws, every one to the remapping's top"
+status = "index"
+note = """Exact integers; the spectra on them are D52's samples splined as the interface
+splines the remapping's inputs."""
+
+[[grid]]
+key = "scripts/figure_f12_principal_figure.py::Lc"
+what = "CAMB's lens multipoles drawn in (e), to 400"
+status = "index"
+note = """Exact integers from 2 to 400, the panel's range."""
+
+[[grid]]
+key = "scripts/figure_f12_principal_figure.py::amp"
+what = "the multipoles the simulated sky's spectrum is interpolated on"
+status = "index"
+note = """Exact integers, the spectrum's own."""
+
+[[grid]]
+key = "scripts/figure_f12_principal_figure.py::pixel"
+what = "the simulated sky's pixels, 512 across a 10-degree patch"
+status = "derived"
+note = """1.2 arcmin pixels: the patch resolves multipoles to pi/pixel, about 9200, past
+the remapping's top of 2000. One Gaussian realisation, a fixed seed, for
+display; no number is read from it."""
+
+[[grid]]
+key = "scripts/figure_f12_principal_figure.py::dense"
+what = "the points the hybrid multipole axis draws its scale on"
+status = "index"
+note = """The axis furniture of (a) and (b), logarithmic to 30 and linear above, as
+Planck draws it; no number is read from it."""

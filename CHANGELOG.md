@@ -5,6 +5,24 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0's principal figure, F12, and the CAMB lensing reference
+
+- **`scripts/figure_f12_principal_figure.py`**, the accepted draft built on the
+  records: (a) the spectrum, unlensed and lensed, against CAMB and CLASS, with
+  the frame inset (D44's three slots, the lensed spectrum in both threadings,
+  the five-term assembly); (b) what is recovered at $\bar f_2=\tfrac1{10}$ and
+  $\tfrac14$ against the CLASS--CAMB floor; (c) the change lensing makes beside
+  CAMB's, the difference inset; (d) the simulated sky; (e) the deflection's two
+  halves and their ratio. It draws D52's record and refuses one D52's sources
+  did not compute; its furniture check fails the run on any label touching a
+  line. `captions/F12-principal-figure.md`; wired into run_all.
+- **`scripts/make_lensing_reference.py`**, ring-fenced as the 5b reference is:
+  `reference/camb-lensing-v1.6.0.csv`, CAMB's unlensed and lensed TT and
+  $C^{\phi\phi}_L$ for criterion 5b's cosmology with lensing on and linear, the
+  context (c) and (e) draw.
+- **`interface.Transfer.values_cdm`**: the CDM frame's transfer, kept, so D52
+  scores (s)'s production clause, the lensed spectrum in both threadings.
+
 ### v1.6.0, Step 2 on the production route (D52); the interface in chunks
 
 - **`interface.transfer_chunk` and `transfer(chunks=...)`.** A transfer runs on
