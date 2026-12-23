@@ -293,7 +293,7 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `grid` — the k grid D48 scores the photons' exit on: F9's
 
-`scripts/diagnostic_d48_the_photons_exit.py:128`, `np.linspace`
+`scripts/diagnostic_d48_the_photons_exit.py:135`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the places it counts are the places on the grid the figure is
@@ -680,13 +680,13 @@ Exact integers from 0 to the sky grid's own limit, n_theta - 1.
 
 ### `beta` — the PSTF-to-Legendre factors at each source rank
 
-`functions/spectra/frame_control.py:117`, `np.arange`
+`functions/spectra/frame_control.py:120`, `np.arange`
 
 beta_l = l!/(2l-1)!! at the same exact ranks.
 
 ### `n` — the source ranks Eq. (72)'s rows are read from
 
-`functions/spectra/frame_control.py:116`, `np.arange`
+`functions/spectra/frame_control.py:119`, `np.arange`
 
 Exact integers from 0 to the amplitudes' truncation, which is Step 1's
 (`drift_control.py::m`, measured by D49's (v)).

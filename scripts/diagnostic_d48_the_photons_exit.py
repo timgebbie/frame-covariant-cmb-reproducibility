@@ -13,7 +13,8 @@ configuration that gate (k) holds, and A-5's, F9's own.
    than 5e-3 and by ten times their spread. The count on each path is
    registered in `config/photon-exit.toml`; a count that differs fails D48.
 2. THE TRANSFER EITHER SIDE, score (ii). At both modes of every place, and at
-   F9's modes nearest k = 850, 860, ..., 920, the three-slot transfer against
+   F9's modes nearest k = 850, 860, ..., 920, and at every mode of F9's grid below
+   k = 30 (the low-k sample, added at v1.6.0's regeneration), the three-slot transfer against
    the same mode with the photons kept in the constraints to eta_0
    (`exit_fraction=0`), both frames, relative to the mode's largest: below
    `EXIT_TOLERANCE`.
@@ -35,8 +36,8 @@ configuration that gate (k) holds, and A-5's, F9's own.
    2(ell_max - l)/k. If the places move with the closure, the modulation they
    come from is that return. It is read on the exit epoch, never on the
    transfer: the transfer feels the photons' low multipoles only through their
-   1e-4 share, so a factor of two in the share is compatible with the 1.7e-8
-   of its maximum that doubling ell_max moves the transfer by (gate (l)).
+   1e-4 share, so a factor of two in the share is compatible with what doubling
+   ell_max moves the transfer by, gate (l), read from D47's record below.
 
 USAGE
     The parts fill caches outside the tree (`D48_CACHE`, or the system temp
@@ -96,6 +97,12 @@ CHUNKS = {"held": 2, "a5": 5}
 ELLS = np.array([2, 10, 60, 220, 540, 810, 1100])
 #: Score (ii)'s registered sample.
 SAMPLE_K = (850.0, 860.0, 870.0, 880.0, 890.0, 900.0, 910.0, 920.0)
+#: Score (ii)'s low-k sample: every mode of F9's grid below this (supplement v1.5.6).
+LOW_K = 30.0
+#: D47's record, which states gate (l).
+D47_SCRIPT = ROOT / "scripts" / "diagnostic_d47_the_transition.py"
+D47_CSV = ROOT / "diagnostics" / "d47-the-transition.csv"
+
 #: Score (i-a): every this-many-th mode of F9's grid, beside the places.
 LEGS_EVERY = 100
 #: Score (i-a): the largest move of the exit epoch, in eta, each leg may cause.
@@ -271,7 +278,24 @@ def place_modes(path: str) -> np.ndarray:
 def sample_modes(path: str) -> np.ndarray:
     grid = f9_grid()
     nearest = [grid[int(np.argmin(np.abs(grid - k)))] for k in SAMPLE_K]
-    return np.unique(np.concatenate([place_modes(path), nearest]))
+    return np.unique(np.concatenate([place_modes(path), nearest, grid[grid < LOW_K]]))
+
+
+def gate_l() -> str:
+    """Gate (l) as D47's record states it, refused if D47's sources have moved since."""
+    if not D47_CSV.exists():
+        return "D47's record is absent"
+    with D47_CSV.open(encoding="utf-8") as fh:
+        stamp = fh.readline().strip().removeprefix("# sources: ")
+        rows = list(csv.reader(fh))
+    if stamp != _digest(D47_SCRIPT):
+        return "D47's record is stale: its sources have moved since it was made"
+    for row in rows:
+        if row[:2] == ["gate (l)", "(l) ell_max doubled"]:
+            return (f"gate (l), from D47's record: doubling ell_max moves the transfer by "
+                    f"{float(row[2]):.1e} of its maximum")
+    return "D47's record carries no gate (l)"
+
 
 
 def legs_modes(path: str) -> np.ndarray:
@@ -386,6 +410,8 @@ def report(found: dict, stamp: str) -> int:
     smoke = found["stride"] != 1
     failures = []
     say(__doc__.split("USAGE")[0].rstrip())
+    say()
+    say(gate_l())
     say()
     say(f"sources: {stamp}")
     if smoke:

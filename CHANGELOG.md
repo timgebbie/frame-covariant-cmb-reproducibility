@@ -5,6 +5,22 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0's regeneration list: (o) at full scale, D48's sample and quote, F6's title
+
+- **`scripts/check_containment.py`, gate (o) at full scale.** S24's interface
+  computes each background's unlensed spectrum, both threadings, at F9's
+  multipoles on F9's grid, and must equal F9's record bit for bit on the same
+  machine; F9 computes the released line of sight as v1.5.1 did. On a reduced
+  grid ($k\le25$) all three backgrounds and both threadings agree bit for bit.
+  Chunked for the run package. F9 itself is unchanged, so D15 and D37, F9's
+  frozen diagnostic variants, stay as they are.
+- **D48**: score (ii)'s sample gains every mode of F9's grid below $k=30$ (90
+  modes), as supplement v1.5.6 registered for this regeneration; and gate (l)
+  is read from D47's stamped record, refused if D47's sources have moved,
+  rather than quoted in D48's text.
+- **F6's title**, in its caption and its figure: *The cost of two
+  approximations and one printed error*.
+
 ### v1.6.0's principal figure, F12, and the CAMB lensing reference
 
 - **`scripts/figure_f12_principal_figure.py`**, the accepted draft built on the

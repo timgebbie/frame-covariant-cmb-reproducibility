@@ -1,7 +1,7 @@
 +++
 id = "F6"
 order = 6
-title = "The cost of each approximation"
+title = "The cost of two approximations and one printed error"
 script = "scripts/figure_f6_approximations.py"
 artefact = "figures/f6-approximations-v1.1.0.pdf"
 category = "diagnostic"
