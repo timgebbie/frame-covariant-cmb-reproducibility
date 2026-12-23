@@ -424,3 +424,16 @@ def test_chunks_assemble_to_the_transfer_bit_for_bit():
         s24.transfer("PLANCK", chunks=parts[:2], **args)
     with pytest.raises(ValueError):
         s24.transfer("PLANCK", chunks=parts + parts[:1], **args)
+
+
+def test_the_lensing_halves_sum_to_the_lensing_potential():
+    """Phi_A alone and -Phi_H alone, from the same modes, at the same samples."""
+    args = dict(configuration=s24.RELEASED, ells=np.array([2, 10]), k_max=6.0,
+                lensing_ells=np.array([2, 10, 30]))
+    plain = s24.transfer("PLANCK", **args)
+    split = s24.transfer("PLANCK", halves=True, **args)
+    assert plain.lensing_halves is None
+    assert np.array_equal(split.lensing, plain.lensing)
+    a, h = split.lensing_halves
+    assert np.allclose(a + h, split.lensing, rtol=0, atol=1e-15 * np.max(np.abs(split.lensing)))
+    assert np.max(np.abs(a)) > 0 and np.max(np.abs(h)) > 0

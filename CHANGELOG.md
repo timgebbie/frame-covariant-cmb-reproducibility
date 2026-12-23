@@ -17,7 +17,9 @@ All notable changes to this bundle are recorded here. The version policy is in
   scored on gates (t1), (t2), (t3) (CAMB's all-orders correlation-function
   method on the same inputs, as context code where installed), (u), (v) from
   the production's top raised by half, (w1) and (w2). Chunked for the run
-  package.
+  package. It records the deflection's two halves, $\Phi_A$ alone and
+  $-\Phi_H$ alone, which F12's panel (e) draws: `transfer(halves=True)` stores
+  them beside the lensing potential, from the same modes, summing to it.
 
 ### v1.6.0, Step 3: the frame relabelled at second order, built (D51)
 

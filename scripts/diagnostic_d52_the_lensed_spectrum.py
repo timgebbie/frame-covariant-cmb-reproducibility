@@ -82,7 +82,8 @@ def _samples(top: int) -> tuple[np.ndarray, np.ndarray]:
 def _arguments(setting: str) -> dict:
     configuration, top = SETTINGS[setting]
     ells, lens = _samples(top)
-    return dict(configuration=configuration, ells=ells, k_max=K_MAX, lensing_ells=lens)
+    return dict(configuration=configuration, ells=ells, k_max=K_MAX, lensing_ells=lens,
+                halves=setting == "released")
 
 
 def _cache() -> Path:
@@ -108,8 +109,10 @@ def transfer(setting: str, chunks: int = CHUNKS) -> s24.Transfer:
 def _production(tr: s24.Transfer) -> s24.Transfer:
     """The transfer read at the production's samples, to `TOP`."""
     keep, lens = tr.ell <= TOP, tr.lensing_ell <= TOP
+    halves = None if tr.lensing_halves is None else tuple(h[lens] for h in tr.lensing_halves)
     return dataclasses.replace(tr, ell=tr.ell[keep], values=tr.values[keep],
-                               lensing_ell=tr.lensing_ell[lens], lensing=tr.lensing[lens])
+                               lensing_ell=tr.lensing_ell[lens], lensing=tr.lensing[lens],
+                               lensing_halves=halves)
 
 
 def _spectra(tr: s24.Transfer, a_s: float, n_s: float) -> tuple[np.ndarray, np.ndarray]:
@@ -146,6 +149,13 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
         cl, cpsi = _spectra(tr, PLANCK_A_S, PLANCK_N_S)
         rows += [["T", setting, float(l), float(c)] for l, c in zip(tr.ell, cl)]
         rows += [["psi", setting, float(l), float(c)] for l, c in zip(tr.lensing_ell, cpsi)]
+        if tr.lensing_halves is not None:
+            power = s24.primordial_power(tr.k, n_s=PLANCK_N_S, amplitude=s24.primordial_amplitude(
+                PLANCK_A_S, PLANCK_N_S, s24.MODELS[MODEL].hubble_h))
+            for kind, half in zip(("psi_a", "psi_h"), tr.lensing_halves):
+                c_half = s24._quadrature(tr.lensing_ell, tr.k, half, power)
+                rows += [[kind, setting, float(l), float(c)]
+                         for l, c in zip(tr.lensing_ell, c_half)]
     return rows, found
 
 
@@ -197,6 +207,12 @@ def gates(rows, found) -> dict:
     raised, _ = remap(*s24._remapping_inputs(tr_ell, clr, pr_ell, cpsir, top=RAISED))
     out["v"] = float(np.max(np.abs(raised[:TOP + 1] - full)[window] / c_every[window]))
     out["w1"], out["w2"] = found["w1"], found["w2"]
+    if any(r[0] == "psi_a" for r in rows):
+        _, ca = _read(rows, "psi_a", "released", TOP)
+        _, ch = _read(rows, "psi_h", "released", TOP)
+        out["halves"] = float(np.max(np.abs(ca - ch) / (0.5 * (ca + ch))))
+    else:
+        out["halves"] = None
     out["largest_change"] = float(np.max(np.abs(full[window]) / c_every[window]))
     return out
 
@@ -222,7 +238,7 @@ def _from_csv():
         stamp = fh.readline().strip().removeprefix("# sources: ")
         summary = ast.literal_eval(fh.readline().strip().removeprefix("# summary: "))
         rows = [(r[0], r[1], float(r[2]), float(r[3])) for r in csv.reader(fh)
-                if r and r[0] in ("T", "psi")]
+                if r and r[0] in ("T", "psi", "psi_a", "psi_h")]
     if stamp != here:
         print(f"REFUSED: the CSV carries {stamp or 'nothing'} and this tree's sources are "
               f"{here}. --replot draws only numbers this code computed (T-54); run without it.")
@@ -249,6 +265,9 @@ def report(rows, found, stamp: str) -> int:
     say(f"the lensing change, largest: {g['largest_change']:.2e} of C_l over l = 2 to 1000")
     say(f"(u) recorded: C^psi_L moves by {g['u_psi']:.1e} between the settings; the lensed "
         f"spectrum's change moves by {g['u_shift']:.1e} of C_l")
+    if g.get("halves") is not None:
+        say(f"the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by "
+            f"{g['halves']:.1e} at most, L = 2 to {TOP}")
     say()
     names = {"t1": "(t1) quartic, in D_l", "t2": "(t2) the variance is conserved",
              "t3": "(t3) CAMB's correlation-function method on the same inputs",

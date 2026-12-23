@@ -265,6 +265,9 @@ class Transfer:
     #: same modes' $\Phi_A-\Phi_H$, where `transfer` was asked for it.
     lensing_ell: np.ndarray | None = None
     lensing: np.ndarray | None = None
+    #: Where `transfer` was asked for them, the two halves of `lensing` at the same
+    #: samples: from $\Phi_A$ alone and from $-\Phi_H$ alone, which sum to it.
+    lensing_halves: tuple[np.ndarray, np.ndarray] | None = None
 
 
 @dataclass(frozen=True, eq=False)
@@ -312,7 +315,7 @@ def primordial_amplitude(a_s: float, n_s: float, hubble_h: float) -> float:
 
 
 def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
-             lensing_ells=None,
+             lensing_ells=None, halves: bool = False,
              checkpoint: str | os.PathLike | None = None, chunks=None) -> Transfer:
     r"""$T_\ell(k)$ on a linear grid to `k_max`, both frames, the Newtonian kept.
 
@@ -336,7 +339,7 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     together cover every mode: the transfer is assembled from them instead of
     computed, so a long transfer runs on several workers.
     """
-    plan = _plan(model, configuration, ells, k_max, lensing_ells)
+    plan = _plan(model, configuration, ells, k_max, lensing_ells, halves)
     blocks = _blocks(plan)
     if chunks is not None:
         computed = np.zeros(plan.k.size, dtype=bool)
@@ -371,12 +374,13 @@ class Chunk:
 
 
 def transfer_chunk(model: str, *, configuration: Configuration, ells, k_max: float,
-                   lensing_ells=None, chunk: int, chunks: int) -> Chunk:
+                   lensing_ells=None, halves: bool = False, chunk: int,
+                   chunks: int) -> Chunk:
     """Every `chunks`-th mode from `chunk` of the computation `transfer` makes with the same
     arguments; `transfer(..., chunks=[...])` assembles them."""
     if not (0 <= int(chunk) < int(chunks)):
         raise ValueError("chunk must be in range(chunks)")
-    plan = _plan(model, configuration, ells, k_max, lensing_ells)
+    plan = _plan(model, configuration, ells, k_max, lensing_ells, halves)
     blocks = _blocks(plan)
     computed = np.zeros(plan.k.size, dtype=bool)
     for j in range(int(chunk), plan.k.size, int(chunks)):
@@ -400,9 +404,12 @@ class _Plan:
     table: object
     lens_table: object
     weight: np.ndarray | None
+    halves: bool
 
 
-def _plan(model, configuration, ells, k_max, lensing_ells) -> _Plan:
+def _plan(model, configuration, ells, k_max, lensing_ells, halves=False) -> _Plan:
+    if halves and lensing_ells is None:
+        raise ValueError("the lensing potential's halves need lensing_ells")
     if model not in MODELS:
         raise ValueError(f"{model!r} is not a background this release validates: "
                          f"{sorted(MODELS)}")
@@ -440,8 +447,8 @@ def _plan(model, configuration, ells, k_max, lensing_ells) -> _Plan:
         weight = lensing_weight(eta_0 - env.eta, eta_0 - float(env.eta_star))
     return _Plan(model=model, configuration=configuration, spec=spec, ell=ell, lens=lens,
                  k_max=k_max, env=env, k=k, provenance=provenance,
-                 key=provenance.code + provenance.configuration, table=table,
-                 lens_table=lens_table, weight=weight)
+                 key=provenance.code + provenance.configuration + ("+halves" if halves else ""),
+                 table=table, lens_table=lens_table, weight=weight, halves=bool(halves))
 
 
 def _blocks(plan: _Plan) -> dict:
@@ -449,6 +456,9 @@ def _blocks(plan: _Plan) -> dict:
     blocks["cdm"] = np.zeros_like(blocks["newtonian"])
     if plan.lens is not None:
         blocks["lensing"] = np.zeros((plan.lens.size, plan.k.size))
+    if plan.halves:
+        blocks["lensing_a"] = np.zeros_like(blocks["lensing"])
+        blocks["lensing_h"] = np.zeros_like(blocks["lensing"])
     return blocks
 
 
@@ -467,9 +477,13 @@ def _mode(plan: _Plan, j: int, blocks: dict) -> None:
     if plan.lens is not None:
         chi = eta_0 - env.eta
         weyl = (history.phi_a - history.phi_h) * plan.weight
+        half_a = history.phi_a * plan.weight
         for i, big_l in enumerate(plan.lens):
-            blocks["lensing"][i, j] = -np.trapezoid(
-                weyl * plan.lens_table(int(big_l), kj * chi), env.eta)
+            bessel = plan.lens_table(int(big_l), kj * chi)
+            blocks["lensing"][i, j] = -np.trapezoid(weyl * bessel, env.eta)
+            if plan.halves:
+                blocks["lensing_a"][i, j] = -np.trapezoid(half_a * bessel, env.eta)
+                blocks["lensing_h"][i, j] = blocks["lensing"][i, j] - blocks["lensing_a"][i, j]
 
 
 def _certified(plan: _Plan, blocks: dict) -> Transfer:
@@ -493,7 +507,9 @@ def _certified(plan: _Plan, blocks: dict) -> Transfer:
                     k=_frozen(k), values=_frozen(newtonian),
                     certificate=certificate, provenance=plan.provenance,
                     lensing_ell=None if lens is None else _frozen(lens),
-                    lensing=None if lens is None else _frozen(blocks["lensing"]))
+                    lensing=None if lens is None else _frozen(blocks["lensing"]),
+                    lensing_halves=(_frozen(blocks["lensing_a"]), _frozen(blocks["lensing_h"]))
+                    if plan.halves else None)
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:

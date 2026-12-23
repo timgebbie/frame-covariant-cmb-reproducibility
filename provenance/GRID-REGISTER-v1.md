@@ -60,7 +60,7 @@ which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:579`, `np.linspace`
+`functions/spectra/interface.py:595`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
@@ -70,7 +70,7 @@ scale does even at l = 2.
 
 ### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
 
-`functions/spectra/interface.py:671`, `np.arange`
+`functions/spectra/interface.py:687`, `np.arange`
 
 Exact integers; what is derived is the sampling they are splined from,
 `TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
@@ -824,7 +824,7 @@ Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ell` — every multipole of the remapping's inputs, as the interface splines them
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:165`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:175`, `np.arange`
 
 Exact integers from 0 to the remapping's top; the samples themselves are
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
