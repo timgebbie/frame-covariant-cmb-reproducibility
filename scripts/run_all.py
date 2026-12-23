@@ -406,6 +406,13 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # the tree; `--replot` refuses a stamp this tree did not compute.
     ("D50 v1.6.0's source-distance record",
      "scripts/diagnostic_d50_the_source_distance.py --replot"),
+    # D51 is v1.6.0's Step 3, gate (s): the CDM threading's drift from its three
+    # parts, relabelled at the receiver, against the Newtonian drift less the
+    # emitter's term, on Step 1's pairs in both orderings; the control and the
+    # recorded controls beside it. Its pairs checkpoint outside the tree;
+    # `--replot` refuses a stamp this tree did not compute.
+    ("D51 v1.6.0's Step 3, the frame relabelled at second order",
+     "scripts/diagnostic_d51_the_frame_control.py --replot"),
 ]
 
 

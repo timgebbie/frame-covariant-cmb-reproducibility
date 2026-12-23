@@ -5,6 +5,30 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 3: the frame relabelled at second order, built (D51)
+
+- **`functions/spectra/frame_control.py`.** The CDM threading's drift from its
+  three parts, never as the Newtonian drift plus their difference: the shear,
+  $(\sigma^C\mathbf e)_\perp\cdot\partial_\mathbf e\tau$, from Eq. (72)'s three
+  aberration rows kept apart and summed; the sections' conformal factor,
+  $\Phi_C=\Phi_H+\mathcal Hv_c/k$, through Eq. (53)'s rows with
+  $A\to-\nabla\Phi_C$; and the sections' tilt against the chart,
+  $-\mathbf v_\perp\cdot\nabla\tau$, in direction space. $v_c$ is the solve's CDM
+  velocity relative to the Newtonian frame. The receiver's relabelling is
+  Eq. (75)'s rows at $\eta_0$, and the emitter's term the relabelling at the
+  emission event of the Doppler slot and the in-scattered quadrupole.
+- **Eq. (72)'s rows in closed form**: from source rank $n$, with
+  $X=(\sigma\mathbf r)\cdot\nabla P$, $Y=\sigma_{bc}\partial^b\partial^cP$ and
+  $Z=\sigma_{rr}P$ reduced to their harmonic parts by $\nabla^2Z=4X$,
+  $\nabla^2X=2Y$; summed they are $(\sigma\mathbf e)_\perp\cdot\partial_\mathbf e F$
+  to $10^{-12}$ (`tests/test_frame_control.py`), and the rank-preserving row is
+  needed.
+- **D51**, `scripts/diagnostic_d51_the_frame_control.py`, scores (s) on Step 1's
+  pairs in both orderings, with the control (the relabelling switched off), the
+  two recorded controls (the tilt off; the Newtonian sections), the CDM drift on
+  the temperature mode's CDM dipole, the three pre-checks, and one pair with the
+  time grid halved.
+
 ### v1.6.0, Step 2's source-distance record (D50), and D49 in both orderings
 
 - **`functions/spectra/lensing.py`: Eq. (90) for two sources lensed by two

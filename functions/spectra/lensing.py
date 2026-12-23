@@ -169,7 +169,7 @@ def cross_second_order_change(cl: np.ndarray, cl_psi: np.ndarray, zero_lag: floa
 
 @functools.lru_cache(maxsize=2)
 def _rotation_matrices(lmax: int, nodes: int):
-    """Gauss--Legendre weights and $d^\ell_{00}$, $d^\ell_{11}$, $d^\ell_{1-1}$ at the nodes, as
+    r"""Gauss--Legendre weights and $d^\ell_{00}$, $d^\ell_{11}$, $d^\ell_{1-1}$ at the nodes, as
     matrices over $\ell$, held for the calls of one record."""
     x, w = np.polynomial.legendre.leggauss(nodes)
     return (w, np.array(list(_d(0, 0, lmax, x))), np.array(list(_d(1, 1, lmax, x))),

@@ -976,3 +976,16 @@ key = "scripts/diagnostic_d50_the_source_distance.py::st"
 what = "the modes one chunk of D50 computes"
 status = "index"
 note = """Every CHUNKS-th index of the interface's grid of modes, from the chunk's own."""
+
+[[grid]]
+key = "functions/spectra/frame_control.py::n"
+what = "the source ranks Eq. (72)'s rows are read from"
+status = "index"
+note = """Exact integers from 0 to the amplitudes' truncation, which is Step 1's
+(`drift_control.py::m`, measured by D49's (v))."""
+
+[[grid]]
+key = "functions/spectra/frame_control.py::beta"
+what = "the PSTF-to-Legendre factors at each source rank"
+status = "index"
+note = """beta_l = l!/(2l-1)!! at the same exact ranks."""
