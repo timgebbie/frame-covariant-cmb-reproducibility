@@ -13,7 +13,8 @@ the source it checks.** A later edition arrives as a directory of its own and
 never alters this one: the accepted manuscript, with acceptance criterion 6,
 or a second paper. Each computational development line is tied to a specific
 frozen manuscript edition; a new edition does not change the source basis of
-earlier computational releases. Manuscript versions and computational release
+earlier computational releases. `source-v1.1.6/` is the source for the
+computational tags v1.0.0 to v1.6.0, and `source-v1.2.5/` from v1.7.0-dev on. Manuscript versions and computational release
 tags are distinct. The two files
 sat in separate directories, `source-v1/` and `source-v2/`, from 2 to
 3 November 2026, and were moved together on 3 November.

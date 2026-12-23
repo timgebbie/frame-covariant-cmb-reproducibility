@@ -5,6 +5,22 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.12: (s)'s control given its own gate; Paper 1's source boundary moved to v1.6.0
+- **(s)'s control.** As written in v1.6.10 it required the unrelabelled
+  difference to equal the receiver's term less the emitter's, which is (s)
+  rearranged. Its gate, named before the regeneration runs it: unrelabelled,
+  the CDM drift misses the Newtonian one by more than ten times (s)'s
+  tolerance on every pair, each miss recorded beside the receiver's term; a
+  pair that falls short is reported, never passed.
+- **The two-pair prototype**, recorded beside the estimates: (s) to
+  $9.7\times10^{-7}$ and $6.8\times10^{-6}$ of the drift, falling by four as the step
+  halves; the control misses by 0.93 and 1.64 of the drift (estimated 0.3 in
+  direction space); the emitter's term $0.7$–$1.1\times10^{-3}$, about ten times
+  its estimate; the tilt off 0.18, the Newtonian sections 0.40–0.44.
+- **Paper 1's source boundary** moves from v2.0.0 to v1.6.0: v1.1.6 (arXiv v4)
+  for the tags v1.0.0 to v1.6.0, v1.2.5 (arXiv v5) from v1.7.0-dev on, in the
+  supplement, the README and the source catalogue together.
+
 ### Supplement v1.6.11: (s)'s two-part sections cited to Paper 1's second frozen edition
 - The tilt that v1.6.10 named is the change of free streaming that Paper 1's
   v1.2.5 states in its Sec. VI (a change of threading redistributes angular
