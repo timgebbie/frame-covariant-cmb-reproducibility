@@ -5,6 +5,22 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.13: the remainder's record named before it is built
+- **The variable:** the brightness against the background monopole,
+  $Y=\tfrac14(\Pi/\bar\Pi_\varnothing-1)$, whose first order is the solver's
+  $\delta T/\bar T$ with its monopole; Paper 1's Eq. (16) holds for it as
+  printed, and the normalisation to the observed monopole enters once, at the
+  observer.
+- **The products:** the expansion with the lapse, the redshift with $A_a$,
+  **the time delay** (the coordinate speed of light $1+\Phi_A-\Phi_H$), and
+  Thomson's products from the boosted baryon-frame term, **the rate's lapse
+  and electron density** among them. The time delay and the rate were
+  missing from v1.6.6's list. Thomson's products are checked against the
+  exact boosted term and in the tight-coupling limit.
+- **Outside v1.6.0:** every product acting on the background brightness, and
+  the second-order field's own scattering. The time delay is expected to lead
+  on the long lens modes at field level. Nothing is gated.
+
 ### Supplement v1.6.12: (s)'s control given its own gate; Paper 1's source boundary moved to v1.6.0
 - **(s)'s control.** As written in v1.6.10 it required the unrelabelled
   difference to equal the receiver's term less the emitter's, which is (s)
