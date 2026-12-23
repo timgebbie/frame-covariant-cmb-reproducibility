@@ -413,6 +413,13 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # `--replot` refuses a stamp this tree did not compute.
     ("D51 v1.6.0's Step 3, the frame relabelled at second order",
      "scripts/diagnostic_d51_the_frame_control.py --replot"),
+    # D52 is v1.6.0's Step 2 on the production route: PLANCK's lensed spectrum
+    # through S24 at both polarisation settings, gates (t), (u), (v) and (w).
+    # (t3) runs CAMB as context code where it is installed. Its chunks
+    # checkpoint outside the tree; `--replot` refuses a stamp this tree did not
+    # compute.
+    ("D52 v1.6.0's lensed spectrum on the production route",
+     "scripts/diagnostic_d52_the_lensed_spectrum.py --replot"),
 ]
 
 

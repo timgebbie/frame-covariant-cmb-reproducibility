@@ -408,3 +408,19 @@ def test_a_checkpoint_resumes_its_own_run_and_nothing_else(coarse, monkeypatch,
         with pytest.raises(_Recomputed):
             s24.transfer("PLANCK", configuration=s24.RELEASED, ells=ELLS,
                          k_max=K_MAX, lensing_ells=LENSING_ELLS, checkpoint=path)
+
+
+def test_chunks_assemble_to_the_transfer_bit_for_bit():
+    """A transfer run on several workers is the transfer run on one."""
+    args = dict(configuration=s24.RELEASED, ells=np.array([2, 10, 30]), k_max=6.0,
+                lensing_ells=np.array([2, 10, 30]))
+    whole = s24.transfer("PLANCK", **args)
+    parts = [s24.transfer_chunk("PLANCK", chunk=c, chunks=3, **args) for c in range(3)]
+    assembled = s24.transfer("PLANCK", chunks=parts, **args)
+    assert np.array_equal(assembled.values, whole.values)
+    assert np.array_equal(assembled.lensing, whole.lensing)
+    assert assembled.certificate == whole.certificate
+    with pytest.raises(ValueError):
+        s24.transfer("PLANCK", chunks=parts[:2], **args)
+    with pytest.raises(ValueError):
+        s24.transfer("PLANCK", chunks=parts + parts[:1], **args)

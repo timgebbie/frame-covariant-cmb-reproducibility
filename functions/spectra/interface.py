@@ -313,7 +313,7 @@ def primordial_amplitude(a_s: float, n_s: float, hubble_h: float) -> float:
 
 def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
              lensing_ells=None,
-             checkpoint: str | os.PathLike | None = None) -> Transfer:
+             checkpoint: str | os.PathLike | None = None, chunks=None) -> Transfer:
     r"""$T_\ell(k)$ on a linear grid to `k_max`, both frames, the Newtonian kept.
 
     `lensing_ells`, if given, asks also for the lensing potential's transfer,
@@ -331,7 +331,78 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
     match. It is written beside itself and moved into place, and read with the
     file closed before any write: Windows refuses to replace an open file
     (T-220).
+
+    `chunks`, if given, are `transfer_chunk`s of this same computation, which
+    together cover every mode: the transfer is assembled from them instead of
+    computed, so a long transfer runs on several workers.
     """
+    plan = _plan(model, configuration, ells, k_max, lensing_ells)
+    blocks = _blocks(plan)
+    if chunks is not None:
+        computed = np.zeros(plan.k.size, dtype=bool)
+        for part in chunks:
+            if not isinstance(part, Chunk) or part.key != plan.key:
+                raise ValueError("a chunk of a different computation: code, configuration "
+                                 "or grid differ")
+            if np.any(computed & part.computed):
+                raise ValueError("chunks overlap")
+            for name, block in blocks.items():
+                block[:, part.computed] = part.blocks[name][:, part.computed]
+            computed |= part.computed
+        if not np.all(computed):
+            raise ValueError(f"the chunks leave {int(np.sum(~computed))} modes uncomputed")
+    else:
+        start = _resume(checkpoint, plan.key, blocks)
+        for j in range(start, plan.k.size):
+            _mode(plan, j, blocks)
+            if checkpoint is not None and ((j + 1) % CHECKPOINT_EVERY == 0
+                                           or j + 1 == plan.k.size):
+                _save(checkpoint, plan.key, blocks, j + 1)
+    return _certified(plan, blocks)
+
+
+@dataclass(frozen=True, eq=False)
+class Chunk:
+    """Some modes of one transfer's computation, for `transfer(chunks=...)`."""
+
+    key: str
+    blocks: dict
+    computed: np.ndarray
+
+
+def transfer_chunk(model: str, *, configuration: Configuration, ells, k_max: float,
+                   lensing_ells=None, chunk: int, chunks: int) -> Chunk:
+    """Every `chunks`-th mode from `chunk` of the computation `transfer` makes with the same
+    arguments; `transfer(..., chunks=[...])` assembles them."""
+    if not (0 <= int(chunk) < int(chunks)):
+        raise ValueError("chunk must be in range(chunks)")
+    plan = _plan(model, configuration, ells, k_max, lensing_ells)
+    blocks = _blocks(plan)
+    computed = np.zeros(plan.k.size, dtype=bool)
+    for j in range(int(chunk), plan.k.size, int(chunks)):
+        _mode(plan, j, blocks)
+        computed[j] = True
+    return Chunk(key=plan.key, blocks=blocks, computed=computed)
+
+
+@dataclass(frozen=True, eq=False)
+class _Plan:
+    model: str
+    configuration: Configuration
+    spec: Model
+    ell: np.ndarray
+    lens: np.ndarray | None
+    k_max: float
+    env: object
+    k: np.ndarray
+    provenance: Provenance
+    key: str
+    table: object
+    lens_table: object
+    weight: np.ndarray | None
+
+
+def _plan(model, configuration, ells, k_max, lensing_ells) -> _Plan:
     if model not in MODELS:
         raise ValueError(f"{model!r} is not a background this release validates: "
                          f"{sorted(MODELS)}")
@@ -351,67 +422,76 @@ def transfer(model: str, *, configuration: Configuration, ells, k_max: float,
                                f"{released!r}: a diagnostic control is not a "
                                "configuration")
     recorded = controls()
-
     env = environment(model, configuration, k_max)
     eta_0 = float(env.background.eta_0)
-    r_theta = eta_0 - float(env.eta_star)
     k = mode_grid(env, k_max)
-
     provenance = Provenance(
         code=package_digest(), commit=git_commit(),
         configuration=_digest(_record(model, configuration, ell, k_max, k.size,
                                       recorded, lens)),
         controls=dict(recorded))
-
     needed = required_multipoles(ell)
     x_max = float(k[-1] * (eta_0 - env.eta[0])) + 20.0
     table = BesselTable.build(ell_max=int(needed.max()), ells=needed, x_max=x_max)
+    lens_table = weight = None
     if lens is not None:
         lens_table = BesselTable.build(ell_max=int(lens.max()), ells=lens, x_max=x_max,
                                        points_per_period=LENSING_POINTS_PER_PERIOD)
-    blocks = {"newtonian": np.zeros((ell.size, k.size))}
-    blocks["cdm"] = np.zeros_like(blocks["newtonian"])
-    if lens is not None:
-        blocks["lensing"] = np.zeros((lens.size, k.size))
-        chi = eta_0 - env.eta
-        weight = lensing_weight(chi, eta_0 - float(env.eta_star))
-    key = provenance.code + provenance.configuration
-    start = _resume(checkpoint, key, blocks)
-    for j in range(start, k.size):
-        kj = float(k[j])
-        kernels = kernel_set(ell, kj, eta=env.eta, eta_0=eta_0, table=table)
-        # One solve per mode, shared by the temperature in both frames and the
-        # lensing potential, so the two are the same mode's.
-        history = _two_frame.mode_history(kj, env)
-        for name, coefficients in zip(("newtonian", "cdm"), _two_frame.coefficient_sets(
-                kj, env, source="paper 1", history=history)):
-            sources, damping = _two_frame.line_of_sight_inputs(kj, coefficients, env)
-            blocks[name][:, j] = three_slots(kernels, sources).transfer(damping)
-        if lens is not None:
-            weyl = (history.phi_a - history.phi_h) * weight
-            for i, big_l in enumerate(lens):
-                blocks["lensing"][i, j] = -np.trapezoid(
-                    weyl * lens_table(int(big_l), kj * chi), env.eta)
-        if checkpoint is not None and ((j + 1) % CHECKPOINT_EVERY == 0
-                                       or j + 1 == k.size):
-            _save(checkpoint, key, blocks, j + 1)
-    newtonian, cdm = blocks["newtonian"], blocks["cdm"]
+        weight = lensing_weight(eta_0 - env.eta, eta_0 - float(env.eta_star))
+    return _Plan(model=model, configuration=configuration, spec=spec, ell=ell, lens=lens,
+                 k_max=k_max, env=env, k=k, provenance=provenance,
+                 key=provenance.code + provenance.configuration, table=table,
+                 lens_table=lens_table, weight=weight)
 
+
+def _blocks(plan: _Plan) -> dict:
+    blocks = {"newtonian": np.zeros((plan.ell.size, plan.k.size))}
+    blocks["cdm"] = np.zeros_like(blocks["newtonian"])
+    if plan.lens is not None:
+        blocks["lensing"] = np.zeros((plan.lens.size, plan.k.size))
+    return blocks
+
+
+def _mode(plan: _Plan, j: int, blocks: dict) -> None:
+    env = plan.env
+    eta_0 = float(env.background.eta_0)
+    kj = float(plan.k[j])
+    kernels = kernel_set(plan.ell, kj, eta=env.eta, eta_0=eta_0, table=plan.table)
+    # One solve per mode, shared by the temperature in both frames and the
+    # lensing potential, so the two are the same mode's.
+    history = _two_frame.mode_history(kj, env)
+    for name, coefficients in zip(("newtonian", "cdm"), _two_frame.coefficient_sets(
+            kj, env, source="paper 1", history=history)):
+        sources, damping = _two_frame.line_of_sight_inputs(kj, coefficients, env)
+        blocks[name][:, j] = three_slots(kernels, sources).transfer(damping)
+    if plan.lens is not None:
+        chi = eta_0 - env.eta
+        weyl = (history.phi_a - history.phi_h) * plan.weight
+        for i, big_l in enumerate(plan.lens):
+            blocks["lensing"][i, j] = -np.trapezoid(
+                weyl * plan.lens_table(int(big_l), kj * chi), env.eta)
+
+
+def _certified(plan: _Plan, blocks: dict) -> Transfer:
+    env, k, ell, lens = plan.env, plan.k, plan.ell, plan.lens
+    r_theta = float(env.background.eta_0) - float(env.eta_star)
+    newtonian, cdm = blocks["newtonian"], blocks["cdm"]
     certificate = Certificate(
         ell_min=int(ell[0]), ell_max=int(ell[-1]),
         k_min=float(k[0]), k_max=float(k[-1]), n_k=int(k.size),
         k_samples_per_period=float((np.pi / r_theta) / (k[1] - k[0])),
-        eta_samples_per_period=float((np.pi / k_max) / np.max(np.diff(env.eta))),
-        damping_at_k_max=float(np.exp(-(k_max / env.damping_k) ** 2)),
+        eta_samples_per_period=float((np.pi / plan.k_max) / np.max(np.diff(env.eta))),
+        damping_at_k_max=float(np.exp(-(plan.k_max / env.damping_k) ** 2)),
         frame_difference=float(np.max(np.abs(newtonian - cdm))
                                / max(float(np.max(np.abs(newtonian))), 1e-300)),
         lensing_interpolation=(
-            _interpolation_error(ell, newtonian, k, lens, blocks["lensing"], spec.hubble_h)
+            _interpolation_error(ell, newtonian, k, lens, blocks["lensing"],
+                                 plan.spec.hubble_h)
             if lens is not None and _reaches(ell) and _reaches(lens) else None),
     )
-    return Transfer(model=model, configuration=configuration, ell=_frozen(ell),
+    return Transfer(model=plan.model, configuration=plan.configuration, ell=_frozen(ell),
                     k=_frozen(k), values=_frozen(newtonian),
-                    certificate=certificate, provenance=provenance,
+                    certificate=certificate, provenance=plan.provenance,
                     lensing_ell=None if lens is None else _frozen(lens),
                     lensing=None if lens is None else _frozen(blocks["lensing"]))
 

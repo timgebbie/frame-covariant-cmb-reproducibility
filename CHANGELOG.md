@@ -5,6 +5,20 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0, Step 2 on the production route (D52); the interface in chunks
+
+- **`interface.transfer_chunk` and `transfer(chunks=...)`.** A transfer runs on
+  several workers: each chunk computes every $n$-th mode of the same plan, and
+  `transfer` assembles them, refusing a chunk of another computation, overlaps
+  and gaps; assembled, it is the single-worker transfer bit for bit. `transfer`
+  is now its plan, its modes and its certificate, one definition each.
+- **D52**, `scripts/diagnostic_d52_the_lensed_spectrum.py`: PLANCK's lensed
+  spectrum through S24 on F9's grid at $\bar f_2=\tfrac1{10}$ and $\tfrac14$,
+  scored on gates (t1), (t2), (t3) (CAMB's all-orders correlation-function
+  method on the same inputs, as context code where installed), (u), (v) from
+  the production's top raised by half, (w1) and (w2). Chunked for the run
+  package.
+
 ### v1.6.0, Step 3: the frame relabelled at second order, built (D51)
 
 - **`functions/spectra/frame_control.py`.** The CDM threading's drift from its

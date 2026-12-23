@@ -21,7 +21,7 @@ being possible.
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 13 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 38 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 39 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -60,7 +60,7 @@ which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:499`, `np.linspace`
+`functions/spectra/interface.py:579`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
@@ -70,7 +70,7 @@ scale does even at l = 2.
 
 ### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
 
-`functions/spectra/interface.py:591`, `np.arange`
+`functions/spectra/interface.py:671`, `np.arange`
 
 Exact integers; what is derived is the sampling they are splined from,
 `TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
@@ -650,7 +650,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 38
+## index — 39
 
 ### `phase` — the i^ell phase factor
 
@@ -821,6 +821,15 @@ draws; l = 840 is on it. Each ell is an independent quadrature.
 `scripts/diagnostic_d50_the_source_distance.py:80`, `np.arange`
 
 Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
+
+### `ell` — every multipole of the remapping's inputs, as the interface splines them
+
+`scripts/diagnostic_d52_the_lensed_spectrum.py:165`, `np.arange`
+
+Exact integers from 0 to the remapping's top; the samples themselves are
+`TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
+setting by the same steps of 15 and 25, whose interpolation the certificate
+measures.
 
 ### `ELLS` — the multipoles criterion 5a is stated over
 

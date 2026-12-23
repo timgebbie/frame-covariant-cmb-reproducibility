@@ -989,3 +989,12 @@ key = "functions/spectra/frame_control.py::beta"
 what = "the PSTF-to-Legendre factors at each source rank"
 status = "index"
 note = """beta_l = l!/(2l-1)!! at the same exact ranks."""
+
+[[grid]]
+key = "scripts/diagnostic_d52_the_lensed_spectrum.py::ell"
+what = "every multipole of the remapping's inputs, as the interface splines them"
+status = "index"
+note = """Exact integers from 0 to the remapping's top; the samples themselves are
+`TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
+setting by the same steps of 15 and 25, whose interpolation the certificate
+measures."""

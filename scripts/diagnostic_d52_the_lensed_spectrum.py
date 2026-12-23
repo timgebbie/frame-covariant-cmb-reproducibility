@@ -1,0 +1,294 @@
+r"""D52: v1.6.0's Step 2 on the production route: the lensed spectrum, gates (t), (u), (v), (w).
+
+PLANCK's transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
+potential from the same modes on F9's grid, at the two polarisation settings (u) names:
+$\bar f_2=\tfrac1{10}$, the released (`F2_ANISOTROPIC`), and $\tfrac14$ (`F2_POLARISED`). The
+released setting carries its samples to 3000 for (v). Every gate reads the production range,
+inputs to 2000 as `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE` sample them, at Planck's
+$(A_s,n_s)$, over $2\le\ell\le1000$:
+
+- **(t1)** quartic: $\max|\Delta D_\ell(\psi/2)-\tfrac14\Delta D_\ell(\psi)|$ below 5% of
+  $\max|\tfrac14\Delta D_\ell(\psi)|$;
+- **(t2)** the variance: $\sum(2\ell+1)\Delta C_\ell$ over the inputs below $10^{-3}$ of
+  $\sum(2\ell+1)C_\ell$;
+- **(t3)** standard lensing: CAMB's all-orders correlation-function method on the same inputs, to
+  $10^{-3}$ of $C_\ell$ (CAMB as context code, run where it is installed; `--replot` runs it on
+  the stamped record);
+- **(u)** polarisation held fixed: the two settings' changes, with one $C^\psi_L$, against the
+  remapping of their unlensed difference, to $10^{-10}$ of $C_\ell$; $C^\psi_L$'s move with
+  $\bar f_2$ recorded;
+- **(v)** the input range: raising the production's top, 2000, by half moves the lensed spectrum
+  by less than $5\times10^{-4}$ of $C_\ell$;
+- **(w1)** the interface at $2A_s$ and at a second $n_s$ against the production route computed
+  directly there, to $10^{-10}$; **(w2)** Eq. (90) at $2A_s$ less twice at $A_s$ against twice the
+  change, to $10^{-10}$.
+
+USAGE
+    python scripts/diagnostic_d52_the_lensed_spectrum.py --setting released --chunk 0 --chunks 6
+    python scripts/diagnostic_d52_the_lensed_spectrum.py     every chunk, then the record
+    python scripts/diagnostic_d52_the_lensed_spectrum.py --replot
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import csv
+import dataclasses
+import os
+import pickle
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from _fingerprint import source_fingerprint as _digest  # noqa: E402
+
+from functions.background.flrw import PLANCK_A_S, PLANCK_N_S  # noqa: E402
+from functions.spectra import interface as s24  # noqa: E402
+from functions.spectra.decoupling import F2_POLARISED  # noqa: E402
+from functions.spectra.lensing import lensed_change, remap  # noqa: E402
+
+CSV_REL = ("diagnostics", "d52-the-lensed-spectrum.csv")
+TXT_REL = ("diagnostics", "d52-the-lensed-spectrum-v1.6.0.txt")
+MODEL = "PLANCK"
+#: F9's grid of modes (T-56).
+K_MAX = 1500.0
+CHUNKS = 6
+TOP = s24.REMAPPING_TOP
+RAISED = 3 * TOP // 2
+SETTINGS = {
+    "released": (s24.RELEASED, RAISED),
+    "polarised": (dataclasses.replace(s24.RELEASED, f_2=F2_POLARISED), TOP),
+}
+OUT = (2, 1000)
+TOLERANCE = {"t1": 0.05, "t2": 1e-3, "t3": 1e-3, "u": 1e-10, "v": 5e-4, "w1": 1e-10,
+             "w2": 1e-10}
+#: The second n_s (w1) reads, inside the envelope.
+SECOND_N_S = 1.0
+
+
+def _samples(top: int) -> tuple[np.ndarray, np.ndarray]:
+    t = list(s24.TEMPERATURE_SAMPLE) + list(range(TOP + 15, top, 15)) + [top]
+    p = list(s24.LENSING_SAMPLE) + list(range(TOP + 25, top, 25)) + [top]
+    return np.unique(np.array(t, dtype=int)), np.unique(np.array(p, dtype=int))
+
+
+def _arguments(setting: str) -> dict:
+    configuration, top = SETTINGS[setting]
+    ells, lens = _samples(top)
+    return dict(configuration=configuration, ells=ells, k_max=K_MAX, lensing_ells=lens)
+
+
+def _cache() -> Path:
+    return Path(os.environ.get("D52_CACHE", Path(tempfile.gettempdir()) / "fccmb-d52"))
+
+
+def run_chunk(setting: str, chunk: int, chunks: int) -> Path:
+    path = _cache() / f"d52-{_digest(__file__)}-{setting}-{chunk}-of-{chunks}.pkl"
+    if not path.exists():
+        part = s24.transfer_chunk(MODEL, chunk=chunk, chunks=chunks, **_arguments(setting))
+        _cache().mkdir(parents=True, exist_ok=True)
+        partial = path.with_name(path.name + ".partial")
+        partial.write_bytes(pickle.dumps(part))
+        os.replace(partial, path)
+    return path
+
+
+def transfer(setting: str, chunks: int = CHUNKS) -> s24.Transfer:
+    parts = [pickle.loads(run_chunk(setting, c, chunks).read_bytes()) for c in range(chunks)]
+    return s24.transfer(MODEL, chunks=parts, **_arguments(setting))
+
+
+def _production(tr: s24.Transfer) -> s24.Transfer:
+    """The transfer read at the production's samples, to `TOP`."""
+    keep, lens = tr.ell <= TOP, tr.lensing_ell <= TOP
+    return dataclasses.replace(tr, ell=tr.ell[keep], values=tr.values[keep],
+                               lensing_ell=tr.lensing_ell[lens], lensing=tr.lensing[lens])
+
+
+def _spectra(tr: s24.Transfer, a_s: float, n_s: float) -> tuple[np.ndarray, np.ndarray]:
+    power = s24.primordial_power(tr.k, n_s=n_s, amplitude=s24.primordial_amplitude(
+        a_s, n_s, s24.MODELS[MODEL].hubble_h))
+    return (s24._quadrature(tr.ell, tr.k, tr.values, power),
+            s24._quadrature(tr.lensing_ell, tr.k, tr.lensing, power))
+
+
+def score(transfers: dict) -> tuple[list[list[float]], dict]:
+    released = transfers["released"]
+    production = _production(released)
+    found = {"k_modes": int(released.k.size), "top": TOP, "raised": RAISED}
+    # (w1): the interface's spectrum at 2 A_s and a second n_s against the direct route.
+    w1 = 0.0
+    for a_s, n_s in ((2.0 * PLANCK_A_S, PLANCK_N_S), (PLANCK_A_S, SECOND_N_S)):
+        sp = s24.spectrum(production, a_s=a_s, n_s=n_s)
+        cl, cpsi = _spectra(production, a_s, n_s)
+        full, _ = remap(*s24._remapping_inputs(production.ell, cl, production.lensing_ell, cpsi))
+        direct = cl[production.ell <= OUT[1]] + full[sp.ell]
+        w1 = max(w1, float(np.max(np.abs(sp.lensed - direct) / np.abs(sp.unlensed))))
+    found["w1"] = w1
+    # (w2): Eq. (90)'s change is quadratic in A_s.
+    one = s24.spectrum(production, a_s=PLANCK_A_S, n_s=PLANCK_N_S)
+    two = s24.spectrum(production, a_s=2.0 * PLANCK_A_S, n_s=PLANCK_N_S)
+    found["w2"] = float(np.max(np.abs((two.unlensed + two.second_order_change)
+                                      - 2.0 * (one.unlensed + one.second_order_change)
+                                      - 2.0 * one.second_order_change) / np.abs(one.unlensed)))
+    found["certificate"] = dataclasses.asdict(released.certificate)
+    found["truncation"] = one.truncation_sensitivity
+    found["lensing_truncation"] = one.lensing_truncation_sensitivity
+    rows = []
+    for setting, tr in transfers.items():
+        cl, cpsi = _spectra(tr, PLANCK_A_S, PLANCK_N_S)
+        rows += [["T", setting, float(l), float(c)] for l, c in zip(tr.ell, cl)]
+        rows += [["psi", setting, float(l), float(c)] for l, c in zip(tr.lensing_ell, cpsi)]
+    return rows, found
+
+
+def _read(rows, kind, setting, top):
+    picked = [(l, c) for k, s, l, c in rows if k == kind and s == setting and l <= top]
+    ell, values = zip(*picked)
+    return np.array(ell, dtype=int), np.array(values)
+
+
+def gates(rows, found) -> dict:
+    """(t), (u) and (v) from the record's spectra; (t3) where CAMB is installed."""
+    t_ell, cl = _read(rows, "T", "released", TOP)
+    p_ell, cpsi = _read(rows, "psi", "released", TOP)
+    c_every, p_every = s24._remapping_inputs(t_ell, cl, p_ell, cpsi)
+    full, _ = remap(c_every, p_every)
+    window = slice(OUT[0], OUT[1] + 1)
+    ell = np.arange(c_every.size, dtype=float)
+    d = ell * (ell + 1.0) / (2.0 * np.pi)
+    quarter = lensed_change(c_every, p_every / 4.0)
+    out = {}
+    out["t1"] = float(np.max(np.abs(d * quarter - d * full / 4.0)[window])
+                      / np.max(np.abs(d * full / 4.0)[window]))
+    weight = 2.0 * ell + 1.0
+    out["t2"] = float(abs(np.sum((weight * full)[2:])) / np.sum((weight * c_every)[2:]))
+    try:
+        from camb import correlations
+    except ImportError:
+        out["t3"] = None
+    else:
+        cls = np.zeros((c_every.size, 4))
+        cls[:, 0] = c_every * d
+        theirs = correlations.lensed_cls(cls, p_every * (ell * (ell + 1.0)) ** 2 / (2.0 * np.pi),
+                                         lmax=c_every.size - 1, delta_cls=True,
+                                         theta_max=None)[:, 0]
+        theirs = theirs / np.where(d > 0, d, 1.0)
+        out["t3"] = float(np.max(np.abs(full - theirs)[window] / c_every[window]))
+    # (u): one C^psi, the two settings' unlensed spectra.
+    t4_ell, cl4 = _read(rows, "T", "polarised", TOP)
+    p4_ell, cpsi4 = _read(rows, "psi", "polarised", TOP)
+    c4_every, p4_every = s24._remapping_inputs(t4_ell, cl4, p4_ell, cpsi4)
+    full4, _ = remap(c4_every, p_every)
+    difference, _ = remap(c4_every - c_every, p_every)
+    out["u"] = float(np.max(np.abs((full4 - full) - difference)[window] / c_every[window]))
+    out["u_psi"] = float(np.max(np.abs(p4_every - p_every)[2:TOP + 1] / p_every[2:TOP + 1]))
+    out["u_shift"] = float(np.max(np.abs(full4 - full)[window] / c_every[window]))
+    # (v): the top raised by half.
+    tr_ell, clr = _read(rows, "T", "released", RAISED)
+    pr_ell, cpsir = _read(rows, "psi", "released", RAISED)
+    raised, _ = remap(*s24._remapping_inputs(tr_ell, clr, pr_ell, cpsir, top=RAISED))
+    out["v"] = float(np.max(np.abs(raised[:TOP + 1] - full)[window] / c_every[window]))
+    out["w1"], out["w2"] = found["w1"], found["w2"]
+    out["largest_change"] = float(np.max(np.abs(full[window]) / c_every[window]))
+    return out
+
+
+def _write_csv(rows, found, stamp: str) -> None:
+    path = ROOT.joinpath(*CSV_REL)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        fh.write(f"# sources: {stamp}\n")
+        fh.write(f"# summary: {found!r}\n")
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(("spectrum", "setting", "ell", "cl"))
+        for row in rows:
+            w.writerow([row[0], row[1], repr(row[2]), repr(row[3])])
+
+
+def _from_csv():
+    path = ROOT.joinpath(*CSV_REL)
+    here = _digest(__file__)
+    if not path.exists():
+        print("REFUSED: no record to replot; run without --replot.")
+        return None
+    with path.open(encoding="utf-8") as fh:
+        stamp = fh.readline().strip().removeprefix("# sources: ")
+        summary = ast.literal_eval(fh.readline().strip().removeprefix("# summary: "))
+        rows = [(r[0], r[1], float(r[2]), float(r[3])) for r in csv.reader(fh)
+                if r and r[0] in ("T", "psi")]
+    if stamp != here:
+        print(f"REFUSED: the CSV carries {stamp or 'nothing'} and this tree's sources are "
+              f"{here}. --replot draws only numbers this code computed (T-54); run without it.")
+        return None
+    return rows, summary, here
+
+
+def report(rows, found, stamp: str) -> int:
+    lines: list[str] = []
+
+    def say(text: str = "") -> None:
+        print(text)
+        lines.append(text)
+
+    say(__doc__.split("USAGE")[0].rstrip())
+    say()
+    say(f"sources: {stamp}")
+    say(f"modes: {found['k_modes']} to k = {K_MAX:.0f}; production top {found['top']}, "
+        f"raised to {found['raised']}")
+    say(f"the k grid: dropping its top tenth moves C_l by {found['truncation']:.1e} and "
+        f"C^psi_L by {found['lensing_truncation']:.1e}; the samples' interpolation "
+        f"{found['certificate']['lensing_interpolation']:.1e}")
+    g = gates(rows, found)
+    say(f"the lensing change, largest: {g['largest_change']:.2e} of C_l over l = 2 to 1000")
+    say(f"(u) recorded: C^psi_L moves by {g['u_psi']:.1e} between the settings; the lensed "
+        f"spectrum's change moves by {g['u_shift']:.1e} of C_l")
+    say()
+    names = {"t1": "(t1) quartic, in D_l", "t2": "(t2) the variance is conserved",
+             "t3": "(t3) CAMB's correlation-function method on the same inputs",
+             "u": "(u) the two settings' changes, one C^psi", "v": "(v) the top raised by half",
+             "w1": "(w1) the interface against the direct route",
+             "w2": "(w2) Eq. (90) quadratic in A_s"}
+    sound = True
+    for key, name in names.items():
+        value = g[key]
+        if value is None:
+            say(f"NOT RUN  {name}: CAMB is not installed here; --replot runs it where it is")
+            sound = False
+            continue
+        ok = value < TOLERANCE[key]
+        sound &= ok
+        say(f"{'PASS' if ok else 'FAIL'}  {name}: {value:.2e} against {TOLERANCE[key]:.0e}")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return 0 if sound else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--setting", choices=sorted(SETTINGS))
+    ap.add_argument("--chunk", type=int)
+    ap.add_argument("--chunks", type=int, default=CHUNKS)
+    ap.add_argument("--replot", action="store_true")
+    args = ap.parse_args()
+    if args.chunk is not None:
+        if args.setting is None:
+            ap.error("--chunk needs --setting")
+        run_chunk(args.setting, args.chunk, args.chunks)
+        return 0
+    if not args.replot:
+        rows, found = score({s: transfer(s, args.chunks) for s in SETTINGS})
+        _write_csv(rows, found, _digest(__file__))
+    loaded = _from_csv()
+    if loaded is None:
+        return 1
+    return report(*loaded)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
