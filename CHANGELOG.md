@@ -5,6 +5,16 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.11: (s)'s two-part sections cited to Paper 1's second frozen edition
+- The tilt that v1.6.10 named is the change of free streaming that Paper 1's
+  v1.2.5 states in its Sec. VI (a change of threading redistributes angular
+  transport between the kinematic couplings and free streaming, the Gauss
+  relation acquiring a shear contribution) and proves exactly in its App. I
+  (Eqs. (I4), (I7), (I8)). v1.1.6 carries the same content in its pointwise
+  argument and App. D without naming the term.
+- The editions paragraph records this as the place v1.6.0 cites v1.2.5 by its
+  own numbers.
+
 ### Supplement v1.6.10: (s) clarified before Step 3 is built
 - **The CDM threading's sections have two parts.** Carried in the chart the
   first-order field is computed in, the CDM drift is the shear's aberration
