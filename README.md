@@ -4,17 +4,19 @@ Version: **v1.7.0-dev** — the second order in the shear on every background:
 v1.6.0's construction, the deflection taken as a remapping and the bounded
 remainder carried in the hierarchy, through the full chain on Einstein–de
 Sitter, ΛCDM and Planck, with the quartic contribution measured against its
-analytic size and the seamless route converged on its reduced range. From this
-line Paper 1's source is its second frozen edition, v1.2.5 (arXiv v5). The
-supplement registers the test before any of it is built.
+analytic size, the seamless route's convergence in rank, each source lensed
+on its own path, each threading's attribution of the deflection, and the
+observer's own frame. From this line Paper 1's source is its second frozen
+edition, v1.2.5 (arXiv v5). The supplement registered the test on 24 December,
+before any of it is built.
 **Last release: v1.6.0** — 24 December 2026. The previous release, v1.5.1
 (tagged 2026-12-10), was a patch to v1.5.0: the photons' exit from the
 potential's constraints decided over a period, so that it no longer
 depended on where in an oscillation it fell (T-217); every registered
 score held, and no gate's verdict changed.
 
-Supplement: **v1.7.1** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.7.1.pdf`. The supplement has its own version line.
+Supplement: **v1.7.2** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.7.2.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -30,7 +32,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.7.1.pdf](SUPPLEMENTARY-MATERIAL-v1.7.1.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.7.2.pdf](SUPPLEMENTARY-MATERIAL-v1.7.2.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -659,7 +661,7 @@ correction moves, and changes no gate's verdict.
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
-| **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against its analytic size; the seamless route converged on its reduced range. Paper 1's source is its second frozen edition, v1.2.5 | F12 · **current** |
+| **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame. The photons' exit at low $k$ (T-222) comes first. Paper 1's source is its second frozen edition, v1.2.5 | F12 · **current** |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -983,7 +985,7 @@ planned stages, not results.
 
 | | the question | what it adds, physically |
 |---|---|---|
-| **v1.7.0** | *Is the second-order sky the same on every background?* | v1.6.0 through the full chain on the three models; the quartic contribution measured against its analytic size; the seamless route converged on its reduced range |
+| **v1.7.0** | *Is the second-order sky the same on every background?* | v1.6.0 through the full chain on the three models; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame |
 | **v1.8.0** | *What do free-streaming neutrinos do?* | the neutrinos, massless at $N_{\rm eff}=3.044$ where the baseline carries $N_{\rm eff}=0$: a second, collisionless species with its own brightness hierarchy, whose anisotropic stress enters the shear and the electric part of the Weyl tensor, and whose density moves matter–radiation equality. A mass, if calibration needs one, is a later term of its own |
 | **v1.9.0** | *What does reionisation do?* | a second epoch of the visibility, through the Thomson term the hierarchy already carries; for the temperature spectrum, mostly a suppression degenerate with the amplitude |
 | **v1.10.0** | *What does the polarisation's feedback do to the temperature?* | Thomson scattering's polarised return to the temperature at its effective coefficient, $\bar f_2=\tfrac14$ (16/15 where the unpolarised return gives 8/9), released as a labelled configuration beside the unpolarised reference, $\tfrac1{10}$. Temperature output only, with no polarised hierarchy, so it stays in Part A. The coefficient is exact only in the leading relaxation limit, and v3.0.0 measures its error; until then the gap between the two configurations is a stated limit of any calibration |
@@ -1186,7 +1188,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.7.1.pdf](SUPPLEMENTARY-MATERIAL-v1.7.1.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.7.2.pdf](SUPPLEMENTARY-MATERIAL-v1.7.2.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

@@ -1,0 +1,204 @@
+% ---------------------------------------------------------------------------
+% The second order on every background (v1.7.0): construction and registered
+% test.
+%
+% Written 2026-12-24 by the Paper 1 stream (P1-T), before any part of it is
+% built.  Frozen source: Paper 1 v1.2.5 (arXiv v5), source/source-v1.2.5/;
+% equation, section and table numbers are that edition's.  Baseline: v1.6.0.
+% The rulings it rests on (PI, 24 December): the planned row; A, the primary
+% source-distance bias, and B, the closed-form figure, in; S1 in; S2 in at a
+% small cost; T-222 first; the two staging principles; recovery before
+% extension.  The build-side view it takes: P1-B's of 24 December.
+% ---------------------------------------------------------------------------
+\section{The second order on every background}
+\label{sec:v170-construction}
+
+\emph{This section is the registration of 24 December 2026, written before
+any part of v1.7.0 is built. Its frozen source is Paper~1 v1.2.5 (arXiv v5),
+and the equation, section and table numbers it cites are that edition's. Its
+baseline is v1.6.0.}
+
+v1.6.0 showed the second order in the shear to be standard lensing on one
+background, Planck's (\S\ref{sec:v160-scored}): the deflection counted once,
+both halves of the bending, and one sky in the two threadings at one receiver.
+A null shown on one background can be a coincidence of its parameters.
+v1.7.0 asks whether the second-order sky is the same on every background, and
+the three backgrounds test the null's structure, because each switches off
+something different. Einstein--de~Sitter has no radiation, so nothing carries
+an anisotropic stress, and its potentials are constant. $\Lambda$CDM's
+potentials decay late. Planck's background is v1.6.0's own, and on it v1.7.0
+must return v1.6.0.
+
+\subsection{Two staging principles}
+\label{sec:v170-principles}
+
+\paragraph{Three sources of nonlinearity.} Every term this release and the
+ones after it add is placed in one of three sources, with its order and its
+size against the noise. The first is the transport's: products of
+observationally small quantities in the exact hierarchy, Eq.~(16), with
+coefficients bounded in rank, perturbative in $\varepsilon$. v1.6.0's remainder
+is of this kind. A variable's own nonlinearity is not a source: the exact
+redshift acts on the brightness by multiplication, so in $\tfrac14\ln\Pi$ it is
+additive, and the large terms that a variable linear in $\Pi$ shows in one
+ordering cancel in the sum, as D53 records. The second is the map's. The
+products that grow with rank accumulate along the ray into a remapping,
+perturbative in $\varepsilon$ but not in $\varepsilon\ell$. The weakly nonlinear
+angular operator divides into that drift, which is the deflection exactly, and
+a part bounded in rank (\S\ref{sec:v160-construction}), and the division
+licenses the remapping to all orders in the deflection. That description ends
+where the lens map's own deformation gradient is of order one, behind
+collapsed structure, far beyond the multipoles this bundle computes. The third
+is the matter's. The almost-EGS limits set the smallness parameters: the
+shear, vorticity and acceleration of the observers' congruence, the Weyl parts
+and the spatial gradients. They do not bound the matter's density contrast on
+small scales. In the Newtonian threading the potentials $\Phi_A$ and $\Phi_H$
+stay small where the density contrast does not, and to leading order in the
+weak field the constraint that sets them from the matter is linear. The CDM
+threading follows the matter, so its shear and vorticity grow without bound
+where streams cross, and which threading's potentials carry a calculation is
+part of its staging. The matter's nonlinearity therefore reaches the null cone
+only through the potentials' sourcing, their power at high $k$ and their time
+dependence, and leaves the transport and the smallness of the deflection as
+they are. Its own evolution belongs to the dynamics and to the physics along
+the matter's world-lines, outside this bundle.
+
+\paragraph{The noise.} Each term is stated against the noise of the observables
+it targets: cosmic variance at the least,
+\begin{equation}
+  \frac{\sigma(C_\ell)}{C_\ell}=\Big[\frac{2}{(2\ell+1)f_{\rm sky}}\Big]^{1/2}
+  \label{eq:v170-cosmic-variance}
+\end{equation}
+per multipole, and a named experiment's noise where one is targeted. The size
+comes from the bundle's own records or a $1+3$ bound, never from a
+comparator's numbers. A term above the noise over the target range enters the
+production path. A term below it is recorded with its bound and stays out of
+the production path, and the record says where the noise is. The aim is the
+simplest history and physics that fit the data, with the rest bounded
+(Table~\ref{tab:recovery-inventory}).
+
+\subsection{The construction}
+\label{sec:v170-steps}
+
+\paragraph{The photons' exit at low $k$.} T-222 comes first, because every
+stamp reads all of the bundle's functions and the release regenerates once.
+Where a mode's period $2\pi/k$ runs past today, the exit's mean over the coming
+period (\S\ref{sec:release-v151}) is not defined. The exit is an economy and not
+physics, so keeping that mode's photons in the constraints to $\eta_0$ is exact,
+and it is the reference against which D48's score~(ii) is measured.
+
+\paragraph{Three backgrounds.} v1.6.0's three steps
+(\S\ref{sec:v160-construction}) run on Einstein--de~Sitter and $\Lambda$CDM as
+they ran on Planck: the seamless control on its 18 pairs, the deflection as a
+remapping by the bundle's own lensing potential, Eq.~(75), and the relabelling
+at one receiver, Eq.~(64). On the two new backgrounds the pairs are taken in
+one role order. The swap of roles tests the operator's symmetry, which is the
+code's and not the background's, and v1.6.0's records show it on Planck.
+v1.6.0's remainder (D53) is not recomputed there: it is below the noise, and
+its measure, the summed cross field, needs both orders.
+
+\paragraph{The quartic contribution and its closed form.} On each background
+the all-orders change in $C_\ell$ is set beside Paper~1's closed form for it,
+Eq.~(78), with its remainder, Eq.~(79), as a function of $\ell$. The two agree
+while $\ell$ times the rms deflection $\sigma$ is small and part as it approaches
+one, $\sigma$ read from each background's own lensing potential. On Planck's
+v1.6.0 records the orders beyond the second are $1.1\times10^{-2}$ of $C_\ell$
+at twice the amplitude (\S\ref{sec:v160-scored}); on v1.6.0's lensing potential
+$\sigma=2.82'$, so $\ell\sigma=1$ near $\ell=1219$, a reading of D52's record taken
+on 24 December, before v1.7.0's build. On Einstein--de~Sitter the lensing
+potential has a check of its own. With no anisotropic stress $\Phi_H=-\Phi_A$,
+and with $\Phi_A$ constant its transfer is a geometric integral,
+\begin{equation}
+  T^\psi_L(k)=-2\Phi_A(k)\int_0^{\chi_*}\!\mathrm d\chi\,
+  \frac{\chi_*-\chi}{\chi_*\,\chi}\,j_L(k\chi) .
+  \label{eq:v170-eds-psi}
+\end{equation}
+
+\paragraph{The seamless control's ladder.} The control compares one order with
+one order: both sides are the linear step of the same map, so $\ell\sigma$ does
+not enter it, and where it stops converging is numerical, set by the truncation
+and the grid. Its range is recorded as the rank to which it is shown
+converged, on a ladder at $k_T=60$, 120 and 240, ranks near 190, 380 and 770,
+on each background. The physical edge, where the map's higher orders matter,
+is the closed-form comparison's.
+
+\paragraph{Each source on its own path.} The transport has no source plane, so
+the single remapping at the recombination distance is an approximation, and
+D50 measured its secondary part, from the late sources. The primary part, from
+the visibility's own width, is measured by splitting the recombination shell at
+the visibility's quantiles into 2, 4 and 8 parts, each lensed by its own kernel,
+on each background (Paper~1, Appendix~H; \S\ref{sec:source-distance-lensing}).
+On Einstein--de~Sitter the late shells carry no integrated Sachs--Wolfe source,
+so their part of D50 is the visibility's tail alone.
+
+\paragraph{Each threading's attribution.} In the Newtonian threading the
+deflection is the acceleration's aberration, Eq.~(42), plus the curvature of
+the sections (Sec.~V\,E). In the CDM threading it is the shear's aberration,
+Eq.~(61), the sections' conformal factor and their tilt
+(\S\ref{sec:v160-test}). Each threading attributes the deflection differently,
+only the sum is invariant, and one sky results after the relabelling. The parts
+are recorded on each background from Steps~1 and~3. On Einstein--de~Sitter the
+two Newtonian halves are equal exactly, since $\Phi_A+\Phi_H=0$ there. A
+gauge-fixed calculation puts the observer at rest and has no congruence to
+attribute anything to.
+
+\paragraph{The observer's own frame.} Two four-velocities at the receiver see
+one photon distribution, related exactly by $\Pi_{\!C}(e_C)=\mathcal
+D^4\Pi_{\!N}(e_N)$ with $\mathcal D=\gamma(1-v_ae^a)$ and the directions related
+by the exact aberration (Paper~1, Sec.~VI\,B). That is the operation that makes
+the threadings agree, and Eq.~(64) retains its angular part at
+$O(\varepsilon^2\ell)$. The observer's motion relative to the threading is
+carried by the same operation. It is applied as an exact
+remapping to paired realisations of the key figure's patch, recorded as a
+diagnostic of its own.
+On a patch at angle $\theta$ from the motion the local angular scale changes by
+$\beta\cos\theta$, with $\beta$ observationally about $1.2\times10^{-3}$, and
+multipoles mix at order $\beta\ell$, which is of order one by $\ell$ of several
+hundred. In the full-sky spectrum the change is second order in $\beta$.
+
+\subsection{The registered test}
+\label{sec:v170-test}
+
+\emph{(x)}~Containment, on one machine. With T-222 in place, every mode whose
+exit window ends before $\eta_0$ returns v1.6.0's records bit for bit, against a
+reference recomputed from v1.6.0's code on the machine that runs the release.
+The modes that keep their photons are listed with their moves; D48's
+score~(ii) holds on them exactly, since they are its reference; and every
+v1.6.0 gate on Planck keeps its verdict.
+
+\emph{(y)}~The null on every background. On Einstein--de~Sitter and $\Lambda$CDM
+v1.6.0's gates (q), (r), (s), (t1), (t2), (t3), (u), (v), (w1) and (w2) hold at
+their registered tolerances (\S\ref{sec:v160-test}), and (w3) is recorded.
+
+\emph{(z1)}~The halves on Einstein--de~Sitter. $C^\psi_L$ from $\Phi_A$ alone and
+from $-\Phi_H$ alone agree to $10^{-12}$ of either.
+
+\emph{(z2)}~The lensing potential on Einstein--de~Sitter. The bundle's transfer
+equals \eqref{eq:v170-eds-psi}, its integral taken by an independent
+quadrature, to $10^{-4}$ of its largest value over $L\le2000$, and the
+difference falls when the quadrature step halves.
+
+\emph{Recorded and not gated:} the closed-form comparison on each background as
+a function of $\ell$, with $\ell\sigma=1$ marked from each background's own
+lensing potential, drawn as the release's figure; the seamless control's
+ladder; the primary source-distance bias beside D50's secondary; each
+threading's parts; and the observer's frame on the patch.
+
+\paragraph{Expected sizes against the noise.} T-222 moves only modes below
+$k\simeq5$, by at most $2.2\times10^{-4}$ of the transfer (D48), which reaches
+$C_\ell$ only at $\ell\lesssim10$, where \eqref{eq:v170-cosmic-variance} is tens
+of per cent: below the noise. The closed-form comparison is $1.1\times10^{-2}$
+of $C_\ell$ on Planck below $\ell=1000$ and grows toward $\ell\sigma=1$: above the
+noise at high $\ell$, which is why B is drawn. The primary source-distance bias
+is expected below the noise, as D50's secondary is, at no more than
+$7.3\times10^{-6}$ of $C_\ell$: it is recorded to say where the noise is. Each
+threading's parts depend on the threading by construction, and (s) gates their
+sum. The observer's frame shifts a patch's angular scale at order $10^{-3}$,
+which matters for patch spectra at high $\ell$, and the full-sky spectrum at
+order $\beta^2$, below the noise.
+
+\paragraph{Each failure's reading.} If (x) fails, T-222 reaches modes it
+should not, and the exit rule is repaired before anything else is scored. If
+(y) fails on one background and not on Planck, that is a finding about that
+background's construction, adjudicated before it is a result. If (z1) fails,
+the halves' two paths differ in the code. If (z2) fails, the lensing kernel,
+its weight or its sign is wrong.

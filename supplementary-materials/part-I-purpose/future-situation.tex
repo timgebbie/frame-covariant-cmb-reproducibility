@@ -69,12 +69,13 @@ After v1.6.0 the sequence divides by scope, as the PI accepted it on
 temperature and polarisation. \texttt{v1.7.0}, open as \texttt{v1.7.0-dev}
 since 24 December 2026, asks whether the second-order sky is the same on every
 background: v1.6.0 through the full chain on the three models, the quartic
-contribution measured against its analytic size, and the seamless route
-converged on its reduced range. Its test is registered before any of it is
-built, and from this line Paper~1's source is its second frozen edition,
-v1.2.5 (\S\ref{sec:current-situation}): the edition after this one renumbers
-this supplement's citations of Paper~1 to v1.2.5's equations, a change of
-citations only, checked against both editions' labels. Neutrinos and
+contribution measured against Paper~1's closed form, and the seamless route's
+convergence in rank. Its test is registered in \S\ref{sec:v170-construction},
+before any of it is built, with the photons' exit at low $k$ first and, beside
+it, each source lensed on its own path, each threading's attribution of the
+deflection and the observer's own frame. From this line Paper~1's source is its
+second frozen edition, v1.2.5, whose numbers this supplement cites since v1.7.1
+(\S\ref{sec:current-situation}). Neutrinos and
 reionisation then enter as Part~A physics before any calibration, since the
 temperature baseline carries $N_{\rm eff}=0$ and no reionisation.
 \texttt{v1.8.0} puts the neutrinos back, massless at $N_{\rm eff}=3.044$: a
@@ -92,10 +93,13 @@ configuration beside the unpolarised reference, $\tfrac1{10}$. It computes the
 temperature alone, with no polarised hierarchy, so it stays in Part~A. The
 coefficient is exact only in the leading relaxation limit, and Part~B
 measures its error; until then the gap between the two configurations is a
-stated limit of any calibration. \texttt{v1.11.0}, only if it is still needed,
-asks whether Part~A is ready to be calibrated: performance work, the physics
-unchanged bit for bit. Calibration against measured spectra is planned in a
-separate repository, from a released Part~A tag, with an emulator rather than
+stated limit of any calibration. \texttt{v1.11.0} is the damping tail: the
+production range extended toward the multipoles new experiments use, where
+the polarised return, recombination's detail and lensing to all orders weigh
+most, with the hierarchy's closure at high $k$ settled first. Readiness for
+calibration, performance work with the physics unchanged bit for bit, follows
+it only if it is still needed. Calibration against measured spectra is planned
+in a separate repository, from the damping tail's tag, with an emulator rather than
 sampling of the solver. It is temperature only, so an outside prior on the
 reionisation optical depth is a labelled sensitivity, and nothing returns from
 it to this repository without a registration here. The \texttt{v2} line takes the trace-free model as a
@@ -113,8 +117,59 @@ Part~A's artefacts are never relabelled as polarised. These are \emph{planned ph
 results claimed by the current supplement. The scheduling rule is physical: an envelope correction is
 not advanced while the source assembly it depends on remains disputed.
 
-\paragraph{Source-resolved lensing.} Source-resolved lensing is a separate
-line of work and is not scheduled against a version. CAMB and CLASS apply the
+\paragraph{Recovery and extension.} The bundle has recovered the standard
+codes' physics for an observable when every term above that observable's
+noise is carried, derived in $1+3$ or imported and labelled, and every term
+below it is bounded (\S\ref{sec:v170-principles}). Agreement with CAMB and
+CLASS inside the spread the two show between themselves is then a check, never
+a target, and a disagreement outside it is a finding to adjudicate.
+Table~\ref{tab:recovery-inventory} is the temperature's inventory. Part~A's
+physics is carried at v1.10.0 to $\ell\le1000$, except the entries still to be
+stated, and it is recovered for the experiments the line works toward only once
+the same holds through the damping tail; the full CMB is recovered with
+Part~B. Extension comes in three kinds: in the formulation, since v1.6.0, under
+a registered null; in outputs within general relativity that the standard
+codes do not give as a matter of course, from v1.7.0; and in physics beyond it,
+from the \texttt{v2} line. Recovery comes before extension in each sector: no
+\texttt{v2} result other than the trace-free model's minimal null before
+Part~A is recovered through the damping tail, and no extension that depends on
+polarisation before Part~B. The almost-EGS bounds are not an extension, since
+they bound the smallness parameters the approach uses. Questions whose
+nonlinearity is the matter's go first to the dynamics and to the physics along
+the matter's world-lines, outside this bundle, and reach it through recorded
+interfaces, the recombination history, $Y_P$ and $N_{\rm eff}$ among them.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The temperature's physics, as the standard codes carry it: what the
+bundle carries, where, and its size against the noise. Sizes are the bundle's
+own or bounds, never a comparator's.}
+\label{tab:recovery-inventory}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{physics} & \textbf{the bundle} & \textbf{against the noise} \\
+\midrule
+flat FLRW background with $\Lambda$ & from the $1+3$ energy constraint & above \\
+photons' hierarchy, Thomson scattering, tight coupling and its end & v1.4.0, v1.5.0 & above \\
+baryons with Thomson drag; CDM & v1.5.0 & above \\
+recombination, hydrogen and helium & Peebles' atom (v1.1.0) with helium (v1.5.0); the detail from the physics along the matter's world-lines, through a recorded interface & the detail is open: the residual above $\ell\simeq720$ \\
+Sachs--Wolfe, Doppler, early and late integrated terms & v1.3.0, v1.4.0 & above \\
+adiabatic growing mode; $A_s$, $n_s$ & v1.6.0's interface & above \\
+lensing to all orders, linear lensing potential & v1.6.0; on every background, v1.7.0 & above, from $\ell$ of a few hundred \\
+massless neutrinos, $N_{\rm eff}=3.044$ & v1.8.0 & above: $f_\nu\simeq0.41$ of the radiation \\
+reionisation & v1.9.0 & above: $e^{-2\tau}$ for $\ell\gtrsim10$ \\
+polarisation's return to the temperature & v1.10.0, the effective coefficient & above: 0.3 to 4\% at $\ell=210$ to 720 (D47) \\
+one massive neutrino & a later term, if calibration needs it & to be stated at its registration \\
+nonlinear lensing potential & the matter's, through the potentials' sourcing (\S\ref{sec:v170-principles}); the damping tail & above at high $\ell$; to be stated \\
+polarisation's hierarchy: TE, EE, BB & Part~B, the \texttt{v3} line & above \\
+tensor modes & not yet placed & to be stated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Source-resolved lensing.} Source-resolved lensing is a line of
+work of its own, and v1.7.0 takes its first measurement
+(\S\ref{sec:v170-steps}). CAMB and CLASS apply the
 standard CMB lensing transformation to the complete unlensed temperature spectrum using one
 CMB lensing-potential spectrum. This loses the source-distance information of
 late secondary temperature contributions. The numerical bias in specific
@@ -123,8 +178,7 @@ published lensed-spectrum method \citep{LewisChallinor2006}; neither code's
 source has been read for this edition, and the statement is about that method
 rather than about an inspected implementation. The kernels are derived at
 \S\ref{sec:implications-kernel} and the assembly-order argument is
-\S\ref{sec:source-distance-lensing}. No version in the sequence above carries
-this work, and it is recorded here so that the line-of-sight assembly is not
+\S\ref{sec:source-distance-lensing}. The rest of it is recorded here so that the line-of-sight assembly is not
 frozen in a form that discards the source distance before anyone has decided
 whether it is wanted.
 

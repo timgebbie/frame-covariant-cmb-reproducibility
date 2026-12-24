@@ -24,6 +24,25 @@ All notable changes to this bundle are recorded here. The version policy is in
   solve differs between machines at that level. Every real change the test
   has recorded moved a value by $6.6\times10^{-5}$ or more.
 
+### Supplement v1.7.2: v1.7.0 registered before it is built
+
+- **v1.7.0's test is registered** (`sec:v170-construction`), from Paper 1
+  v1.2.5, before any of it is built: the photons' exit at low $k$ first
+  (T-222); v1.6.0's three steps and gates on Einstein–de Sitter and ΛCDM, with
+  containment on Planck, gate (x); the null on every background, (y); the two
+  Newtonian halves equal on Einstein–de Sitter, (z1), and its lensing potential
+  against a geometric integral, (z2); recorded, the all-orders change against
+  Paper 1's closed form with the deflection's scale marked, the seamless
+  control's ladder in rank, the primary source-distance bias, each threading's
+  attribution of the deflection, and the observer's own frame on the patch.
+- **Two staging principles, registered for every release from v1.7.0:** each
+  new term placed in one of three sources of nonlinearity (the transport's, the
+  map's, the matter's), and stated against the target noise, entering the
+  production path only above it.
+- **The Future situation** carries the recovery inventory with its noise
+  column, recovery before extension in each sector, and the damping tail as
+  v1.11.0.
+
 ### Supplement v1.7.1: Paper 1 cited by v1.2.5's numbers
 
 - **The supplement cites Paper 1's second frozen edition, v1.2.5, from this
