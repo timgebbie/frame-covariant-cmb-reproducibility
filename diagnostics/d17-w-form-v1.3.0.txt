@@ -51,7 +51,7 @@ it is exact transport, and D is an approximation layered on afterwards.
       2    1.4937e+00     1.2712e+00        9.9933e-01        9.9498e-01
      10    1.1820e+00     1.2718e+00        1.0002e+00        1.0032e+00
      50    2.8169e-02     1.2718e+00        9.9971e-01        1.0010e+00
-    200    1.3796e+00     1.2846e+00        1.0004e+00        1.0005e+00
+    200    1.4067e+00     1.2851e+00        1.0004e+00        1.0005e+00
 
   k = 60
       l    W-form gap   released gap   |W-rel|/scale N   |W-rel|/scale C

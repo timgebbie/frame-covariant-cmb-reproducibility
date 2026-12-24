@@ -39,7 +39,7 @@ never assemble it from $\kappa'^2$ and $\kappa''$ separately.**
   V C_2''                    0.0000e+00       0.0000e+00           0.0000
   V kappa'' vhat             3.9107e+05       5.0540e+05           0.9402
   V kappa' vhat'            -2.1879e+04       3.2220e+04           0.0599
-  V (Phi_A'-Phi_H')         -6.1650e-08       8.4361e-08           0.0000
+  V (Phi_A'-Phi_H')         -6.1598e-08       8.4352e-08           0.0000
   V (k/3) tau_1             -8.1520e+01       8.1520e+01           0.0002
                                         V/W on that term:       5.7264e+02
 
@@ -49,7 +49,7 @@ never assemble it from $\kappa'^2$ and $\kappa''$ separately.**
   V C_2''                    0.0000e+00       0.0000e+00           0.0000
   V kappa'' vhat             2.5388e+05       3.3566e+05           0.9744
   V kappa' vhat'            -4.8209e+03       7.3332e+03           0.0213
-  V (Phi_A'-Phi_H')         -5.1233e-08       7.0106e-08           0.0000
+  V (Phi_A'-Phi_H')         -5.1190e-08       7.0098e-08           0.0000
   V (k/3) tau_1             -1.9052e+03       1.9052e+03           0.0055
                                         V/W on that term:       5.8888e+02
 
@@ -59,7 +59,7 @@ never assemble it from $\kappa'^2$ and $\kappa''$ separately.**
   V C_2''                    0.0000e+00       0.0000e+00           0.0000
   V kappa'' vhat             4.6951e+03       9.7611e+03           0.6065
   V kappa' vhat'             3.5453e+03       5.4468e+03           0.3384
-  V (Phi_A'-Phi_H')         -2.3080e-08       3.1582e-08           0.0000
+  V (Phi_A'-Phi_H')         -2.3060e-08       3.1579e-08           0.0000
   V (k/3) tau_1             -8.8086e+02       1.0744e+03           0.0668
                                         V/W on that term:       5.9136e+02
 

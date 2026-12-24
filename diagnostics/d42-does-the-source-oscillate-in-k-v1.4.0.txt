@@ -137,7 +137,7 @@ unscored, the instrument's bias on that shape being 2.3%.
     the floor is a threshold inside COHERENT; each series' sound horizon is calibrated below, on known waves with its own envelope and A/|P|
 
   CONTROL frame, worst relative Newtonian-vs-CDM gap over the visibility window
-    sachs_wolfe 1.1e-15   doppler 1.6e-15   integrated 2.5e-13   c0 1.3e-15
+    sachs_wolfe 1.1e-15   doppler 1.8e-15   integrated 2.6e-13   c0 1.4e-15
 
   CONTROL identity, C_0 (Paper 1) against C_0 - a B_0 (as built): 0.0e+00
 
@@ -195,6 +195,6 @@ unscored, the instrument's bias on that shape being 2.3%.
   c0           COHERENT
 
   READ ON THIS RUN (released)
-    4 of 4 sources coherent over the scored windows (sachs_wolfe, doppler, integrated, c0); the frames agree to 2.5e-13.
+    4 of 4 sources coherent over the scored windows (sachs_wolfe, doppler, integrated, c0); the frames agree to 2.6e-13.
     Sound horizon over the table's: Sachs-Wolfe 0.9905, Doppler 0.9814.
     Doppler minus Sachs-Wolfe phase: +0.994 to +1.083 of pi/2, so in quadrature to 8.3% of pi/2 across the windows.

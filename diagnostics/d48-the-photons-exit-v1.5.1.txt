@@ -12,7 +12,8 @@ configuration that gate (k) holds, and A-5's, F9's own.
    than 5e-3 and by ten times their spread. The count on each path is
    registered in `config/photon-exit.toml`; a count that differs fails D48.
 2. THE TRANSFER EITHER SIDE, score (ii). At both modes of every place, and at
-   F9's modes nearest k = 850, 860, ..., 920, the three-slot transfer against
+   F9's modes nearest k = 850, 860, ..., 920, and at every mode of F9's grid below
+   k = 30 (the low-k sample, added at v1.6.0's regeneration), the three-slot transfer against
    the same mode with the photons kept in the constraints to eta_0
    (`exit_fraction=0`), both frames, relative to the mode's largest: below
    `EXIT_TOLERANCE`.
@@ -34,10 +35,12 @@ configuration that gate (k) holds, and A-5's, F9's own.
    2(ell_max - l)/k. If the places move with the closure, the modulation they
    come from is that return. It is read on the exit epoch, never on the
    transfer: the transfer feels the photons' low multipoles only through their
-   1e-4 share, so a factor of two in the share is compatible with the 1.7e-8
-   of its maximum that doubling ell_max moves the transfer by (gate (l)).
+   1e-4 share, so a factor of two in the share is compatible with what doubling
+   ell_max moves the transfer by, gate (l), read from D47's record below.
 
-sources: 793f091dc6bb1131
+gate (l), from D47's record: doubling ell_max moves the transfer by 1.8e-08 of its maximum
+
+sources: 9d84d3c10d8e6b23
 
 1. THE PLACES, score (i-b): neighbouring modes of F9's grid on different crossings
    held  4481 modes, exit 0.2551 to 3.1987: 51 places, registered 51   PASS
@@ -98,14 +101,14 @@ sources: 793f091dc6bb1131
       k  329.503 ->  329.838  move +0.0097  = 0.51 look-aheads 2 pi/k
 
 2. THE TRANSFER EITHER SIDE, score (ii): against the photons kept to eta_0, below 1e-04
-   held  109 modes: largest 1.65e-05 at k = 710.183   PASS
-   a5    14 modes: largest 1.41e-06 at k = 303.388   PASS
+   held  199 modes: largest 2.15e-04 at k = 3.063   FAIL
+   a5    104 modes: largest 2.22e-04 at k = 3.063   FAIL
 
 3. THE EXIT IS THE MODE'S, score (i-a): the largest move of the exit under each leg
    held  tolerances 146 modes: 5.0e-11 (allowed 1e-06)   PASS
    held  steps      146 modes: 1.4e-11 (allowed 1e-06)   PASS
    held  quadrature 146 modes: 1.7e-05 (allowed 2e-05)   PASS; 9 place modes change crossing, (i-b)'s: 305.062, 339.548, 413.206, 485.860, 710.183, 1090.862, 1183.939, 1343.309, 1402.905
-   a5    tolerances 51 modes: 5.9e-12 (allowed 1e-06)   PASS
+   a5    tolerances 51 modes: 5.8e-12 (allowed 1e-06)   PASS
    a5    steps      51 modes: 9.3e-14 (allowed 1e-06)   PASS
    a5    quadrature 51 modes: 7.4e-06 (allowed 2e-05)   PASS; 1 place modes change crossing, (i-b)'s: 303.388
 
@@ -117,4 +120,4 @@ sources: 793f091dc6bb1131
    a5    ell_max  48: 0 places in [265, 335]: 
    a5    ell_max  64: 3 places in [265, 335]: 271.25 (+0.028), 301.04 (+0.021), 327.49 (+0.010)
 
-PASS
+FAIL: transfer on held, transfer on a5

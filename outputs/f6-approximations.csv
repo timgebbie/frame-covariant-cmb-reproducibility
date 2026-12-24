@@ -1,24 +1,24 @@
-# sources: b2827df387306868
+# sources: 9105d1d00979e492
 # C_l(approximate)/C_l(fuller), standard CDM
 approximation,ell,ratio
-visibility weighting,2,3.232963205176e+05
-visibility weighting,3,2.099063560949e+05
-visibility weighting,4,1.125902333840e+05
-visibility weighting,5,4.986460475403e+04
-visibility weighting,7,2.836295983354e+04
-visibility weighting,10,3.493197121016e+04
-visibility weighting,13,3.449269298059e+04
-visibility weighting,18,3.008996197747e+04
-visibility weighting,24,2.506909438249e+04
+visibility weighting,2,3.232963205174e+05
+visibility weighting,3,2.099063560948e+05
+visibility weighting,4,1.125902333839e+05
+visibility weighting,5,4.986460475402e+04
+visibility weighting,7,2.836295983353e+04
+visibility weighting,10,3.493197121014e+04
+visibility weighting,13,3.449269298057e+04
+visibility weighting,18,3.008996197746e+04
+visibility weighting,24,2.506909438248e+04
 visibility weighting,33,1.966558131527e+04
-visibility weighting,45,1.507609024129e+04
+visibility weighting,45,1.507609024128e+04
 visibility weighting,62,1.109214360932e+04
-visibility weighting,84,7.824046355045e+03
-visibility weighting,115,4.719541029231e+03
-visibility weighting,157,1.983707155269e+03
-visibility weighting,214,2.985237925719e+02
-visibility weighting,293,4.673242701401e+01
-visibility weighting,400,2.245573032099e+02
+visibility weighting,84,7.824046355041e+03
+visibility weighting,115,4.719541029229e+03
+visibility weighting,157,1.983707155268e+03
+visibility weighting,214,2.985237925718e+02
+visibility weighting,293,4.673242701399e+01
+visibility weighting,400,2.245573032098e+02
 $k_D$ stipulated at $\eta_*$,2,1.000000132275e+00
 $k_D$ stipulated at $\eta_*$,3,1.000000151654e+00
 $k_D$ stipulated at $\eta_*$,4,1.000000135034e+00
@@ -37,21 +37,21 @@ $k_D$ stipulated at $\eta_*$,157,1.000008246596e+00
 $k_D$ stipulated at $\eta_*$,214,1.000003695960e+00
 $k_D$ stipulated at $\eta_*$,293,9.999984828438e-01
 $k_D$ stipulated at $\eta_*$,400,1.000003039493e+00
-small-scale approximation,2,1.787529710002e-07
-small-scale approximation,3,1.280410754541e-07
-small-scale approximation,4,1.372978161408e-07
-small-scale approximation,5,2.490125910685e-07
-small-scale approximation,7,3.237604335193e-06
-small-scale approximation,10,1.829157325566e-03
-small-scale approximation,13,1.125474157027e+00
-small-scale approximation,18,1.291734878838e+00
-small-scale approximation,24,1.272653074813e+00
-small-scale approximation,33,1.228309134017e+00
-small-scale approximation,45,1.154212581026e+00
-small-scale approximation,62,1.065347269074e+00
-small-scale approximation,84,1.035786144767e+00
-small-scale approximation,115,1.058834032397e+00
-small-scale approximation,157,9.327654448674e-01
-small-scale approximation,214,9.849563432188e-01
-small-scale approximation,293,7.868473563029e-01
-small-scale approximation,400,6.934204933829e-01
+B-18's cost: the printed term,2,1.787529697733e-07
+B-18's cost: the printed term,3,1.280410752104e-07
+B-18's cost: the printed term,4,1.372978177130e-07
+B-18's cost: the printed term,5,2.490125975599e-07
+B-18's cost: the printed term,7,3.237604481518e-06
+B-18's cost: the printed term,10,1.829157430533e-03
+B-18's cost: the printed term,13,1.125474167057e+00
+B-18's cost: the printed term,18,1.291734879615e+00
+B-18's cost: the printed term,24,1.272653075652e+00
+B-18's cost: the printed term,33,1.228309134963e+00
+B-18's cost: the printed term,45,1.154212581788e+00
+B-18's cost: the printed term,62,1.065347269614e+00
+B-18's cost: the printed term,84,1.035786145765e+00
+B-18's cost: the printed term,115,1.058834031233e+00
+B-18's cost: the printed term,157,9.327654448932e-01
+B-18's cost: the printed term,214,9.849563438576e-01
+B-18's cost: the printed term,293,7.868473562891e-01
+B-18's cost: the printed term,400,6.934204920869e-01

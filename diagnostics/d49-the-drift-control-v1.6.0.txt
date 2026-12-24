@@ -1,0 +1,74 @@
+D49: v1.6.0's Step 1, the seamless control, scored on the pairs named before the run.
+
+For each pair (`functions.spectra.drift_control.PAIRS`: $k_T\in\{15,30\}$, $k_L\in\{3,10,30\}$,
+angles $0^\circ,60^\circ,90^\circ$) the hierarchy's drift, from Table I's aberration rows, is
+integrated along the background ray and set against (q)'s target, each source lensed by its own
+$\psi_s$ with the aberration at emission. Everything is compared by the angular amplitude
+$A_\ell=[\sum_m|a_{\ell m}|^2/(2\ell+1)]^{1/2}$ over the control's range of $\ell$, from 2 to where the
+drift's $A_\ell$ falls below $10^{-3}$ of its largest, as a fraction of the drift's largest:
+
+- **(q)** the drift against its target, the gradient through the source's position: below 1%;
+  beside it the registered second form, the whole sky's gradient with
+  $-(\Delta\mathbf e_\perp-\boldsymbol\alpha_s)$, and the reading v1.6.9 withdrew, the whole
+  sky's gradient with $-\Delta\mathbf e_\perp$;
+- **the negative control**, the deflection counted twice: must miss by the drift's own size;
+- **(r)** $\mathcal D_A$ from $\Phi_A$ and $\mathcal D_H$ from $-\Phi_H$, each against its own target,
+  and their sum against the drift of $\Phi_A-\Phi_H$;
+- **(p)** zero when either factor is zero, to the last bit; $\lambda\mu$ under scaling;
+- **(v)** the rows' truncation doubled: below 1%;
+- the rows themselves: their $(G\cdot\mathbf e)$ part zero, their transverse part $\partial_\mu F$.
+
+Every pair is scored in both orderings: as named, and with the roles swapped
+(`drift_control.PAIRS_SECOND`), the temperature mode's $G$ on the lens mode's $\partial_e\tau$.
+(q) and (r) are registered on the first; the second is recommended, and is the drift's second
+ordering the remainder is compared with.
+
+sources: a4400c48c3f8a85d
+
+ord  k_T  k_L  angle  l top    (q)      second   withdrawn twice    (r) A    (r) H    A+H      (v)      rows B
+  1   15    3     0     66  5.6e-14  5.6e-14  4.9e-02  1.00     2.7e-14  3.3e-14  1.2e-16  1.0e-12  5.9e-10
+  1   15    3    60     62  1.6e-13  1.6e-13  3.1e-02  1.00     7.9e-14  7.9e-14  3.5e-17  2.7e-12  5.9e-10
+  1   15    3    90     59  5.4e-13  5.4e-13  2.0e-02  1.00     2.7e-13  2.7e-13  3.5e-17  3.2e-12  5.9e-10
+  1   15   10     0     88  2.2e-13  2.2e-13  7.0e-02  1.00     1.1e-13  1.1e-13  3.4e-16  1.9e-12  8.1e-10
+  1   15   10    60     76  1.5e-13  1.5e-13  2.3e-02  1.00     7.4e-14  7.5e-14  4.7e-17  1.5e-12  8.1e-10
+  1   15   10    90     64  1.8e-12  1.8e-12  1.9e-02  1.00     8.9e-13  9.0e-13  2.9e-17  2.2e-11  8.1e-10
+  1   15   30     0    151  1.5e-12  1.5e-12  7.7e-02  1.00     7.5e-13  7.6e-13  2.3e-16  7.4e-13  1.1e-09
+  1   15   30    60    131  4.7e-13  4.7e-13  2.5e-02  1.00     2.3e-13  2.4e-13  2.3e-17  5.4e-13  1.1e-09
+  1   15   30    90    112  4.6e-12  4.6e-12  1.8e-02  1.00     2.3e-12  2.3e-12  2.0e-17  3.4e-11  1.1e-09
+  1   30    3     0    114  1.1e-13  1.1e-13  2.1e-02  1.00     5.5e-14  5.6e-14  1.3e-16  9.1e-13  6.1e-09
+  1   30    3    60    110  1.1e-12  1.1e-12  1.9e-02  1.00     5.7e-13  5.7e-13  8.3e-17  5.4e-12  6.1e-09
+  1   30    3    90    106  5.2e-12  5.2e-12  1.1e-02  1.00     2.6e-12  2.6e-12  3.8e-17  1.5e-11  6.1e-09
+  1   30   10     0    134  2.1e-13  2.1e-13  2.5e-02  1.00     1.0e-13  1.1e-13  2.8e-16  5.8e-13  7.1e-09
+  1   30   10    60    120  8.8e-13  8.8e-13  1.3e-02  1.00     4.4e-13  4.4e-13  4.0e-17  1.2e-12  7.1e-09
+  1   30   10    90    107  1.7e-11  1.7e-11  9.6e-03  1.00     8.6e-12  8.6e-12  3.4e-17  2.9e-11  7.1e-09
+  1   30   30     0    195  1.1e-12  1.1e-12  2.6e-02  1.00     5.7e-13  5.7e-13  1.4e-16  1.9e-12  8.8e-09
+  1   30   30    60    167  4.9e-13  4.9e-13  1.4e-02  1.00     2.5e-13  2.5e-13  3.0e-17  6.5e-13  8.8e-09
+  1   30   30    90    136  3.8e-11  3.8e-11  9.7e-03  1.00     1.9e-11  1.9e-11  2.8e-17  4.8e-11  8.8e-09
+  2    3   15     0     62  1.1e-13  1.1e-13  3.4e-02  1.00     5.7e-14  5.7e-14  1.1e-16  2.8e-13  2.9e-09
+  2    3   15    60     57  2.5e-13  2.5e-13  3.0e-02  1.00     1.3e-13  1.3e-13  1.8e-17  4.7e-13  2.9e-09
+  2    3   15    90     53  6.3e-12  6.3e-12  3.3e-02  1.00     3.1e-12  3.1e-12  9.7e-18  1.2e-11  2.9e-09
+  2   10   15     0     86  2.0e-13  2.0e-13  4.4e-02  1.00     9.7e-14  8.9e-14  8.8e-17  1.1e-12  2.7e-09
+  2   10   15    60     75  3.4e-13  3.4e-13  2.9e-02  1.00     1.7e-13  1.7e-13  2.3e-17  1.0e-12  2.7e-09
+  2   10   15    90     63  8.7e-12  8.7e-12  2.3e-02  1.00     4.4e-12  4.4e-12  1.9e-17  3.0e-11  2.7e-09
+  2   30   15     0    149  2.3e-13  2.3e-13  2.5e-02  1.00     1.1e-13  1.1e-13  1.2e-16  6.7e-13  7.7e-09
+  2   30   15    60    130  5.5e-13  5.5e-13  1.2e-02  1.00     2.8e-13  2.8e-13  3.1e-17  8.9e-13  7.7e-09
+  2   30   15    90    109  2.6e-11  2.6e-11  9.7e-03  1.00     1.3e-11  1.3e-11  3.7e-17  2.4e-11  7.7e-09
+  2    3   30     0    109  2.8e-13  2.8e-13  3.6e-02  1.00     1.4e-13  1.4e-13  2.1e-16  3.5e-13  3.3e-09
+  2    3   30    60    104  3.4e-13  3.4e-13  3.1e-02  1.00     1.7e-13  1.7e-13  1.7e-17  3.7e-13  3.3e-09
+  2    3   30    90    100  1.2e-11  1.2e-11  3.3e-02  1.00     6.1e-12  6.1e-12  7.1e-18  1.5e-11  3.3e-09
+  2   10   30     0    133  1.0e-12  1.0e-12  4.7e-02  1.00     5.2e-13  5.1e-13  1.5e-16  6.3e-13  3.1e-09
+  2   10   30    60    119  4.9e-13  4.9e-13  2.9e-02  1.00     2.4e-13  2.4e-13  2.3e-17  7.5e-13  3.1e-09
+  2   10   30    90    106  2.2e-11  2.2e-11  2.3e-02  1.00     1.1e-11  1.1e-11  1.7e-17  4.7e-11  3.1e-09
+  2   30   30     0    195  1.1e-12  1.1e-12  2.6e-02  1.00     5.7e-13  5.7e-13  1.4e-16  1.9e-12  8.8e-09
+  2   30   30    60    167  4.9e-13  4.9e-13  1.4e-02  1.00     2.5e-13  2.5e-13  3.0e-17  6.5e-13  8.8e-09
+  2   30   30    90    136  3.8e-11  3.8e-11  9.7e-03  1.00     1.9e-11  1.9e-11  2.8e-17  4.8e-11  8.8e-09
+
+recorded: the registered second form, the whole sky's gradient with -(De_perp - alpha_s), scores as the first to 1.8e-16
+recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to 7.7e-02
+PASS  (q) the drift is its target, the gradient through position
+PASS  the negative control, counted twice, misses by the drift's size
+PASS  (r) each half is its own target, and the halves sum
+PASS  (q) and (r) on the second ordering, the roles swapped (recommended)
+PASS  (p) zero when a factor is zero; bilinear under scaling
+PASS  (v) the rows' truncation doubled
+PASS  the rows: (G.e) part zero, transverse part dF/dmu

@@ -45,7 +45,7 @@ WHAT IS MEASURED (Paper 1's signs)
        the shared prominence rule with every slot, without the integrated
        slot, and from the Sachs--Wolfe slot alone.
 
-sources: 376d0a132b61559a
+sources: 7edeed138a361895
 
 1-2. PER MODE: max_l |difference| / max_l |three slots|, largest in each k band; l = 2, 3, 10, 30, 100, 200, 300, 500, 800, 1200
                                                    released eta step              half the step
@@ -59,9 +59,9 @@ sources: 376d0a132b61559a
      sum-back (i) C, V=W'                  1.8e-02  1.5e+00  1.2e+03  4.4e-03  3.7e-01  3.1e+02
      sum-back (ii) N, V=W'                 3.5e-04  8.8e-03  1.7e+00  8.7e-05  2.2e-03  4.2e-01
      sum-back (ii) C, V=W'                 1.8e-02  1.5e+00  1.2e+03  4.4e-03  3.7e-01  3.1e+02
-     five vs three N                       4.4e-16  7.7e-16  1.7e-15  4.7e-16  1.1e-15  9.2e-16
+     five vs three N                       6.6e-16  1.2e-15  1.1e-15  5.7e-16  1.1e-15  1.2e-15
      five vs three C                       7.1e-05  1.2e-03  2.3e-01  1.8e-05  3.0e-04  5.9e-02
-     five vs three N, V=W'                 3.8e-16  7.2e-16  1.7e-15  5.0e-16  1.1e-15  1.0e-15
+     five vs three N, V=W'                 5.7e-16  1.0e-15  9.9e-16  4.6e-16  8.5e-16  1.2e-15
      five vs three C, V=W'                 4.7e-05  1.2e-03  2.3e-01  1.2e-05  3.0e-04  5.9e-02
      three, step halved N                  1.2e-04  1.6e-04  2.9e-04
      three, step halved C                  1.2e-04  1.6e-04  2.9e-04
@@ -81,9 +81,9 @@ sources: 376d0a132b61559a
      sum-back (i) C, V=W'                  2.1e-02  2.9e+00  1.3e+03  5.1e-03  7.2e-01  3.1e+02
      sum-back (ii) N, V=W'                 3.5e-04  1.5e-02  1.7e+00  8.7e-05  3.7e-03  4.3e-01
      sum-back (ii) C, V=W'                 2.0e-02  2.9e+00  1.3e+03  5.1e-03  7.2e-01  3.1e+02
-     five vs three N                       4.5e-16  1.4e-15  1.2e-15  6.5e-16  1.0e-15  8.7e-16
+     five vs three N                       3.5e-16  8.5e-16  8.6e-16  4.9e-16  9.1e-16  1.2e-15
      five vs three C                       9.3e-05  1.9e-03  2.1e-01  2.3e-05  4.7e-04  5.1e-02
-     five vs three N, V=W'                 4.3e-16  1.1e-15  1.3e-15  5.8e-16  8.6e-16  1.0e-15
+     five vs three N, V=W'                 3.5e-16  8.8e-16  7.7e-16  4.9e-16  1.1e-15  1.5e-15
      five vs three C, V=W'                 4.5e-05  1.9e-03  2.1e-01  1.1e-05  4.7e-04  5.1e-02
      three, step halved N                  1.3e-04  2.8e-04  2.4e-04
      three, step halved C                  1.3e-04  2.8e-04  2.4e-04
@@ -208,7 +208,7 @@ sources: 376d0a132b61559a
    maxima of D_l, without the integrated slot: 210, 480, 720, 990
    maxima of D_l, the Sachs-Wolfe slot alone: 210, 465, 720, 990
 
-   PLANCK  (closure of the six: 5.6e-16)
+   PLANCK  (closure of the six: 6.7e-16)
       l  D/max        SW       Dop       ISW   2SWxISW  2DopxISW   2SWxDop
       2  0.186    +0.960    +0.014    +0.380    -0.367    +0.011    +0.002
       3  0.180    +0.976    +0.025    +0.277    -0.292    +0.011    +0.003

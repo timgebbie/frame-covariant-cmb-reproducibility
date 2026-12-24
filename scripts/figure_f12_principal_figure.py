@@ -262,8 +262,9 @@ def panel_b(ax):
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_locator(NullLocator())
     ax.set_ylabel("against CAMB, unlensed   [%]")
-    ax.text(990, -0.6, r"above $\ell\simeq720$ the polarised return does not close it: open",
-            ha="right", va="center", fontsize=FS["note"], color=INK["secondary"])
+    # Above the curves, right of the break at l = 30: below, the polarised setting's troughs cross it.
+    ax.text(35, 7.5, "above $\\ell\\simeq720$ the polarised return\ndoes not close it: open",
+            ha="left", va="center", fontsize=FS["note"], color=INK["secondary"], linespacing=1.3)
     legend_above(ax, [line(INK["primary"], 1.6), line(INK["muted"], 1.2, SERIES_DASH[4]),
                       Patch(facecolor=FLOOR, edgecolor="none")],
                  [rf"{OURS}, $\bar f_2=1/10$", r"$\bar f_2=1/4$",
@@ -349,7 +350,8 @@ def panel_e(fig, cell):
     rax.plot(L, ratio, color=INK["primary"], lw=1.2)
     span = max(1.0, 1.6 * float(np.max(np.abs(ratio[L <= 400]))))
     rax.set_ylim(-span, span)
-    side = -1.0 if float(np.median(ratio)) > 0 else 1.0
+    # The note goes on the side the curve leaves empty: opposite its larger excursion.
+    side = 1.0 if abs(float(np.min(ratio))) > abs(float(np.max(ratio))) else -1.0
     rax.text(390, side * 0.55 * span, rf"the halves agree to {halves_gap:.0e};" "\n"
              "without neutrinos the only anisotropic stress is the photons'",
              ha="right", va="center", fontsize=FS["note"], color=INK["secondary"],

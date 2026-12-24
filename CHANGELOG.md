@@ -5,6 +5,52 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### v1.6.0's regeneration, landed
+
+- **Every stamped artefact recomputed under v1.6.0's code** on the PI's machine
+  (HOME, six workers, 23–24 December), with D50 and D52 recomputed in a
+  second package after their reports changed; D53 computed here. Every
+  returned file matched its checksum and every stamp the tree's sources.
+- **Gates:**
+  - D49 passes (p), (q), (r) and (v) on all 36 pairs, and the
+    negative control misses by the drift's size;
+  - D51 passes (s) in both orderings, with the control's miss beside each
+    pair's relabelling (smallest 0.39 of the drift);
+  - gate (o) passes for all three backgrounds in both threadings, bit for
+    bit;
+  - D52 passes:
+
+    | gate | value |
+    |---|---|
+    | (t1) | 3.78e-2 |
+    | (t2) | 6.31e-4 |
+    | (t3) | 3.82e-10, CAMB's all-orders method on the bundle's own inputs, run here |
+    | (u) | 1.1e-16 |
+    | (v) | 8.19e-5 |
+    | (w1) | 0 |
+    | (w2) | 3.2e-16 |
+    | (s) production | 5.4e-15 |
+
+    (w3) is recorded at 1.14e-2 of $C_\ell$, 2.47 times (t1) in its
+    measure.
+- **Records:**
+  - D50: below 7.3e-6 of $C_\ell$, an upper bound;
+  - D53: the time delay plus a few per cent;
+  - D44: the three-slot frame residual is 1.9e-14;
+  - D45: the closure of the six is 6.7e-16.
+- **D48's score (ii) fails on two modes of the low-k sample**, in both paths:
+  $k=3.063$ at 2.2e-4 and $k=3.398$ at 1.6e-4, against 1e-4. Every other
+  mode, and (i-a), (i-b) and (l), pass. The score is P1-T's.
+- **F12** drawn from D52's record; two notes moved off the curves, (b)'s
+  above them right of $\ell=30$ and (e)'s on the side the ratio leaves
+  empty. The furniture check is clean.
+- **On the PI's machine (AMD)**, `slot_split`, a frozen control
+  configuration, moved by 1.0e-7 of its largest against 1e-7. It holds here
+  on the same code: the solver's adaptive steps differ by machine at that
+  level. Recorded, not changed.
+- Supplement v1.6.13's PDF rebuilt on the regenerated figures (150 pp., 0
+  errors).
+
 ### D52 records (w3) and the change itself; D50 printed as an upper bound
 
 - **D52**: (w3) recorded beside (t1), on the whole-sky remapping: the spectrum

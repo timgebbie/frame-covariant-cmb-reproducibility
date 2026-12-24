@@ -2,7 +2,7 @@
 
 > **Generated, not transcribed. Do not edit by hand.**
 >
-> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-16 08:25 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
+> Produced by `tests/frame/gen_theory_audit.py` at 2026-12-24 04:57 UTC. Every number below is read from the machine-readable record of the instrument named beside it. To change this document, change the instrument.
 
 **Status: ALL CHECKS PASS** — 153 assertions across 18 instruments.
 
@@ -41,11 +41,11 @@ The rank-2 sector enters at $k^{-2}$, and the boundary pair left by two integrat
 
 | assertion | verdict |
 |---|---|
-| C2   k^-2 weight, boundary pair in S and S' | **PASS** — worst 4.7e-08 |
+| C2   k^-2 weight, boundary pair in S and S' | **PASS** — worst 4.6e-08 |
 
 | measured | value |
 |---|---|
-| `worst_rel` | 4.65e-08 |
+| `worst_rel` | 4.62e-08 |
 | `n_pairs` | 40 |
 
 *Instrument: `tests/frame/c2_weight.py`, sha256 `6e1145194dca…`*
@@ -56,12 +56,12 @@ The exact bulk source is $W(C_0-C_1'+C_2'')-\mathcal{V}C_1+2\mathcal{V}C_2'+\dot
 
 | assertion | verdict |
 |---|---|
-| C3a  four-term bulk source reproduces the integral | **PASS** — worst 1.9e-11 |
+| C3a  four-term bulk source reproduces the integral | **PASS** — worst 2.0e-11 |
 | C3b  Annals II printed int_soln_damping does not reproduce its own integral | **DEFECT PRESENT** — worst relative error 2.6e+00 |
 
 | measured | value |
 |---|---|
-| `worst_derived` | 1.87e-11 |
+| `worst_derived` | 1.97e-11 |
 | `worst_printed` | 2.55227 |
 
 *Instrument: `tests/frame/c3_byparts.py`, sha256 `fb6aa2a02f03…`*
@@ -184,20 +184,20 @@ Equation~(90) bundles the Thomson rate into $C_1$. The bundling is itself a defe
 
 | assertion | verdict |
 |---|---|
-| C9a  W'C1s and W C1s' sum to the total derivative d(V.vhat_B)/d-eta | **PASS** — worst residual 1.6e-16; largest piece/sum ratio 8.0e+00 -- they do not cancel pointwise |
-| C9b  (102) carries V.C1' where the exact form carries W.C1'; the ratio is exactly the scattering rate | **PASS** — worst deviation from r 0.0e+00; peak r 138.5 |
+| C9a  W'C1s and W C1s' sum to the total derivative d(V.vhat_B)/d-eta | **PASS** — worst residual 2.6e-16; largest piece/sum ratio 8.0e+00 -- they do not cancel pointwise |
+| C9b  (102) carries V.C1' where the exact form carries W.C1'; the ratio is exactly the scattering rate | **PASS** — worst deviation from r 1.2e-16; peak r 138.5 |
 | C9c  (102)'s rank-1 scattering bulk exceeds the exact one by the scattering rate | **DEFECT PRESENT** — worst factor 320.6x |
 | C9d  the split by-parts -- gravitational half by-parted, scattering half left at K' -- reproduces the ancestor | **PASS** — worst 1.2e-13 |
 | C9e  the split assembly contains no kappa'' term; (102)'s does | **PASS** — split 0.0e+00 vs printed 5.5e-01 |
 
 | measured | value |
 |---|---|
-| `worst_cancellation_residual` | 1.63e-16 |
+| `worst_cancellation_residual` | 2.56e-16 |
 | `largest_cancellation_factor` | 8.00046 |
-| `worst_rate_ratio_deviation` | 0 |
+| `worst_rate_ratio_deviation` | 1.22e-16 |
 | `peak_scattering_rate` | 138.462 |
 | `worst_bulk_inflation` | 320.592 |
-| `worst_split_residual` | 1.22e-13 |
+| `worst_split_residual` | 1.25e-13 |
 | `split_sensitivity_to_kappa2` | 0 |
 | `printed_sensitivity_to_kappa2` | 0.553822 |
 
@@ -240,7 +240,7 @@ A by-parts taken against the kernel has three terms, not two: $\mathrm d(WCK)/\m
 | C11d  the Sachs-Wolfe term lives inside the visibility | **PASS** — worst late fraction of |V C K| is 5.5e-07 |
 | C11e  the differentiated term at weight W lives outside the visibility, and the two terms have disjoint support | **PASS** — late fraction of |W C' K| is 0.750 to 0.987 against 5.5e-07 for |V C K| -- a separation of 1.4e+06 |
 | C11f  dropping the K' partner is not a perturbation of the Sachs-Wolfe term it leaves behind | **PASS** — |W C K'| / |V C K| = 2.7 to 1896.4 |
-| C11g  with Phi constant the late accumulation is unchanged, so the Einstein-de Sitter null does not exempt it | **PASS** — worst fractional change under Phi -> 7.5 Phi is 1.3e-13 |
+| C11g  with Phi constant the late accumulation is unchanged, so the Einstein-de Sitter null does not exempt it | **PASS** — worst fractional change under Phi -> 7.5 Phi is 1.2e-13 |
 
 | measured | value |
 |---|---|
@@ -253,7 +253,7 @@ A by-parts taken against the kernel has three terms, not two: $\mathrm d(WCK)/\m
 | `min_derivative_late_fraction` | 0.749971 |
 | `max_derivative_late_fraction` | 0.987462 |
 | `min_dropped_Kprime_over_sachs_wolfe` | 2.74826 |
-| `worst_phi_independence` | 1.28e-13 |
+| `worst_phi_independence` | 1.20e-13 |
 
 *Instrument: `tests/frame/c11_kernel_partner.py`, sha256 `7fc61636bab8…`*
 
@@ -266,7 +266,7 @@ The peak of the visibility is the point where $\kappa''=-\kappa'^2$, so at $\eta
 | C12a  the visibility peak is the point where kappa'' = -kappa'^2, so the shut-off rate of the Thomson rate equals the Thomson rate | **PASS** — eta_ast = 0.05427800, kappa'(eta_ast) = 267.7700, residual = 7.5e-15 |
 | C12b  the optical-depth e-fold and the Thomson scale height are identically one scale at eta_ast, and the FWHM is that scale to within the freeze-out profile | **PASS** — 1/kappa' and -kappa'/kappa'' agree to 7.4e-15; Lambda/kappa'^2 = 1.5e-14; FWHM x kappa'(eta_ast) = 2.4463, against 2.3548 for a Gaussian core and 2.4457 for exponential freeze-out |
 | C12c  j_l(k(eta_0-eta)) is a superposition of e^{i omega eta} with |omega| <= k and nothing outside, for every l | **PASS** — the Rayleigh identity holds to 3.7e-11 over 23 (l, z) rows, l = 0 to 150 -- the band edge is k and carries no l |
-| C12d  a band-limited factor SHIFTS the frequency at which the visibility must already be small, so k_max and the rate add | **PASS** — the shift identity holds to 2.7e-10; the source at 7 kappa' is 161x what it is at 7 kappa' + k, which is the cost of not adding them |
+| C12d  a band-limited factor SHIFTS the frequency at which the visibility must already be small, so k_max and the rate add | **PASS** — the shift identity holds to 2.4e-10; the source at 7 kappa' is 161x what it is at 7 kappa' + k, which is the cost of not adding them |
 | C12e  the second-order error is in BUILDING kappa, not in sampling V, and C12a turns it into -(h kappa'(eta_ast))^2 / 12 | **PASS** — order 1.981 to 2.000; the law holds to 1.67 per cent at every grid, and the sign is negative throughout -- a coarse grid lowers the visibility |
 | C12f  the bound in points across the FWHM, and the graded grid that makes the two costs add | **PASS** — uniform at eps = 1e-3 needs 7737 points (21.5 across the FWHM) -- N_ETA_FLOOR is 8000; graded at k_max = 1500 needs 20648, of which 2512 are the recombination term and do not depend on k_max |
 | C12g  the bound fires: a grid at a quarter of the required rate misses the tolerance it was sized for | **PASS** — n = 1934, h kappa' = 0.438 against the bound 0.110, gives 1.57e-02 against eps = 1e-03 |
@@ -280,8 +280,8 @@ The peak of the visibility is the point where $\kappa''=-\kappa'^2$, so at $\eta
 | `fwhm` | 0.009136 |
 | `fwhm_times_kappa_prime` | 2.44635 |
 | `exact_visibility_integral` | 1 |
-| `worst_rayleigh_residual` | 3.74e-11 |
-| `worst_shift_identity_residual` | 2.73e-10 |
+| `worst_rayleigh_residual` | 3.75e-11 |
+| `worst_shift_identity_residual` | 2.44e-10 |
 | `measured_order` | 1.98149 |
 | `worst_departure_from_one_twelfth` | 0.0166743 |
 | `n_uniform_eps_1e_3` | 7737.49 |
@@ -304,7 +304,7 @@ A boost and its inverse return a directional temperature to round-off, while the
 | C13b  untransformed dipole difference is the predicted one | **PASS** — -1.99952e-03, off by 3.9e-10 |
 | C13b  untransformed quadrupole difference is the predicted one | **PASS** — +3.17938e-06, off by 1.6e-09 |
 | C13b  dT_C/dbeta = (1-mu^2) dT_N/dmu - mu T_N at beta = 0 | **PASS** — 5.0e-09 |
-| C13c  W' = V with the depth integrated towards the observer | **PASS** — 6.7e-08, 4.7e-08 |
+| C13c  W' = V with the depth integrated towards the observer | **PASS** — 3.7e-08, 4.7e-08 |
 | C13c  a late potential reaches int W g in full | **PASS** — -0.0120000 |
 | C13c  and int V g not at all | **PASS** — 0.0e+00 |
 | C13c  the same step inside the window is seen by V (control) | **PASS** — -0.0260 |
@@ -327,7 +327,7 @@ A boost and its inverse return a directional temperature to round-off, while the
 | `int_W_g` | -0.012 |
 | `int_V_g` | 0 |
 | `int_V_g_inside_window` | -0.0259713 |
-| `w_prime_error` | 6.71e-08 |
+| `w_prime_error` | 3.70e-08 |
 | `kappa_prime_error` | 4.66e-08 |
 
 *Instrument: `tests/frame/c13_endpoint_and_late_support.py`, sha256 `ffffedf2ab8c…`*
@@ -444,7 +444,7 @@ With Thomson scattering returning $\bar f_2=\tfrac1{10}$ of the photon quadrupol
 |---|---|
 | C17a  confirmatory of c16: Thomson scattering returns the monopole and neither the dipole nor the octupole | **PASS** |
 | C17a  confirmatory of c16: it returns one tenth of the quadrupole, fbar_2 = 1/10 | **PASS** — 0.100000000000000 |
-| C17a  in-scattering carries the baryon velocity: fbar_1 = 1 | **PASS** — 6.1e-17 |
+| C17a  in-scattering carries the baryon velocity: fbar_1 = 1 | **PASS** — 8.2e-17 |
 | C17a  the E-mode moments at tight coupling return 1/4 of the quadrupole: 1 - fbar_2 = 3/4 (comparator) | **PASS** — 1/4 |
 | C17b  with Thomson's term the solver's rows are (F.1)'s times (-1)^(l+1), v_B shared as the dipole is | **PASS** |
 | C17b  (-1)^l fails at the Thomson dipole term too (negative control) | **PASS** |
@@ -514,9 +514,9 @@ The Liouville operator, redshift $-4(\tfrac13\Theta+A_ae^a+\sigma_{ab}e^ae^b)\Pi
 
 | | |
 |---|---|
-| generated | 2026-12-16 08:25 UTC |
-| python | 3.13.18 |
-| numpy | 2.5.3 |
+| generated | 2026-12-24 04:57 UTC |
+| python | 3.13.14 |
+| numpy | 2.5.5 |
 | scipy | 1.18.1 |
 | sympy | 1.14.0 |
 | generator | `tests/frame/gen_theory_audit.py`, sha256 `38c987286da6…` |

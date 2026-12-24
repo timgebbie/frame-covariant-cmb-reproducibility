@@ -1,0 +1,71 @@
+D51: v1.6.0's Step 3, gate (s): the CDM threading's drift, relabelled at the receiver.
+
+On Step 1's pairs in both orderings (`drift_control.PAIRS` and `PAIRS_SECOND`), the CDM
+threading's drift is built from its three parts (`functions.spectra.frame_control`: the shear
+from Eq. (72)'s rows, the sections' conformal factor from Eq. (53)'s rows with
+$A\to-\nabla\Phi_C$, the tilt against the chart) on the same first-order input as Step 1, and
+integrated along the ray. Everything is compared by the angular amplitude over the pair's range
+of $\ell$, from 3 (output ranks up to two lie outside) to where the Newtonian drift falls below
+$10^{-3}$ of its largest, as a share of the Newtonian drift's largest:
+
+- **(s)** $\tau^C_{\rm drift}-R_{\rm obs}$ against $\tau^N_{\rm drift}-E_{\rm emit}$: below 1%; beside it
+  the residual without $E_{\rm emit}$;
+- **the control**, the relabelling switched off: must miss by $R_{\rm obs}-E_{\rm emit}$;
+- **recorded**, each showing one part is needed: the tilt switched off; the Newtonian sections
+  in the CDM threading ($\Phi_C=\Phi_H$); and the CDM drift on the temperature mode's CDM dipole,
+  $-\mathbf v_T\cdot\mathbf e$, which v1.6.0 leaves to the remainder;
+- **the pre-checks**: the solve's $v_c$ against the CDM's equation by finite differences; Eq.
+  (72)'s rows against their direction-space form; Eq. (75)'s rows against theirs;
+- **the quadrature**: one pair with the time grid halved, where the residual must fall.
+
+sources: 7e068145f7e3ce85
+
+ord  k_T  k_L  angle  l top    (s)      no E     control  R_obs    E_emit   no tilt  N sect.  dipole   CDM eq.
+  1   15    3     0     66  2.5e-08  6.5e-04  0.512    0.512    6.5e-04  0.157    0.380    1.17     8.1e-06
+  1   15    3    60     62  1.5e-08  5.7e-04  0.390    0.390    5.7e-04  0.180    0.386    2.35     8.1e-06
+  1   15    3    90     59  3.8e-08  4.4e-04  0.559    0.559    4.4e-04  0.171    0.389    1.20     8.1e-06
+  1   15   10     0     88  8.6e-07  1.9e-03  1.916    1.916    1.9e-03  0.272    0.440    3.23     1.4e-06
+  1   15   10    60     76  2.3e-07  8.8e-04  0.656    0.656    8.8e-04  0.177    0.402    8.05     1.4e-06
+  1   15   10    90     64  1.1e-06  1.4e-03  1.867    1.867    1.4e-03  0.209    0.453    21.00     1.4e-06
+  1   15   30     0    151  2.4e-05  4.2e-03  6.029    6.029    4.2e-03  0.531    0.523    5.57     4.1e-07
+  1   15   30    60    131  5.2e-06  1.5e-03  1.660    1.660    1.5e-03  0.176    0.455    17.77     4.1e-07
+  1   15   30    90    112  3.0e-05  2.2e-03  5.644    5.644    2.2e-03  0.240    0.475    47.79     4.1e-07
+  1   30    3     0    114  1.5e-08  2.7e-04  0.395    0.395    2.7e-04  0.184    0.380    0.49     8.1e-06
+  1   30    3    60    110  2.5e-08  3.6e-04  0.484    0.484    3.6e-04  0.182    0.391    1.45     8.1e-06
+  1   30    3    90    106  3.7e-08  2.5e-04  0.524    0.524    2.5e-04  0.177    0.384    0.38     8.1e-06
+  1   30   10     0    134  4.1e-07  6.8e-04  1.136    1.136    6.8e-04  0.185    0.432    1.16     1.4e-06
+  1   30   10    60    120  3.5e-07  5.7e-04  0.756    0.756    5.7e-04  0.180    0.393    5.96     1.4e-06
+  1   30   10    90    107  1.1e-06  6.1e-04  1.652    1.652    6.1e-04  0.173    0.428    9.81     1.4e-06
+  1   30   30     0    195  1.0e-05  1.5e-03  3.251    3.251    1.5e-03  0.188    0.492    2.17     4.1e-07
+  1   30   30    60    167  6.8e-06  1.1e-03  1.641    1.641    1.1e-03  0.177    0.435    20.14     4.1e-07
+  1   30   30    90    136  3.3e-05  2.5e-03  5.533    5.533    2.5e-03  0.214    0.508    90.29     4.1e-07
+  2    3   15     0     62  1.9e-06  8.8e-04  2.466    2.466    8.8e-04  0.279    0.477    1.60     2.9e-07
+  2    3   15    60     57  1.3e-06  7.1e-04  1.699    1.699    7.1e-04  0.190    0.469    2.82     2.9e-07
+  2    3   15    90     53  5.0e-06  9.3e-04  4.019    4.019    9.3e-04  0.177    0.480    2.43     2.9e-07
+  2   10   15     0     86  1.9e-06  1.5e-03  1.982    1.982    1.5e-03  0.268    0.457    2.47     2.9e-07
+  2   10   15    60     75  1.1e-06  1.1e-03  1.116    1.116    1.1e-03  0.178    0.434    10.07     2.9e-07
+  2   10   15    90     63  4.3e-06  1.9e-03  3.037    3.037    1.9e-03  0.220    0.479    27.10     2.9e-07
+  2   30   15     0    149  1.3e-06  9.2e-04  1.648    1.648    9.2e-04  0.185    0.453    1.49     2.9e-07
+  2   30   15    60    130  9.7e-07  6.9e-04  0.934    0.934    6.9e-04  0.178    0.399    9.49     2.9e-07
+  2   30   15    90    109  3.8e-06  1.1e-03  2.563    2.563    1.1e-03  0.178    0.463    26.87     2.9e-07
+  2    3   30     0    109  1.6e-05  1.2e-03  5.211    5.211    1.2e-03  0.357    0.513    1.77     4.1e-07
+  2    3   30    60    104  1.0e-05  8.9e-04  3.412    3.412    8.9e-04  0.220    0.506    2.89     4.1e-07
+  2    3   30    90    100  4.0e-05  1.0e-03  8.045    8.045    1.0e-03  0.170    0.511    1.31     4.1e-07
+  2   10   30     0    133  1.6e-05  2.3e-03  4.122    4.122    2.3e-03  0.377    0.499    3.14     4.1e-07
+  2   10   30    60    119  8.2e-06  1.5e-03  2.143    2.143    1.5e-03  0.211    0.474    13.05     4.1e-07
+  2   10   30    90    106  3.4e-05  1.7e-03  5.988    5.988    1.7e-03  0.258    0.482    22.77     4.1e-07
+  2   30   30     0    195  1.0e-05  1.5e-03  3.251    3.251    1.5e-03  0.188    0.492    2.17     4.1e-07
+  2   30   30    60    167  6.8e-06  1.1e-03  1.641    1.641    1.1e-03  0.177    0.435    20.14     4.1e-07
+  2   30   30    90    136  3.3e-05  2.5e-03  5.533    5.533    2.5e-03  0.214    0.508    90.29     4.1e-07
+
+recorded: without E_emit (s) misses by up to 4.2e-03; E_emit is up to 4.2e-03 of the drift
+recorded: the tilt switched off misses by 0.16 to 0.53; the Newtonian sections by 0.38 to 0.52
+recorded: the CDM drift on the temperature mode's CDM dipole, up to 90.29 of the drift (the remainder's)
+pre-check: the solve's v_c against the CDM's equation, up to 8.1e-06 of |k Phi_A|: second-order central differences on the ray's interior, eta > 2 eta_* and the last point left out
+the control, each pair's unrelabelled miss beside its R_obs: in the table's 'control' and 'R_obs' columns
+quadrature: (s) on pair 16, 6.8e-06 on 8000 times, 1.7e-06 on 16000
+PASS  (s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit
+PASS  (s) on the second ordering, the roles swapped
+PASS  the control: unrelabelled, it misses by the relabelling
+PASS  the rows: Eq. (72)'s and Eq. (75)'s against direction space
+PASS  the quadrature: the residual falls with the time grid halved

@@ -1,0 +1,48 @@
+D52: v1.6.0's Step 2 on the production route: the lensed spectrum, gates (t), (u), (v), (w).
+
+PLANCK's transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
+potential from the same modes on F9's grid, at the two polarisation settings (u) names:
+$\bar f_2=\tfrac1{10}$, the released (`F2_ANISOTROPIC`), and $\tfrac14$ (`F2_POLARISED`). The
+released setting carries its samples to 3000 for (v). Every gate reads the production range,
+inputs to 2000 as `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE` sample them, at Planck's
+$(A_s,n_s)$, over $2\le\ell\le1000$:
+
+- **(t1)** quartic: $\max|\Delta D_\ell(\psi/2)-\tfrac14\Delta D_\ell(\psi)|$ below 5% of
+  $\max|\tfrac14\Delta D_\ell(\psi)|$;
+- **(t2)** the variance: $\sum(2\ell+1)\Delta C_\ell$ over the inputs below $10^{-3}$ of
+  $\sum(2\ell+1)C_\ell$;
+- **(t3)** standard lensing: CAMB's all-orders correlation-function method on the same inputs, to
+  $10^{-3}$ of $C_\ell$ (CAMB as context code, run where it is installed; `--replot` runs it on
+  the stamped record);
+- **(u)** polarisation held fixed: the two settings' changes, with one $C^\psi_L$, against the
+  remapping of their unlensed difference, to $10^{-10}$ of $C_\ell$; $C^\psi_L$'s move with
+  $\bar f_2$ recorded;
+- **(v)** the input range: raising the production's top, 2000, by half moves the lensed spectrum
+  by less than $5\times10^{-4}$ of $C_\ell$;
+- **(w1)** the interface at $2A_s$ and at a second $n_s$ against the production route computed
+  directly there, to $10^{-10}$; **(w2)** Eq. (90) at $2A_s$ less twice at $A_s$ against twice the
+  change, to $10^{-10}$; **(w3)** recorded: on the whole-sky remapping the same difference departs
+  from $2\Delta C_\ell$ by the remapping's higher orders, and (t1) bounds it. Both measure the
+  orders beyond the second, (t1) by scaling $\psi$ and (w3) by scaling $A_s$; with one next order
+  alone, $\Delta C_\ell(x C^\psi)=xQ_\ell+x^2S_\ell$, (w3) in (t1)'s measure is $8/3$ of (t1).
+
+The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_s,n_s)$ on the
+released setting, at every $\ell$ to the production's top (rows `delta`), so its zeros and its
+size are read from the bundle. CAMB enters only (t3), as a check run on the bundle's own inputs.
+
+sources: 8db0913b091799d3
+modes: 4481 to k = 1500; production top 2000, raised to 3000
+the k grid: dropping its top tenth moves C_l by 2.0e-04 and C^psi_L by 1.4e-01; the samples' interpolation 3.6e-05
+the lensing change, largest: 4.26e-02 of C_l over l = 2 to 1000; Delta C_l at every l to 2000 is in the record (rows 'delta')
+(w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the change by 1.14e-02 of C_l; in (t1)'s measure 9.33e-02, 2.47 times (t1) (8/3 with one next order alone): (t1) bounds it
+(u) recorded: C^psi_L moves by 2.9e-04 between the settings; the lensed spectrum's change moves by 5.3e-03 of C_l
+the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by 1.5e-04 at most, L = 2 to 2000
+
+PASS  (t1) quartic, in D_l: 3.78e-02 against 5e-02
+PASS  (t2) the variance is conserved: 6.31e-04 against 1e-03
+PASS  (t3) CAMB's correlation-function method on the same inputs: 3.82e-10 against 1e-03
+PASS  (u) the two settings' changes, one C^psi: 1.06e-16 against 1e-10
+PASS  (v) the top raised by half: 8.19e-05 against 5e-04
+PASS  (w1) the interface against the direct route: 0.00e+00 against 1e-10
+PASS  (w2) Eq. (90) quadratic in A_s: 3.23e-16 against 1e-10
+PASS  (s) production: the lensed spectrum in the two threadings: 5.41e-15 against 1e-12
