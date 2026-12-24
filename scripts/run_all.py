@@ -73,6 +73,12 @@ STAGES: list[tuple[str, str]] = [
     # line (its furniture check).
     ("F12 v1.6.0's principal figure",
      "scripts/figure_f12_principal_figure.py"),
+    # F13 is v1.7.0's figure: on each background the whole-sky remapping's change
+    # less Eq. (78)'s closed form, with l sigma = 1 marked and cosmic variance
+    # shaded. It draws D52's three records, each refused if its stamp is not
+    # this tree's.
+    ("F13 v1.7.0's finite map against its closed form",
+     "scripts/figure_f13_closed_form.py"),
 ]
 
 #: Deferred to v1.1.0. A control is not evidence, so the diagnostics here are
