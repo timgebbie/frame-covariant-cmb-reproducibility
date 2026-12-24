@@ -49,9 +49,10 @@ spectrum carries every higher power, which the difference of the two records
 recombined wrongly downstream.
 
 **The remapping's inputs.** It reads the temperature and the lensing potential at
-every multipole to `REMAPPING_TOP`, 2000, to return $\ell\le1000$: inputs to 2000
-move the change at $\ell\le1000$ by $1.1\times10^{-4}$ of $C_\ell$ against 2500,
-measured on CAMB's spectra. The transfer holds samples (`TEMPERATURE_SAMPLE`,
+every multipole to `REMAPPING_TOP`, 2000, to return $\ell\le1000$: on the bundle's
+own spectra, raising the top by half, to 3000, moves the lensed spectrum at
+$\ell\le1000$ by $8.2\times10^{-5}$ of $C_\ell$ (gate (v), D52's record at v1.6.0,
+against $5\times10^{-4}$), and each run's D52 measures it again. The transfer holds samples (`TEMPERATURE_SAMPLE`,
 `LENSING_SAMPLE`); $D_\ell$ and $[L(L+1)]^2C^\psi_L$, both smooth, are splined to
 every multipole. The interpolation is measured on the run, not assumed: with
 every second sample dropped the change at the outputs must move by no more than
@@ -156,17 +157,16 @@ ELL_RANGE = (2, 1000)
 LENSING_L_RANGE = (2, 3000)
 #: The production remapping reads its inputs at every multipole to here.
 REMAPPING_TOP = 2000
-#: The samples a lensing transfer holds, splined to every multipole. On CAMB's
-#: spectra over the $n_s$ envelope they put the change at $\ell\le1000$ within
-#: $6\times10^{-6}$ of $C_\ell$ of the change from exact inputs, and the
-#: measure, every second sample dropped, within $5\times10^{-5}$.
+#: The samples a lensing transfer holds, splined to every multipole. On the
+#: bundle's own spectra the measure, every second sample dropped, moves the change
+#: at $\ell\le1000$ by $3.6\times10^{-5}$ of $C_\ell$ (D52's record at v1.6.0,
+#: `Certificate.lensing_interpolation`), and every run measures it again.
 _LOW = (2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 17, 20, 24, 28, 33)
 TEMPERATURE_SAMPLE = np.array(_LOW + tuple(range(40, REMAPPING_TOP, 15)) + (REMAPPING_TOP,))
 LENSING_SAMPLE = np.array(_LOW + tuple(range(40, REMAPPING_TOP, 25)) + (REMAPPING_TOP,))
 #: The interpolation's measure allowed, as a fraction of $C_\ell$. The measure is
 #: the change with every second sample dropped, which overstates the error of the
-#: full sampling eight- to fourteenfold (CAMB's spectra, $n_s$ from 0.80 to 1.40),
-#: so this bounds the error itself near $2\times10^{-5}$.
+#: full sampling, since dropping half the samples is the coarser of the two.
 INTERPOLATION_TOLERANCE = 2e-4
 #: The $A_s$ the interpolation is measured at, Planck's near enough. The error is
 #: the lensing's, whose share of $C_\ell$ is linear in $A_s$, so `spectrum` scales
@@ -271,6 +271,10 @@ class Transfer:
     #: The CDM frame's $T_\ell(k)$, which `certificate.frame_difference` measures
     #: against `values`: (s)'s production clause reads the lensed spectrum in both.
     values_cdm: np.ndarray | None = None
+    #: Where the halves were asked for, each mode's $\Phi_A$ and $\Phi_H$ today, `(2, n_k)`:
+    #: on Einstein--de Sitter, where they are constant, gate (z2) reads the lensing
+    #: transfer against $\Phi_A$ times its geometric integral (v1.7.0).
+    potentials_today: np.ndarray | None = None
 
 
 @dataclass(frozen=True, eq=False)
@@ -462,6 +466,7 @@ def _blocks(plan: _Plan) -> dict:
     if plan.halves:
         blocks["lensing_a"] = np.zeros_like(blocks["lensing"])
         blocks["lensing_h"] = np.zeros_like(blocks["lensing"])
+        blocks["potentials"] = np.zeros((2, plan.k.size))
     return blocks
 
 
@@ -487,6 +492,8 @@ def _mode(plan: _Plan, j: int, blocks: dict) -> None:
             if plan.halves:
                 blocks["lensing_a"][i, j] = -np.trapezoid(half_a * bessel, env.eta)
                 blocks["lensing_h"][i, j] = blocks["lensing"][i, j] - blocks["lensing_a"][i, j]
+        if plan.halves:
+            blocks["potentials"][:, j] = (history.phi_a[-1], history.phi_h[-1])
 
 
 def _certified(plan: _Plan, blocks: dict) -> Transfer:
@@ -512,7 +519,8 @@ def _certified(plan: _Plan, blocks: dict) -> Transfer:
                     lensing_ell=None if lens is None else _frozen(lens),
                     lensing=None if lens is None else _frozen(blocks["lensing"]),
                     lensing_halves=(_frozen(blocks["lensing_a"]), _frozen(blocks["lensing_h"]))
-                    if plan.halves else None, values_cdm=_frozen(cdm))
+                    if plan.halves else None, values_cdm=_frozen(cdm),
+                    potentials_today=_frozen(blocks["potentials"]) if plan.halves else None)
 
 
 def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:

@@ -437,3 +437,22 @@ def test_the_lensing_halves_sum_to_the_lensing_potential():
     a, h = split.lensing_halves
     assert np.allclose(a + h, split.lensing, rtol=0, atol=1e-15 * np.max(np.abs(split.lensing)))
     assert np.max(np.abs(a)) > 0 and np.max(np.abs(h)) > 0
+
+
+def test_einstein_de_sitter_lensing_is_its_geometric_integral():
+    """v1.7.0's (z1) and (z2) on a small grid: with no anisotropic stress the halves are one, and
+    the lensing transfer is -2 Phi_A times its geometric integral by an independent quadrature."""
+    import importlib.util
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / "scripts" / "diagnostic_d52_the_lensed_spectrum.py"
+    spec = importlib.util.spec_from_file_location("d52_for_test", script)
+    d52 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(d52)
+    d52.MODEL, d52.K_MAX = "CDM", 30.0
+    lens = np.array([2, 5, 12, 30, 60])
+    tr = s24.transfer("CDM", configuration=s24.RELEASED, ells=np.array([2, 10]), k_max=30.0,
+                      lensing_ells=lens, halves=True)
+    a, h = tr.lensing_halves
+    assert np.max(np.abs(a - h)) <= 1e-12 * np.max(np.abs(a))
+    z = d52.geometric_check(tr)
+    assert z["misses"][-1] < 1e-4 and z["stress"] < 1e-12

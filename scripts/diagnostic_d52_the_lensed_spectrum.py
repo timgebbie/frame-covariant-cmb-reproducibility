@@ -1,6 +1,6 @@
 r"""D52: v1.6.0's Step 2 on the production route: the lensed spectrum, gates (t), (u), (v), (w).
 
-PLANCK's transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
+The transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
 potential from the same modes on F9's grid, at the two polarisation settings (u) names:
 $\bar f_2=\tfrac1{10}$, the released (`F2_ANISOTROPIC`), and $\tfrac14$ (`F2_POLARISED`). The
 released setting carries its samples to 3000 for (v). Every gate reads the production range,
@@ -26,6 +26,14 @@ $(A_s,n_s)$, over $2\le\ell\le1000$:
   orders beyond the second, (t1) by scaling $\psi$ and (w3) by scaling $A_s$; with one next order
   alone, $\Delta C_\ell(x C^\psi)=xQ_\ell+x^2S_\ell$, (w3) in (t1)'s measure is $8/3$ of (t1).
 
+**On Einstein--de Sitter (v1.7.0)**, where nothing carries an anisotropic stress and the
+potentials are constant: **(z1)** $C^\psi_L$ from $\Phi_A$ alone and from $-\Phi_H$ alone agree to
+$10^{-12}$ of either; **(z2)** the lensing transfer equals $-2\Phi_A(k)$ times its geometric integral,
+$\int_0^{\chi_*}d\chi\,\frac{\chi_*-\chi}{\chi_*\chi}j_L(k\chi)$, taken here by an independent quadrature
+(cumulative Simpson in $x=k\chi$, at two steps), to $10^{-4}$ of its largest over $L\le2000$, and
+the difference falls as the step halves. D52 runs on each background with `--model`, at Planck's
+$(A_s,n_s)$.
+
 The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_s,n_s)$ on the
 released setting, at every $\ell$ to the production's top (rows `delta`), so its zeros and its
 size are read from the bundle. CAMB enters only (t3), as a check run on the bundle's own inputs.
@@ -34,6 +42,7 @@ USAGE
     python scripts/diagnostic_d52_the_lensed_spectrum.py --setting released --chunk 0 --chunks 6
     python scripts/diagnostic_d52_the_lensed_spectrum.py     every chunk, then the record
     python scripts/diagnostic_d52_the_lensed_spectrum.py --replot
+    ... --model LCDM | EdS          another background (v1.7.0)
 """
 
 from __future__ import annotations
@@ -54,12 +63,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _backgrounds as bgs  # noqa: E402
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.background.flrw import PLANCK_A_S, PLANCK_N_S  # noqa: E402
 from functions.spectra import interface as s24  # noqa: E402
 from functions.spectra.decoupling import F2_POLARISED  # noqa: E402
 from functions.spectra.lensing import lensed_change, remap  # noqa: E402
+from scipy.integrate import cumulative_simpson  # noqa: E402
+from scipy.special import spherical_jn  # noqa: E402
 
 CSV_REL = ("diagnostics", "d52-the-lensed-spectrum.csv")
 TXT_REL = ("diagnostics", "d52-the-lensed-spectrum-v1.6.0.txt")
@@ -75,7 +87,9 @@ SETTINGS = {
 }
 OUT = (2, 1000)
 TOLERANCE = {"t1": 0.05, "t2": 1e-3, "t3": 1e-3, "u": 1e-10, "v": 5e-4, "w1": 1e-10,
-             "w2": 1e-10, "s_production": 1e-12}
+             "w2": 1e-10, "s_production": 1e-12, "z1": 1e-12, "z2": 1e-4}
+#: (z2)'s quadrature steps in x = k chi, the second half the first.
+Z2_STEPS = (0.05, 0.025)
 #: The second n_s (w1) reads, inside the envelope.
 SECOND_N_S = 1.0
 
@@ -98,7 +112,7 @@ def _cache() -> Path:
 
 
 def run_chunk(setting: str, chunk: int, chunks: int) -> Path:
-    path = _cache() / f"d52-{_digest(__file__)}-{setting}-{chunk}-of-{chunks}.pkl"
+    path = _cache() / f"d52-{bgs.cache_tag(MODEL)}{_digest(__file__)}-{setting}-{chunk}-of-{chunks}.pkl"
     if not path.exists():
         part = s24.transfer_chunk(MODEL, chunk=chunk, chunks=chunks, **_arguments(setting))
         _cache().mkdir(parents=True, exist_ok=True)
@@ -150,6 +164,9 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
                                       - 2.0 * (one.unlensed + one.second_order_change)
                                       - 2.0 * one.second_order_change) / np.abs(one.unlensed)))
     found["certificate"] = dataclasses.asdict(released.certificate)
+    found["model"] = MODEL
+    if MODEL == "CDM":
+        found["z2"] = geometric_check(released)
     found["truncation"] = one.truncation_sensitivity
     found["lensing_truncation"] = one.lensing_truncation_sensitivity
     rows = []
@@ -173,6 +190,47 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
     change, _ = remap(*s24._remapping_inputs(t_ell, cl, p_ell, cpsi))
     rows += [["delta", "released", float(l), float(change[l])] for l in range(2, TOP + 1)]
     return rows, found
+
+
+def geometric_integral(lens_ell, k, chi_star: float, step: float) -> np.ndarray:
+    r"""$G_L(k)=\int_0^{\chi_*}d\chi\,\frac{\chi_*-\chi}{\chi_*\chi}j_L(k\chi)
+    =\int_0^X\big[\tfrac{j_L(x)}x-\tfrac{j_L(x)}X\big]dx$, $X=k\chi_*$: cumulative Simpson on a grid of
+    `step` in $x$, the last part to $X$ by five-point Gauss--Legendre. Independent of the
+    interface's grid in $\eta$, its Bessel table and its trapezoid."""
+    lens_ell = np.asarray(lens_ell, dtype=int)
+    big_x = np.asarray(k, dtype=float) * chi_star
+    x = np.arange(0.0, float(big_x.max()) + 2.0 * step, step)
+    nodes, weights = np.polynomial.legendre.leggauss(5)
+    out = np.zeros((lens_ell.size, big_x.size))
+    for i, big_l in enumerate(lens_ell):
+        j = spherical_jn(int(big_l), x)
+        over = np.divide(j, x, out=np.zeros_like(j), where=x > 0.0)
+        first, second = cumulative_simpson(over, x=x, initial=0.0), cumulative_simpson(j, x=x, initial=0.0)
+        m = np.minimum((big_x / step).astype(int), x.size - 1)
+        lo = x[m]
+        half = 0.5 * (big_x - lo)
+        xs = lo[:, None] + half[:, None] * (nodes[None, :] + 1.0)
+        js = spherical_jn(int(big_l), xs)
+        tail = half * np.sum(weights[None, :] * js * (1.0 / xs - 1.0 / big_x[:, None]), axis=1)
+        out[i] = first[m] - second[m] / big_x + tail
+    return out
+
+
+def geometric_check(tr: s24.Transfer) -> dict:
+    r"""(z2) on Einstein--de Sitter: the lensing transfer against $-2\Phi_A(k)G_L(k)$ over $L\le2000$,
+    as a share of its largest, at both steps; and how far $\Phi_A+\Phi_H$ is from zero today."""
+    env = s24.environment(MODEL, tr.configuration, K_MAX)
+    chi_star = float(env.background.eta_0) - float(env.eta_star)
+    keep = tr.lensing_ell <= TOP
+    ours = np.asarray(tr.lensing)[keep]
+    phi_a, phi_h = np.asarray(tr.potentials_today)
+    scale = float(np.max(np.abs(ours)))
+    misses = []
+    for step in Z2_STEPS:
+        theirs = -2.0 * phi_a[None, :] * geometric_integral(tr.lensing_ell[keep], tr.k, chi_star, step)
+        misses.append(float(np.max(np.abs(ours - theirs)) / scale))
+    return {"misses": misses, "steps": list(Z2_STEPS), "chi_star": chi_star,
+            "stress": float(np.max(np.abs(phi_a + phi_h)) / np.max(np.abs(phi_a)))}
 
 
 def _read(rows, kind, setting, top):
@@ -242,12 +300,15 @@ def gates(rows, found) -> dict:
         out["halves"] = float(np.max(np.abs(ca - ch) / (0.5 * (ca + ch))))
     else:
         out["halves"] = None
+    if found.get("model") == "CDM":
+        out["z1"] = out["halves"]
+        out["z2"] = found["z2"]["misses"][-1]
     out["largest_change"] = float(np.max(np.abs(full[window]) / c_every[window]))
     return out
 
 
 def _write_csv(rows, found, stamp: str) -> None:
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     with path.open("w", encoding="utf-8", newline="") as fh:
         fh.write(f"# sources: {stamp}\n")
         fh.write(f"# summary: {found!r}\n")
@@ -258,7 +319,7 @@ def _write_csv(rows, found, stamp: str) -> None:
 
 
 def _from_csv():
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     here = _digest(__file__)
     if not path.exists():
         print("REFUSED: no record to replot; run without --replot.")
@@ -285,6 +346,7 @@ def report(rows, found, stamp: str) -> int:
     say(__doc__.split("USAGE")[0].rstrip())
     say()
     say(f"sources: {stamp}")
+    say(f"background: {bgs.NAME[found.get('model', 'PLANCK')]}, at Planck's (A_s, n_s)")
     say(f"modes: {found['k_modes']} to k = {K_MAX:.0f}; production top {found['top']}, "
         f"raised to {found['raised']}")
     say(f"the k grid: dropping its top tenth moves C_l by {found['truncation']:.1e} and "
@@ -308,6 +370,13 @@ def report(rows, found, stamp: str) -> int:
              "w1": "(w1) the interface against the direct route",
              "w2": "(w2) Eq. (90) quadratic in A_s",
              "s_production": "(s) production: the lensed spectrum in the two threadings"}
+    if found.get("model") == "CDM":
+        z = found["z2"]
+        say(f"(z2) the quadrature: {z['misses'][0]:.1e} at step {z['steps'][0]}, "
+            f"{z['misses'][1]:.1e} at {z['steps'][1]} ({'falling' if z['misses'][1] < z['misses'][0] else 'NOT falling'}); "
+            f"chi_* = {z['chi_star']:.5f}; Phi_A + Phi_H today, at most {z['stress']:.1e} of Phi_A")
+        names["z1"] = "(z1) Einstein-de Sitter: the halves' C^psi_L agree"
+        names["z2"] = "(z2) Einstein-de Sitter: the lensing transfer is its geometric integral"
     sound = True
     for key, name in names.items():
         value = g[key]
@@ -316,19 +385,26 @@ def report(rows, found, stamp: str) -> int:
             sound = False
             continue
         ok = value < TOLERANCE[key]
+        if key == "z2":
+            z = found["z2"]
+            ok = ok and z["misses"][1] < z["misses"][0]
         sound &= ok
         say(f"{'PASS' if ok else 'FAIL'}  {name}: {value:.2e} against {TOLERANCE[key]:.0e}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    ROOT.joinpath(*bgs.txt_rel(TXT_REL, MODEL)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if sound else 1
 
 
 def main() -> int:
+    global MODEL
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--model", default="PLANCK", choices=bgs.CHOICES,
+                    help="the background (v1.7.0); Planck's records keep their names")
     ap.add_argument("--setting", choices=sorted(SETTINGS))
     ap.add_argument("--chunk", type=int)
     ap.add_argument("--chunks", type=int, default=CHUNKS)
     ap.add_argument("--replot", action="store_true")
     args = ap.parse_args()
+    MODEL = bgs.key(args.model)
     if args.chunk is not None:
         if args.setting is None:
             ap.error("--chunk needs --setting")
