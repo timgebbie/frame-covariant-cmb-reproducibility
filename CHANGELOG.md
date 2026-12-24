@@ -3,7 +3,22 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
-## [Unreleased] — v1.6.0 in preparation
+## [1.6.0] — 2026-12-24
+
+### The release commit
+
+- **Version stamps to v1.6.0**, dated 24 December 2026: the README's labels
+  and its *Last release* paragraph, `CITATION.cff`, and the supplement's
+  computational version line.
+- **The release status:** v1.6.0's four rows promoted to S with their evidence
+  (Steps 1, 2 and 3, and S24's interface), and its gate reads none.
+- **`RELEASE-NOTES-v1.6.0.md`** at the root, with P1-T's section "v1.6.0 and
+  Paper 1"; v1.5.1's notes moved to `release-notes/`.
+- **T-222** recorded: D48's score (ii) fails on two low-k modes, where the
+  exit's period runs past the present; it is a stated limit, registered for a
+  later release.
+- The pending-ruling test now states that it assumes a development tree, so it
+  holds on a release tree too.
 
 ### Supplement v1.6.15 and the README: the numbers the regeneration moved
 - **Five of D44's quoted numbers restated** in the supplement, all at

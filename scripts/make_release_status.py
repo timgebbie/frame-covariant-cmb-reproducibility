@@ -431,23 +431,57 @@ ARTEFACTS: list[Artefact] = [
                   "1.65e-5 and 1.41e-6 against 1e-4; (iii); (iv), no verdict "
                   "changed"),
 
-    # ---- v1.6.0: the second order in the shear (moved 25 November) --------
-    Artefact("the quartic contribution and the nonlinear couplings", "P", "v1.6.0",
-             blocks=("gated on Paper 1 (S2)",
-                     "the interface spec S24 is accepted but not frozen (S25)",
-                     "scored against the A-5 baseline as v1.5.1 leaves it")),
-    Artefact("the factorised interface of S24 (named bundle1-v1.5.0 there)", "C", "v1.6.0",
+    # ---- v1.6.0: the second order in the shear, registered in sec:v160-construction ----
+    # Promoted to S by the release commit (24 December 2026): built in the tree
+    # before it, every stamped artefact regenerated under it (4290726), and
+    # scored as registered by supplement v1.6.14 (8c1ef3e).
+    Artefact("the second order in the shear: Paper 1's O(eps^2 ell) couplings, and lensing as "
+             "the hierarchy's own route", "S", "v1.6.0",
+             module="functions.spectra.drift_control",
+             objects=("drift_rows", "second_order_sky", "target_sky", "PAIRS", "PAIRS_SECOND"),
+             script="scripts/diagnostic_d49_the_drift_control.py",
+             tests=("test_q_the_drift_is_its_target_with_the_gradient_through_position",
+                    "test_r_the_halves_carry_their_signs",
+                    "test_p_the_source_is_bilinear",
+                    "test_the_rows_are_the_transverse_derivative"),
+             note="Step 1 (D49): the hierarchy's drift against each source lensed by "
+                  "its own psi, (q) 3.8e-11 and (r) 1.9e-11 against 1e-2 on 36 pairs; "
+                  "the remainder recorded (D53), the time delay plus a few per cent"),
+    Artefact("the frame relabelled at second order, gate (s)", "S", "v1.6.0",
+             module="functions.spectra.frame_control",
+             objects=("shear_rows", "cdm_second_order_sky", "relabelling", "emission"),
+             script="scripts/diagnostic_d51_the_frame_control.py",
+             tests=("test_the_shear_rows_sum_to_the_direction_space_operator",
+                    "test_each_shear_row_is_needed",
+                    "test_the_cdm_sections_carry_the_hubble_term_and_the_solve_meets_the_cdm_equation"),
+             note="Step 3 (D51): the CDM threading's drift, relabelled at the receiver, "
+                  "is the Newtonian one less the emitter's term, both orderings; the "
+                  "control misses by at least 0.39 of the drift"),
+    Artefact("lensing as a whole-sky remapping on the production route, gates (t) to (w)", "S",
+             "v1.6.0",
+             module="functions.spectra.lensing",
+             objects=("remap", "lensed_change", "second_order_change", "cross_second_order_change"),
+             script="scripts/diagnostic_d52_the_lensed_spectrum.py",
+             tests=("test_the_variance_is_conserved",
+                    "test_halving_the_deflection_quarters_the_change",
+                    "test_it_is_cambs_correlation_function_lensing",
+                    "test_the_second_order_change_is_the_remappings_first_order"),
+             note="Step 2 (D52): (t1) 3.78e-2, (t2) 6.31e-4, (t3) 3.82e-10 against CAMB's "
+                  "method on the bundle's own inputs, (u), (v) 8.19e-5, (w1), (w2), (w3) "
+                  "recorded at 2.47 times (t1); the source-distance bias below 7.3e-6 (D50)"),
+    Artefact("the factorised interface of S24 (named bundle1-v1.5.0 there)", "S", "v1.6.0",
              module="functions.spectra.interface",
              objects=("transfer", "spectrum", "RELEASED", "Certificate", "Provenance"),
+             script="scripts/diagnostic_d52_the_lensed_spectrum.py",
              tests=("test_the_transfer_is_the_released_line_of_sight",
                     "test_a_s_enters_exactly_linearly",
-                    "test_a_k_grid_short_of_the_damping_scale_is_refused"),
-             note="option (a): transfer once per background, spectrum per "
-                  "(A_s, n_s), with certificate, envelope, configuration and "
-                  "provenance on every result",
-             blocks=("the quartic waits for v1.6.0's lensing, which acts after "
-                     "the primordial step",
-                     "exercised at release scale when F9 draws through it")),
+                    "test_a_k_grid_short_of_the_damping_scale_is_refused",
+                    "test_w1_the_lensed_spectrum_at_twice_a_s"),
+             note="option (a): transfer once per background, spectrum per (A_s, n_s), "
+                  "lensed after the primordial step, with certificate, envelope, "
+                  "configuration and provenance, at release scale in D52; gate (o), "
+                  "scripts/check_containment.py: bit for bit against F9 on three "
+                  "backgrounds in both threadings"),
 ]
 
 #: What each release is waiting on, beyond its own artefacts.
@@ -466,10 +500,9 @@ GATES: dict[str, tuple[str, ...]] = {
     "v1.5.1": ("none. The registered test of sec:release-v151 passes: "
                "(i) as restated, (ii) to (iv), on D48, D46 and D47, with "
                "every gate of v1.5.0 keeping its verdict",),
-    "v1.6.0": ("Paper 1 (S2)", "v1.2.0, because a correction can only be read "
-               "where the thing it corrects is already right",
-               "v1.5.1, the A-5 baseline with the exit corrected, that the "
-               "shear couplings are scored against"),
+    "v1.6.0": ("none. The registered test of sec:v160-construction passes: "
+               "(n) to (w), scored by supplement v1.6.14 on D49 to D53 and gate (o); "
+               "D48's score (ii) fails on two low-k modes, a stated limit (T-222)",),
 }
 
 #: **The R -> S promotion is part of the release act, not a follow-up.**

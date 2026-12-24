@@ -1,16 +1,17 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.6.0-dev** — the second order in the shear, the release this
+Version: **v1.6.0** — the second order in the shear, the release this
 repository is named for: Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings,
 the products of two first-order quantities that the linearised hierarchy
 drops. They are the $1+3$ hierarchy's own route to gravitational lensing, so
 the expected result is standard lensing and nothing beyond it: a contribution
 to $C_\ell$ that is quartic in $\Phi$. The supplement registered the test before
 any of it was built, and every gate passes as it scores them.
-**Last release: v1.5.1** — 10 December 2026: a patch to v1.5.0. The
-photons' exit from the potential's constraints is decided over a period, so
-that it no longer depends on where in an oscillation it falls (T-217); every
-registered score holds, and no gate's verdict changed.
+**Last release: v1.6.0** — 24 December 2026. The previous release, v1.5.1
+(tagged 2026-12-10), was a patch to v1.5.0: the photons' exit from the
+potential's constraints decided over a period, so that it no longer
+depended on where in an oscillation it fell (T-217); every registered
+score held, and no gate's verdict changed.
 
 Supplement: **v1.6.15** — `supplementary-materials/main.tex`, rendered as
 `SUPPLEMENTARY-MATERIAL-v1.6.15.pdf`. The supplement has its own version line.
@@ -657,7 +658,7 @@ correction moves, and changes no gate's verdict.
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | D10, F11 · released |
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
-| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · **current** |
+| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -742,7 +743,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.6.0-dev
+## Current situation: v1.6.0
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -1121,7 +1122,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.5.1; this tree is v1.6.0-dev.** Every artefact carries a
+**Released as v1.6.0; this tree is v1.6.0.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1156,9 +1157,9 @@ This file does not assert where the released tag sits. The repository carries
 that, so this file carries the check (T-30):
 
 ```
-git tag --list v1.5.1                                  # does it exist
-git log --oneline -1 v1.5.1                            # where does it point
-git merge-base --is-ancestor v1.5.1 HEAD; echo $?      # 0 if it is behind the tip
+git tag --list v1.6.0                                  # does it exist
+git log --oneline -1 v1.6.0                            # where does it point
+git merge-base --is-ancestor v1.6.0 HEAD; echo $?      # 0 if it is behind the tip
 ```
 
 `PORTABLE-MANIFEST-SHA256.txt` is the manifest that binds: it excludes the

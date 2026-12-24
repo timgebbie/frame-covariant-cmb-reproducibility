@@ -13609,3 +13609,21 @@ names, in version order (`releases()`), and `tests/test_release_status.py`
 holds three things: every release an artefact names has a section, the order
 is by version and not by string (v1.10.0 after v1.9.0, which the sequence
 reaches), and the committed file is the one the register renders.
+
+## T-222 — The photons' exit fails score (ii) on two low-k modes where its period runs past the present
+
+Raised 2026-12-24, in v1.6.0's regeneration. D48's score (ii) holds the
+three-slot transfer either side of the exit against the photons kept to
+$\eta_0$, below $10^{-4}$ of the mode's largest. Supplement v1.5.6 added every
+mode of F9's grid below $k=30$ to its sample for this regeneration. On both
+paths two of them fail: $k=3.063$ at $2.2\times10^{-4}$ and $k=3.398$ at
+$1.6\times10^{-4}$. Their neighbours are $5\times10^{-5}$ at $k=2.73$ and
+$7\times10^{-5}$ at $k=3.73$, and the score is zero below $k=2$. D48's grid
+rows put the exit at $\eta=2.39$ and $2.27$: from $k\simeq2$ to 5 the period
+$2\pi/k$ over which the exit's mean is taken runs past $\eta_0$, and the
+score peaks inside that band. Scores (i-a) and (i-b) hold there, so the exit
+is the mode's own; what the band shows is that a period-mean exit cannot be
+decided where less than a period remains. v1.5.1's sample stopped above
+$k=30$ and did not see it; v1.6.0 inherits it and does not make it. Recorded
+as a failed score and a stated limit of v1.6.0 (supplement v1.6.14), and
+registered for a later release.
