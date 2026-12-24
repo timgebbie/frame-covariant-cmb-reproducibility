@@ -455,4 +455,4 @@ def test_einstein_de_sitter_lensing_is_its_geometric_integral():
     a, h = tr.lensing_halves
     assert np.max(np.abs(a - h)) <= 1e-12 * np.max(np.abs(a))
     z = d52.geometric_check(tr)
-    assert z["misses"][-1] < 1e-4 and z["stress"] < 1e-12
+    assert z["misses"][-1] < 1e-4 and z["steps_agree"] < 1e-6 and z["stress"] < 1e-12

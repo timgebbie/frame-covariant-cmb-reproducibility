@@ -26,7 +26,7 @@ remapping carries past its top: gate (t2). The change is first order in
 $C^\psi$ at small deflection and exact in $\sigma^2$, so halving $\psi$ quarters it
 up to the next order: gate (t1).
 
-**Eq. (90)'s second-order change** is the same sum linearised in $C^\psi$:
+**Eq. (78)'s second-order change** is the same sum linearised in $C^\psi$:
 $X_\ell^2\to1-\tfrac12\ell(\ell+1)\sigma^2$ and the $C_{\rm gl,2}$ term to its first
 order, the $C_{\rm gl,2}^2$ term dropped. Both $\sigma^2$ and $C_{\rm gl,2}$ are linear in
 $C^\psi$, so it is exactly bilinear in the two spectra, and quadratic in $A_s$
@@ -53,7 +53,7 @@ NODES_PER_MULTIPOLE = 1.4
 def remap(cl: np.ndarray, cl_psi: np.ndarray, *,
           nodes: int | None = None) -> tuple[np.ndarray, np.ndarray]:
     r"""The remapping's change $\tilde C_\ell-C_\ell$ to all orders in $\sigma^2$, and
-    Eq. (90)'s second-order change, for $\ell=0\ldots\ell_{\max}$.
+    Eq. (78)'s second-order change, for $\ell=0\ldots\ell_{\max}$.
 
     `cl` and `cl_psi` are the raw temperature and lensing-potential spectra,
     indexed by $\ell$ from 0, of one length $\ell_{\max}+1$; their $\ell<2$
@@ -83,7 +83,7 @@ def remap(cl: np.ndarray, cl_psi: np.ndarray, *,
             cg2 += weight_psi[l] * dm11
 
     # 2. The change in the correlation function, the unlensed part subtracted: to
-    #    all orders in sigma^2, and its first order in C^psi, Eq. (90).
+    #    all orders in sigma^2, and its first order in C^psi, Eq. (78).
     dxi = np.zeros(n)
     dxi_2 = np.zeros(n)
     for l, p, dm11, d2m2 in zip(range(lmax + 1), _d(0, 0, lmax, x), _d(1, -1, lmax, x),
@@ -118,7 +118,7 @@ def lensed_change(cl: np.ndarray, cl_psi: np.ndarray, *,
 
 def second_order_change(cl: np.ndarray, cl_psi: np.ndarray, *,
                         nodes: int | None = None) -> np.ndarray:
-    r"""Eq. (90)'s change, first order in $C^\psi$ (`remap`)."""
+    r"""Eq. (78)'s change, first order in $C^\psi$ (`remap`)."""
     return remap(cl, cl_psi, nodes=nodes)[1]
 
 
@@ -134,7 +134,7 @@ def deflection_variance(cl_psi: np.ndarray) -> float:
 
 def cross_second_order_change(cl: np.ndarray, cl_psi: np.ndarray, zero_lag: float, *,
                               nodes: int | None = None) -> np.ndarray:
-    r"""Eq. (90)'s change for two sources lensed by two potentials, $\psi_s$ and $\psi_{s'}$.
+    r"""Eq. (78)'s change for two sources lensed by two potentials, $\psi_s$ and $\psi_{s'}$.
 
     `cl` is the sources' cross spectrum $C^{ss'}_\ell$ and `cl_psi` the deflections' cross
     spectrum $C^{\psi_s\psi_{s'}}_L$; `zero_lag` is

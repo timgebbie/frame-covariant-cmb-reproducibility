@@ -3,7 +3,7 @@ r"""D50: v1.6.0's source-distance record, each part of the sky lensed by its own
 The production remaps the whole unlensed sky by the recombination kernel. Here the sky is split
 by where the line of sight lays it down (`functions.spectra.source_distance`): the recombination
 shell, lensed at $\chi_*$ as the production lenses it, and late shells equal in $\chi$ to the
-observer, each lensed by its own $\psi_s$ at its middle, every pair of shells by Eq. (90)
+observer, each lensed by its own $\psi_s$ at its middle, every pair of shells by Eq. (78)
 generalised to cross spectra. The record is the difference from the production's single
 remapping over $\ell=2$ to 1000, as a share of $C_\ell$, at Planck's $(A_s,n_s)$.
 Registered as recorded and not gated, expected below $10^{-3}$ of $C_\ell$. **The record is an
@@ -13,7 +13,7 @@ split lenses them too near and overstates the bias. It is printed at 16 late she
 beside, not converged. The recombination shell is lensed at $\chi_*$ in both the record and the
 production, so the visibility's own width in distance is not in the secondary record.
 
-**The primary part (v1.7.0, A)**, recorded beside it: the recombination shell split at the
+**The primary part (v1.7.0)**, recorded beside it: the recombination shell split at the
 visibility's quantiles into 2, 4 and 8 parts, each lensed by its own kernel, less the shell's own
 remapping at $\chi_*$, as a share of $C_\ell$ (`source_distance.primary_record`). D50 runs on each
 background with `--model`.
@@ -144,6 +144,11 @@ def score(st: sd.ShellTransfers) -> tuple[list[list[float]], dict]:
         "primary": {n: (float(np.max(np.abs(r.record))), int(ell[np.argmax(np.abs(r.record))]))
                     for n, r in primary.items()},
         "primary_partition": max(r.partition for r in primary.values()),
+        "primary_steps": [float(np.max(np.abs(primary[b].record - primary[a].record)))
+                          for a, b in zip(sd.PARTS, sd.PARTS[1:])],
+        "shares": {n: [float(s) for s in st.split.part_shares[n]] for n in sd.PARTS},
+        "chi2_secondary": {n: sd.accumulated_chi2(ell, r.record) for n, r in by_level.items()},
+        "chi2_primary": {n: sd.accumulated_chi2(primary[n].ell, primary[n].record) for n in sd.PARTS},
         "part_distances": {n: [float(c) for c in st.split.part_distances[n]] for n in sd.PARTS},
         "model": MODEL,
     }
@@ -225,12 +230,19 @@ def report(found: dict, stamp: str) -> int:
         "production; the visibility's own width is the primary part, below")
     primary = found["primary"]
     finest_parts = max(primary, key=int)
-    say(f"RECORDED  the primary source-distance bias (A): the recombination shell at the "
+    say(f"RECORDED  the primary source-distance bias: the recombination shell at the "
         f"visibility's quantiles, worst {primary[finest_parts][0]:.1e} of C_l at {finest_parts} "
         f"parts (l = {primary[finest_parts][1]}), "
         + ", ".join(f"{primary[n][0]:.1e} at {n}" for n in sorted(primary, key=int)
                     if n != finest_parts)
         + f"; the parts sum to the shell to {found['primary_partition']:.1e}")
+    steps = found["primary_steps"]
+    say("  between levels: " + ", ".join(f"{a} to {b} parts {s:.1e}" for (a, b), s in zip(
+        zip(sd.PARTS, sd.PARTS[1:]), steps)) + (
+        "; converging" if all(x > y for x, y in zip(steps, steps[1:])) else "; NOT yet converging"))
+    say("  each part's share of W at the shell's edge, against 1/n: " + "; ".join(
+        f"{n}: " + ", ".join(f"{s:.3f}" for s in found["shares"][n])
+        for n in sorted(found["shares"], key=int)))
     say("  the parts' lensing distances, far to near: " + "; ".join(
         f"{n}: " + ", ".join(f"{c:.4f}" for c in found["part_distances"][n])
         for n in sorted(found["part_distances"], key=int)) + f" (chi_* = {found['chi_star']:.4f})")
@@ -238,6 +250,11 @@ def report(found: dict, stamp: str) -> int:
         f"upper bound falling with the split ("
         + ", ".join(f"{levels[n][0]:.1e} at {n}" for n in sorted(levels, key=int) if n != finest)
         + f"); {'below' if bound < EXPECTED else 'NOT below'} the expected {EXPECTED:.0e}")
+    say("the noise over l = 2 to 1000, the accumulated Delta chi^2 = sum (2l+1)/2 (Delta C_l/C_l)^2 "
+        "(enters the production path at 0.1): the secondary " + ", ".join(
+            f"{found['chi2_secondary'][n]:.1e} at {n} shells" for n in sorted(found["chi2_secondary"], key=int))
+        + "; the primary " + ", ".join(
+            f"{found['chi2_primary'][n]:.1e} at {n} parts" for n in sorted(found["chi2_primary"], key=int)))
     say(f"{'PASS' if sound else 'FAIL'}  the split sums back to the released transfer and "
         f"spectrum, below {CLOSURE:.0e}")
     ROOT.joinpath(*bgs.txt_rel(TXT_REL, MODEL)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

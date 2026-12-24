@@ -69,7 +69,7 @@ def test_a_chunked_computation_merges_to_the_whole():
 
 
 def test_the_recombination_shell_splits_at_the_visibilitys_quantiles():
-    """v1.7.0's A: the parts' edges lie inside the shell, on the grid, at W_r i/8; each level's
+    """v1.7.0's primary source-distance bias: the parts' edges lie inside the shell, on the grid, at W_r i/8; each level's
     distances fall from far to near and bracket chi_*; the parts sum to the shell."""
     env = s24.environment("PLANCK", s24.RELEASED, K_MAX)
     sp = sd.split(env)

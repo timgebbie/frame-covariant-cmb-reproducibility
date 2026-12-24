@@ -20,8 +20,8 @@ being possible.
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 14 | a chosen literal whose convergence has been measured, with the number stated. |
-| **described** | 22 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 48 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **described** | 23 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
+| **index** | 49 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -413,7 +413,7 @@ at k = 200 and 5e-14 at k = 30. D46 repeats the comparison on the potential.
 
 ### `late` — the far edges of the late shells, equal in chi from the recombination shell's edge to the observer
 
-`functions/spectra/source_distance.py:110`, `np.arange`
+`functions/spectra/source_distance.py:115`, `np.arange`
 
 At the finest of LEVELS, 4, 8 and 16 late shells; the coarser are sums of the
 finest. D50 records the source-distance record at each level and their
@@ -423,7 +423,7 @@ rounding (D50 and tests/test_source_distance.py).
 
 ### `middles` — each late shell's lensing distance, its middle in chi
 
-`functions/spectra/source_distance.py:93`, `np.arange`
+`functions/spectra/source_distance.py:98`, `np.arange`
 
 The split's one approximation: a shell's sources are lensed at its middle.
 Measured with the shells' edges, by D50's three levels.
@@ -467,7 +467,7 @@ side of anything the grid could contribute.
 
 ### `x` — (z2)'s independent quadrature in x = k chi, at steps 0.05 and 0.025
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:202`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:203`, `np.arange`
 
 Cumulative Simpson, the last part to X by five-point Gauss-Legendre. On a
 small Einstein-de Sitter grid the two steps agree to 3e-9 of the transfer's largest,
@@ -481,7 +481,7 @@ against a residual of 3.6e-6, which is the transfer's own trapezoid in eta.
 four external recursions match at 1e-13 to 1e-14 at scale exactly 1, which no
 under-resolved grid produces.
 
-## described — 22
+## described — 23
 
 ### `offsets` — the patch's pixels, n across `side`, as angles from its centre (the aberration's map)
 
@@ -492,9 +492,9 @@ multipoles to pi/pixel, about 9200, past the spectra's top of 2000 (moved from F
 script, v1.7.0). D54 reads its scale from this grid's Jacobian, which matches
 gamma (1 + beta cos theta) to 1e-6 (tests/test_patch.py).
 
-### `cuts` — the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, A)
+### `cuts` — the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, the primary source-distance bias)
 
-`functions/spectra/source_distance.py:127`, `np.arange`
+`functions/spectra/source_distance.py:135`, `np.arange`
 
 Quantiles of the accumulated opacity, at 2, 4 and 8 parts; the edges fall on
 the environment's own grid, which raises if it does not resolve them. The record is
@@ -625,6 +625,14 @@ Not a quadrature: the solve's own output grid, from eta_* to eta_0 in
 resolution and its value a relative error below 1e-6 there; the dipole is
 interpolated at 3, 10 and 30 eta_*.
 
+### `fine` — (z2)'s record of the residual: the transfer's eta grid made four times finer
+
+`scripts/diagnostic_d52_the_lensed_spectrum.py:238`, `np.arange`
+
+Linear in the grid's index, so it keeps the grid's own clustering. Recorded and not gated:
+on a small Einstein-de Sitter grid the trapezoid's miss falls from 3.3e-6 on the transfer's grid
+to 2.1e-7 on this one, second order, which places (z2)'s residual in the transfer's trapezoid.
+
 ### `k` — the k quadrature grid for the Sachs-Wolfe limit
 
 `scripts/diagnostic_d5_sachs_wolfe.py:77`, `np.arange`
@@ -675,7 +683,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 48
+## index — 49
 
 ### `phase` — the i^ell phase factor
 
@@ -758,19 +766,19 @@ well conditioned.
 
 ### `ell` — the record's multipoles
 
-`functions/spectra/source_distance.py:385`, `np.arange`
+`functions/spectra/source_distance.py:407`, `np.arange`
 
 Exact integers from 2 to the temperature's last sample, at most 1000 (RECORD_ELL).
 
 ### `multipole` — every multipole the cross spectra are splined to
 
-`functions/spectra/source_distance.py:275`, `np.arange`
+`functions/spectra/source_distance.py:289`, `np.arange`
 
 Exact integers from 2 to the last sample, as the interface's remapping inputs.
 
 ### `todo` — the modes a chunk of the shells' transfers computes
 
-`functions/spectra/source_distance.py:217`, `np.arange`
+`functions/spectra/source_distance.py:231`, `np.arange`
 
 Indices into the interface's own grid of modes; a chunk takes every n-th.
 
@@ -873,12 +881,18 @@ Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ell` — every multipole of the remapping's inputs, as the interface splines them
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:249`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:269`, `np.arange`
 
 Exact integers from 0 to the remapping's top; the samples themselves are
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
 setting by the same steps of 15 and 25, whose interpolation the certificate
 measures.
+
+### `sampled` — the six modes (z2)'s record of the residual reads, evenly across the grid of modes
+
+`scripts/diagnostic_d52_the_lensed_spectrum.py:239`, `np.linspace`
+
+Indices into the transfer's own grid of modes.
 
 ### `ELLS` — the multipoles criterion 5a is stated over
 
@@ -978,7 +992,7 @@ splines the remapping's inputs.
 
 ### `ell` — F13's multipoles, 2 to 2000
 
-`scripts/figure_f13_closed_form.py:71`, `np.arange`
+`scripts/figure_f13_closed_form.py:78`, `np.arange`
 
 Exact integers, the remapping's outputs.
 

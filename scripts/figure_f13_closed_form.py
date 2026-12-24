@@ -43,6 +43,13 @@ D52_CSV = ("diagnostics", "d52-the-lensed-spectrum.csv")
 #: The remapping's inputs, read to D52's raised top, return the change to here.
 INPUTS, OUT_TOP = 3000, 2000
 ORDER = ("PLANCK", "LCDM", "CDM")
+#: The recovered range ends here; above it F13 shows the map acting on the bundle's own spectrum
+#: (the damping tail is v1.11.0's).
+RECOVERED = 1000
+#: The inputs cut here instead, to state the figure's accuracy at its top.
+SHORT = 2500
+#: A smooth term enters the production path where its accumulated Delta chi^2 reaches this.
+CHI2_ENTERS = 0.1
 DPI = 170
 
 
@@ -70,8 +77,17 @@ def curves(model: str) -> dict:
     full, second = remap(cl, cpsi)
     ell = np.arange(2, OUT_TOP + 1)
     sigma = math.sqrt(deflection_variance(cpsi))
-    return {"ell": ell, "beyond": (full - second)[ell] / cl[ell], "sigma": sigma,
-            "edge": 1.0 / sigma}
+    beyond = (full - second)[ell] / cl[ell]
+    # The figure's accuracy at its top: the same with the inputs stopping at SHORT.
+    cl_s, cpsi_s = s24._remapping_inputs(*picked("T"), *picked("psi"), top=SHORT)
+    full_s, second_s = remap(cl_s, cpsi_s)
+    beyond_s = (full_s - second_s)[ell] / cl_s[ell]
+    chi2 = np.cumsum(0.5 * (2.0 * ell + 1.0) * beyond**2)
+    reach = np.nonzero(chi2 >= CHI2_ENTERS)[0]
+    return {"ell": ell, "beyond": beyond, "sigma": sigma, "edge": 1.0 / sigma,
+            "chi2_1000": float(chi2[ell <= RECOVERED][-1]), "chi2_2000": float(chi2[-1]),
+            "reaches": int(ell[reach[0]]) if reach.size else None,
+            "inputs_move": float(np.max(np.abs(beyond - beyond_s)))}
 
 
 def _write_csv(found: dict, stamp: str) -> None:
@@ -79,6 +95,11 @@ def _write_csv(found: dict, stamp: str) -> None:
         fh.write("# F13: (all-orders change - Eq. (78)) / C_l on each background; sigma in rad.\n")
         fh.write(f"# sources: {stamp}\n")
         fh.write("# sigma: " + ", ".join(f"{m}={found[m]['sigma']:.6e}" for m in ORDER) + "\n")
+        for m in ORDER:
+            f = found[m]
+            fh.write(f"# {m}: Delta chi^2 {f['chi2_1000']:.6e} to l = {RECOVERED}, "
+                     f"{f['chi2_2000']:.6e} to l = {OUT_TOP}; reaches {CHI2_ENTERS} at l = "
+                     f"{f['reaches']}; inputs to {SHORT} move it by {f['inputs_move']:.3e} of C_l\n")
         fh.write("ell," + ",".join(f"beyond_{bgs.SUFFIX[m] or 'planck'}" for m in ORDER) + "\n")
         for i, l in enumerate(found[ORDER[0]]["ell"]):
             fh.write(f"{l}," + ",".join(f"{found[m]['beyond'][i]:.12e}" for m in ORDER) + "\n")
@@ -101,6 +122,9 @@ def main() -> int:
         if f["edge"] <= OUT_TOP:
             ax.axvline(f["edge"], color=SERIES[i], linestyle=SERIES_DASH[i], linewidth=0.8,
                        alpha=0.8)
+    ax.axvline(RECOVERED, color=INK["muted"], linestyle=(0, (1.0, 2.0)), linewidth=0.8)
+    ax.text(RECOVERED + 15, 2e-7, "recovered range ends;\nabove, the map on the\nbundle's own spectrum",
+            fontsize=6.8, color=INK["muted"], va="bottom")
     ax.set_yscale("log")
     ax.set_xlim(2, OUT_TOP)
     ax.set_ylim(1e-7, 1.0)
@@ -123,7 +147,9 @@ def main() -> int:
         at = int(np.argmin(np.abs(f["ell"] - min(f["edge"], OUT_TOP))))
         print(f"{bgs.NAME[m]}: sigma = {math.degrees(f['sigma']) * 60:.2f} arcmin, l sigma = 1 at "
               f"l = {f['edge']:.0f}; beyond (78) at l = 1000: {abs(f['beyond'][998]):.2e} of C_l, "
-              f"at l = {f['ell'][at]}: {abs(f['beyond'][at]):.2e}")
+              f"at l = {f['ell'][at]}: {abs(f['beyond'][at]):.2e}; Delta chi^2 {f['chi2_1000']:.1e} to "
+              f"l = {RECOVERED}, {f['chi2_2000']:.1e} to {OUT_TOP}, reaching {CHI2_ENTERS} at l = "
+              f"{f['reaches']}; inputs to {SHORT} move it by {f['inputs_move']:.1e} of C_l")
     return 0
 
 

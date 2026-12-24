@@ -17,25 +17,46 @@ regeneration (every stamp reads all of `functions/`).
 - **(z1), (z2).** The interface stores each mode's $\Phi_A$ and $\Phi_H$ today with the halves.
   On Einstein-de Sitter D52 gates the halves' $C^\psi_L$ to $10^{-12}$ and the lensing transfer
   against $-2\Phi_A$ times its geometric integral by an independent quadrature to $10^{-4}$.
-- **S1, each threading's parts.** D49 records the Newtonian halves' skies; D51 the CDM threading's
+- **Each threading's attribution.** D49 records the Newtonian halves' skies; D51 the CDM threading's
   three, the sections' conformal factor, the shear's aberration and the tilt
   (`frame_control.cdm_second_order_sky(parts=...)`), as shares of the drift.
-- **A, the primary source-distance bias.** `source_distance` splits the recombination shell at
+- **The primary source-distance bias.** `source_distance` splits the recombination shell at
   the visibility's quantiles into 2, 4 and 8 parts, each lensed by its own kernel
   (`primary_record`); D50 records it beside the secondary part.
 - **The ladder, D55.** D49's scoring is split into the skies a pair reads, computable on every
   $n$-th row of the sky, and their assembly (one part reproduces the earlier scores bit for
   bit). D55 runs $k_T=60$, 120, 240 on each background, in 1, 2 and 8 parts, and records the
   rank to which the control is shown converged.
-- **S2, the observer's own frame, D54.** `functions/spectra/patch.py` is the key figure's patch,
+- **The observer's own frame, D54.** `functions/spectra/patch.py` is the key figure's patch,
   moved out of F12 (its lensed patch bit for bit), with the exact aberration and Doppler between
   two four-velocities at the receiver applied as a remapping. D54 records the local scale, the
   Doppler factor and the modes' decorrelation at five angles from the motion.
-- **B, F13.** The whole-sky remapping's change less Eq. (78)'s closed form on each background,
+- **The finite map against its closed form, F13.** The whole-sky remapping's change less Eq. (78)'s closed form on each background,
   $\ell\sigma=1$ marked from each background's own lensing potential, cosmic variance shaded.
 - **Gate (x), D56.** `scripts/check_release_containment.py` computes Planck's production transfer
   with this tree's code and with a reference tree's, each in its own process, mode by mode;
   T-222's modes are listed with their moves, and every other mode must agree bit for bit.
+- **Settled before the packages, from the held stack's review.**
+  - (z2)'s reference is read as converged when its two quadrature steps agree to below
+    $10^{-6}$ of the transfer's largest, a hundredth of the gate. D52 records where the residual
+    comes from: the transfer's own trapezoid in $\eta$, which falls fourfold squared on a grid
+    four times finer.
+  - The primary source-distance bias lenses each part at the middle of what it contains (where
+    $W$ reaches the middle of its own snapped edges, the coarser parts unions of the finest),
+    prints each part's share of $W$ against $1/n$, and prints the steps between levels and
+    whether they converge.
+  - The noise over a range is the accumulated $\Delta\chi^2=\sum_\ell\tfrac12(2\ell+1)
+    (\Delta C_\ell/C_\ell)^2$ (`source_distance.accumulated_chi2`), a term entering the production
+    path at 0.1. D50 prints it for the secondary and the primary parts at each level, and F13 for
+    the orders beyond the second over $\ell\le1000$ and $\ell\le2000$, with the multipole where
+    it reaches 0.1. F13 marks $\ell=1000$, where the recovered range ends, and records how far its
+    curve moves with the inputs stopped at 2500.
+  - D56 reads (x)'s third clause: on every mode T-222 keeps, the transfer equals its own
+    reference with the photons kept to $\eta_0$, bit for bit.
+  - Paper 1 is cited by v1.2.5's numbers in P1-B's code: Eqs. (42), (50), (61), (64) and (78)
+    where v1.1.6's were (53), (61), (72), (75) and (90).
+  - v1.7.0's planning letters are gone from the code, the records and the register: each thing
+    is named by what it is.
 - **The interface's remapping prose** is restated from the bundle's own records (gate (v) and the
   interpolation measure in D52), where it had been sized on a comparator's spectra.
 

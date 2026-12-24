@@ -19,7 +19,7 @@ to rounding; `ShellTransfers.closure` is that sum's worst miss. A shell's kernel
 the split's one approximation, and the record is computed at two levels, `LEVELS`, the second
 twice as fine, so the approximation is measured rather than assumed.
 
-**The record.** Each pair of shells changes by Eq. (90) generalised to cross spectra
+**The record.** Each pair of shells changes by Eq. (78) generalised to cross spectra
 (`lensing.cross_second_order_change`): the sources' cross spectrum, the deflections' cross spectrum,
 and each source's own deflection variance at zero lag. The record is that sum less the
 production's single remapping of the same sky. The recombination shell's own pair is lensed
@@ -27,11 +27,13 @@ identically by both and cancels exactly, so only pairs with a late shell are com
 production's share of them is one remapping of the sky less the recombination shell's own part.
 The temperature and the deflection are taken as uncorrelated, as in the production.
 
-**The primary part (v1.7.0, A).** The recombination shell is itself laid down over the visibility's
+**The primary part (v1.7.0: the primary source-distance bias).** The recombination shell is itself laid down over the visibility's
 width, and each part of it is lensed by its own kernel too (Paper 1 v1.2.5, Appendix H). The shell
 is split at the visibility's quantiles, its accumulated opacity $W$ at $i/n$ of its value at the
-shell's edge, into `PARTS` levels, each part lensed at the distance where $W$ reaches the middle of
-its quantiles. `primary_record` is the parts' cross spectra, each pair lensed by its own deflections,
+shell's edge, into `PARTS` levels, the finest level's edges on the grid and the coarser levels'
+parts unions of the finest; each part is lensed where $W$ reaches the middle of its own edges, so
+at the middle of what it contains. `primary_record` is the parts' cross spectra, each pair lensed
+by its own deflections,
 less the production's single remapping of the whole shell at $\chi_*$, as a share of $C_\ell$; the
 late shells are D50's secondary part and are left out of it.
 """
@@ -60,7 +62,8 @@ from functions.spectra.pipeline import primordial_power
 RECOMBINATION_TAIL = 1e-2
 #: The late shells at three levels, each twice as fine: the record at each measures the split.
 LEVELS = (4, 8, 16)
-#: The recombination shell split at the visibility's quantiles into 2, 4 and 8 (v1.7.0, A).
+#: The recombination shell split at the visibility's quantiles into 2, 4 and 8 (v1.7.0's primary
+#: source-distance bias).
 PARTS = (2, 4, 8)
 #: The record's multipoles, as registered.
 RECORD_ELL = (2, 1000)
@@ -76,11 +79,13 @@ class Split:
     chi_recombination: float      # the recombination shell's edge, as a distance
     chi_star: float               # the production's lensing distance
     levels: tuple[int, ...]
-    #: $\eta$ at the finest parts' interior edges inside the recombination shell (A), grid points.
+    #: $\eta$ at the finest parts' interior edges inside the recombination shell, grid points.
     part_edges: np.ndarray = None
-    #: Each part's lensing distance, by level: where $W$ reaches the middle of its quantiles.
+    #: Each part's lensing distance, by level: where $W$ reaches the middle of its own edges.
     part_distances: dict = None
     parts: tuple[int, ...] = PARTS
+    #: Each part's share of $W$ at the shell's edge, by level: $1/n$ to the grid's resolution.
+    part_shares: dict = None
 
     @property
     def finest(self) -> int:
@@ -109,16 +114,19 @@ def split(env, *, levels=LEVELS, tail: float = RECOMBINATION_TAIL) -> Split:
     chi_r = eta_0 - eta_r
     late = eta_0 - chi_r * (1.0 - np.arange(1, finest + 1) / finest)
     late[-1] = eta[-1]
-    part_edges, part_distances = _parts(eta, np.asarray(env.opacity, dtype=float), int(behind[0]),
-                                        eta_0, PARTS)
+    part_edges, part_distances, part_shares = _parts(
+        eta, np.asarray(env.opacity, dtype=float), int(behind[0]), eta_0, PARTS)
     return Split(edges=np.concatenate([[eta_r], late]), chi_recombination=chi_r,
                  chi_star=eta_0 - float(env.eta_star), levels=levels, part_edges=part_edges,
-                 part_distances=part_distances, parts=PARTS)
+                 part_distances=part_distances, parts=PARTS, part_shares=part_shares)
 
 
-def _parts(eta, opacity, edge: int, eta_0: float, parts) -> tuple[np.ndarray, dict]:
-    r"""The recombination shell's parts: interior edges on the grid at $W=W_r\,i/n$ for the finest
-    $n$, and each level's distances at $W=W_r(i+\tfrac12)/n$, by linear interpolation in $W$."""
+def _parts(eta, opacity, edge: int, eta_0: float, parts) -> tuple[np.ndarray, dict, dict]:
+    r"""The recombination shell's parts. The finest level's interior edges are on the grid, the
+    first point where $W$ reaches $W_r\,i/n$; each coarser level's parts are unions of the finest.
+    Each part is lensed at the middle of what it contains: where $W$ reaches the middle of its
+    own edges' values, by linear interpolation in $W$. Returns the edges, each level's distances,
+    and each level's parts' shares of $W_r$, which the record prints against $1/n$."""
     finest = max(parts)
     if any(finest % n for n in parts):
         raise ValueError("every part level must divide the finest")
@@ -127,15 +135,21 @@ def _parts(eta, opacity, edge: int, eta_0: float, parts) -> tuple[np.ndarray, di
     cuts = np.searchsorted(w, top * np.arange(1, finest) / finest)
     if np.any(np.diff(cuts) <= 0) or cuts[0] <= 0:
         raise ValueError("the grid does not resolve the visibility's quantiles")
-    edges = eta[cuts]
+    bounds = np.concatenate([[0], cuts, [edge]])
 
     def at(target: float) -> float:
         i = int(np.searchsorted(w, target))
         lo, hi = w[i - 1], w[i]
         return float(eta[i - 1] + (eta[i] - eta[i - 1]) * (target - lo) / (hi - lo))
 
-    distances = {n: np.array([eta_0 - at(top * (i + 0.5) / n) for i in range(n)]) for n in parts}
-    return edges, distances
+    distances, shares = {}, {}
+    for n in parts:
+        group = finest // n
+        ends = bounds[::group]
+        lows, highs = w[ends[:-1]], w[ends[1:]]
+        distances[n] = np.array([eta_0 - at(0.5 * (lo + hi)) for lo, hi in zip(lows, highs)])
+        shares[n] = (highs - lows) / top
+    return eta[cuts], distances, shares
 
 
 @dataclass(frozen=True)
@@ -346,9 +360,17 @@ class PrimaryRecord:
     partition: float          # |the parts' sum - the recombination shell| / its largest, worst
 
 
+def accumulated_chi2(ell: np.ndarray, share: np.ndarray) -> float:
+    r"""$\Delta\chi^2=\sum_\ell\tfrac12(2\ell+1)(\Delta C_\ell/C_\ell)^2$ with $f_{\rm sky}=1$: the
+    noise over a range for a smooth term, as v1.7.0's registration reads it when scored, whose
+    square root bounds the shift it can give any one parameter in standard deviations."""
+    ell = np.asarray(ell, dtype=float)
+    return float(np.sum(0.5 * (2.0 * ell + 1.0) * np.asarray(share, dtype=float) ** 2))
+
+
 def primary_record(st: ShellTransfers, *, parts: int, a_s: float = PLANCK_A_S,
                    n_s: float = PLANCK_N_S) -> PrimaryRecord:
-    r"""The primary source-distance bias at `parts` (v1.7.0, A): the recombination shell's parts,
+    r"""The primary source-distance bias at `parts` (v1.7.0): the recombination shell's parts,
     each pair lensed by its own deflections, less the shell's own single remapping at $\chi_*$,
     as a share of the whole sky's $C_\ell$."""
     if not np.all(st.computed) or st.recombination_parts is None:

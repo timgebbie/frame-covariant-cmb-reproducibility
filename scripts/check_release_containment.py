@@ -8,8 +8,11 @@ runs the release (sec:v170-construction). The same driver computes Planck's prod
 samples, on F9's grid of modes) once with this tree's `functions/` and once with the reference
 tree's, each in its own process, and the two are compared mode by mode, in both threadings and
 in the lensing potential. A mode whose exit window, v1.6.0's exit plus $2\pi/k$, runs past
-$\eta_0$ is T-222's: it is listed with its move and is not required to agree. The rest of (x),
-every v1.6.0 gate on Planck keeping its verdict, is the regeneration's own records.
+$\eta_0$ is T-222's: it is listed with its move and is not required to agree. (x)'s third clause
+is read here too: on every such mode this tree's transfer equals its own reference with the
+photons kept in the constraints to $\eta_0$ (exit fraction 0, score (ii)'s reference), exactly.
+The rest of (x), every v1.6.0 gate on Planck keeping its verdict, is the regeneration's own
+records.
 
     python scripts/check_release_containment.py --tree this --chunk 0 --chunks 6        (run package)
     python scripts/check_release_containment.py --tree PATH --chunk 0 --chunks 6        the reference
@@ -44,7 +47,7 @@ K_MAX = 1500.0
 CHUNKS = 6
 BLOCKS = ("newtonian", "cdm", "lensing")
 COLUMNS = ("k", "exit_reference", "exit_this", "window_end", "kept", "identical",
-           "move_newtonian", "move_cdm", "move_lensing")
+           "move_newtonian", "move_cdm", "move_lensing", "kept_exact")
 
 #: Run in a fresh process with the tree's `functions/` first on the path, so the two trees never
 #: share an import. Both trees have this interface (v1.6.0's S24 onward).
@@ -110,8 +113,34 @@ def _merged(label: str, chunks: int) -> dict:
     return merged
 
 
+def kept_exactly(this: dict, modes: list[int]) -> dict[int, bool]:
+    """On each of `modes`, this tree's production transfer against the same mode with the photons
+    kept in the constraints to eta_0 (exit fraction 0), bit for bit in every block."""
+    import functools
+    sys.path.insert(0, str(ROOT))
+    from functions.spectra import interface as s24
+    from functions.spectra import two_frame
+    plan = s24._plan("PLANCK", s24.RELEASED, s24.TEMPERATURE_SAMPLE, K_MAX, s24.LENSING_SAMPLE)
+    blocks = s24._blocks(plan)
+    solve_mode, solve_transition = two_frame.solve_mode, two_frame.solve_transition
+    two_frame.solve_mode = functools.partial(solve_mode, exit_fraction=0.0)
+    two_frame.solve_transition = functools.partial(solve_transition, exit_fraction=0.0)
+    try:
+        out = {}
+        for j in modes:
+            s24._mode(plan, j, blocks)
+            out[j] = all(np.array_equal(blocks[b][:, j], this[b][:, j]) for b in BLOCKS)
+        return out
+    finally:
+        two_frame.solve_mode, two_frame.solve_transition = solve_mode, solve_transition
+
+
 def compare(chunks: int = CHUNKS) -> tuple[list[list[float]], dict]:
     this, ref = _merged("this", chunks), _merged("reference", chunks)
+    eta_0_ref = ref["eta_0"]
+    kept_modes = [j for j, k in enumerate(ref["k"])
+                  if float(ref["exits"][j]) + 2.0 * math.pi / float(k) > eta_0_ref]
+    exact = kept_exactly(this, kept_modes)
     if not np.array_equal(this["k"], ref["k"]):
         raise SystemExit("REFUSED: the two trees' grids of modes differ")
     eta_0 = ref["eta_0"]
@@ -125,9 +154,10 @@ def compare(chunks: int = CHUNKS) -> tuple[list[list[float]], dict]:
         if not kept and not same:
             moved_outside.append(float(k))
         rows.append([float(k), float(ref["exits"][j]), float(this["exits"][j]), window_end,
-                     float(kept), float(same)] + moves)
+                     float(kept), float(same)] + moves + [float(exact.get(j, False))])
     found = {"modes": len(rows), "kept": int(sum(r[4] for r in rows)),
-             "moved_outside": moved_outside, "eta_0": eta_0}
+             "moved_outside": moved_outside, "eta_0": eta_0,
+             "kept_inexact": [float(ref["k"][j]) for j, ok in exact.items() if not ok]}
     return rows, found
 
 
@@ -178,7 +208,11 @@ def report(rows, found, stamp: str) -> int:
             f"{r['move_lensing']:.1e}")
     say()
     outside = found["moved_outside"]
-    sound = not outside
+    inexact = found.get("kept_inexact", [])
+    say(f"{'PASS' if not inexact else 'FAIL'}  (x) on every kept mode, {len(kept)}, the transfer "
+        "equals its own reference with the photons kept to eta_0, bit for bit"
+        + ("" if not inexact else f"; not at k = {', '.join(f'{k:.3f}' for k in inexact)}"))
+    sound = not outside and not inexact
     say(f"{'PASS' if sound else 'FAIL'}  (x) every other mode, {found['modes'] - len(kept)}, "
         f"bit for bit in both threadings and the lensing potential"
         + ("" if sound else f"; moved: k = {', '.join(f'{k:.3f}' for k in outside[:10])}"))

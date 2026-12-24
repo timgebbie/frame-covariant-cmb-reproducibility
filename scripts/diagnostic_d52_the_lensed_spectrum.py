@@ -20,7 +20,7 @@ $(A_s,n_s)$, over $2\le\ell\le1000$:
 - **(v)** the input range: raising the production's top, 2000, by half moves the lensed spectrum
   by less than $5\times10^{-4}$ of $C_\ell$;
 - **(w1)** the interface at $2A_s$ and at a second $n_s$ against the production route computed
-  directly there, to $10^{-10}$; **(w2)** Eq. (90) at $2A_s$ less twice at $A_s$ against twice the
+  directly there, to $10^{-10}$; **(w2)** Eq. (78) at $2A_s$ less twice at $A_s$ against twice the
   change, to $10^{-10}$; **(w3)** recorded: on the whole-sky remapping the same difference departs
   from $2\Delta C_\ell$ by the remapping's higher orders, and (t1) bounds it. Both measure the
   orders beyond the second, (t1) by scaling $\psi$ and (w3) by scaling $A_s$; with one next order
@@ -30,8 +30,9 @@ $(A_s,n_s)$, over $2\le\ell\le1000$:
 potentials are constant: **(z1)** $C^\psi_L$ from $\Phi_A$ alone and from $-\Phi_H$ alone agree to
 $10^{-12}$ of either; **(z2)** the lensing transfer equals $-2\Phi_A(k)$ times its geometric integral,
 $\int_0^{\chi_*}d\chi\,\frac{\chi_*-\chi}{\chi_*\chi}j_L(k\chi)$, taken here by an independent quadrature
-(cumulative Simpson in $x=k\chi$, at two steps), to $10^{-4}$ of its largest over $L\le2000$, and
-the difference falls as the step halves. D52 runs on each background with `--model`, at Planck's
+(cumulative Simpson in $x=k\chi$, at two steps), to $10^{-4}$ of its largest over $L\le2000$, the
+quadrature's two steps agreeing to below $10^{-6}$ of it, so the reference is not the limiting
+error. D52 runs on each background with `--model`, at Planck's
 $(A_s,n_s)$.
 
 The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_s,n_s)$ on the
@@ -157,7 +158,7 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
         direct = cl[production.ell <= OUT[1]] + full[sp.ell]
         w1 = max(w1, float(np.max(np.abs(sp.lensed - direct) / np.abs(sp.unlensed))))
     found["w1"] = w1
-    # (w2): Eq. (90)'s change is quadratic in A_s.
+    # (w2): Eq. (78)'s change is quadratic in A_s.
     one = s24.spectrum(production, a_s=PLANCK_A_S, n_s=PLANCK_N_S)
     two = s24.spectrum(production, a_s=2.0 * PLANCK_A_S, n_s=PLANCK_N_S)
     found["w2"] = float(np.max(np.abs((two.unlensed + two.second_order_change)
@@ -225,11 +226,30 @@ def geometric_check(tr: s24.Transfer) -> dict:
     ours = np.asarray(tr.lensing)[keep]
     phi_a, phi_h = np.asarray(tr.potentials_today)
     scale = float(np.max(np.abs(ours)))
-    misses = []
+    misses, references = [], []
     for step in Z2_STEPS:
         theirs = -2.0 * phi_a[None, :] * geometric_integral(tr.lensing_ell[keep], tr.k, chi_star, step)
+        references.append(theirs)
         misses.append(float(np.max(np.abs(ours - theirs)) / scale))
+    # Where the residual comes from, recorded and not gated: at a few modes, the transfer's own
+    # trapezoid in eta with Phi_A held, on its grid and on one four times finer, against the
+    # independent reference.
+    eta = np.asarray(env.eta, dtype=float)
+    fine = np.interp(np.arange(4 * (eta.size - 1) + 1) / 4.0, np.arange(eta.size), eta)
+    sampled = np.unique(np.linspace(0, tr.k.size - 1, 6).astype(int))
+    grids = {}
+    for name, grid in (("transfer's grid", eta), ("four times finer", fine)):
+        chi = float(env.background.eta_0) - grid
+        weight = s24.lensing_weight(chi, chi_star)
+        worst = 0.0
+        for j in sampled:
+            for i, big_l in enumerate(tr.lensing_ell[keep]):
+                mine = -np.trapezoid(2.0 * phi_a[j] * weight * spherical_jn(int(big_l), tr.k[j] * chi), grid)
+                worst = max(worst, float(abs(mine - references[-1][i, j]) / scale))
+        grids[name] = worst
     return {"misses": misses, "steps": list(Z2_STEPS), "chi_star": chi_star,
+            "steps_agree": float(np.max(np.abs(references[0] - references[1])) / scale),
+            "trapezoid": grids, "modes": [float(tr.k[j]) for j in sampled],
             "stress": float(np.max(np.abs(phi_a + phi_h)) / np.max(np.abs(phi_a)))}
 
 
@@ -368,13 +388,17 @@ def report(rows, found, stamp: str) -> int:
              "t3": "(t3) CAMB's correlation-function method on the same inputs",
              "u": "(u) the two settings' changes, one C^psi", "v": "(v) the top raised by half",
              "w1": "(w1) the interface against the direct route",
-             "w2": "(w2) Eq. (90) quadratic in A_s",
+             "w2": "(w2) Eq. (78) quadratic in A_s",
              "s_production": "(s) production: the lensed spectrum in the two threadings"}
     if found.get("model") == "CDM":
         z = found["z2"]
-        say(f"(z2) the quadrature: {z['misses'][0]:.1e} at step {z['steps'][0]}, "
-            f"{z['misses'][1]:.1e} at {z['steps'][1]} ({'falling' if z['misses'][1] < z['misses'][0] else 'NOT falling'}); "
+        say(f"(z2) the independent quadrature: {z['misses'][0]:.1e} at step {z['steps'][0]}, "
+            f"{z['misses'][1]:.1e} at {z['steps'][1]}; its two steps agree to {z['steps_agree']:.1e} "
+            f"of the transfer's largest (the reference is converged below a hundredth of the gate); "
             f"chi_* = {z['chi_star']:.5f}; Phi_A + Phi_H today, at most {z['stress']:.1e} of Phi_A")
+        say("(z2) recorded, where the residual comes from: the transfer's own trapezoid in eta with "
+            "Phi_A held, at k = " + ", ".join(f"{k:.1f}" for k in z["modes"]) + ", misses the "
+            "reference by " + ", ".join(f"{v:.1e} on {n}" for n, v in z["trapezoid"].items()))
         names["z1"] = "(z1) Einstein-de Sitter: the halves' C^psi_L agree"
         names["z2"] = "(z2) Einstein-de Sitter: the lensing transfer is its geometric integral"
     sound = True
@@ -386,8 +410,7 @@ def report(rows, found, stamp: str) -> int:
             continue
         ok = value < TOLERANCE[key]
         if key == "z2":
-            z = found["z2"]
-            ok = ok and z["misses"][1] < z["misses"][0]
+            ok = ok and found["z2"]["steps_agree"] < 1e-2 * TOLERANCE["z2"]
         sound &= ok
         say(f"{'PASS' if ok else 'FAIL'}  {name}: {value:.2e} against {TOLERANCE[key]:.0e}")
     ROOT.joinpath(*bgs.txt_rel(TXT_REL, MODEL)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

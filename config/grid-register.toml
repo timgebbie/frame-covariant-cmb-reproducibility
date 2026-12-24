@@ -1048,7 +1048,7 @@ gamma (1 + beta cos theta) to 1e-6 (tests/test_patch.py)."""
 
 [[grid]]
 key = "functions/spectra/source_distance.py::cuts"
-what = "the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, A)"
+what = "the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, the primary source-distance bias)"
 status = "described"
 note = """Quantiles of the accumulated opacity, at 2, 4 and 8 parts; the edges fall on
 the environment's own grid, which raises if it does not resolve them. The record is
@@ -1080,3 +1080,17 @@ what = "F13's multipoles, 2 to 2000"
 status = "index"
 note = """Exact integers, the remapping's outputs."""
 
+
+[[grid]]
+key = "scripts/diagnostic_d52_the_lensed_spectrum.py::fine"
+what = "(z2)'s record of the residual: the transfer's eta grid made four times finer"
+status = "described"
+note = """Linear in the grid's index, so it keeps the grid's own clustering. Recorded and not gated:
+on a small Einstein-de Sitter grid the trapezoid's miss falls from 3.3e-6 on the transfer's grid
+to 2.1e-7 on this one, second order, which places (z2)'s residual in the transfer's trapezoid."""
+
+[[grid]]
+key = "scripts/diagnostic_d52_the_lensed_spectrum.py::sampled"
+what = "the six modes (z2)'s record of the residual reads, evenly across the grid of modes"
+status = "index"
+note = """Indices into the transfer's own grid of modes."""

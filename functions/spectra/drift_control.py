@@ -25,7 +25,7 @@ In this frame $C_2\equiv0$, so the by-parts end-point terms are a monopole and t
 $\partial_\mathbf e\tau$, sees none of them.
 
 **The drift**, $\mathcal D=G^a_\perp\partial\tau^{(1)}/\partial e^a$ with $G_a=\mathrm D_a(\Phi_A-\Phi_H)$
-of the lens mode, is evaluated from Table I's aberration rows, Eq. (53) with $A\to G$,
+of the lens mode, is evaluated from Table I's aberration rows, Eq. (42) with $A\to G$,
 $$\mathcal D^{A_\ell}=-(\ell-1)G^{\langle a_\ell}\tau^{A_{\ell-1}\rangle}
 +\frac{(\ell+1)(\ell+2)}{2\ell+3}G_b\tau^{bA_\ell},$$
 on the PSTF amplitudes $\tau^{A_m}=t_m\hat k^{\langle A_m\rangle}$ of the field above
@@ -191,7 +191,7 @@ def drift_rows(t: np.ndarray, mu: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 def lens_potential(k_l: float, env, half: str = "both") -> np.ndarray:
     r"""The lens mode's $\Phi_A-\Phi_H$ on `env.eta`, or one half of it: `"A"`, $\Phi_A$, for
-    $\mathcal D_A$; `"H"`, $-\Phi_H$, for $\mathcal D_H$, which carries its minus from Eq. (61)."""
+    $\mathcal D_A$; `"H"`, $-\Phi_H$, for $\mathcal D_H$, which carries its minus from Eq. (50)."""
     history = _two_frame.mode_history(k_l, env)
     return {"both": history.phi_a - history.phi_h, "A": history.phi_a,
             "H": -history.phi_h}[half]

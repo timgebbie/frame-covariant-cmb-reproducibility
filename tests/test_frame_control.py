@@ -1,4 +1,4 @@
-"""Step 3's operator (functions/spectra/frame_control.py): Eq. (72)'s rows and the lens mode."""
+"""Step 3's operator (functions/spectra/frame_control.py): Eq. (61)'s rows and the lens mode."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _field(top: int, seed: int = 7):
 
 
 def test_the_shear_rows_sum_to_the_direction_space_operator():
-    """Summed, Eq. (72)'s three rows are (sigma e)_perp . d_e F: no sigma_ee and no
+    """Summed, Eq. (61)'s three rows are (sigma e)_perp . d_e F: no sigma_ee and no
     sigma(k_perp, k_perp) part, and the sigma(e, k_perp) part is dF/dmu."""
     t, mu, derivative = _field(14)
     rows = fc.shear_rows(t, mu)
@@ -53,7 +53,7 @@ def test_the_cdm_sections_carry_the_hubble_term_and_the_solve_meets_the_cdm_equa
 
 
 def test_the_cdm_drift_is_the_sum_of_its_three_parts():
-    """v1.7.0's S1: the CDM threading's parts, each alone, add to its drift, bit for bit in order."""
+    """v1.7.0's record of each threading's attribution: the CDM threading's parts, each alone, add to its drift, bit for bit in order."""
     import numpy as np
     from functions.spectra import drift_control as dc
     from functions.spectra import frame_control as fc

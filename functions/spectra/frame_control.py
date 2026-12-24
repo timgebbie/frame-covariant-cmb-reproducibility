@@ -7,17 +7,17 @@ the drift of the CDM threading built from its three parts, never as the Newtonia
 their difference:
 
 - **the shear**, $+(\sigma^C\mathbf e)_\perp\cdot\partial_{\mathbf e}\tau$ with
-  $\sigma^C_{ab}=\partial_{\langle a}v_{b\rangle}$: the aberration rows of Eq. (72), all three, kept
+  $\sigma^C_{ab}=\partial_{\langle a}v_{b\rangle}$: the aberration rows of Eq. (61), all three, kept
   apart and summed (`shear_rows`); the redshift column is the remainder's;
 - **the sections' conformal factor**, $-\nabla_\perp\Phi_C\cdot\partial_{\mathbf e}\tau$ with
-  $\Phi_C=\Phi_H+\mathcal HV$, $V(k)=v_c/k$: Eq. (53)'s rows with $A\to-\nabla\Phi_C$;
+  $\Phi_C=\Phi_H+\mathcal HV$, $V(k)=v_c/k$: Eq. (42)'s rows with $A\to-\nabla\Phi_C$;
 - **the sections' tilt** against the chart, $-\mathbf v_\perp\cdot\nabla\tau$: no rows, a chart
   term, in direction space.
 
 $\mathbf v$ is the lens mode's CDM velocity relative to the Newtonian frame, the solve's $v_c$
 (`FrameShift.v`), and the observer is in the CDM frame. The receiver's relabelling is
-$R_{\rm obs}=\mathbf v_\perp(\mathbf x_0)\cdot\partial_{\mathbf e}\tau^{(1)}_{\rm obs}$, from Eq. (75)'s
-rows (Eq. (53) with $A\to v$) at $\eta_0$; the emitter's term
+$R_{\rm obs}=\mathbf v_\perp(\mathbf x_0)\cdot\partial_{\mathbf e}\tau^{(1)}_{\rm obs}$, from Eq. (64)'s
+rows (Eq. (42) with $A\to v$) at $\eta_0$; the emitter's term
 $E_{\rm emit}=\int W\,\mathbf v_\perp\cdot\partial_{\mathbf e}S|_{\rm intrinsic}$ is the relabelling at the
 emission event of the source's own direction dependence. (s) compares
 $\tau^C_{\rm drift}-R_{\rm obs}$ with $\tau^N_{\rm drift}-E_{\rm emit}$.
@@ -95,7 +95,7 @@ def _legendre(mu: np.ndarray, top: int):
 
 
 def shear_rows(t: np.ndarray, mu: np.ndarray) -> dict[str, np.ndarray]:
-    r"""Eq. (72)'s aberration rows on the amplitudes `t` (the field $F=\sum t_n\beta_nP_n(\mu_T)$),
+    r"""Eq. (61)'s aberration rows on the amplitudes `t` (the field $F=\sum t_n\beta_nP_n(\mu_T)$),
     contracted with $\mathbf e^{A_\ell}$, for $\sigma=\hat{\mathbf k}_L\hat{\mathbf k}_L-\tfrac13$.
 
     From source rank $n$, with $P(\mathbf r)=t_nk_T^{\langle A_n\rangle}r_{A_n}$, $X=(\sigma\mathbf r)\cdot\nabla P$,
@@ -147,12 +147,12 @@ def cdm_second_order_sky(pair: Pair, grid: Sky, env, *, lens: LensMode, rows, sh
                          tilt: bool = True, sections: str = "cdm",
                          parts: tuple[str, ...] = ("sections", "shear", "tilt")) -> np.ndarray:
     r"""$\tau^{(2)}_C(\mathbf n)$: the CDM threading's drift from its three parts, integrated along each
-    ray with $W$. `rows` are Eq. (53)'s (`drift_control.drift_rows`), `shear` Eq. (72)'s
+    ray with $W$. `rows` are Eq. (42)'s (`drift_control.drift_rows`), `shear` Eq. (61)'s
     (`shear_rows`), `field` the first-order $F$, all at the grid's $\mu_T=-\cos\theta$.
 
     `parts` keeps any of the three: `"sections"`, the sections' conformal factor; `"shear"`, the
     shear's aberration; `"tilt"`, the sections' tilt. Each alone is the threading's attribution of
-    that part of the deflection (v1.7.0's S1); only their sum, relabelled, is the one sky.
+    that part of the deflection (v1.7.0's record of each threading's attribution); only their sum, relabelled, is the one sky.
     `tilt=False` drops the tilt, as `parts` without it does."""
     unknown = set(parts) - {"sections", "shear", "tilt"}
     if unknown:
@@ -161,7 +161,7 @@ def cdm_second_order_sky(pair: Pair, grid: Sky, env, *, lens: LensMode, rows, sh
     weight = np.asarray(env.opacity, dtype=float)
     chi = float(env.background.eta_0) - eta
     a_rows, b_rows = rows
-    conformal = 1j * pair.k_l * (-lens.phi_c(sections)) * weight      # Eq. (53), A -> -grad Phi_C
+    conformal = 1j * pair.k_l * (-lens.phi_c(sections)) * weight      # Eq. (42), A -> -grad Phi_C
     strain = -pair.k_l * lens.v * weight                              # sigma's amplitude
     chart = pair.k_t * lens.v * weight                                # -v_perp . grad tau
     out = np.zeros((grid.cos_theta.size, grid.phi.size), complex)
@@ -183,7 +183,7 @@ def cdm_second_order_sky(pair: Pair, grid: Sky, env, *, lens: LensMode, rows, sh
 
 
 def relabelling(pair: Pair, grid: Sky, env, *, lens: LensMode, rows) -> np.ndarray:
-    r"""$R_{\rm obs}$: Eq. (75)'s rows (Eq. (53) with $A\to v$) on the observed field, at the
+    r"""$R_{\rm obs}$: Eq. (64)'s rows (Eq. (42) with $A\to v$) on the observed field, at the
     observer, $\eta_0$; `rows` at the grid's $\mu_T$ and every $\eta$, the last read."""
     a_rows, b_rows = rows
     out = np.zeros((grid.cos_theta.size, grid.phi.size), complex)

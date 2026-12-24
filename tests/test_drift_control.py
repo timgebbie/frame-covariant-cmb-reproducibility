@@ -130,7 +130,7 @@ def test_q_the_drift_is_its_target_with_the_gradient_through_position(env, built
 
 
 def test_r_the_halves_carry_their_signs(env, built):
-    """D_A from Phi_A and D_H from -Phi_H (Eq. (61)'s minus) sum to the drift of Phi_A - Phi_H,
+    """D_A from Phi_A and D_H from -Phi_H (Eq. (50)'s minus) sum to the drift of Phi_A - Phi_H,
     and each half meets its own target."""
     grid, bracket, _, rows = built
     halves = {h: dc.lens_potential(SMALL.k_l, env, h) for h in ("A", "H", "both")}

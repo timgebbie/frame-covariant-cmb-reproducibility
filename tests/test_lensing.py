@@ -93,7 +93,7 @@ def test_it_is_cambs_correlation_function_lensing():
 
 
 def test_the_second_order_change_is_the_remappings_first_order():
-    """Eq. (90)'s change is the remapping's first order in C^psi: scale the deflection
+    """Eq. (78)'s change is the remapping's first order in C^psi: scale the deflection
     by eps and the remapping, divided by eps, meets it as eps goes to zero."""
     cl, cpsi = _toy(1200)
     eps = 1e-3

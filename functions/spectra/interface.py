@@ -42,7 +42,7 @@ as the temperature's does, so the remapping acts after the primordial step and
 is never folded into a transfer. Where the transfer carries the lensing
 potential, `spectrum` returns three spectra: `unlensed`; `lensed`, the
 temperature remapped by the deflection to all orders in its dispersion, the
-production route; and `second_order_change`, Eq. (90)'s change, first order in
+production route; and `second_order_change`, Eq. (78)'s change, first order in
 $C^\psi$. Only the second-order change is quadratic in $A_s$; the lensed
 spectrum carries every higher power, which the difference of the two records
 (gate (w3)). They are formed here, from one remapping, so they cannot be

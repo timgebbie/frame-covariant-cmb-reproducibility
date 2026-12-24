@@ -2,7 +2,7 @@ r"""D51: v1.6.0's Step 3, gate (s): the CDM threading's drift, relabelled at the
 
 On Step 1's pairs in both orderings (`drift_control.PAIRS` and `PAIRS_SECOND`), the CDM
 threading's drift is built from its three parts (`functions.spectra.frame_control`: the shear
-from Eq. (72)'s rows, the sections' conformal factor from Eq. (53)'s rows with
+from Eq. (61)'s rows, the sections' conformal factor from Eq. (42)'s rows with
 $A\to-\nabla\Phi_C$, the tilt against the chart) on the same first-order input as Step 1, and
 integrated along the ray. Everything is compared by the angular amplitude over the pair's range
 of $\ell$, from 3 (output ranks up to two lie outside) to where the Newtonian drift falls below
@@ -15,7 +15,7 @@ $10^{-3}$ of its largest, as a share of the Newtonian drift's largest:
   in the CDM threading ($\Phi_C=\Phi_H$); and the CDM drift on the temperature mode's CDM dipole,
   $-\mathbf v_T\cdot\mathbf e$, which v1.6.0 leaves to the remainder;
 - **the pre-checks**: the solve's $v_c$ against the CDM's equation by finite differences; Eq.
-  (72)'s rows against their direction-space form; Eq. (75)'s rows against theirs;
+  (61)'s rows against their direction-space form; Eq. (64)'s rows against theirs;
 - **the quadrature**: one pair with the time grid halved, where the residual must fall.
 
 USAGE
@@ -247,7 +247,7 @@ def report(found: list[dict], stamp: str) -> int:
             r["s"] < TOLERANCE for r in by[2]),
         "the control: unrelabelled, it misses by the relabelling": all(
             r["control"] > 10.0 * TOLERANCE for r in pairs),
-        "the rows: Eq. (72)'s and Eq. (75)'s against direction space": all(
+        "the rows: Eq. (61)'s and Eq. (64)'s against direction space": all(
             max(r["rows_ee"], r["rows_kk"], r["rows_ek"], r["relabelling_rows"]) < ROWS
             for r in pairs),
         "the quadrature: the residual falls with the time grid halved": bool(refined and base)
@@ -260,7 +260,7 @@ def report(found: list[dict], stamp: str) -> int:
         f"{max(r['tilt_off'] for r in pairs):.2f}; the Newtonian sections by "
         f"{min(r['newtonian_sections'] for r in pairs):.2f} to "
         f"{max(r['newtonian_sections'] for r in pairs):.2f}")
-    say("recorded, each threading's parts (S1): the CDM drift's parts as shares of the Newtonian "
+    say("recorded, each threading's attribution: the CDM drift's parts as shares of the Newtonian "
         f"drift, the sections' conformal factor {min(r['part_sections'] for r in pairs):.3f} to "
         f"{max(r['part_sections'] for r in pairs):.3f}, the shear's aberration "
         f"{min(r['part_shear'] for r in pairs):.3f} to {max(r['part_shear'] for r in pairs):.3f}, "

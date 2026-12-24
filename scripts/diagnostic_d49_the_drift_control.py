@@ -293,7 +293,7 @@ def report(found: list[dict], stamp: str) -> int:
     say(f"recorded: the registered second form, the whole sky's gradient with -(De_perp - alpha_s), "
         f"scores as the first to {worst_second:.1e}")
     say(f"recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to {worst_full:.1e}")
-    say("recorded, each threading's parts (S1): the Newtonian halves' skies as shares of the drift, "
+    say("recorded, each threading's attribution: the Newtonian halves' skies as shares of the drift, "
         f"Phi_A's {min(r['part_a'] for r in first):.3f} to {max(r['part_a'] for r in first):.3f}, "
         f"-Phi_H's {min(r['part_h'] for r in first):.3f} to {max(r['part_h'] for r in first):.3f}")
     for name, ok in gates.items():
