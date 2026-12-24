@@ -1000,7 +1000,7 @@ splines the remapping's inputs.
 
 ### `ell` — F13's multipoles, 2 to 2000
 
-`scripts/figure_f13_closed_form.py:78`, `np.arange`
+`scripts/figure_f13_closed_form.py:79`, `np.arange`
 
 Exact integers, the remapping's outputs.
 

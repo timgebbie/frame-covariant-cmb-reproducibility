@@ -1,5 +1,12 @@
 % Computational supplement to the associated paper.
 %
+% v1.7.3, 2026-12-24.  Structure only (P1-T): the first-order chain before the
+%   extensions it supports (free streaming to the comparison ahead of
+%   v1.4.0-v1.7.0); the free-streaming check after free streaming; the
+%   figures and the release record into Part III; Part III before the
+%   references, so it is no longer lettered as appendices; the part and
+%   appendix commands in this master; the affiliation in the title block;
+%   the abstract's layout sentence.  No other text changes.
 % v1.7.2, 2026-12-24.  v1.7.0 registered before it is built (P1-T): the
 %   second order on every background; T-222 first; the closed-form
 %   comparison; the seamless ladder; each source on its own path; each
@@ -901,46 +908,72 @@
 \hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!55!black,filecolor=blue!45!black}
 
 \title{Computational Supplement:\\\large Frame covariance of CMBR lensing in the exact $1+3$ covariant radiation hierarchy}
-\author{Tim Gebbie}
-\date{Supplement v1.7.2 --- 24 December 2026\\
+\author{Tim Gebbie\\[0.4ex]
+  \normalsize Department of Statistical Sciences, University of Cape Town.\\
+  \normalsize\texttt{tim.gebbie@uct.ac.za}}
+\date{Supplement v1.7.3 --- 24 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.7.0-dev}
 
 \begin{document}
 \input{supplementary-materials/common/front-matter}
+
+% Part I: the purpose, where the bundle stands and what comes next.
+\part{Purpose of This Document}
+\label{part:status}
 \input{supplementary-materials/part-I-purpose/purpose}
 \input{supplementary-materials/part-I-purpose/current-situation}
 \input{supplementary-materials/part-I-purpose/future-situation}
+
+% Part II: the physics in dependency order -- the first-order chain, its
+% checks, then the extensions of v1.4.0 onward, then their interpretation.
+\clearpage
+\part{The Physics}
+\label{part:physics}
 \input{supplementary-materials/part-II-physics/scope/scientific-scope}
 \input{supplementary-materials/part-II-physics/scope/theory-to-computation-map}
-\input{supplementary-materials/part-II-physics/scope/acceptance-spine}
 \input{supplementary-materials/part-II-physics/scope/conventions}
 \input{supplementary-materials/part-II-physics/chain/covariant-hierarchy}
 \input{supplementary-materials/part-II-physics/chain/generic-source-derivatives}
 \input{supplementary-materials/part-II-physics/chain/frames-and-specialisation}
 \input{supplementary-materials/part-II-physics/chain/acoustic-oscillator}
-\input{supplementary-materials/part-II-physics/a-temperature/first-acoustic-peak}
-\input{supplementary-materials/part-II-physics/a-temperature/tight-coupling-transition}
-\input{supplementary-materials/part-II-physics/a-temperature/second-order-shear}
-\input{supplementary-materials/part-II-physics/a-temperature/every-background}
 \input{supplementary-materials/part-II-physics/chain/free-streaming}
+\input{supplementary-materials/part-II-physics/chain/acceptance-spine}
 \input{supplementary-materials/part-II-physics/chain/integration-by-parts}
 \input{supplementary-materials/part-II-physics/chain/transport-assembly}
 \input{supplementary-materials/part-II-physics/chain/frame-discrepancy}
 \input{supplementary-materials/part-II-physics/chain/line-of-sight-assembly}
 \input{supplementary-materials/part-II-physics/chain/angular-spectrum}
 \input{supplementary-materials/part-II-physics/chain/comparison-and-range}
-\input{supplementary-materials/part-II-physics/chain/evidence}
-\input{supplementary-materials/part-II-physics/chain/release-progression}
+\input{supplementary-materials/part-II-physics/a-temperature/first-acoustic-peak}
+\input{supplementary-materials/part-II-physics/a-temperature/tight-coupling-transition}
+\input{supplementary-materials/part-II-physics/a-temperature/second-order-shear}
+\input{supplementary-materials/part-II-physics/a-temperature/every-background}
 \input{supplementary-materials/part-II-physics/discussion/discussion}
 \input{supplementary-materials/part-II-physics/discussion/implications}
 \input{supplementary-materials/part-II-physics/discussion/open-questions}
+
+% Part III: the evidence -- figures, parameters, resolution, limits, and
+% the release record.
+\clearpage
+\part{Qualification evidence}
+\label{part:qualification}
+\input{supplementary-materials/part-III-evidence/evidence}
+\input{supplementary-materials/part-III-evidence/parameter-and-numerical-evidence}
+\input{supplementary-materials/part-III-evidence/numerical-resolution}
+\input{supplementary-materials/part-III-evidence/interpretive-limits}
+\input{supplementary-materials/part-III-evidence/release-progression}
+
 \input{supplementary-materials/common/ai-disclosure}
 \input{supplementary-materials/common/references}
+
+% ===========================================================================
+% Appendices, after the references (author's style profile v2.0, v1.6 order;
+% PI, 11 November 2026).  Labels are unchanged, so every reference holds.
+% ===========================================================================
+\clearpage
+\appendix
 \input{supplementary-materials/appendices/scattering-strength-expansion}
 \input{supplementary-materials/appendices/cdm-frame-division}
 \input{supplementary-materials/appendices/almost-egs-bounds}
 \input{supplementary-materials/appendices/source-distance-lensing}
-\input{supplementary-materials/part-III-evidence/parameter-and-numerical-evidence}
-\input{supplementary-materials/part-III-evidence/numerical-resolution}
-\input{supplementary-materials/part-III-evidence/interpretive-limits}
 \end{document}

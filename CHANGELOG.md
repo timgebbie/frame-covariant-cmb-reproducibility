@@ -164,6 +164,21 @@ low-$k$ modes equal to their reference exactly.
   solve differs between machines at that level. Every real change the test
   has recorded moved a value by $6.6\times10^{-5}$ or more.
 
+### Supplement v1.7.3: the physics in the order it is derived (structure only)
+
+- **The first-order chain now comes before the extensions it supports.** Free
+  streaming, the line of sight, the angular spectrum and the comparison precede the
+  chapters of v1.4.0 to v1.7.0, so those chapters no longer cite results that come
+  later. The free-streaming check follows free streaming.
+- **Part III holds the evidence and sits before the references.** The figures and
+  the release record move into it, and its sections are numbered, no longer
+  lettered as appendices. The appendices stay after the references.
+- **The master shows the architecture:** the part and appendix commands are in
+  `main.tex`; the affiliation is in the title block.
+- **No text changes**, except the abstract's sentence on the layout. The rendered
+  words of v1.7.2 and v1.7.3 agree as multisets apart from that sentence and the
+  letters E–G.
+
 ### Supplement v1.7.2: v1.7.0 registered before it is built
 
 - **v1.7.0's test is registered** (`sec:v170-construction`), from Paper 1
