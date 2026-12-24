@@ -455,6 +455,11 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # Its parts checkpoint outside the tree; `--replot` refuses a stamp this tree
     # did not compute.
     ("D55 v1.7.0's seamless ladder", "scripts/diagnostic_d55_the_seamless_ladder.py --replot"),
+    # D56 is gate (x): Planck's production transfer, mode by mode, against v1.6.0's
+    # code recomputed on the same machine; T-222's modes listed with their moves.
+    # Its chunks run in the release's package; `--replot` refuses a stamp this
+    # tree did not compute.
+    ("D56 v1.7.0's containment against v1.6.0", "scripts/check_release_containment.py --replot"),
 ]
 
 
