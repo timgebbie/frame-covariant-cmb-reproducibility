@@ -144,10 +144,19 @@ def _projections(mu_t: float, mu_l: np.ndarray, cos_beta: float):
 
 
 def cdm_second_order_sky(pair: Pair, grid: Sky, env, *, lens: LensMode, rows, shear, field,
-                         tilt: bool = True, sections: str = "cdm") -> np.ndarray:
+                         tilt: bool = True, sections: str = "cdm",
+                         parts: tuple[str, ...] = ("sections", "shear", "tilt")) -> np.ndarray:
     r"""$\tau^{(2)}_C(\mathbf n)$: the CDM threading's drift from its three parts, integrated along each
     ray with $W$. `rows` are Eq. (53)'s (`drift_control.drift_rows`), `shear` Eq. (72)'s
-    (`shear_rows`), `field` the first-order $F$, all at the grid's $\mu_T=-\cos\theta$."""
+    (`shear_rows`), `field` the first-order $F$, all at the grid's $\mu_T=-\cos\theta$.
+
+    `parts` keeps any of the three: `"sections"`, the sections' conformal factor; `"shear"`, the
+    shear's aberration; `"tilt"`, the sections' tilt. Each alone is the threading's attribution of
+    that part of the deflection (v1.7.0's S1); only their sum, relabelled, is the one sky.
+    `tilt=False` drops the tilt, as `parts` without it does."""
+    unknown = set(parts) - {"sections", "shear", "tilt"}
+    if unknown:
+        raise ValueError(f"no part {sorted(unknown)} in the CDM threading's drift")
     eta = np.asarray(env.eta, dtype=float)
     weight = np.asarray(env.opacity, dtype=float)
     chi = float(env.background.eta_0) - eta
@@ -160,11 +169,14 @@ def cdm_second_order_sky(pair: Pair, grid: Sky, env, *, lens: LensMode, rows, sh
         mu_t, mu_l, cos_beta, kt_n, kl_n = _geometry(pair, float(ct), grid.phi)
         geometry, perp = _projections(mu_t, mu_l, cos_beta)
         phase = np.exp(1j * np.outer(kt_n + kl_n, chi))
-        drift = ((mu_l[:, None] * a_rows[i][None, :] + perp[:, None] * b_rows[i][None, :])
-                 * conformal[None, :])
-        drift = drift + sum(geometry[p][:, None] * shear[p][i][None, :]
-                            for p in ("ee", "ek", "kk")) * strain[None, :]
-        if tilt:
+        drift = np.zeros((grid.phi.size, eta.size), complex)
+        if "sections" in parts:
+            drift = drift + ((mu_l[:, None] * a_rows[i][None, :] + perp[:, None] * b_rows[i][None, :])
+                             * conformal[None, :])
+        if "shear" in parts:
+            drift = drift + sum(geometry[p][:, None] * shear[p][i][None, :]
+                                for p in ("ee", "ek", "kk")) * strain[None, :]
+        if tilt and "tilt" in parts:
             drift = drift + perp[:, None] * field[i][None, :] * chart[None, :]
         out[i] = np.trapezoid(phase * drift, eta, axis=1)
     return out

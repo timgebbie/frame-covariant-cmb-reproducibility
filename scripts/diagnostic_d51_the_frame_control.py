@@ -23,6 +23,7 @@ USAGE
     python scripts/diagnostic_d51_the_frame_control.py --refined    the halved grid's pair, cached
     python scripts/diagnostic_d51_the_frame_control.py              every pair, then the record
     python scripts/diagnostic_d51_the_frame_control.py --replot     the report from the stamped CSV
+    ... --model LCDM | EdS                                           another background (v1.7.0)
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _backgrounds as bgs  # noqa: E402
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.spectra import drift_control as dc  # noqa: E402
@@ -68,11 +70,18 @@ ALL_PAIRS = dc.PAIRS + dc.PAIRS_SECOND
 COLUMNS = ("index", "ordering", "k_t", "k_l", "angle", "ell_top", "n_eta", "drift_max", "s",
            "s_without_emission", "control", "relabelling", "emission", "tilt_off",
            "newtonian_sections", "dipole", "cdm_equation", "rows_ee", "rows_kk", "rows_ek",
-           "relabelling_rows")
+           "relabelling_rows", "part_sections", "part_shear", "part_tilt")
+#: The background, set by `--model` (`_backgrounds`); Planck's records keep v1.6.0's names.
+MODEL = "PLANCK"
+
+
+def pairs() -> list:
+    """Both role orders on Planck; one on the other backgrounds (sec:v170-construction)."""
+    return list(ALL_PAIRS) if MODEL == "PLANCK" else list(dc.PAIRS)
 
 
 def environment(n_eta: int | None = None):
-    model = s24.MODELS["PLANCK"]
+    model = s24.MODELS[MODEL]
     bg = model.background
     return two_frame.build_environment(
         ENV_K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
@@ -147,6 +156,8 @@ def score_pair(index: int, n_eta: int | None = None) -> dict:
         "rows_kk": float(np.max(np.abs(shear["kk"])) / scale),
         "rows_ek": float(np.max(np.abs(shear["ek"] - derivative)) / scale),
         "relabelling_rows": float(np.max(np.abs(relabel - direct)) / np.max(np.abs(relabel))),
+        "part_sections": share(cdm(parts=("sections",))), "part_shear": share(cdm(parts=("shear",))),
+        "part_tilt": share(cdm(parts=("tilt",))),
     }
 
 
@@ -155,7 +166,7 @@ def _cache() -> Path:
 
 
 def _cached(name: str, stamp: str) -> Path:
-    return _cache() / f"{name}-{stamp}.json"
+    return _cache() / f"{bgs.cache_tag(MODEL)}{name}-{stamp}.json"
 
 
 def run(name: str, index: int, n_eta: int | None = None) -> dict:
@@ -171,14 +182,14 @@ def run(name: str, index: int, n_eta: int | None = None) -> dict:
 
 
 def compute() -> list[dict]:
-    found = [run(f"pair-{i:02d}", i) for i in range(len(ALL_PAIRS))]
+    found = [run(f"pair-{i:02d}", i) for i in range(len(pairs()))]
     refined = dict(run("refined", REFINED_PAIR, REFINED_N_ETA))
     refined["index"] = -1.0
     return found + [refined]
 
 
 def _write_csv(found: list[dict], stamp: str) -> None:
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     with path.open("w", encoding="utf-8", newline="") as fh:
         fh.write(f"# sources: {stamp}\n")
         w = csv.writer(fh, lineterminator="\n")
@@ -188,7 +199,7 @@ def _write_csv(found: list[dict], stamp: str) -> None:
 
 
 def _from_csv() -> tuple[list[dict], str] | None:
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     here = _digest(__file__)
     stamp = ""
     if path.exists():
@@ -213,6 +224,8 @@ def report(found: list[dict], stamp: str) -> int:
     say(__doc__.split("USAGE")[0].rstrip())
     say()
     say(f"sources: {stamp}")
+    say(f"background: {bgs.NAME[MODEL]}" + ("" if MODEL == "PLANCK" else
+        " (v1.7.0: the 18 pairs in one role order, as registered)"))
     say()
     pairs = [r for r in found if r["index"] >= 0]
     refined = [r for r in found if r["index"] < 0]
@@ -230,7 +243,7 @@ def report(found: list[dict], stamp: str) -> int:
     gates = {
         "(s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit": all(
             r["s"] < TOLERANCE for r in by[1]),
-        "(s) on the second ordering, the roles swapped": bool(by[2]) and all(
+        "(s) on the second ordering, the roles swapped": (MODEL != "PLANCK" or bool(by[2])) and all(
             r["s"] < TOLERANCE for r in by[2]),
         "the control: unrelabelled, it misses by the relabelling": all(
             r["control"] > 10.0 * TOLERANCE for r in pairs),
@@ -247,6 +260,11 @@ def report(found: list[dict], stamp: str) -> int:
         f"{max(r['tilt_off'] for r in pairs):.2f}; the Newtonian sections by "
         f"{min(r['newtonian_sections'] for r in pairs):.2f} to "
         f"{max(r['newtonian_sections'] for r in pairs):.2f}")
+    say("recorded, each threading's parts (S1): the CDM drift's parts as shares of the Newtonian "
+        f"drift, the sections' conformal factor {min(r['part_sections'] for r in pairs):.3f} to "
+        f"{max(r['part_sections'] for r in pairs):.3f}, the shear's aberration "
+        f"{min(r['part_shear'] for r in pairs):.3f} to {max(r['part_shear'] for r in pairs):.3f}, "
+        f"the tilt {min(r['part_tilt'] for r in pairs):.3f} to {max(r['part_tilt'] for r in pairs):.3f}")
     say(f"recorded: the CDM drift on the temperature mode's CDM dipole, up to "
         f"{max(r['dipole'] for r in pairs):.2f} of the drift (the remainder's)")
     say(f"pre-check: the solve's v_c against the CDM's equation, up to "
@@ -264,18 +282,24 @@ def report(found: list[dict], stamp: str) -> int:
             f"times, {refined[0]['s']:.1e} on {refined[0]['n_eta']:.0f}")
     for name, ok in gates.items():
         say(f"{'PASS' if ok else 'FAIL'}  {name}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    ROOT.joinpath(*bgs.txt_rel(TXT_REL, MODEL)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if all(gates.values()) else 1
 
 
 def main() -> int:
+    global MODEL
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--model", default="PLANCK", choices=bgs.CHOICES,
+                    help="the background (v1.7.0); Planck's records keep their names")
     ap.add_argument("--pair", type=int, choices=range(len(ALL_PAIRS)))
     ap.add_argument("--refined", action="store_true")
     ap.add_argument("--replot", action="store_true",
                     help="write the report from the stamped CSV alone")
     args = ap.parse_args()
+    MODEL = bgs.key(args.model)
     if args.pair is not None:
+        if args.pair >= len(pairs()):
+            ap.error(f"{bgs.NAME[MODEL]} runs pairs 0 to {len(pairs()) - 1}")
         run(f"pair-{args.pair:02d}", args.pair)
         return 0
     if args.refined:
