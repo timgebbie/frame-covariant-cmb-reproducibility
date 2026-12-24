@@ -826,13 +826,13 @@ draws; l = 840 is on it. Each ell is an independent quadrature.
 
 ### `st` — the modes one chunk of D50 computes
 
-`scripts/diagnostic_d50_the_source_distance.py:80`, `np.arange`
+`scripts/diagnostic_d50_the_source_distance.py:85`, `np.arange`
 
 Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ell` — every multipole of the remapping's inputs, as the interface splines them
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:180`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:191`, `np.arange`
 
 Exact integers from 0 to the remapping's top; the samples themselves are
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
@@ -911,7 +911,7 @@ and interpolated onto these abscissae.
 
 ### `Lc` — CAMB's lens multipoles drawn in (e), to 400
 
-`scripts/figure_f12_principal_figure.py:330`, `np.arange`
+`scripts/figure_f12_principal_figure.py:331`, `np.arange`
 
 Exact integers from 2 to 400, the panel's range.
 
@@ -923,7 +923,7 @@ Exact integers, the spectrum's own.
 
 ### `dense` — the points the hybrid multipole axis draws its scale on
 
-`scripts/figure_f12_principal_figure.py:438`, `np.arange`
+`scripts/figure_f12_principal_figure.py:440`, `np.arange`
 
 The axis furniture of (a) and (b), logarithmic to 30 and linear above, as
 Planck draws it; no number is read from it.

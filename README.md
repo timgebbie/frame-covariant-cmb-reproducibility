@@ -5,15 +5,15 @@ repository is named for: Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings,
 the products of two first-order quantities that the linearised hierarchy
 drops. They are the $1+3$ hierarchy's own route to gravitational lensing, so
 the expected result is standard lensing and nothing beyond it: a contribution
-to $C_\ell$ that is quartic in $\Phi$. The supplement registers the test before
-any of it is built.
+to $C_\ell$ that is quartic in $\Phi$. The supplement registered the test before
+any of it was built, and every gate passes as it scores them.
 **Last release: v1.5.1** — 10 December 2026: a patch to v1.5.0. The
 photons' exit from the potential's constraints is decided over a period, so
 that it no longer depends on where in an oscillation it falls (T-217); every
 registered score holds, and no gate's verdict changed.
 
-Supplement: **v1.6.13** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.6.13.pdf`. The supplement has its own version line.
+Supplement: **v1.6.14** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.6.14.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -29,7 +29,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.6.13.pdf](SUPPLEMENTARY-MATERIAL-v1.6.13.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.6.14.pdf](SUPPLEMENTARY-MATERIAL-v1.6.14.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -734,7 +734,12 @@ and 3.67% rms over $30\le\ell\le990$; with the polarised feedback, recorded
 and not released, 1.33% rms. Notation borrowed from first-order
 gauge-invariant formalisms is gated, because its identifications fail at the
 second order v1.6.0 computes. v1.5.1 decides the photons' exit from the
-constraints over a period (T-217), and no gate's verdict changed.
+constraints over a period (T-217), and no gate's verdict changed. v1.6.0
+carries Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings in the hierarchy
+and takes the deflection as a remapping, and every gate the supplement
+registered before the build passes: the change in $C_\ell$ is standard
+lensing, the deflection is counted once, and the two threadings give one
+lensed sky at one receiver to $5.4\times10^{-15}$.
 
 ### Artefacts
 
@@ -900,8 +905,8 @@ recombination and `LCDM_MODEL`'s radiation. Its registered test passes, and on
 Planck its heights stand within 4.8% of CAMB's at the maxima, recorded and not
 gated.
 
-v1.6.0's test is registered in the supplement before any of it is built,
-under three rules. Its effect is measured as a difference against v1.5.1 at a
+v1.6.0's test was registered in the supplement before any of it was built,
+under three rules, and every gate passes as the supplement scores it. Its effect is measured as a difference against v1.5.1 at a
 fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and
 $\tfrac14$, so that polarisation, when it comes, cannot invalidate it. The
 null is registered with the term: the nonlinear coupling is the $1+3$
@@ -1127,7 +1132,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.13.pdf](SUPPLEMENTARY-MATERIAL-v1.6.13.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.14.pdf](SUPPLEMENTARY-MATERIAL-v1.6.14.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

@@ -658,7 +658,9 @@ leaves $+3.09\%$ at $\ell=840$, and that cause is open. The panel names none.
 (c)~The change $\Delta D_\ell$ from the remapping on the bundle's inputs,
 beside CAMB's on its own. The inset is their difference, which is the
 inputs': on one set of inputs the remapping meets the full-sky
-correlation-function method to $1.6\times10^{-10}$ of $C_\ell$, \emph{(t3)}.
+correlation-function method far inside \emph{(t3)}'s $10^{-3}$ of $C_\ell$,
+which is a check of the implementation and not a result of it; D52 records
+the value, read at the regeneration.
 The hierarchy's own second-order field meets the remapping at field level
 on the control, \emph{(q)} and \emph{(r)}, which the panel does not draw.
 (d)~One Gaussian realisation of a $10^\circ$ patch, the temperature drawn
@@ -673,3 +675,90 @@ CDM threading the observers are geodesic, the aberration is the shear's
 is invariant, which \emph{(s)} tests. The strip is the halves' ratio;
 without neutrinos the only anisotropic stress is the photons', and the
 ratio's distance from one is recorded, not gated.
+
+\subsection{The test, scored}
+\label{sec:v160-scored}
+
+\emph{Scored on 24 December 2026, against the text registered above, from the
+records the regeneration wrote.} Every gate passes.
+\begin{center}\small
+\begin{tabular}{lll}
+gate & registered & read\\\hline
+(n) & six coefficients in symbolic $n$ & exact (\texttt{c18})\\
+(o) & bit for bit against v1.5.1, one machine & bit for bit, three backgrounds, both threadings\\
+(p) & zero with a factor zero; bilinear & exact (D49)\\
+(q) & $10^{-2}$ of the drift's largest & $3.8\times10^{-11}$ (D49)\\
+(r) & $10^{-2}$, each half & $1.9\times10^{-11}$ each; $3.4\times10^{-16}$ summed (D49)\\
+(s) & $10^{-2}$; production below $10^{-12}$ & $4.0\times10^{-5}$; production $5.4\times10^{-15}$ (D51, D52)\\
+(s), control & above $10^{-1}$ on every pair & at least $0.39$, 36 pairs (D51)\\
+(t1) & $5\times10^{-2}$ & $3.78\times10^{-2}$ (D52)\\
+(t2) & $10^{-3}$ & $6.31\times10^{-4}$ (D52)\\
+(t3) & $10^{-3}$ of $C_\ell$ & $3.82\times10^{-10}$ (D52)\\
+(u) & $10^{-10}$ & $1.1\times10^{-16}$ (D52)\\
+(v) & $5\times10^{-4}$ & $8.19\times10^{-5}$ (D52)\\
+(w1), (w2) & $10^{-10}$ & $0$; $3.2\times10^{-16}$ (D52)\\
+(w3) & recorded; (t1) bounds it & $1.14\times10^{-2}$ of $C_\ell$ (D52)\\
+\end{tabular}
+\end{center}
+(o) is \texttt{scripts/check\_containment.py} against F9's record. In (s) the
+aberration at emission is up to $4.2\times10^{-3}$ of the drift, so (s) would
+pass without it too, at less than half its tolerance; the prototype's
+$0.7$--$1.1\times10^{-3}$ was low. Between the two polarisation settings (u)
+records the change of $C^\psi_L$ at $2.9\times10^{-4}$ and of the lensed
+spectrum's change at $5.3\times10^{-3}$ of $C_\ell$.
+
+\emph{What (t1), (t2) and (w3) measure.} (t1)'s reading is the remapping's
+orders beyond the second, which the registration allows it at up to five per
+cent; on the whole-sky route a reading near zero would mean the route had
+stopped remapping the whole sky. (w3) measures the same content by scaling the
+amplitude rather than the potential: with $\Delta C_\ell=xQ_\ell+x^2S_\ell$,
+(w3) is $2S/Q$ and (t1), at $\psi/2$, is $\tfrac34S/Q$, so one next order
+gives $8/3$; in (t1)'s measure (w3) is $9.3\times10^{-2}$, $2.47$ times (t1).
+(t2)'s reading is the power that leaves a finite input range, since a
+remapping of the sphere conserves the one-point variance exactly. All three
+are floors set by what they measure, not headroom.
+
+\emph{(t1) and (v): the evidence restated from the bundle's records, on
+24 December 2026.} Their arguments and tolerances stand as registered, and no
+verdict moves. The readings that first supported them in
+\S\ref{sec:v160-test}, of 16 and 17 December, were a comparator's, and they
+stand now only as checks. For (t1): the null conserves power, so $\Delta
+C_\ell$ changes sign, and the bundle's own change on Planck does so near
+$\ell=151$, 300, 450, 536, 647, 828 and 965 below $\ell=1000$ (D52's rows
+\texttt{delta}). A pointwise relative criterion has no meaning at those
+zeros, and in raw $C_\ell$ a global one is set at $\ell=2$. For (v): lensing at
+$\ell$ draws on unlensed power at $\ell\pm L$, and (t3)'s reference shares the
+inputs, so (v) holds half (t3)'s tolerance; the bundle's own reading,
+$8.19\times10^{-5}$, clears it, and clears the original $10^{-4}$.
+
+\emph{The remainder (D53), recorded.} In the pair's summed cross field the
+time delay leads. It is of order the drift on long lens modes perpendicular to
+the temperature mode, where the drift itself is small; everything else
+reaches at most $7.4\times10^{-2}$ of the drift. The large redshift products
+and observer's conversion of each ordering are the linear brightness
+variable's split of one multiplicative redshift, and they cancel in the sum.
+The part beyond the time delay depends on the variable at the level of the
+$O(\varepsilon^2)$ terms acting on the isotropic brightness, which v1.6.0
+does not form, so it is indicative. Its share of $C_\ell$ is not formed.
+
+\emph{The source-distance bias (D50), recorded.} Below $7.3\times10^{-6}$ of
+$C_\ell$ with sixteen late shells, an upper bound falling as the split is
+refined; the visibility's own width is not resolved in it.
+
+\emph{The photon exit at this regeneration.} v1.5.6 registered that
+score~(ii) of \S\ref{sec:release-v151} gains the modes below $k=30$ here. It
+fails on two of them, in both paths: at $k=3.063$ by $2.2\times10^{-4}$ and at
+$k=3.398$ by $1.6\times10^{-4}$ of the mode's largest transfer, against
+$10^{-4}$; every other mode passes, and (i-a) and (i-b) hold (D48). From
+$k\simeq2$ to 5 the exit falls in the last third of the history ($\eta=2.39$
+and $2.27$ for the two), so its coming period runs past $\eta_0$, the regime
+v1.5.6 named; the score peaks inside that band. v1.6.0 carries the exit rule
+unchanged from v1.5.1 (gate (o)), so it inherits the defect rather than making
+it. It is registered for repair in a later release, since the repair moves
+numbers.
+
+\emph{What the scores claim.} The registered null holds: the second order in
+the shear, carried in the exact hierarchy and taken as a remapping, gives
+standard lensing, with the deflection counted once, both halves of the
+bending, and the same sky in the two threadings at one receiver. Nothing here
+is new power. CAMB and CLASS enter only as checks.

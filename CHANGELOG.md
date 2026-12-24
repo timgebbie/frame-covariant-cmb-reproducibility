@@ -5,6 +5,22 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.14: v1.6.0 scored
+- **Every gate passes** against the text registered before the build, read
+  from the regenerated records: (n) to (w), with (s)'s control above a tenth of
+  the drift on all 36 pairs and (w3) recorded, $1.14\times10^{-2}$ of $C_\ell$,
+  2.47 times (t1) where one next order gives 8/3.
+- **(t1) and (v) restated from the bundle's own records**, arguments and
+  tolerances unchanged: $\Delta C_\ell$'s zeros on Planck from D52; (v)'s
+  $8.19\times10^{-5}$ on the bundle's inputs. The readings first cited were a
+  comparator's and stand only as checks.
+- **Recorded:** the remainder (D53, the time delay leading, the rest
+  indicative), the source-distance bias (D50, below $7.3\times10^{-6}$).
+- **D48's score (ii) fails on two low-$k$ modes** ($k=3.063$, 3.398), where the
+  exit's period runs past $\eta_0$; inherited from v1.5.1, registered for a
+  later release.
+- **The key figure's registration** no longer carries the draft (t3) value.
+
 ### v1.6.0's regeneration, landed
 
 - **Every stamped artefact recomputed under v1.6.0's code** on the PI's machine
