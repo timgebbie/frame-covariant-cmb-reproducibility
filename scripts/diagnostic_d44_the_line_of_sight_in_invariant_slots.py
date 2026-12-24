@@ -277,9 +277,13 @@ def _measured() -> dict | None:
         if not cache.exists():
             print(f"   {name}: no completed run; run --background {name}")
             return None
+        # Everything read from the cache is read inside `with`: the file is closed after it,
+        # so nothing below may reach back into it (T-220's closing, and the report's own reads).
         with np.load(cache) as held:
             done = int(held["done"])
             tr = _transfers(held)
+            slots = {f"{s}_{f}": held[f"{s}_{f}"].copy() for s in SLOTS for f in "NC"}
+            identity = held["identity_frame"].copy()
         if done != k_com.size:
             print(f"   {name}: no completed run; run --background {name}")
             return None
@@ -294,8 +298,8 @@ def _measured() -> dict | None:
             "three": max(_rel(tr["three_N"][:, j], tr["three_C"][:, j])
                          for j in range(k_com.size)),
             **{f"slot {s}": max(
-                float(np.max(np.abs(held[f"{s}_N"][:, j]
-                                    - held[f"{s}_C"][:, j]))) / scale[j]
+                float(np.max(np.abs(slots[f"{s}_N"][:, j]
+                                    - slots[f"{s}_C"][:, j]))) / scale[j]
                 for j in range(k_com.size) if scale[j] > 0)
                for s in SLOTS},
             "five": max(_rel(tr["five_N"][:, j], tr["five_C"][:, j])
@@ -305,7 +309,7 @@ def _measured() -> dict | None:
             "five vs three (CDM)": max(
                 _rel(tr["five_C"][:, j], tr["three_C"][:, j])
                 for j in range(k_com.size)),
-            "identity (c)": float(np.nanmax(held["identity_frame"])),
+            "identity (c)": float(np.nanmax(identity)),
         }
         found[name] = {
             "conditions": {choice: conditions(index, choice) for choice in CHOICES},

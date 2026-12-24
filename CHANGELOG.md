@@ -5,6 +5,14 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### D44's report reads its cache inside `with`
+
+- **The regeneration's run stopped at D44's report**: T-220's closing put the
+  cache in a `with` block, and the report still read the slots and the
+  identity's column from it after the block had closed it. Every read now
+  happens inside the block. Its computation is unchanged; its stamp moves, so
+  D44's three backgrounds are recomputed with the rest of the run.
+
 ### v1.6.0's remainder, recorded beside the drift (D53)
 
 - **`scripts/diagnostic_d53_the_remainder.py`**, against P1-T's specification
