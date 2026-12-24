@@ -1,8 +1,8 @@
 r"""D53: v1.6.0's remainder, recorded beside Step 1's drift on the control's pairs (not gated).
 
-The remainder is every product of two first-order quantities that the second-order operator
-applies to the first-order radiation field, other than the drift (P1-T's specification of 23
-December, registered in v1.6.13). It is carried in $Y=\frac14(\Pi/\bar\Pi_\varnothing-1)$, whose
+The remainder is every $O(\varepsilon^2)$ product of two $O(\varepsilon)$ quantities that the second-order
+operator applies to the $O(\varepsilon)$ radiation field, other than the drift (P1-T's specification
+of 23 December, registered in v1.6.13). It is carried in $Y=\frac14(\Pi/\bar\Pi_\varnothing-1)$, whose
 first-order part is $\delta T/\bar T$ with its monopole, and projected along the background ray
 with the survival weight, as D49 projects the drift:
 $Y^{(2)}_{\rm R}(\mathbf n)=\int_0^{\eta_0}W\,S_{\rm R}\,d\eta$, $W\kappa'=\mathcal V$.
@@ -29,10 +29,15 @@ $i\tau_1\hat{\mathbf k}$ and its quadrupole the solve's $\tau_2\hat k_{\langle a
 convention the baryons move with $\mathbf v_B=iv_b\hat{\mathbf k}$, so that $\delta_b'=kv_b-3\Phi_H'$ is
 $\delta_b'+\nabla\cdot\mathbf v_B=-3\Phi_H'$.
 
-**The record.** Each product, the conversion and their total (the remainder), as a share of the
-drift's largest angular amplitude over the pair's range of $\ell$ (D49's measure): per ordering and
-summed as the pair's cross field, with the total split at $2\eta_*$ and the total less the time
-delay beside it, since that one product carries the long lens modes. P1-T's expected sizes beside
+**The record.** Each product, the conversion and their total, as a share of the drift's largest
+angular amplitude over the pair's range of $\ell$ (D49's measure). **The remainder is the summed
+cross field**, both orderings together, with the total split at $2\eta_*$ and the total less the
+time delay beside it; each ordering's shares follow, as recorded. In one ordering the redshift and
+the conversion are large: $Y$ is linear in $\Pi$, so the redshift's rescaling of the brightness
+appears as L1 and L2 along the ray and as $-4Y_0Y_{\ell\ge1}$ at the observer, and these undo each
+other in the sum. **The caveat:** the part other than L3 depends on the variable at the level of
+the excluded terms and is indicative; L3 does not, since $Y$ and $\frac14\ln\Pi$ agree at
+$O(\varepsilon)$. P1-T's expected sizes beside
 it: L3 near $2\cot\theta_T/(k_L\chi_*)$, L2 a few per cent, T1--T6 and the conversion near $10^{-3}$.
 
 USAGE
@@ -364,9 +369,9 @@ def report(found: list[dict], stamp: str) -> int:
     say(__doc__.split("USAGE")[0].rstrip())
     say()
     say(f"sources: {stamp}")
-    for o, title in (("1", "ordering 1: L supplies the factor, T the field"),
-                     ("2", "ordering 2: the roles swapped"),
-                     ("sum", "the pair's cross field, both orderings summed")):
+    for o, title in (("sum", "THE REMAINDER: the pair's cross field, both orderings summed"),
+                     ("1", "as recorded, ordering 1: L supplies the factor, T the field"),
+                     ("2", "as recorded, ordering 2: the roles swapped")):
         say()
         say(f"{title}; each a share of that field's drift")
         say("k_T  k_L  angle " + "".join(f"{p:>8}" for p in PARTS)
@@ -386,8 +391,11 @@ def report(found: list[dict], stamp: str) -> int:
             f"conversion {r['conversion_1']:.1e}")
     worst = {o: max(r[f"total_{o}"] for r in found) for o in ORDERINGS}
     say()
-    say("recorded: the remainder's largest share of the drift, "
-        + ", ".join(f"ordering {o} {worst[o]:.2e}" for o in ORDERINGS))
+    say(f"the remainder, summed: up to {worst['sum']:.2e} of the drift; the time delay up to "
+        f"{max(r['L3_sum'] for r in found):.2e}; the rest up to "
+        f"{max(r['rest_sum'] for r in found):.2e}, indicative (the caveat above)")
+    say("recorded beside it: "
+        + ", ".join(f"ordering {o} up to {worst[o]:.2e}" for o in ("1", "2")))
     checks = {
         "the restored monopole meets the solve's delta T, visibility-weighted": all(
             max(r["monopole_t"], r["monopole_l"]) < MONOPOLE_TOLERANCE for r in found),

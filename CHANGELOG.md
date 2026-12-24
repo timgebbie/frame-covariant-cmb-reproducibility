@@ -36,6 +36,12 @@ All notable changes to this bundle are recorded here. The version policy is in
   products that depend on the variable are large one ordering at a time (L2
   to $1.2$, the conversion to $0.34$) and cancel in the sum. T1--T6 reach
   $2\times10^{-2}$, and the conversion $0.34$: both above the page's estimates.
+- **The remainder is the summed cross field**, as P1-T's reading of the record
+  set it: the report prints it first, each ordering's shares beside it as
+  recorded, and the caveat that the part other than the time delay depends on
+  the variable at the level of the excluded terms and is indicative. The
+  header states the products as $O(\varepsilon^2)$ products of two $O(\varepsilon)$
+  quantities. The numbers are unchanged.
 - **`tests/test_remainder.py`**: T1--T5 are the boosted Thomson term's mixed
   second difference (P1-T's check, replayed), and the table D53 integrates is
   those products on a plane wave. Wired into `run_all`.
