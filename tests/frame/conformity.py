@@ -273,6 +273,11 @@ def title_failures(title):
     opens with an interrogative, joins a second clause, or names a category
     in place of its object.  The last three are the patterns of the voice
     document's section 6, which the 4 November rule keeps.
+
+    The PI's rule of 25 December adds four: a heading carries no status
+    (*The test, scored*: the content says it is scored), no contrast
+    (*Suppression, not truncation*), no parallel (*Two weights, two jobs*)
+    and no count in place of naming its object (*Three repairs*).
     """
     ws = _words(title)
     bad = []
@@ -288,6 +293,18 @@ def title_failures(title):
         bad.append('joins a second clause')
     if re.match(r'(The scope of|The nature of|A note on|The question of|On the)\b', title):
         bad.append('names a category instead of its object')
+    plain = re.sub(r'\$[^$]*\$', ' X ', title)
+    if re.search(r'\b(registered|scored|restated|withdrawn|ruled|clarified|'
+                 r'predicted|undecomposed|not yet)\b|,\s*(\w+ed|kept|built|'
+                 r'switched)\b', plain, re.I):
+        bad.append('carries a status: that belongs to the content')
+    if re.search(r'\bnot\b|\brather than\b|\bnever\b', plain, re.I):
+        bad.append('a contrast: name the object')
+    if re.match(r'(\w+)\s+\w+,\s+\1\b', plain, re.I):
+        bad.append('a parallel: name the object')
+    if re.match(r'(The\s+)?(one|two|three|four|five|six|seven|eight|nine|ten)'
+                r'\s+\w', plain, re.I):
+        bad.append('a count in place of the object')
     return bad
 
 
@@ -295,6 +312,10 @@ def title_failures(title):
 #: second, fourth and fifth were GOOD under the rule of 26-27 October and are
 #: BAD under the PI's of 4 November; the supplement now carries
 #: `The deflection response.` and `The kernels, not a solver.` in their place.
+#: The PI's rule of 25 December reverses three more: `The kernels, not a
+#: solver.`, `Suppression, not truncation` and `Asserted, not gated` were GOOD
+#: and are BAD; the supplement carries `The kernels.`, `Thomson damping of the
+#: multipoles` and `Ungated assertions.` in their place.
 TITLE_EXEMPLARS = (
     ('What this establishes, and what it does not.', False),
     ('What cancels is the deflection response, and variance conservation is not established.', False),
@@ -307,13 +328,31 @@ TITLE_EXEMPLARS = (
     ('The kernel is the cascade', False),
     ('The monopole and the dipole carry the dynamics, and the quadrupole is not negligible.', False),
     ('The deflection response.', True),
-    ('The kernels, not a solver.', True),
-    ('Suppression, not truncation', True),
+    ('The kernels, not a solver.', False),      # GOOD until the PI's rule of 25 December
+    ('Suppression, not truncation', False),     # likewise
+    ('The kernels.', True),
+    ('Thomson damping of the multipoles', True),
+    ('The test, scored', False),
+    ('Test scores', True),
+    ('The registered test', False),
+    ('The test', True),
+    ("v1.5.1: the photons' exit, registered", False),
+    ('v1.5.1: the photon exit', True),
+    ('Two weights, two jobs', False),
+    (r'The roles of $W$ and $\mathcal V$', True),
+    ('Three repairs', False),
+    ('The four items', False),
+    ('Candidate repairs', True),
+    ('Rank two.', True),
+    ('Two-frame spectra.', True),
+    ('Tight coupling, recombination and free streaming', True),
+    ('Open finding: Figure~3\'s signed residual.', True),
     ('The hold and the peaks.', True),
     ('The number of terms.', True),
     ('Open questions', True),
     (r"The $\kappa'$ ledger", True),
-    ('Asserted, not gated', True),
+    ('Asserted, not gated', False),            # likewise
+    ('Ungated assertions.', True),
     ('The almost-EGS bounds', True),
     ('Markovianity and memory', True),
 )

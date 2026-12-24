@@ -164,6 +164,28 @@ low-$k$ modes equal to their reference exactly.
   solve differs between machines at that level. Every real change the test
   has recorded moved a value by $6.6\times10^{-5}$ or more.
 
+### Supplement v1.7.4: headings that name their objects; the release record to v1.7.0
+
+- **Headings name their objects.** A heading carries no status (*The test,
+  scored* is now *Test scores*), no contrast (*Suppression, not truncation* is now
+  *Thomson damping of the multipoles*), no parallel and no count in place of its
+  object; 68 headings change. Check F gates the rule, with the old forms as its
+  negative exemplars. *Annals II*'s equation numbers are named in the headings that
+  cite them, so none can be read as Paper 1's.
+- **The release record runs to v1.7.0:** v1.5.1 and v1.6.0 are described as
+  released and scored, v1.7.0 has its entry, and the paragraph that called v1.6.0
+  a planned endpoint is gone.
+- **Paper 1's editions:** Part I's purpose and the scope name v1.1.6 for the
+  releases v1.0.0 to v1.6.0 and v1.2.5 from v1.7.0; the pinned README of 25 October
+  is no longer cited as the release sequence's authority.
+- **The sign of the rank-lowering shear coefficient** rests on the covariant
+  routes; Challinor and Lasenby's equation is a check of the translation.
+- **The AI-use disclosure** matches the README's.
+- **The current situation opens with the releases' physics,** as the PI wrote it: v1.6.0
+  registered, then built and scored, every gate passing; what v1.5.1 changed; v1.7.0's
+  tests registered. Release dates leave the text, since each release carries its own.
+- **The contents** give two-digit subsection numbers room (29.10).
+
 ### Supplement v1.7.3: the physics in the order it is derived (structure only)
 
 - **The first-order chain now comes before the extensions it supports.** Free

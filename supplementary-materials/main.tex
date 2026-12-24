@@ -1,5 +1,13 @@
 % Computational supplement to the associated paper.
 %
+% v1.7.4, 2026-12-25.  Content (P1-T): the corrections that do not wait on
+%   v1.7.0's records.  The headings name their objects, with no status,
+%   contrast, parallel or count (check F gates it); the release record runs
+%   to v1.7.0; Part I and the scope name both frozen editions of Paper 1; the
+%   README pin of 25 October goes; the shear coefficient's sign rests on the
+%   covariant routes; the AI-use disclosure is the README's; sentence case;
+%   the current situation's opening as the PI wrote it, release dates out;
+%   room in the contents for 29.10.
 % v1.7.3, 2026-12-24.  Structure only (P1-T): the first-order chain before the
 %   extensions it supports (free streaming to the comparison ahead of
 %   v1.4.0-v1.7.0); the free-streaming check after free streaming; the
@@ -900,6 +908,9 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{titlesec} % chapter-like Part I--III titles only
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}} % room for 29.10
+\makeatother
 \titleformat{\part}[display]{\normalfont\Huge\bfseries}{Part \thepart}{0.7em}{}
 \titlespacing*{\part}{0pt}{0pt}{3.0ex}
 \usepackage[round,authoryear]{natbib}
@@ -911,14 +922,14 @@
 \author{Tim Gebbie\\[0.4ex]
   \normalsize Department of Statistical Sciences, University of Cape Town.\\
   \normalsize\texttt{tim.gebbie@uct.ac.za}}
-\date{Supplement v1.7.3 --- 24 December 2026\\
+\date{Supplement v1.7.4 --- 25 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.7.0-dev}
 
 \begin{document}
 \input{supplementary-materials/common/front-matter}
 
 % Part I: the purpose, where the bundle stands and what comes next.
-\part{Purpose of This Document}
+\part{Purpose of this document}
 \label{part:status}
 \input{supplementary-materials/part-I-purpose/purpose}
 \input{supplementary-materials/part-I-purpose/current-situation}

@@ -27,7 +27,7 @@ any change is release-blocking. The corrections record is append-guarded rather
 than frozen, because it must take new findings: appending is permitted and
 rewriting recorded bytes is not.
 
-\paragraph{The nine PNGs.} Nine PNGs always report as drifted. Every
+\paragraph{The PNG provenance chunk.} Nine PNGs always report as drifted. Every
 \texttt{.png} written into a working copy through the Claude desktop bridge
 gains a 5\,770-byte \texttt{caBX} provenance chunk, inserted immediately
 after \texttt{IHDR} by that application and not by anything in this bundle.

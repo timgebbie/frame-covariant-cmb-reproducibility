@@ -28,31 +28,37 @@ with the superseded C5 result specifically identified.
 
 \subsection{Release sequence by physical objective}
 \begin{itemize}\itemsep2pt
-  \item v1.0.0 established a claim-facing verification baseline for
-        Paper~1, including independent normalisation, phase, frame and
-        free-streaming controls. Its tested implementation was the
-        source-free reconstruction, not the complete nonlinear theory.
-  \item v1.1.0 began the next physical implementation stage, asking
-        \emph{what does the spectrum need that it does
-        not have?} and answered: the visibility width.
-  \item v1.2.0 asked \emph{is the antecedent's own algebra
-        self-consistent when evaluated?} and answered yes, at $10^{-5}$,
-        while finding that the question had been answered three times before
-        without being measured.
-  \item v1.3.0 asked \emph{where does the frame discrepancy come from?}
-        and answered: not the source, not the by-parts bookkeeping, not the
-        projection, but the slot-and-weight assignment of $C_1$
-        (\S\ref{sec:frame-discrepancy}). Its assembly in frame-invariant
-        slots (\S\ref{sec:w-form}) gives one $C_\ell$ in both frames to
-        $4\times10^{-14}$ (D44). At v1.3.0 the acoustic peaks it carried
-        were the undriven oscillator's, odd present and even absent.
-  \item v1.4.0 asked \emph{what drives the oscillator?} and answered: the
-        radiation era. The potential is solved with the CDM, the baryons and
-        the photons from one start deep in the radiation era, the photons'
-        anisotropic stress closing it after decoupling
-        (\S\ref{sec:a3-construction}), and the test registered before the
-        work began passes: on the Planck background the series is in place
-        (\S\ref{sec:release-v140}).
+  \item v1.0.0: the source-free free-streaming reconstruction, with the
+        claim-facing controls of normalisation, phase, frame and free
+        streaming. It is the verification baseline, not the complete theory.
+  \item v1.1.0: recombination, which gives the visibility its width.
+  \item v1.2.0: the antecedent's algebra evaluated, self-consistent to
+        $10^{-5}$, and the spectrum with structure.
+  \item v1.3.0: the frame discrepancy traced to the slot-and-weight
+        assignment of $C_1$ (\S\ref{sec:frame-discrepancy}), and the assembly
+        rebuilt in frame-invariant slots (\S\ref{sec:w-form}), which gives one
+        $C_\ell$ in both frames, to $4\times10^{-14}$ at that release (D44). Its
+        acoustic peaks were the undriven oscillator's, the odd present and the
+        even absent.
+  \item v1.4.0: the radiation era. The potential is solved with the CDM, the
+        baryons and the photons from one start deep in the radiation era, the
+        photons' anisotropic stress closing it after decoupling
+        (\S\ref{sec:a3-construction}); on the Planck background the acoustic
+        series is in place (\S\ref{sec:release-v140}).
+  \item v1.5.0: helium in the recombination, and the photons carried through
+        the tight-coupling transition on their own hierarchy
+        (\S\ref{sec:a5-construction}); every gate holds
+        (\S\ref{sec:a5-scored}).
+  \item v1.5.1: the photon exit made independent of where in an oscillation
+        its threshold is met (\S\ref{sec:release-v151}).
+  \item v1.6.0: Paper~1's $\mathcal O(\varepsilon^2\ell)$ couplings, the
+        deflection taken as a remapping and the bounded remainder carried in
+        the hierarchy (\S\ref{sec:v160-construction}); every gate passes, and
+        the change to $C_\ell$ is standard lensing (\S\ref{sec:v160-scored}).
+  \item v1.7.0: v1.6.0's construction on Einstein--de~Sitter and
+        $\Lambda$CDM, with the primary source-distance bias, each threading's
+        attribution of the deflection and the observer's own frame recorded
+        (\S\ref{sec:release-v170}).
 \end{itemize}
 
 
@@ -304,25 +310,11 @@ maxima no longer meets the shared prominence rule (\S\ref{sec:w-form}). The
 late integrated term on \texttt{PLANCK\_MODEL} is measured, $20\%$ of today's
 $C_2$ (F11), and no registration scores it.
 
-\paragraph{Planned end of the implementation sequence.}
-The physics-facing objective of v1.6.0 is to bring the \emph{full
-in-scope physics introduced in Paper~1} into the implementation:
-the $O(\varepsilon^2\ell)$ kinematic couplings, their frame
-relabelling and lensing/aberration interpretation, after v1.3.0
-closed the linear assembly, v1.4.0 supplied the radiation era and v1.5.0 the
-tight-coupling transition (A-5). Every antecedent
-relation must be used with the corrections and provenance
-qualifications recorded in Paper~1 and this supplement. This is
-the \emph{planned endpoint}, not a claim that v1.6.0 has been
-implemented, that all components have been independently
-certified, or that Paper~1 computes out-of-scope tensor amplitudes
-or polarisation.
-
-\subsection{v1.5.1: the photons' exit, registered}
+\subsection{v1.5.1: the photon exit}
 \label{sec:release-v151}
 v1.5.1 is a patch. It puts no term back and makes no new claim: it corrects
-one property of v1.5.0's computation, and its test is registered here before
-it is built, as each release's is. On v1.5.0 the solved potential drops the
+one property of v1.5.0's computation. Its test was registered before it was
+built, as each release's is. On v1.5.0 the solved potential drops the
 photons from its constraints at an epoch that depends on where in an
 oscillation its threshold is met. Between $k\simeq899$ and $901$ the
 threshold is grazed, and the exit falls at $\eta=0.113$ or near $0.22$ by the
@@ -405,7 +397,7 @@ $1.9\times10^{-14}$; D44's \emph{(b)}, from $4.1\times10^{-16}$ to
 $4.3\times10^{-16}$; and D45's five slots against three in the band $k=2$ to
 $100$, from $4.02$ to $4.05$ on $\Lambda$CDM and from $4.00$ to $4.02$ on
 \texttt{PLANCK\_MODEL}. F9, F10 and F11 move at no printed figure. v1.5.1
-passes the test registered for it, and was released on 10 December 2026.
+passes the test registered for it.
 
 \emph{What fails it.} A gate whose verdict changes means the correction is not
 a patch, since a correction that moves the accepted baseline is a minor
@@ -449,15 +441,25 @@ release, because any would move numbers; one written for radiation released
 at $\eta_*$ is exact for a single epoch of release only, and the photons are
 released over the visibility's width.
 
-\subsection{v1.6.0: the second order in the shear, registered}
+\subsection{v1.6.0: the second order in the shear}
 \label{sec:release-v160}
 v1.6.0 puts back Paper~1's $\mathcal O(\varepsilon^2\ell)$ couplings: the
 acceleration, the shear and the vorticity acting on the first-order
-multipoles, with coefficients that grow with $\ell$. Its test is registered in
-\S\ref{sec:v160-construction} on 15 December 2026, before any of it is built.
-The coefficients are derived in index algebra by \texttt{c18}, which passes on
-that edition. Containment against v1.5.1, the deflection counted once with
+multipoles, with coefficients that grow with $\ell$. Its test was registered
+in \S\ref{sec:v160-construction} before any of it was built, and every gate
+passes (\S\ref{sec:v160-scored}). The coefficients are derived in index
+algebra by \texttt{c18}. Containment against v1.5.1, the deflection counted once with
 both its halves, frame covariance at second order at one receiver, and the
 null, standard lensing and nothing beyond it, each carry a tolerance and a
 control. It is built in three steps and scored against v1.5.1 at
 $\bar f_2=\tfrac1{10}$ and $\tfrac14$.
+
+\subsection{v1.7.0: the second order on every background}
+\label{sec:release-v170}
+v1.7.0 runs v1.6.0's three steps on Einstein--de~Sitter and $\Lambda$CDM as
+they ran on Planck. It first keeps the photons in the constraints to the
+present for the low-$k$ modes whose exit window runs past today (T-222), and
+it records the primary source-distance bias, each threading's attribution of
+the deflection and the observer's own frame on a patch. Its test is in
+\S\ref{sec:v170-construction}, registered before any of it is built; it is
+scored at its release.

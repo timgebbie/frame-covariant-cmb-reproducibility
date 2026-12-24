@@ -7,12 +7,12 @@
 \section{Current situation}
 \label{sec:current-situation}
 
-\texttt{v1.6.0}, the second order in the shear, registered in
-\S\ref{sec:v160-construction} before any of it was built and scored in
-\S\ref{sec:v160-scored}, where every gate passes, was tagged on 24 December
-2026, and this supplement documents it; the patch \texttt{v1.5.1}
-(\S\ref{sec:release-v151}) was tagged on 10 December; the
-\texttt{v1.7.0-dev} line is open, and v1.7.0's test is registered in
+Release \texttt{v1.6.0}, the second order in the shear, was first registered
+in \S\ref{sec:v160-construction}, then built and scored in
+\S\ref{sec:v160-scored}, and every gate passes. The patch \texttt{v1.5.1}
+(\S\ref{sec:release-v151}) made the photon exit from the constraints
+independent of where in an oscillation its threshold is met. The
+\texttt{v1.7.0-dev} line is open, and its tests are registered in
 \S\ref{sec:v170-construction}. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
@@ -26,9 +26,7 @@ built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
 second order in the shear followed in v1.6.0, the deflection taken as a
 remapping and the bounded remainder carried in the hierarchy
 (\S\ref{sec:v160-construction}, \S\ref{sec:v160-scored}); the next release is
-v1.7.0 (\S\ref{sec:future-situation}). The pinned README revision
-this section cites was \texttt{v1.3.0-dev}, with \texttt{v1.2.0} the last
-tagged release named there.
+v1.7.0 (\S\ref{sec:future-situation}).
 At v1.3.0 oscillations had been recovered and the physical spectrum had
 \emph{not}: the primary peak placement, the low-$\ell$ plateau and the
 secondary peak structure were unresolved, as the repository's own
@@ -515,7 +513,7 @@ $+1/(2\ell^2)$ as the signed value rather than as the magnitude, that is a
 discrepancy against the paper. Sec.~6.3's text states $O(\ell^{-2})$ without a
 sign, so the text is unaffected. The figure itself has not been checked.
 
-\paragraph{Withdrawn 2026-10-21: the variance-conservation check.} It read
+\paragraph{The variance-conservation check.} This check is withdrawn. It read
 $A\!\cdot\!B/2=(B/2)\!\cdot\!A$, which is commutativity of multiplication and
 cannot fail. Conservation requires the lensed spectrum's full second moment,
 including the linear--quadratic cross term, which this file does not compute.
@@ -616,7 +614,7 @@ within $1.8\%$ of CAMB's shape (\S\ref{sec:a3-construction}), and within
 $0.07\%$ since v1.5.0 (\S\ref{sec:a5-scored}).
 
 
-\paragraph{Asserted, not gated.}
+\paragraph{Ungated assertions.}
 \label{sec:asserted-not-gated}
 This list is the half of \emph{every gate has a claim and every claim has a
 gate} that a gate-driven generator cannot supply, because it enumerates
