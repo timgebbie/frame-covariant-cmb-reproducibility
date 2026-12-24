@@ -32,7 +32,6 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter, NullLocator  # noqa: E402,F401
 import matplotlib.pyplot as plt  # noqa: E402
-from scipy.ndimage import map_coordinates  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -42,6 +41,7 @@ from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.plotting.style import INK, SERIES, SERIES_DASH, use_house_style  # noqa: E402
 from functions.spectra import interface as s24  # noqa: E402
+from functions.spectra import patch as sky  # noqa: E402
 from functions.spectra.lensing import remap  # noqa: E402
 
 PNG_REL = ("figures", "f12-principal-figure-v1.6.0.png")
@@ -144,26 +144,14 @@ halves_gap = float(np.max(np.abs(c_a / c_h - 1.0)))
 # --- the sky: a flat 10-degree patch, simulated from (a) and (e) ---------------------------
 rng = np.random.default_rng(20261216)
 N, side = 512, math.radians(10.0)
-kx = np.fft.fftfreq(N, d=side / N) * 2 * math.pi
-lx, ly = np.meshgrid(kx, kx, indexing="ij")
-lmod = np.hypot(lx, ly)
-
-
-def field(cl_of_l):
-    amp = np.sqrt(np.interp(lmod, np.arange(cl_of_l.size), cl_of_l, right=0.0)
-                  / (side / N) ** 2 / N**2)
-    return amp * np.fft.fft2(rng.standard_normal((N, N)))
-
-
-t_k = field(cl_full * T0**2)
-p_k = field(cpsi_full)
-t_map = np.real(np.fft.ifft2(t_k))
-p_map = np.real(np.fft.ifft2(p_k))
-ax_def = np.real(np.fft.ifft2(1j * lx * p_k)) / (side / N)      # deflection in pixels
-ay_def = np.real(np.fft.ifft2(1j * ly * p_k)) / (side / N)
-pixel = np.arange(N)
-ii, jj = np.meshgrid(pixel, pixel, indexing="ij")
-lensed = map_coordinates(t_map, [ii + ax_def, jj + ay_def], order=3, mode="grid-wrap")
+PATCH = sky.Patch(N, side)
+t_k = sky.gaussian_field(PATCH, cl_full * T0**2, rng)
+p_k = sky.gaussian_field(PATCH, cpsi_full, rng)
+t_map = sky.real_map(t_k)
+p_map = sky.real_map(p_k)
+lensed = sky.lensed(t_map, PATCH, p_k)
+ax_def, ay_def = sky.deflection(PATCH, p_k)                    # the deflection in pixels
+ii, jj = np.meshgrid(np.arange(N), np.arange(N), indexing="ij")
 
 
 # --- the multipole axis of (a) and (b): logarithmic to 30, linear above, as Planck draws it --

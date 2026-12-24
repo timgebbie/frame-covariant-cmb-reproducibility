@@ -435,6 +435,21 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # `--replot` refuses a stamp this tree did not compute.
     ("D53 v1.6.0's remainder, beside the drift",
      "scripts/diagnostic_d53_the_remainder.py --replot"),
+    # v1.7.0 (sec:v170-construction): v1.6.0's steps on Einstein-de Sitter and
+    # LCDM, each background's records beside Planck's (`scripts/_backgrounds.py`):
+    # D49 and D51 on the eighteen pairs in one role order, D50 with the primary
+    # source-distance bias, D52 with (z1) and (z2) on Einstein-de Sitter. D53 is
+    # not recomputed there, as registered.
+    *[(f"D{n} on {name}", f"scripts/{script} --replot --model {model}")
+      for model, name in (("LCDM", "LCDM"), ("EdS", "Einstein-de Sitter"))
+      for n, script in ((49, "diagnostic_d49_the_drift_control.py"),
+                        (50, "diagnostic_d50_the_source_distance.py"),
+                        (51, "diagnostic_d51_the_frame_control.py"),
+                        (52, "diagnostic_d52_the_lensed_spectrum.py"))],
+    # D54 is v1.7.0's observer's own frame on the key figure's patch, from D52's
+    # record: recorded, its control gated.
+    ("D54 v1.7.0's observer's own frame on the patch",
+     "scripts/diagnostic_d54_the_observers_frame.py"),
 ]
 
 
