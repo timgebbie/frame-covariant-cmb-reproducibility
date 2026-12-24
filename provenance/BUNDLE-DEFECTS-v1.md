@@ -13627,3 +13627,27 @@ decided where less than a period remains. v1.5.1's sample stopped above
 $k=30$ and did not see it; v1.6.0 inherits it and does not make it. Recorded
 as a failed score and a stated limit of v1.6.0 (supplement v1.6.14), and
 registered for a later release.
+
+## T-223 — Reports written on Windows carry CRLF, and a manifest taken before git normalises them is wrong
+
+Raised 2026-12-24, landing v1.6.0's regeneration. D44, D45, D49 and D51 write
+their reports with `Path.write_text`, which writes the platform's line ending,
+so on the PI's machine they came back with CRLF. `.gitattributes` (`* text=auto
+eol=lf`) commits them as LF, but the manifests were first computed on the
+working copy, before git touched them, and would not have matched a clean
+clone; the clean-checkout gate is what catches it. Normalised by hand before
+v1.6.0's manifests. The run package's runner now writes text outputs with LF
+when it collects them, and the scripts write `"\n"` at the line's first
+regeneration, which their stamps wait for.
+
+## T-224 — A frozen control moved by the machine, not the code
+
+Raised 2026-12-24, in v1.6.0's regeneration on the PI's machine. The suite's
+frozen weighting modes (`tests/test_weighting_modes_are_frozen.py`) compare
+four values of six control configurations to $10^{-7}$ of their largest,
+frozen on Linux. On Windows with an AMD processor `slot_split` moved by
+$1.0005\times10^{-7}$, and it holds on Linux on the same code: the adaptive
+solve takes different steps on the two machines at that level. Every real
+change the test has recorded moved a value by $6.6\times10^{-5}$ or more, so
+the tolerance is $10^{-6}$: it still sees any of them, and it no longer fails
+on the machine that runs the release's regenerations.

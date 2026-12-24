@@ -120,7 +120,12 @@ INTENDED = {
 #: background gains $\Omega_r=5.047\times10^{-5}$ ($z_{\rm eq}=5943$) and its
 #: potential is solved through the radiation era; the size of each move is on
 #: its row.
-RTOL = 1e-7
+#:
+#: **The tolerance, 2026-12-24 (T-224).** $10^{-7}$ until v1.6.0's regeneration: on the PI's machine
+#: (Windows, AMD) `slot_split` moved by $1.0\times10^{-7}$ of its largest value with no change to
+#: the code, the adaptive solve's own difference between machines. Every real change recorded
+#: above moved a value by $6.6\times10^{-5}$ or more, so $10^{-6}$ still sees any of them.
+RTOL = 1e-6
 FROZEN: dict[str, tuple[float, float, float, float]] = {
     "released": (4.3790829821129362e+00, 4.2359823765752704e+00, 3.1243191770077856e+00, -2.1610355292597905e-43),  # T-198 l=2 +6.0818393806e+00, moved 3.8e-04; helium moved 6.5e-02; LCDM radiation moved 2.3e-01
     "bracket_at_w": (-5.8060924343007381e+00, -2.8337574988139913e+00, -8.2859520654334551e-01, -9.9268880578623307e-46),  # T-198 l=2 -7.1217279562e+00, moved 6.7e-05; helium moved 6.5e-04; LCDM radiation moved 1.8e-01

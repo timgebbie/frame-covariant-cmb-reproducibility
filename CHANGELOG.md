@@ -5,6 +5,25 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### P1-B's housekeeping for the line
+
+- **v1.6.0's tag line** with the archive's digest, under its heading.
+- **The branches:** six merged or superseded branches deleted from GitHub
+  (`a5-build`, `notation-strings`, `release-commit-v1.5.0`, `release-v1.4.0`,
+  `status-rows`, `v1.6.0-dev-pending-regeneration`). Every commit they held is
+  in `main` and in a tag, except the last branch's two, which are superseded
+  by their rebased forms in v1.6.0. `main` is the one branch.
+- **T-223**: four reports written on Windows carried CRLF. `.gitattributes`
+  commits them as LF, but a manifest computed on the working copy before
+  then does not match a clean clone. The run package now normalises text on
+  collection; the scripts write `\n` at the line's first regeneration, since
+  the change moves their stamps.
+- **T-224**: the frozen weighting modes are compared to $10^{-6}$ of their
+  largest value, where they were compared to $10^{-7}$. On the PI's machine
+  `slot_split` moved by $1.0\times10^{-7}$ with no code change: the adaptive
+  solve differs between machines at that level. Every real change the test
+  has recorded moved a value by $6.6\times10^{-5}$ or more.
+
 ### Opening v1.7.0-dev, and supplement v1.7.0
 
 - **v1.7.0-dev opens** (`scripts/bump_release.py --open 1.7.0`) on v1.6.0's
@@ -19,6 +38,10 @@ All notable changes to this bundle are recorded here. The version policy is in
   v1.2.5's equations, citations only.
 
 ## [1.6.0] — 2026-12-24
+
+Tag `v1.6.0` on `b2cff0f`. Archive `frame-covariant-cmb-reproducibility-v1.6.0.zip`, 436 files, SHA-256
+`77acbe3105c511017a5fe55fd1b6afc30f3cb3c733ab6d9864a13847c5b15468`, the same file built on
+Windows and on Linux (T-218).
 
 ### The release commit
 
