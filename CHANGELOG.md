@@ -3,6 +3,21 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
+## [Unreleased] — v1.7.0 in preparation
+
+### Opening v1.7.0-dev, and supplement v1.7.0
+
+- **v1.7.0-dev opens** (`scripts/bump_release.py --open 1.7.0`) on v1.6.0's
+  tag: the three README labels, a v1.7.0 row in the release sequence marked
+  current, and this section. The header describes v1.7.0, v1.6.0's
+  construction on Einstein–de Sitter, ΛCDM and Planck, with Paper 1's source
+  now its second frozen edition, v1.2.5; the README cites T-222 for the
+  photons' exit at low $k$.
+- **Supplement v1.7.0**, the line's first edition: v1.6.0 recorded as released
+  on 24 December 2026, v1.7.0-dev open, its test to be registered before it is
+  built. The next edition renumbers the supplement's citations of Paper 1 to
+  v1.2.5's equations, citations only.
+
 ## [1.6.0] — 2026-12-24
 
 ### The release commit

@@ -1,20 +1,20 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.6.0** — the second order in the shear, the release this
-repository is named for: Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings,
-the products of two first-order quantities that the linearised hierarchy
-drops. They are the $1+3$ hierarchy's own route to gravitational lensing, so
-the expected result is standard lensing and nothing beyond it: a contribution
-to $C_\ell$ that is quartic in $\Phi$. The supplement registered the test before
-any of it was built, and every gate passes as it scores them.
+Version: **v1.7.0-dev** — the second order in the shear on every background:
+v1.6.0's construction, the deflection taken as a remapping and the bounded
+remainder carried in the hierarchy, through the full chain on Einstein–de
+Sitter, ΛCDM and Planck, with the quartic contribution measured against its
+analytic size and the seamless route converged on its reduced range. From this
+line Paper 1's source is its second frozen edition, v1.2.5 (arXiv v5). The
+supplement registers the test before any of it is built.
 **Last release: v1.6.0** — 24 December 2026. The previous release, v1.5.1
 (tagged 2026-12-10), was a patch to v1.5.0: the photons' exit from the
 potential's constraints decided over a period, so that it no longer
 depended on where in an oscillation it fell (T-217); every registered
 score held, and no gate's verdict changed.
 
-Supplement: **v1.6.15** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.6.15.pdf`. The supplement has its own version line.
+Supplement: **v1.7.0** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.7.0.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -30,7 +30,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.6.15.pdf](SUPPLEMENTARY-MATERIAL-v1.6.15.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.7.0.pdf](SUPPLEMENTARY-MATERIAL-v1.7.0.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -630,7 +630,7 @@ Not yet right:
   $10^{-4}$ on two modes, $2.2\times10^{-4}$ at $k=3.063$ and
   $1.6\times10^{-4}$ at $k=3.398$, where the exit's period runs past today.
   It is v1.5.1's rule, which v1.6.0 carries unchanged, and its repair moves
-  numbers, so it waits for a later release (D48).
+  numbers, so it waits for a later release (D48, T-222).
 
 Before v1.3.0 the released line of sight was (102). It integrates by parts
 onto coefficients that hold the scattering rate, which carried
@@ -659,6 +659,7 @@ correction moves, and changes no gate's verdict.
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
+| **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against its analytic size; the seamless route converged on its reduced range. Paper 1's source is its second frozen edition, v1.2.5 | F12 · **current** |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -743,7 +744,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.6.0
+## Current situation: v1.7.0-dev
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -778,8 +779,8 @@ and 3.67% rms over $30\le\ell\le990$; with the polarised feedback, recorded
 and not released, 1.33% rms. Notation borrowed from first-order
 gauge-invariant formalisms is gated, because its identifications fail at the
 second order v1.6.0 computes. v1.5.1 decides the photons' exit from the
-constraints over a period (T-217), and no gate's verdict changed. v1.6.0
-carries Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings in the hierarchy
+constraints over a period (T-217), and no gate's verdict changed. v1.6.0,
+released on 24 December 2026, carries Paper 1's $\mathcal O(\varepsilon^2\ell)$ couplings in the hierarchy
 and takes the deflection as a remapping, and every gate the supplement
 registered before the build passes: the change in $C_\ell$ is standard
 lensing, the deflection is counted once, and the two threadings give one
@@ -849,7 +850,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D45** the slots summed back | the three slots against the direct integral they rearrange: the difference falls by four when the step halves, on ΛCDM and Planck in both frames, so it is the direct integral's quadrature and the slot weights stand. On Planck at $\ell=100$ to 400 twice the cross-spectrum of the integrated and Sachs–Wolfe slots adds up to 23%, in phase, and the maxima are the same without the integrated slot | `v1.4.0` |
 | **D46** the solved potential, scored as registered | the radiation era's construction: Kodama and Sasaki's super-horizon fall to $3\times10^{-10}$, the energy constraint, which the solve never integrates, to $3.5\times10^{-10}$ at every $k$, $D/a$ to $2.6\times10^{-11}$ on the backgrounds without radiation, and the photons' anisotropic stress, $(\Phi_A+\Phi_H)/\Phi_A=-0.0435$ at $1.63\thinspace\eta_\ast$ against the registered $-0.042$. With F9 it carries the registered test: the first maximum at 206.0 inside $206\pm6$, the first interior minimum at 360. With helium, $\Phi_A(\eta_\ast)/\Phi_i$ is 0.92553 and the Sachs–Wolfe source 0.37931, beside the registered 0.92539 and 0.37906 | `v1.4.0` |
 | **D47** the tight-coupling transition, scored as registered | v1.5.0's construction (A-5) step by step: the spectrum at each step, the photons carried through the end of tight coupling on their own hierarchy, and gate (l), the spectrum converged to $3.2\times10^{-5}$ of its maximum with $\ell_{\max}$ doubled, the switch thresholds halved and the read end moved. Recorded and not gated, the Planck heights beside CAMB's and CLASS's: within 4.8% of CAMB's at $\ell=210$, 480 and 720 and 3.67% rms over $30\le\ell\le990$, and 1.33% rms with the polarised feedback, which the release does not carry | `v1.5.0` |
-| **D48** the photons' exit, decided over a period | v1.5.1's registered score (T-217): every place on F9's grid where the exit moves to another crossing, counted and gated, (i-b); the exit unmoved, to $1.7\times10^{-5}$ against $2\times10^{-5}$, when the integration is tightened, its steps held or its period's mean sampled twice as finely, (i-a); and the transfer either side of the exit against the photons kept in the constraints, (ii). The modes below $k=30$, added at v1.6.0's regeneration, fail (ii) at $k=3.063$ and 3.398, $2.2\times10^{-4}$ at most against $10^{-4}$, where the exit's period runs past today: a stated limit, for a later release | `v1.5.1` |
+| **D48** the photons' exit, decided over a period | v1.5.1's registered score (T-217): every place on F9's grid where the exit moves to another crossing, counted and gated, (i-b); the exit unmoved, to $1.7\times10^{-5}$ against $2\times10^{-5}$, when the integration is tightened, its steps held or its period's mean sampled twice as finely, (i-a); and the transfer either side of the exit against the photons kept in the constraints, (ii). The modes below $k=30$, added at v1.6.0's regeneration, fail (ii) at $k=3.063$ and 3.398, $2.2\times10^{-4}$ at most against $10^{-4}$, where the exit's period runs past today: a stated limit, T-222, for a later release | `v1.5.1` |
 | **D49** the drift control, v1.6.0's Step 1 | on 18 pairs of modes named before the run, in both orderings, the hierarchy's drift from Paper 1's Table I aberration rows, integrated along the ray, against the deflection's gradient through the source's position: to $3.8\times10^{-11}$ of the drift, (q); each half, from $\Phi_A$ and from $-\Phi_H$, against its own target to $1.9\times10^{-11}$, (r). The deflection counted twice misses by the drift's own size, so the target counts it once | `v1.6.0` |
 | **D50** the source distance | each part of the sky lensed by its own kernel, the recombination shell and up to 16 late shells, against the production's single remapping at the recombination distance: below $7.3\times10^{-6}$ of $C_\ell$ over $2\le\ell\le1000$, recorded and not gated. It is an upper bound that falls as the split is refined, $2.3\times10^{-5}$ at 4 shells and $1.2\times10^{-5}$ at 8, and the visibility's own width in distance is not in it | `v1.6.0` |
 | **D51** the frame control, v1.6.0's Step 3 | the CDM threading's drift, built from the CDM shear (Paper 1's Eq. (72)), the sections' conformal factor (Eq. (53)) and the tilt, relabelled at the one receiver, against the Newtonian drift less its emission term: one sky to $4.0\times10^{-5}$ of the drift against 1%, (s). Without the relabelling it misses by at least 0.39 of the drift on all 36 pairs, so the comparison sees the relabelling, and with the time grid halved the residual falls | `v1.6.0` |
@@ -945,8 +946,9 @@ public, then each release public as it lands.
 
 ## Future situation
 
-This tree carries v1.6.0: the second order in the shear, the release this
-repository is named for. Its terms are Paper 1's
+v1.6.0, released on 24 December 2026, is the second order in the shear, the
+release this repository is named for, and v1.7.0, open as v1.7.0-dev, carries
+it to every background. v1.6.0's terms are Paper 1's
 $\mathcal O(\varepsilon^2\ell)$ couplings, and every identification it uses
 at second order is derived again at that order in $1+3$ variables and never
 carried from a first-order matching (the supplement's *Notation leakage*).
@@ -1122,7 +1124,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.6.0; this tree is v1.6.0.** Every artefact carries a
+**Released as v1.6.0; this tree is v1.7.0-dev.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1184,7 +1186,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.6.15.pdf](SUPPLEMENTARY-MATERIAL-v1.6.15.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.7.0.pdf](SUPPLEMENTARY-MATERIAL-v1.7.0.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |
