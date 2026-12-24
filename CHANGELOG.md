@@ -5,6 +5,12 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### The README: F12 is the key figure
+- **F12, v1.6.0's figure, replaces F11 at the top**, captioned panel by
+  panel with its numbers and its script; **F11 moves beside F9**, unchanged
+  but for its heading; the figure table gains F12 and is ordered key,
+  current, record, its columns unchanged.
+
 ### Supplement v1.6.14: v1.6.0 scored
 - **Every gate passes** against the text registered before the build, read
   from the regenerated records: (n) to (w), with (s)'s control above a tenth of
