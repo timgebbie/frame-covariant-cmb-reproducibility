@@ -26,6 +26,14 @@ production's single remapping of the same sky. The recombination shell's own pai
 identically by both and cancels exactly, so only pairs with a late shell are computed, and the
 production's share of them is one remapping of the sky less the recombination shell's own part.
 The temperature and the deflection are taken as uncorrelated, as in the production.
+
+**The primary part (v1.7.0, A).** The recombination shell is itself laid down over the visibility's
+width, and each part of it is lensed by its own kernel too (Paper 1 v1.2.5, Appendix H). The shell
+is split at the visibility's quantiles, its accumulated opacity $W$ at $i/n$ of its value at the
+shell's edge, into `PARTS` levels, each part lensed at the distance where $W$ reaches the middle of
+its quantiles. `primary_record` is the parts' cross spectra, each pair lensed by its own deflections,
+less the production's single remapping of the whole shell at $\chi_*$, as a share of $C_\ell$; the
+late shells are D50's secondary part and are left out of it.
 """
 
 from __future__ import annotations
@@ -52,6 +60,8 @@ from functions.spectra.pipeline import primordial_power
 RECOMBINATION_TAIL = 1e-2
 #: The late shells at three levels, each twice as fine: the record at each measures the split.
 LEVELS = (4, 8, 16)
+#: The recombination shell split at the visibility's quantiles into 2, 4 and 8 (v1.7.0, A).
+PARTS = (2, 4, 8)
 #: The record's multipoles, as registered.
 RECORD_ELL = (2, 1000)
 
@@ -66,6 +76,11 @@ class Split:
     chi_recombination: float      # the recombination shell's edge, as a distance
     chi_star: float               # the production's lensing distance
     levels: tuple[int, ...]
+    #: $\eta$ at the finest parts' interior edges inside the recombination shell (A), grid points.
+    part_edges: np.ndarray = None
+    #: Each part's lensing distance, by level: where $W$ reaches the middle of its quantiles.
+    part_distances: dict = None
+    parts: tuple[int, ...] = PARTS
 
     @property
     def finest(self) -> int:
@@ -94,8 +109,33 @@ def split(env, *, levels=LEVELS, tail: float = RECOMBINATION_TAIL) -> Split:
     chi_r = eta_0 - eta_r
     late = eta_0 - chi_r * (1.0 - np.arange(1, finest + 1) / finest)
     late[-1] = eta[-1]
+    part_edges, part_distances = _parts(eta, np.asarray(env.opacity, dtype=float), int(behind[0]),
+                                        eta_0, PARTS)
     return Split(edges=np.concatenate([[eta_r], late]), chi_recombination=chi_r,
-                 chi_star=eta_0 - float(env.eta_star), levels=levels)
+                 chi_star=eta_0 - float(env.eta_star), levels=levels, part_edges=part_edges,
+                 part_distances=part_distances, parts=PARTS)
+
+
+def _parts(eta, opacity, edge: int, eta_0: float, parts) -> tuple[np.ndarray, dict]:
+    r"""The recombination shell's parts: interior edges on the grid at $W=W_r\,i/n$ for the finest
+    $n$, and each level's distances at $W=W_r(i+\tfrac12)/n$, by linear interpolation in $W$."""
+    finest = max(parts)
+    if any(finest % n for n in parts):
+        raise ValueError("every part level must divide the finest")
+    w = opacity[:edge + 1]
+    top = float(w[-1])
+    cuts = np.searchsorted(w, top * np.arange(1, finest) / finest)
+    if np.any(np.diff(cuts) <= 0) or cuts[0] <= 0:
+        raise ValueError("the grid does not resolve the visibility's quantiles")
+    edges = eta[cuts]
+
+    def at(target: float) -> float:
+        i = int(np.searchsorted(w, target))
+        lo, hi = w[i - 1], w[i]
+        return float(eta[i - 1] + (eta[i] - eta[i - 1]) * (target - lo) / (hi - lo))
+
+    distances = {n: np.array([eta_0 - at(top * (i + 0.5) / n) for i in range(n)]) for n in parts}
+    return edges, distances
 
 
 @dataclass(frozen=True)
@@ -117,6 +157,8 @@ class ShellTransfers:
     #: as a share of the largest transfer.
     closure: float
     code: str
+    #: `(finest part, n_ell, n_k)`: the recombination shell's parts (A); their sum is row 0's.
+    recombination_parts: np.ndarray = None
 
     def truncated(self, drop: float) -> "ShellTransfers":
         """The same computation with the top `drop` of the modes left out: the record's
@@ -126,7 +168,9 @@ class ShellTransfers:
             model=self.model, ell=self.ell, k=self.k[:keep], lensing_ell=self.lensing_ell,
             split=self.split, temperature=self.temperature[:, :, :keep],
             lensing_chi=self.lensing_chi, lensing=self.lensing[:, :, :keep],
-            computed=self.computed[:keep], closure=self.closure, code=self.code)
+            computed=self.computed[:keep], closure=self.closure, code=self.code,
+            recombination_parts=(None if self.recombination_parts is None
+                                 else self.recombination_parts[:, :, :keep]))
 
     def merged(self, other: "ShellTransfers") -> "ShellTransfers":
         """Two chunks of one computation as one."""
@@ -138,11 +182,15 @@ class ShellTransfers:
             split=self.split, temperature=self.temperature + other.temperature,
             lensing_chi=self.lensing_chi, lensing=self.lensing + other.lensing,
             computed=self.computed | other.computed,
-            closure=max(self.closure, other.closure), code=self.code)
+            closure=max(self.closure, other.closure), code=self.code,
+            recombination_parts=(None if self.recombination_parts is None
+                                 else self.recombination_parts + other.recombination_parts))
 
 
 def _distances(sp: Split) -> np.ndarray:
-    return np.concatenate([[sp.chi_star]] + [sp.distances(n)[1:] for n in sp.levels])
+    r"""$\chi_*$, every level's late middles, then every part level's distances (A)."""
+    parts = [] if sp.part_distances is None else [sp.part_distances[n] for n in sp.parts]
+    return np.concatenate([[sp.chi_star]] + [sp.distances(n)[1:] for n in sp.levels] + parts)
 
 
 def shell_transfers(model: str, *, ells, lensing_ells, k_max: float,
@@ -168,6 +216,9 @@ def shell_transfers(model: str, *, ells, lensing_ells, k_max: float,
                                    points_per_period=_interface.LENSING_POINTS_PER_PERIOD)
     todo = np.arange(k.size) if modes is None else np.asarray(modes, dtype=int)
     temperature = np.zeros((1 + sp.finest, ell.size, k.size))
+    n_parts = sp.part_edges.size + 1
+    parts = np.zeros((n_parts, ell.size, k.size))
+    slices = np.concatenate([sp.part_edges, sp.edges])
     lensing = np.zeros((chis.size, lens.size, k.size))
     computed = np.zeros(k.size, dtype=bool)
     miss = scale = 0.0
@@ -177,10 +228,12 @@ def shell_transfers(model: str, *, ells, lensing_ells, k_max: float,
         history = _two_frame.mode_history(kj, env)
         newtonian = _two_frame.coefficient_sets(kj, env, source="paper 1", history=history)[0]
         sources, damping = _two_frame.line_of_sight_inputs(kj, newtonian, env)
-        slots = three_slots(kernels, sources, eta_slices=sp.edges)
+        slots = three_slots(kernels, sources, eta_slices=slices)
         laid = slots.partial_transfer(damping)
-        temperature[:, :, j] = np.diff(np.concatenate([np.zeros((ell.size, 1)), laid], axis=1),
-                                       axis=1).T
+        steps = np.diff(np.concatenate([np.zeros((ell.size, 1)), laid], axis=1), axis=1).T
+        parts[:, :, j] = steps[:n_parts]
+        temperature[0, :, j] = laid[:, n_parts - 1]            # the whole recombination shell
+        temperature[1:, :, j] = steps[n_parts:]
         total = slots.transfer(damping)
         miss = max(miss, float(np.max(np.abs(temperature[:, :, j].sum(axis=0) - total))))
         scale = max(scale, float(np.max(np.abs(total))))
@@ -193,7 +246,7 @@ def shell_transfers(model: str, *, ells, lensing_ells, k_max: float,
     return ShellTransfers(model=model, ell=ell, k=k, lensing_ell=lens, split=sp,
                           temperature=temperature, lensing_chi=chis, lensing=lensing,
                           computed=computed, closure=miss / scale if scale else 0.0,
-                          code=package_digest())
+                          code=package_digest(), recombination_parts=parts)
 
 
 @dataclass(frozen=True)
@@ -283,3 +336,54 @@ def record(st: ShellTransfers, *, level: int, a_s: float = PLANCK_A_S,
                   late_only=late_only[ell] / cl_every,
                   partition=float(np.max(np.abs(summed[out] - total[out]) / np.abs(total[out]))),
                   late_share=_every(st.ell, late_own, 1, top, lmax)[ell] / cl_every)
+
+
+@dataclass(frozen=True)
+class PrimaryRecord:
+    parts: int
+    ell: np.ndarray
+    record: np.ndarray        # (each part by its own kernel - the whole shell at chi_*) / C_l
+    partition: float          # |the parts' sum - the recombination shell| / its largest, worst
+
+
+def primary_record(st: ShellTransfers, *, parts: int, a_s: float = PLANCK_A_S,
+                   n_s: float = PLANCK_N_S) -> PrimaryRecord:
+    r"""The primary source-distance bias at `parts` (v1.7.0, A): the recombination shell's parts,
+    each pair lensed by its own deflections, less the shell's own single remapping at $\chi_*$,
+    as a share of the whole sky's $C_\ell$."""
+    if not np.all(st.computed) or st.recombination_parts is None:
+        raise ValueError("not every mode was computed, or the parts were not")
+    sp = st.split
+    finest = st.recombination_parts.shape[0]
+    if parts not in sp.parts or finest % parts:
+        raise ValueError(f"{parts} is not one of {sp.parts}")
+    pieces = st.recombination_parts.reshape(parts, finest // parts, st.ell.size, st.k.size).sum(axis=1)
+    rows = [int(np.argmin(np.abs(st.lensing_chi - c))) for c in sp.part_distances[parts]]
+    lenses = st.lensing[rows]
+    power = primordial_power(st.k, n_s=n_s, amplitude=_interface.primordial_amplitude(
+        a_s, n_s, _interface.MODELS[st.model].hubble_h))
+    lmax = int(st.lensing_ell[-1])
+    top = int(st.ell[-1])
+    psi = {}
+    for s in range(parts):
+        for t in range(s, parts):
+            psi[s, t] = _every(st.lensing_ell, _cross(st.lensing_ell, st.k, lenses[s], lenses[t],
+                                                      power), 2, lmax, lmax)
+    variance = [deflection_variance(psi[s, s]) for s in range(parts)]
+    own = np.zeros(lmax + 1)
+    for s in range(parts):
+        for t in range(s, parts):
+            many = 1.0 if s == t else 2.0
+            cl = _every(st.ell, _cross(st.ell, st.k, pieces[s], pieces[t], power), 1, top, lmax)
+            own += many * cross_second_order_change(cl, psi[s, t], 0.5 * (variance[s] + variance[t]))
+    star = _every(st.lensing_ell, _cross(st.lensing_ell, st.k, st.lensing[0], st.lensing[0], power),
+                  2, lmax, lmax)
+    shell = _every(st.ell, _interface._quadrature(st.ell, st.k, st.temperature[0], power), 1, top,
+                   lmax)
+    production = second_order_change(shell, star)
+    total = _interface._quadrature(st.ell, st.k, st.temperature.sum(axis=0), power)
+    ell = np.arange(RECORD_ELL[0], min(RECORD_ELL[1], top) + 1)
+    cl_every = _every(st.ell, total, 1, top, lmax)[ell]
+    gap = np.abs(pieces.sum(axis=0) - st.temperature[0])
+    return PrimaryRecord(parts=parts, ell=ell, record=(own - production)[ell] / cl_every,
+                         partition=float(gap.max() / np.abs(st.temperature[0]).max()))

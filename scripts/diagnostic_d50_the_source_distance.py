@@ -5,13 +5,18 @@ by where the line of sight lays it down (`functions.spectra.source_distance`): t
 shell, lensed at $\chi_*$ as the production lenses it, and late shells equal in $\chi$ to the
 observer, each lensed by its own $\psi_s$ at its middle, every pair of shells by Eq. (90)
 generalised to cross spectra. The record is the difference from the production's single
-remapping over $\ell=2$ to 1000, as a share of $C_\ell$, on PLANCK at Planck's $(A_s,n_s)$.
+remapping over $\ell=2$ to 1000, as a share of $C_\ell$, at Planck's $(A_s,n_s)$.
 Registered as recorded and not gated, expected below $10^{-3}$ of $C_\ell$. **The record is an
 upper bound, falling with the split**: the dominant pair is the recombination shell with the
 first late shell, whose sources sit near its far edge and are lensed at its middle, so a coarser
 split lenses them too near and overstates the bias. It is printed at 16 late shells with 4 and 8
 beside, not converged. The recombination shell is lensed at $\chi_*$ in both the record and the
-production, so the visibility's own width in distance is not in D50.
+production, so the visibility's own width in distance is not in the secondary record.
+
+**The primary part (v1.7.0, A)**, recorded beside it: the recombination shell split at the
+visibility's quantiles into 2, 4 and 8 parts, each lensed by its own kernel, less the shell's own
+remapping at $\chi_*$, as a share of $C_\ell$ (`source_distance.primary_record`). D50 runs on each
+background with `--model`.
 
 Measured beside it, so the record states its own accuracy:
 
@@ -24,6 +29,7 @@ USAGE
     python scripts/diagnostic_d50_the_source_distance.py --chunk 0 --chunks 6   one chunk (run package)
     python scripts/diagnostic_d50_the_source_distance.py                        every chunk, then the record
     python scripts/diagnostic_d50_the_source_distance.py --replot               the report from the CSV
+    ... --model LCDM | EdS                                                      another background (v1.7.0)
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _backgrounds as bgs  # noqa: E402
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.spectra import interface as s24  # noqa: E402
@@ -64,7 +71,7 @@ SOURCE_TOP = 600
 #: The computation itself: the shells sum back to the transfer, their spectra to C_l.
 CLOSURE = 1e-12
 COLUMNS = ("ell", "cl", "record_4", "record_8", "record_16", "with_recombination_16",
-           "late_only_16", "late_share")
+           "late_only_16", "late_share", "primary_2", "primary_4", "primary_8")
 
 
 def _cache() -> Path:
@@ -72,7 +79,7 @@ def _cache() -> Path:
 
 
 def _chunk_path(chunk: int, chunks: int, stamp: str) -> Path:
-    return _cache() / f"d50-{stamp}-{chunk}-of-{chunks}.npz"
+    return _cache() / f"d50-{bgs.cache_tag(MODEL)}{stamp}-{chunk}-of-{chunks}.npz"
 
 
 def run_chunk(chunk: int, chunks: int) -> Path:
@@ -86,7 +93,7 @@ def run_chunk(chunk: int, chunks: int) -> Path:
     _cache().mkdir(parents=True, exist_ok=True)
     partial = path.with_name(path.name + ".partial.npz")
     np.savez(partial, temperature=st.temperature, lensing=st.lensing, computed=st.computed,
-             closure=st.closure, code=np.array(st.code))
+             closure=st.closure, code=np.array(st.code), parts=st.recombination_parts)
     os.replace(partial, path)
     return path
 
@@ -103,7 +110,8 @@ def compute(chunks: int = CHUNKS) -> sd.ShellTransfers:
                 model=MODEL, ell=np.unique(ELLS), k=k, lensing_ell=np.unique(LENSING_ELLS),
                 split=sp, temperature=held["temperature"], lensing_chi=chis,
                 lensing=held["lensing"], computed=held["computed"],
-                closure=float(held["closure"]), code=str(held["code"]))
+                closure=float(held["closure"]), code=str(held["code"]),
+                recombination_parts=held["parts"])
         merged = part if merged is None else merged.merged(part)
     return merged
 
@@ -115,6 +123,7 @@ def score(st: sd.ShellTransfers) -> tuple[list[list[float]], dict]:
     top = sd.record(st, level=max(sd.LEVELS), source_top=SOURCE_TOP)
     ell = finest.ell
     k_change = float(np.max(np.abs(cut.record - finest.record)))
+    primary = {n: sd.primary_record(st, parts=n) for n in sd.PARTS}
     found = {
         "closure": st.closure,
         "partition": max(r.partition for r in by_level.values()),
@@ -132,16 +141,22 @@ def score(st: sd.ShellTransfers) -> tuple[list[list[float]], dict]:
         "k_drop": k_change,
         "source_top": float(np.max(np.abs(top.record - finest.record))),
         "late_share": [(int(l), float(finest.late_share[ell == l][0])) for l in (2, 10, 30, 100)],
+        "primary": {n: (float(np.max(np.abs(r.record))), int(ell[np.argmax(np.abs(r.record))]))
+                    for n, r in primary.items()},
+        "primary_partition": max(r.partition for r in primary.values()),
+        "part_distances": {n: [float(c) for c in st.split.part_distances[n]] for n in sd.PARTS},
+        "model": MODEL,
     }
     rows = [[float(l), float(finest.cl[i]), float(by_level[4].record[i]),
              float(by_level[8].record[i]), float(finest.record[i]),
              float(finest.with_recombination[i]), float(finest.late_only[i]),
-             float(finest.late_share[i])] for i, l in enumerate(ell)]
+             float(finest.late_share[i])] + [float(primary[n].record[i]) for n in sd.PARTS]
+            for i, l in enumerate(ell)]
     return rows, found
 
 
 def _write_csv(rows, found, stamp: str) -> None:
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     with path.open("w", encoding="utf-8", newline="") as fh:
         fh.write(f"# sources: {stamp}\n")
         fh.write(f"# summary: {found!r}\n")
@@ -152,7 +167,7 @@ def _write_csv(rows, found, stamp: str) -> None:
 
 
 def _from_csv():
-    path = ROOT.joinpath(*CSV_REL)
+    path = ROOT.joinpath(*bgs.csv_rel(CSV_REL, MODEL))
     here = _digest(__file__)
     if not path.exists():
         print("REFUSED: no record to replot; run without --replot.")
@@ -178,6 +193,7 @@ def report(found: dict, stamp: str) -> int:
     say(__doc__.split("USAGE")[0].rstrip())
     say()
     say(f"sources: {stamp}")
+    say(f"background: {bgs.NAME[found.get('model', 'PLANCK')]}")
     say()
     say(f"split: the recombination shell to eta = {found['edge_eta']:.4f} (chi = "
         f"{found['edge_chi']:.4f}, chi_* = {found['chi_star']:.4f}); late shells equal in chi")
@@ -203,26 +219,42 @@ def report(found: dict, stamp: str) -> int:
     levels = found["levels"]
     finest = max(levels, key=int)
     bound = levels[finest][0]
-    sound = found["closure"] <= CLOSURE and found["partition"] <= CLOSURE
-    say("the recombination shell is lensed at chi_* in both the record and the production, so the "
-        "visibility's own width in distance is not in D50")
+    sound = (found["closure"] <= CLOSURE and found["partition"] <= CLOSURE
+             and found["primary_partition"] <= CLOSURE)
+    say("the recombination shell is lensed at chi_* in both the secondary record and the "
+        "production; the visibility's own width is the primary part, below")
+    primary = found["primary"]
+    finest_parts = max(primary, key=int)
+    say(f"RECORDED  the primary source-distance bias (A): the recombination shell at the "
+        f"visibility's quantiles, worst {primary[finest_parts][0]:.1e} of C_l at {finest_parts} "
+        f"parts (l = {primary[finest_parts][1]}), "
+        + ", ".join(f"{primary[n][0]:.1e} at {n}" for n in sorted(primary, key=int)
+                    if n != finest_parts)
+        + f"; the parts sum to the shell to {found['primary_partition']:.1e}")
+    say("  the parts' lensing distances, far to near: " + "; ".join(
+        f"{n}: " + ", ".join(f"{c:.4f}" for c in found["part_distances"][n])
+        for n in sorted(found["part_distances"], key=int)) + f" (chi_* = {found['chi_star']:.4f})")
     say(f"RECORDED  the source-distance bias: below {bound:.1e} of C_l at {finest} late shells, an "
         f"upper bound falling with the split ("
         + ", ".join(f"{levels[n][0]:.1e} at {n}" for n in sorted(levels, key=int) if n != finest)
         + f"); {'below' if bound < EXPECTED else 'NOT below'} the expected {EXPECTED:.0e}")
     say(f"{'PASS' if sound else 'FAIL'}  the split sums back to the released transfer and "
         f"spectrum, below {CLOSURE:.0e}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    ROOT.joinpath(*bgs.txt_rel(TXT_REL, MODEL)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if sound else 1
 
 
 def main() -> int:
+    global MODEL
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--model", default="PLANCK", choices=bgs.CHOICES,
+                    help="the background (v1.7.0); Planck's records keep their names")
     ap.add_argument("--chunk", type=int)
     ap.add_argument("--chunks", type=int, default=CHUNKS)
     ap.add_argument("--replot", action="store_true",
                     help="write the report from the stamped CSV alone")
     args = ap.parse_args()
+    MODEL = bgs.key(args.model)
     if args.chunk is not None:
         run_chunk(args.chunk, args.chunks)
         return 0
