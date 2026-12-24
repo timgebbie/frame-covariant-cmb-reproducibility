@@ -1013,18 +1013,16 @@ status = "index"
 note = """Exact integers from 2 to 400, the panel's range."""
 
 [[grid]]
-key = "scripts/figure_f12_principal_figure.py::amp"
+key = "functions/spectra/patch.py::amp"
 what = "the multipoles the simulated sky's spectrum is interpolated on"
 status = "index"
-note = """Exact integers, the spectrum's own."""
+note = """Exact integers, the spectrum's own (moved from F12's script, v1.7.0)."""
 
 [[grid]]
-key = "scripts/figure_f12_principal_figure.py::pixel"
-what = "the simulated sky's pixels, 512 across a 10-degree patch"
-status = "derived"
-note = """1.2 arcmin pixels: the patch resolves multipoles to pi/pixel, about 9200, past
-the remapping's top of 2000. One Gaussian realisation, a fixed seed, for
-display; no number is read from it."""
+key = "scripts/figure_f12_principal_figure.py::<inline:154>"
+what = "the simulated sky's pixel indices, for the deflection's arrows"
+status = "index"
+note = """Exact integers, the pixels' own."""
 
 [[grid]]
 key = "scripts/figure_f12_principal_figure.py::dense"
@@ -1032,3 +1030,53 @@ what = "the points the hybrid multipole axis draws its scale on"
 status = "index"
 note = """The axis furniture of (a) and (b), logarithmic to 30 and linear above, as
 Planck draws it; no number is read from it."""
+
+[[grid]]
+key = "functions/spectra/patch.py::<inline:70>"
+what = "the patch's pixel indices, where the deflection's remapping starts"
+status = "index"
+note = """Exact integers, the pixels' own."""
+
+[[grid]]
+key = "functions/spectra/patch.py::offsets"
+what = "the patch's pixels, n across `side`, as angles from its centre (the aberration's map)"
+status = "described"
+note = """The key figure's patch: 512 pixels across 10 degrees, 1.2 arcmin, resolving
+multipoles to pi/pixel, about 9200, past the spectra's top of 2000 (moved from F12's
+script, v1.7.0). D54 reads its scale from this grid's Jacobian, which matches
+gamma (1 + beta cos theta) to 1e-6 (tests/test_patch.py)."""
+
+[[grid]]
+key = "functions/spectra/source_distance.py::cuts"
+what = "the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, A)"
+status = "described"
+note = """Quantiles of the accumulated opacity, at 2, 4 and 8 parts; the edges fall on
+the environment's own grid, which raises if it does not resolve them. The record is
+printed at the three levels, as D50's late shells are."""
+
+[[grid]]
+key = "scripts/diagnostic_d49_the_drift_control.py::picked"
+what = "the sky's rows one part computes: every parts-th from part"
+status = "index"
+note = """Exact integers; the parts cover every row once, or the assembly raises."""
+
+[[grid]]
+key = "scripts/diagnostic_d49_the_drift_control.py::<inline:152>"
+what = "the sky's rows, to check the parts cover them once each"
+status = "index"
+note = """Exact integers."""
+
+[[grid]]
+key = "scripts/diagnostic_d52_the_lensed_spectrum.py::x"
+what = "(z2)'s independent quadrature in x = k chi, at steps 0.05 and 0.025"
+status = "measured"
+note = """Cumulative Simpson, the last part to X by five-point Gauss-Legendre. On a
+small Einstein-de Sitter grid the two steps agree to 3e-9 of the transfer's largest,
+against a residual of 3.6e-6, which is the transfer's own trapezoid in eta."""
+
+[[grid]]
+key = "scripts/figure_f13_closed_form.py::ell"
+what = "F13's multipoles, 2 to 2000"
+status = "index"
+note = """Exact integers, the remapping's outputs."""
+

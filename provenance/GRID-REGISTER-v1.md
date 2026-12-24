@@ -18,10 +18,10 @@ being possible.
 | status | count | means |
 |---|---|---|
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
-| **derived** | 29 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
-| **measured** | 13 | a chosen literal whose convergence has been measured, with the number stated. |
-| **described** | 20 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 43 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
+| **measured** | 14 | a chosen literal whose convergence has been measured, with the number stated. |
+| **described** | 22 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
+| **index** | 48 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -37,7 +37,7 @@ share this history, so a grid shift moves them together and cancels. Finding
 **T-46**, question **Q7**, decision **S33** --- derived immediately after the
 v1.2.0 tag. v1.2.0 ships it as a stated limit.
 
-## derived — 29
+## derived — 28
 
 ### `x` — the x grid j_ell(x) is tabulated on
 
@@ -60,7 +60,7 @@ which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:598`, `np.linspace`
+`functions/spectra/interface.py:606`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
@@ -70,7 +70,7 @@ scale does even at l = 2.
 
 ### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
 
-`functions/spectra/interface.py:690`, `np.arange`
+`functions/spectra/interface.py:698`, `np.arange`
 
 Exact integers; what is derived is the sampling they are splined from,
 `TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
@@ -321,14 +321,6 @@ quadrature, $10^{-9}$ asserted, $1.7\times10^{-14}$ measured for F10 on
 18 November 2026 --- and refuses to write either the CSV or the picture if it
 fails, so an aliased grid stops the artefact rather than appearing in it.
 
-### `pixel` — the simulated sky's pixels, 512 across a 10-degree patch
-
-`scripts/figure_f12_principal_figure.py:164`, `np.arange`
-
-1.2 arcmin pixels: the patch resolves multipoles to pi/pixel, about 9200, past
-the remapping's top of 2000. One Gaussian realisation, a fixed seed, for
-display; no number is read from it.
-
 ### `k_com` — the k grid the released angular spectrum is integrated on
 
 `scripts/figure_f9_acoustic_spectrum.py:159`, `np.linspace`
@@ -341,7 +333,7 @@ Int dk j_l^2/k = 1/(2 l (l+1)). Finding **T-56**: the eta grid was derived from
 the oscillation it resolves and the k grid never was, though it is the same
 kernel read along the other axis.
 
-## measured — 13
+## measured — 14
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
@@ -400,7 +392,7 @@ measured rather than assumed.
 
 ### `j` — the samples of the photons' share, SAMPLES_PER_PERIOD = 64 per period 2 pi/k
 
-`functions/spectra/photon_exit.py:165`, `np.arange`
+`functions/spectra/photon_exit.py:173`, `np.arange`
 
 The trapezoid rule for the share's mean over the coming period, which
 decides where the photons leave the constraints (T-217), on a grid uniform in
@@ -421,7 +413,7 @@ at k = 200 and 5e-14 at k = 30. D46 repeats the comparison on the potential.
 
 ### `late` — the far edges of the late shells, equal in chi from the recombination shell's edge to the observer
 
-`functions/spectra/source_distance.py:95`, `np.arange`
+`functions/spectra/source_distance.py:110`, `np.arange`
 
 At the finest of LEVELS, 4, 8 and 16 late shells; the coarser are sums of the
 finest. D50 records the source-distance record at each level and their
@@ -431,7 +423,7 @@ rounding (D50 and tests/test_source_distance.py).
 
 ### `middles` — each late shell's lensing distance, its middle in chi
 
-`functions/spectra/source_distance.py:78`, `np.arange`
+`functions/spectra/source_distance.py:93`, `np.arange`
 
 The split's one approximation: a shell's sources are lensed at its middle.
 Measured with the shells' edges, by D50's three levels.
@@ -473,6 +465,14 @@ fall --- EdS k=10 l=200, flat at 2.646 --- and that cell is void, |A| being
 D1's claim is a DIVERGENCE against a 1e-10 match, which is six orders either
 side of anything the grid could contribute.
 
+### `x` — (z2)'s independent quadrature in x = k chi, at steps 0.05 and 0.025
+
+`scripts/diagnostic_d52_the_lensed_spectrum.py:202`, `np.arange`
+
+Cumulative Simpson, the last part to X by five-point Gauss-Legendre. On a
+small Einstein-de Sitter grid the two steps agree to 3e-9 of the transfer's largest,
+against a residual of 3.6e-6, which is the transfer's own trapezoid in eta.
+
 ### `eta` — the free-streaming integration grid for F1's four external hierarchies
 
 `scripts/figure_f1_appendix_f.py:72`, `np.linspace`
@@ -481,7 +481,24 @@ side of anything the grid could contribute.
 four external recursions match at 1e-13 to 1e-14 at scale exactly 1, which no
 under-resolved grid produces.
 
-## described — 20
+## described — 22
+
+### `offsets` — the patch's pixels, n across `side`, as angles from its centre (the aberration's map)
+
+`functions/spectra/patch.py:91`, `np.arange`
+
+The key figure's patch: 512 pixels across 10 degrees, 1.2 arcmin, resolving
+multipoles to pi/pixel, about 9200, past the spectra's top of 2000 (moved from F12's
+script, v1.7.0). D54 reads its scale from this grid's Jacobian, which matches
+gamma (1 + beta cos theta) to 1e-6 (tests/test_patch.py).
+
+### `cuts` — the recombination shell's parts: W at W_r i/n for the finest n (v1.7.0, A)
+
+`functions/spectra/source_distance.py:127`, `np.arange`
+
+Quantiles of the accumulated opacity, at 2, 4 and 8 parts; the edges fall on
+the environment's own grid, which raises if it does not resolve them. The record is
+printed at the three levels, as D50's late shells are.
 
 ### `grid` — the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0
 
@@ -658,7 +675,7 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
 
-## index — 43
+## index — 48
 
 ### `phase` — the i^ell phase factor
 
@@ -705,6 +722,18 @@ Exact integers: the correlation functions sum over every l. Their
 Gauss--Legendre nodes, 1.4 per multipole as CAMB's default, are checked by the
 agreement with CAMB's own implementation, below 1e-9 of C_l at l <= 1000.
 
+### `<inline:70>` — the patch's pixel indices, where the deflection's remapping starts
+
+`functions/spectra/patch.py:70`, `np.arange`
+
+Exact integers, the pixels' own.
+
+### `amp` — the multipoles the simulated sky's spectrum is interpolated on
+
+`functions/spectra/patch.py:46`, `np.arange`
+
+Exact integers, the spectrum's own (moved from F12's script, v1.7.0).
+
 ### `master` — the grid Phi_A and Phi_H are splined on, shared by every mode
 
 `functions/spectra/pipeline.py:591`, `np.logspace`
@@ -729,19 +758,19 @@ well conditioned.
 
 ### `ell` — the record's multipoles
 
-`functions/spectra/source_distance.py:278`, `np.arange`
+`functions/spectra/source_distance.py:385`, `np.arange`
 
 Exact integers from 2 to the temperature's last sample, at most 1000 (RECORD_ELL).
 
 ### `multipole` — every multipole the cross spectra are splined to
 
-`functions/spectra/source_distance.py:222`, `np.arange`
+`functions/spectra/source_distance.py:275`, `np.arange`
 
 Exact integers from 2 to the last sample, as the interface's remapping inputs.
 
 ### `todo` — the modes a chunk of the shells' transfers computes
 
-`functions/spectra/source_distance.py:169`, `np.arange`
+`functions/spectra/source_distance.py:217`, `np.arange`
 
 Indices into the interface's own grid of modes; a chunk takes every n-th.
 
@@ -824,15 +853,27 @@ the spectrum F9 draws. Each ell is an independent quadrature.
 F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
 draws; l = 840 is on it. Each ell is an independent quadrature.
 
+### `<inline:152>` — the sky's rows, to check the parts cover them once each
+
+`scripts/diagnostic_d49_the_drift_control.py:152`, `np.arange`
+
+Exact integers.
+
+### `picked` — the sky's rows one part computes: every parts-th from part
+
+`scripts/diagnostic_d49_the_drift_control.py:114`, `np.arange`
+
+Exact integers; the parts cover every row once, or the assembly raises.
+
 ### `st` — the modes one chunk of D50 computes
 
-`scripts/diagnostic_d50_the_source_distance.py:85`, `np.arange`
+`scripts/diagnostic_d50_the_source_distance.py:92`, `np.arange`
 
 Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ell` — every multipole of the remapping's inputs, as the interface splines them
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:191`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:249`, `np.arange`
 
 Exact integers from 0 to the remapping's top; the samples themselves are
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
@@ -909,21 +950,21 @@ with real accumulation rather than an empty panel. It SELECTS and does not
 compute --- the bulk is accumulated inside the released quadrature in one pass
 and interpolated onto these abscissae.
 
+### `<inline:154>` — the simulated sky's pixel indices, for the deflection's arrows
+
+`scripts/figure_f12_principal_figure.py:154`, `np.arange`
+
+Exact integers, the pixels' own.
+
 ### `Lc` — CAMB's lens multipoles drawn in (e), to 400
 
-`scripts/figure_f12_principal_figure.py:331`, `np.arange`
+`scripts/figure_f12_principal_figure.py:319`, `np.arange`
 
 Exact integers from 2 to 400, the panel's range.
 
-### `amp` — the multipoles the simulated sky's spectrum is interpolated on
-
-`scripts/figure_f12_principal_figure.py:153`, `np.arange`
-
-Exact integers, the spectrum's own.
-
 ### `dense` — the points the hybrid multipole axis draws its scale on
 
-`scripts/figure_f12_principal_figure.py:440`, `np.arange`
+`scripts/figure_f12_principal_figure.py:428`, `np.arange`
 
 The axis furniture of (a) and (b), logarithmic to 30 and linear above, as
 Planck draws it; no number is read from it.
@@ -934,6 +975,12 @@ Planck draws it; no number is read from it.
 
 Exact integers; the spectra on them are D52's samples splined as the interface
 splines the remapping's inputs.
+
+### `ell` — F13's multipoles, 2 to 2000
+
+`scripts/figure_f13_closed_form.py:71`, `np.arange`
+
+Exact integers, the remapping's outputs.
 
 ### `ell` — the multipoles F1 compares
 
