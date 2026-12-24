@@ -5,6 +5,17 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### Supplement v1.6.15 and the README: the numbers the regeneration moved
+- **Five of D44's quoted numbers restated** in the supplement, all at
+  rounding: one $C_\ell$ in the two frames $1.9\times10^{-14}$ (was
+  $2.3\times10^{-14}$), each mode $6.1\times10^{-9}$, the scattering and
+  gravitational conditions $5.1$ and $4.4\times10^{-16}$, registration (b)
+  $4.0\times10^{-16}$; no verdict moves.
+- **The README:** D44's value in its two places; the implementation status
+  carries v1.6.0's test, the open remainder at $\ell=840$ beside the polarised
+  feedback, and D48's low-$k$ limit; the diagnostics table gains D47 to D53;
+  the artefact count reads twelve figures and forty diagnostics.
+
 ### The README: F12 is the key figure
 - **F12, v1.6.0's figure, replaces F11 at the top**, captioned panel by
   panel with its numbers and its script; **F11 moves beside F9**, unchanged
