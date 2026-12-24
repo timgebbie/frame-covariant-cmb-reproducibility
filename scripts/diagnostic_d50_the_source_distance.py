@@ -6,7 +6,12 @@ shell, lensed at $\chi_*$ as the production lenses it, and late shells equal in 
 observer, each lensed by its own $\psi_s$ at its middle, every pair of shells by Eq. (90)
 generalised to cross spectra. The record is the difference from the production's single
 remapping over $\ell=2$ to 1000, as a share of $C_\ell$, on PLANCK at Planck's $(A_s,n_s)$.
-Registered as recorded and not gated, expected below $10^{-3}$ of $C_\ell$.
+Registered as recorded and not gated, expected below $10^{-3}$ of $C_\ell$. **The record is an
+upper bound, falling with the split**: the dominant pair is the recombination shell with the
+first late shell, whose sources sit near its far edge and are lensed at its middle, so a coarser
+split lenses them too near and overstates the bias. It is printed at 16 late shells with 4 and 8
+beside, not converged. The recombination shell is lensed at $\chi_*$ in both the record and the
+production, so the visibility's own width in distance is not in D50.
 
 Measured beside it, so the record states its own accuracy:
 
@@ -195,10 +200,16 @@ def report(found: dict, stamp: str) -> int:
     say("  the late shells' own share of C_l: " + ", ".join(
         f"l = {l}: {v:.2e}" for l, v in found["late_share"]))
     say()
-    worst = max(w for w, _ in found["levels"].values())
+    levels = found["levels"]
+    finest = max(levels, key=int)
+    bound = levels[finest][0]
     sound = found["closure"] <= CLOSURE and found["partition"] <= CLOSURE
-    say(f"RECORDED  the source-distance bias, worst {worst:.1e} of C_l: "
-        f"{'below' if worst < EXPECTED else 'NOT below'} the expected {EXPECTED:.0e}")
+    say("the recombination shell is lensed at chi_* in both the record and the production, so the "
+        "visibility's own width in distance is not in D50")
+    say(f"RECORDED  the source-distance bias: below {bound:.1e} of C_l at {finest} late shells, an "
+        f"upper bound falling with the split ("
+        + ", ".join(f"{levels[n][0]:.1e} at {n}" for n in sorted(levels, key=int) if n != finest)
+        + f"); {'below' if bound < EXPECTED else 'NOT below'} the expected {EXPECTED:.0e}")
     say(f"{'PASS' if sound else 'FAIL'}  the split sums back to the released transfer and "
         f"spectrum, below {CLOSURE:.0e}")
     ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")

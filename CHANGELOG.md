@@ -5,6 +5,23 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.6.0 in preparation
 
+### D52 records (w3) and the change itself; D50 printed as an upper bound
+
+- **D52**: (w3) recorded beside (t1), on the whole-sky remapping: the spectrum
+  at $2A_s$ less twice at $A_s$ departs from twice the change by the
+  remapping's higher orders. Both measure the orders beyond the second, (t1)
+  by scaling $\psi$ and (w3) by scaling $A_s$; with one next order alone
+  (w3) in (t1)'s measure is $8/3$ of (t1). On the regeneration's record it is
+  $1.14\times10^{-2}$ of $C_\ell$, $9.3\times10^{-2}$ in (t1)'s measure,
+  2.47 times (t1): the two routes agree. The record now carries
+  $\Delta C_\ell$ itself on Planck at every $\ell$ to the top (rows `delta`),
+  so its zeros are read from the bundle, and says that CAMB enters only
+  (t3), as a check on the bundle's own inputs.
+- **D50** is printed as an upper bound falling with the split, below its
+  16-shell value with 4 and 8 beside, and states that the recombination shell
+  is lensed at $\chi_*$ in both the record and the production, so the
+  visibility's own width in distance is not in it.
+
 ### D44's report reads its cache inside `with`
 
 - **The regeneration's run stopped at D44's report**: T-220's closing put the

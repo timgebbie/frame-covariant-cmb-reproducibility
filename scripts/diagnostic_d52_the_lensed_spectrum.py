@@ -21,7 +21,14 @@ $(A_s,n_s)$, over $2\le\ell\le1000$:
   by less than $5\times10^{-4}$ of $C_\ell$;
 - **(w1)** the interface at $2A_s$ and at a second $n_s$ against the production route computed
   directly there, to $10^{-10}$; **(w2)** Eq. (90) at $2A_s$ less twice at $A_s$ against twice the
-  change, to $10^{-10}$.
+  change, to $10^{-10}$; **(w3)** recorded: on the whole-sky remapping the same difference departs
+  from $2\Delta C_\ell$ by the remapping's higher orders, and (t1) bounds it. Both measure the
+  orders beyond the second, (t1) by scaling $\psi$ and (w3) by scaling $A_s$; with one next order
+  alone, $\Delta C_\ell(x C^\psi)=xQ_\ell+x^2S_\ell$, (w3) in (t1)'s measure is $8/3$ of (t1).
+
+The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_s,n_s)$ on the
+released setting, at every $\ell$ to the production's top (rows `delta`), so its zeros and its
+size are read from the bundle. CAMB enters only (t3), as a check run on the bundle's own inputs.
 
 USAGE
     python scripts/diagnostic_d52_the_lensed_spectrum.py --setting released --chunk 0 --chunks 6
@@ -161,6 +168,10 @@ def score(transfers: dict) -> tuple[list[list[float]], dict]:
                 c_half = s24._quadrature(tr.lensing_ell, tr.k, half, power)
                 rows += [[kind, setting, float(l), float(c)]
                          for l, c in zip(tr.lensing_ell, c_half)]
+    t_ell, cl = _read(rows, "T", "released", TOP)
+    p_ell, cpsi = _read(rows, "psi", "released", TOP)
+    change, _ = remap(*s24._remapping_inputs(t_ell, cl, p_ell, cpsi))
+    rows += [["delta", "released", float(l), float(change[l])] for l in range(2, TOP + 1)]
     return rows, found
 
 
@@ -212,6 +223,13 @@ def gates(rows, found) -> dict:
     raised, _ = remap(*s24._remapping_inputs(tr_ell, clr, pr_ell, cpsir, top=RAISED))
     out["v"] = float(np.max(np.abs(raised[:TOP + 1] - full)[window] / c_every[window]))
     out["w1"], out["w2"] = found["w1"], found["w2"]
+    # (w3): the whole-sky remapping at 2 A_s, both spectra doubled, less twice at A_s, less twice
+    # the change at A_s; recorded as a share of C_l and in (t1)'s measure, beside (t1).
+    doubled, _ = remap(2.0 * c_every, 2.0 * p_every)
+    departure = doubled - 4.0 * full
+    out["w3"] = float(np.max(np.abs(departure[window]) / c_every[window]))
+    out["w3_t1"] = float(np.max(np.abs(d * departure)[window])
+                         / np.max(np.abs(d * 2.0 * full)[window]))
     # (s)'s production clause: the lensed spectra in the two threadings, as D44's agree.
     tc_ell, cl_cdm = _read(rows, "T_cdm", "released", TOP)
     c_cdm, _ = s24._remapping_inputs(tc_ell, cl_cdm, p_ell, cpsi)
@@ -273,7 +291,11 @@ def report(rows, found, stamp: str) -> int:
         f"C^psi_L by {found['lensing_truncation']:.1e}; the samples' interpolation "
         f"{found['certificate']['lensing_interpolation']:.1e}")
     g = gates(rows, found)
-    say(f"the lensing change, largest: {g['largest_change']:.2e} of C_l over l = 2 to 1000")
+    say(f"the lensing change, largest: {g['largest_change']:.2e} of C_l over l = 2 to 1000; "
+        f"Delta C_l at every l to {TOP} is in the record (rows 'delta')")
+    say(f"(w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the "
+        f"change by {g['w3']:.2e} of C_l; in (t1)'s measure {g['w3_t1']:.2e}, "
+        f"{g['w3_t1'] / g['t1']:.2f} times (t1) (8/3 with one next order alone): (t1) bounds it")
     say(f"(u) recorded: C^psi_L moves by {g['u_psi']:.1e} between the settings; the lensed "
         f"spectrum's change moves by {g['u_shift']:.1e} of C_l")
     if g.get("halves") is not None:
