@@ -149,3 +149,27 @@ def test_the_exit_costs_the_transfer_less_than_the_tolerance(held, a5, path, k):
 
 def test_the_fraction_is_the_supplements():
     assert PHOTON_EXIT_FRACTION == 1e-4 and EXIT_TOLERANCE == 1e-4
+
+
+def test_a_window_past_the_end_decides_nothing():
+    """T-222: a share that falls below the fraction only in the last, cut-short
+    period is no exit; the photons stay to the end."""
+    # Whole windows' means stay above 0.0505 to x_end = 6; the last, cut-short
+    # windows dip below it for some phases.
+    for phase in np.linspace(0.0, 2 * math.pi, 9)[:-1]:
+        runs, x_exit = _toy(phase, fraction=0.0505, x_end=6.0)
+        assert x_exit is None, phase
+
+
+@pytest.mark.parametrize("path", ["held", "a5"])
+def test_an_exit_leaves_a_whole_period_before_eta_0(held, a5, path):
+    """T-222: where an exit is decided, the period it was read over ends by eta_0;
+    D48's two low-k modes keep their photons to eta_0 and match the reference."""
+    env = held if path == "held" else a5
+    eta_0 = float(env.background.eta_0)
+    for k in (2.5, 3.063, 3.398, 4.5, 5.0, 8.0, 30.0):
+        exit_ = two_frame.mode_history(k, env).solved.eta_exit
+        assert exit_ == eta_0 or exit_ + 2 * math.pi / k <= eta_0 + 1e-12, (k, exit_)
+    for k in (3.063, 3.398):
+        for got, kept in zip(_transfers(env, k), _transfers(env, k, fraction=0.0)):
+            assert np.array_equal(got, kept)

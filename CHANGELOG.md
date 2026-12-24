@@ -5,6 +5,21 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### T-222: only a whole period decides the photons' exit
+
+v1.7.0's first step (`functions/spectra/photon_exit.py`). Until v1.6.0, a window
+that ran past $\eta_0$ was averaged over what was left of it, and an exit could
+be decided on a part-period mean. That is what failed score (ii) at $k=3.063$
+and $3.398$ (T-222). From v1.7.0 only a whole period's mean decides an exit;
+where the period from $\eta$ runs past $\eta_0$, nothing is decided, and the
+photons stay in the constraints to $\eta_0$, which is score (ii)'s own
+reference. On Planck's environment, on both paths, the modes from $k=2.0$ to
+4.75 now keep their photons to $\eta_0$, and every mode tested from $k=5$ to
+900 exits where it did, bit for bit. The full list of modes that move comes
+with the regeneration. Two tests: a toy whose last cut-short windows dip below
+the fraction for every phase, which the old rule took as an exit; and the two
+low-$k$ modes equal to their reference exactly.
+
 ### P1-B's housekeeping for the line
 
 - **v1.6.0's tag line** with the archive's digest, under its heading.

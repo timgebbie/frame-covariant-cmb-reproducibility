@@ -59,6 +59,14 @@ $2.0\times10^{-4}$, at $k=899.5$.
 The integration is SciPy's DOP853 stepped as `solve_ivp` steps it, one step
 at a time, so that it can stop a period past the exit rather than at
 $\eta_0$; the solution it returns reads like `solve_ivp`'s.
+
+**Only a whole period decides (T-222, v1.7.0).** Where the period $2\pi/k$ from
+$\eta$ runs past $\eta_0$, the mean over it is not defined: the window would end
+in the future. No exit is decided there, and the photons stay in the
+constraints to $\eta_0$. That is exact, and it is score (ii)'s own reference.
+Until v1.6.0 a window cut short by $\eta_0$ was averaged over what was left of
+it; for modes from $k\simeq2$ to 5 that put the exit where a part-period mean
+fell below the fraction, and score (ii) failed on two of them.
 """
 
 from __future__ import annotations
@@ -171,11 +179,8 @@ def integrate_to_exit(
         shares = np.concatenate((shares, np.asarray(share(xs, sol(xs)), dtype=float)))
 
     def window_mean(j):
-        hi = min(j + n, j_last)
-        if hi == j:
-            return float(shares[j])
-        w = shares[j:hi + 1]
-        return float((w.sum() - 0.5 * (w[0] + w[-1])) / (hi - j))
+        w = shares[j:j + n + 1]
+        return float((w.sum() - 0.5 * (w[0] + w[-1])) / n)
 
     for index, (rhs, x_stop) in enumerate(segments):
         if x >= x_stop:
@@ -198,8 +203,9 @@ def integrate_to_exit(
             if have - shares.size + 1 < n and not done:
                 continue
             sample(run, have)
-            while tested <= j_last and (tested + n <= shares.size - 1 or
-                                        (final and shares.size - 1 == j_last)):
+            # Only a whole period is a period's mean (T-222): a window that runs
+            # past the end decides nothing, and the photons stay to eta_0.
+            while tested + n <= min(j_last, shares.size - 1):
                 mean = window_mean(tested)
                 if mean < fraction:
                     eta_exit = (eta_open if prev is None else
