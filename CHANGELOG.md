@@ -24,6 +24,17 @@ All notable changes to this bundle are recorded here. The version policy is in
   solve differs between machines at that level. Every real change the test
   has recorded moved a value by $6.6\times10^{-5}$ or more.
 
+### Supplement v1.7.1: Paper 1 cited by v1.2.5's numbers
+
+- **The supplement cites Paper 1's second frozen edition, v1.2.5, from this
+  edition**, with a crosswalk table: v1.1.6's Eqs. (52)–(85) are v1.2.5's
+  (41)–(74), (87)–(91) are (75)–(79), (41)–(51) moved to Appendix J; Secs.
+  V D to V H are V C to V G. Five citations renumbered; the passages that
+  quote v1.1.6's collision term, its sign remark or its algebra check name
+  v1.1.6; one passage that still described the collision term before v1.5.0
+  as current put in the past; the registrations of v1.0.0 to v1.6.0 keep
+  v1.1.6's numbers, as registered, with a dated note on v1.6.0's.
+
 ### Opening v1.7.0-dev, and supplement v1.7.0
 
 - **v1.7.0-dev opens** (`scripts/bump_release.py --open 1.7.0`) on v1.6.0's

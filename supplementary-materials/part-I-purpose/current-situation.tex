@@ -404,10 +404,43 @@ of the 92 equations the two editions share differently, so the line after
 v1.6.0 cites by its numbers. The ninety labelled equations the two editions share agree after
 notation, except the collision term, where v1.2.5 writes $\bar f_1=1$ and
 $\bar f_2=\tfrac1{10}$, the values \texttt{c16} derives. This is the one
-place this supplement states the editions; elsewhere it cites Paper~1 by
-v1.1.6's numbers, except where v1.6.0 rests on what only v1.2.5 proves,
-which is cited by v1.2.5's own numbers and named as v1.2.5's: the threading
-equivalence that \emph{(s)} tests (\S\ref{sec:v160-test}).
+place this supplement states the editions. Since supplement v1.7.1 it cites
+Paper~1 by v1.2.5's numbers, and Table~\ref{tab:paper1-crosswalk} says where
+each of v1.1.6's numbered objects went. Three kinds of passage keep v1.1.6's
+numbers: the registrations and scorings of the releases v1.0.0 to v1.6.0,
+which cite the edition those tags compute from, as registered; passages that
+describe an artefact of v1.1.6's, such as its algebra check below; and
+passages that quote v1.1.6's text where v1.2.5's differs. The last two name
+v1.1.6 where they do.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paper~1's two frozen editions: where each of v1.1.6's numbered
+objects is in v1.2.5. Equations by their labels; v1.2.5's new material in the
+last row.}
+\label{tab:paper1-crosswalk}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{v1.1.6 (arXiv v4)} & \textbf{v1.2.5 (arXiv v5)} \\
+\midrule
+Eqs.~(1)--(39) & the same numbers; Eq.~(38) carries $\bar f_1=1$, $\bar f_2=\tfrac1{10}$ \\
+Eqs.~(41)--(51) & Eqs.~(J1)--(J11), Appendix~J \\
+Eqs.~(52)--(85) & Eqs.~(41)--(74), eleven less \\
+Eq.~(86) & no counterpart \\
+Eqs.~(87)--(91) & Eqs.~(75)--(79), twelve less \\
+Eqs.~(C1)--(C4), (D1)--(D5), (E1) & the same \\
+Secs.~I to IV\,B, VI to VIII; Apps.~A to G & the same \\
+Sec.~III\,D, with III\,D\,1 & no counterpart \\
+Secs.~IV\,C and IV\,D & Secs.~J\,1 and J\,2 \\
+Sec.~V\,C & no counterpart \\
+Secs.~V\,D to V\,H, with V\,F\,1 & Secs.~V\,C to V\,G, with V\,E\,1 \\
+Tables~I to IV; Figs.~1 to 3 & the same \\
+\midrule
+--- & Eqs.~(38) and (40) labelled; Sec.~V\,F\,1; Apps.~H, I and J; \\
+    & Eqs.~(H1)--(H5), (I1)--(I10) and (J12) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Contents of the algebra check.}
 \path{independent_checks_v1.1.6.py} takes Paper~1's coefficients and identities
@@ -416,7 +449,8 @@ reading them back from the paper. Most of what it does is angular algebra: the
 non-aligned Cartesian PSTF identities of Eqs.~(27)--(29) to rank six, evaluated
 off any symmetry axis and with no spatial harmonics anywhere in the
 construction; the $\Lambda$ recursion and the aligned generators to rank
-fourteen; the residuals of Eqs.~(83)--(85) with their $\ell\to\infty$ weights;
+fourteen; the residuals of v1.1.6's Eqs.~(83)--(85), v1.2.5's (72)--(74), with
+their $\ell\to\infty$ weights;
 and the harmonic normalisations, the orthogonality relation and the $2\ell+1$
 dimension of the symmetric trace-free projector. Beneath that sit 1485 exact
 rational comparisons of five coefficient identities at every rank from

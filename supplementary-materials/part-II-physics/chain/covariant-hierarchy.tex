@@ -109,14 +109,15 @@ Paper~1, Eqs.~(16)--(20), and the published nonlinear dynamics of
 \citet{MaartensGebbieEllis1999} distinguish the kinematic Liouville
 operator from the collision approximation.\footnote{Published
 \emph{MGE~1999} prints $-(\ell+2)$ for the rank-lowering shear coefficient in
-its Eq.~(71), and again in Eqs.~(88), (90) and (99). Paper~1, Eq.~(16), gives
-$+(\ell+2)$ on the left-hand side, names the sign a misprint, and cites this
-supplement for the routes; they are recorded in
+its Eq.~(71), and again in Eqs.~(88), (90) and (99). Paper~1's first frozen edition, v1.1.6,
+gives $+(\ell+2)$ on the left-hand side of its Eq.~(16), names the sign a
+misprint in its Sec.~III\,B and cites this supplement for the routes, and
+v1.2.5 keeps the coefficient without the remark; they are recorded in
 \texttt{provenance/conventions.md}, rows T-MGE and T-CL. \emph{(i)}~At
 general $\ell$, integrating MGE's own Eq.~(70) over $E^3\,\mathrm dE$
 reproduces five of the six kinematic rows of its Eq.~(71) and gives $+(\ell+2)$
-for the sixth; the reduction of the Liouville operator in Paper~1, Sec.~III~D,
-is a second general-$\ell$ route. \emph{(ii)}~At $\ell=2$, MGE's own Eq.~(89)
+for the sixth; the reduction of the Liouville operator in v1.1.6's Sec.~III\,D,
+which v1.2.5 does not carry, is a second general-$\ell$ route. \emph{(ii)}~At $\ell=2$, MGE's own Eq.~(89)
 prints $+\tfrac8{15}\rho\sigma_{ab}$, which is $+(\ell+2)$, and Challinor and
 Lasenby's free-streaming equation, their Eq.~(2.25), gives the same once their
 signature and normalisation are translated. \emph{(iii)}~Setting the
@@ -166,16 +167,18 @@ The computed solution is not exact: the scattering-time expansion,
 A-3's static transfer, A-5's collision term and the diffusion treatment
 are separately qualified in \S\ref{sec:open-questions}.
 
-\paragraph{The collision term and A-5.} Paper~1, Eq.~(38), writes
+\paragraph{The collision term and A-5.} Paper~1's v1.1.6 writes its
+Eq.~(38) as
 $C[\tau]\simeq\sigma_{\rm T}n_E\big(\bar f_1e^av^B_a+\bar f_2e^ae^b\tau_{ab}
 -\tau\big)$, which at $\bar f_1=1$, $\bar f_2=0$ is \emph{Annals~II}'s
-isotropic $\dot\kappa(e^av^B_a-\tau)$ of its Eq.~(68). This release takes $\bar f_1=1$ and $\bar f_2=0$, so
-$\mathcal S_2=0$: no polarisation feedback and no quadrupole
-in-scattering. That is approximation A-5 stated at the collision
-term rather than at the oscillator, and \S\ref{sec:w-form} shows it cannot
-produce a frame disagreement at linear order. \S\ref{sec:a5-construction}
-registers the release that lifts it, with $\bar f_2=\tfrac1{10}$ derived in
-index algebra.
+isotropic $\dot\kappa(e^av^B_a-\tau)$ of its Eq.~(68). Before v1.5.0 the
+released path took $\bar f_1=1$ and $\bar f_2=0$, so $\mathcal S_2=0$: no
+polarisation feedback and no quadrupole in-scattering. That is approximation
+A-5 stated at the collision term rather than at the oscillator, and
+\S\ref{sec:w-form} shows it cannot produce a frame disagreement at linear
+order. \S\ref{sec:a5-construction} registers the release that lifted it,
+v1.5.0, with $\bar f_2=\tfrac1{10}$ derived in index algebra, the value
+v1.2.5 writes into its Eq.~(38).
 
 % ===========================================================================
 \subsection{Gates on the hierarchy}
