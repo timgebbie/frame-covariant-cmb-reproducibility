@@ -71,11 +71,11 @@ COLUMNS = ("k_t", "k_l", "angle", "ell_top", "n_theta", "rows_max", "drift_max",
 MODEL = "PLANCK"
 
 
-def environment():
+def environment(k_max: float = ENV_K_MAX):
     model = s24.MODELS[MODEL]
     bg = model.background
     return two_frame.build_environment(
-        ENV_K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        k_max, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
         omega_b_h2=model.omega_b_h2, transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential="solved", transition="a5")
@@ -97,12 +97,22 @@ def pairs() -> list:
 
 
 def score_pair(index: int) -> dict:
-    pair = ALL_PAIRS[index]
-    env = environment()
+    return score(ALL_PAIRS[index], ordering=1.0 if index < len(dc.PAIRS) else 2.0)
+
+
+def grid_for(pair, eta_0: float) -> tuple[int, int]:
+    """The sky's rows in cos(theta), and the drift rows' truncation."""
+    return int((pair.k_t + pair.k_l) * eta_0) + 40, int(pair.k_t * eta_0) + 60
+
+
+def skies(pair, env, *, part: int = 0, parts: int = 1) -> dict:
+    """Every sky a pair's scores read, on every `parts`-th row of the sky from `part`: the ladder's
+    long rungs (D55) are computed in parts and assembled; D49's pairs in one."""
     eta_0 = float(env.background.eta_0)
-    n_theta = int((pair.k_t + pair.k_l) * eta_0) + 40
-    grid = dc.sky(n_theta, 2 * n_theta)
-    top = int(pair.k_t * eta_0) + 60
+    n_theta, top = grid_for(pair, eta_0)
+    whole = dc.sky(n_theta, 2 * n_theta)
+    picked = np.arange(part, n_theta, parts)
+    grid = dc.Sky(whole.cos_theta[picked], whole.weight[picked], whole.phi)
     bracket = dc.field_bracket(pair.k_t, env)
     lens = {h: dc.lens_potential(pair.k_l, env, h) for h in ("both", "A", "H")}
     rows = _rows(pair, env, bracket, grid, top)
@@ -115,12 +125,41 @@ def score_pair(index: int) -> dict:
     def target(potential, gradient="position"):
         return dc.target_sky(pair, grid, env, lens=potential, bracket=bracket, gradient=gradient)
 
+    return {
+        "rows_index": picked,
+        "d": drift(lens["both"]), "t_pos": target(lens["both"]),
+        "t_full": target(lens["both"], "full"), "t_second": target(lens["both"], "second"),
+        "d_a": drift(lens["A"]), "d_h": drift(lens["H"]),
+        "t_a": target(lens["A"]), "t_h": target(lens["H"]),
+        "scaled": drift(2.5 * lens["both"], (-0.4 * rows[0], -0.4 * rows[1])),
+        "d_doubled": drift(lens["both"], rows_doubled),
+        "zero": np.array(not np.any(drift(0.0 * lens["both"]))
+                         and not np.any(drift(lens["both"], (0.0 * rows[0], 0.0 * rows[1])))),
+        "rows_a": np.array(np.max(np.abs(rows[0]))),
+        "rows_b": np.array(np.max(np.abs(rows[1] - derivative))),
+        "derivative": np.array(np.max(np.abs(derivative))),
+    }
+
+
+SKIES = ("d", "t_pos", "t_full", "t_second", "d_a", "d_h", "t_a", "t_h", "scaled", "d_doubled")
+
+
+def assemble(pair, eta_0: float, pieces: list[dict], *, ordering: float = 1.0) -> dict:
+    """A pair's scores from its skies, computed whole or in parts."""
+    n_theta, top = grid_for(pair, eta_0)
+    grid = dc.sky(n_theta, 2 * n_theta)
+    order = np.concatenate([p["rows_index"] for p in pieces])
+    if not np.array_equal(np.sort(order), np.arange(n_theta)):
+        raise ValueError("the parts do not cover the sky's rows once each")
+    where = np.argsort(order, kind="stable")
+    sky_of = {name: np.concatenate([p[name] for p in pieces])[where] for name in SKIES}
+    d, t_pos = sky_of["d"], sky_of["t_pos"]
+    d_a, d_h = sky_of["d_a"], sky_of["d_h"]
     ell_max = n_theta - 1
 
     def amplitude(f):
         return dc.harmonic_amplitude(f, grid, ell_max)
 
-    d = drift(lens["both"])
     a_d = amplitude(d)
     big = float(a_d[2:].max())
     ell_top = int(np.max(np.nonzero(a_d > RANGE_FLOOR * big)))
@@ -129,28 +168,30 @@ def score_pair(index: int) -> dict:
     def share(f):
         return float(amplitude(f)[window].max() / big)
 
-    t_pos, t_full = target(lens["both"]), target(lens["both"], "full")
-    d_a, d_h = drift(lens["A"]), drift(lens["H"])
-    scaled = drift(2.5 * lens["both"], (-0.4 * rows[0], -0.4 * rows[1]))
-    zero = (not np.any(drift(0.0 * lens["both"]))
-            and not np.any(drift(lens["both"], (0.0 * rows[0], 0.0 * rows[1]))))
     return {
         "k_t": pair.k_t, "k_l": pair.k_l, "angle": pair.angle_deg, "ell_top": ell_top,
         "n_theta": n_theta, "rows_max": top, "drift_max": big,
-        "q_position": share(d - t_pos), "q_full": share(d - t_full),
-        "q_second": share(d - target(lens["both"], "second")),
-        "ordering": 1.0 if index < len(dc.PAIRS) else 2.0,
+        "q_position": share(d - t_pos), "q_full": share(d - sky_of["t_full"]),
+        "q_second": share(d - sky_of["t_second"]),
+        "ordering": ordering,
         "negative": share((d + t_pos) - t_pos),
-        "r_a": share(d_a - target(lens["A"])), "r_h": share(d_h - target(lens["H"])),
+        "r_a": share(d_a - sky_of["t_a"]), "r_h": share(d_h - sky_of["t_h"]),
         "r_sum": share(d_a + d_h - d),
         "halves_ratio": float(amplitude(d_a)[window].max() / amplitude(d_h)[window].max()),
         "part_a": share(d_a), "part_h": share(d_h),
-        "p_zero": 1.0 if zero else 0.0,
-        "p_scale": float(np.max(np.abs(scaled + d)) / np.max(np.abs(d))),
-        "v_rows": share(drift(lens["both"], rows_doubled) - d),
-        "rows_a": float(np.max(np.abs(rows[0]))),
-        "rows_b": float(np.max(np.abs(rows[1] - derivative)) / np.max(np.abs(derivative))),
+        "p_zero": 1.0 if all(bool(p["zero"]) for p in pieces) else 0.0,
+        "p_scale": float(np.max(np.abs(sky_of["scaled"] + d)) / np.max(np.abs(d))),
+        "v_rows": share(sky_of["d_doubled"] - d),
+        "rows_a": float(max(float(p["rows_a"]) for p in pieces)),
+        "rows_b": float(max(float(p["rows_b"]) for p in pieces)
+                        / max(float(p["derivative"]) for p in pieces)),
     }
+
+
+def score(pair, *, ordering: float = 1.0, env=None) -> dict:
+    """One pair's scores, its sky in one part."""
+    env = environment() if env is None else env
+    return assemble(pair, float(env.background.eta_0), [skies(pair, env)], ordering=ordering)
 
 
 def _cache() -> Path:

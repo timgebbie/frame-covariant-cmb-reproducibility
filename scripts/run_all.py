@@ -450,6 +450,11 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # record: recorded, its control gated.
     ("D54 v1.7.0's observer's own frame on the patch",
      "scripts/diagnostic_d54_the_observers_frame.py"),
+    # D55 is v1.7.0's seamless control on a ladder in rank (k_T = 60, 120, 240) on
+    # each background, recorded: the rank to which the control is shown converged.
+    # Its parts checkpoint outside the tree; `--replot` refuses a stamp this tree
+    # did not compute.
+    ("D55 v1.7.0's seamless ladder", "scripts/diagnostic_d55_the_seamless_ladder.py --replot"),
 ]
 
 
