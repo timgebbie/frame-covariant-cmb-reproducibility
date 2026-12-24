@@ -5,6 +5,15 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### T-223: every script writes its text with LF
+
+Twelve `write_text` calls in nine scripts now pass `newline="\n"`, so a
+report written on Windows carries the same bytes as one written on Linux. A
+new test, `tests/test_text_is_written_with_lf.py`, reads every script and
+`functions/` module and fails on any `write_text`, `open` or `Path.open` that
+writes text without fixing its line ending. The run package's LF on
+collection stays, as a second guard.
+
 ### T-222: only a whole period decides the photons' exit
 
 v1.7.0's first step (`functions/spectra/photon_exit.py`). Until v1.6.0, a window

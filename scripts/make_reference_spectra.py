@@ -229,7 +229,7 @@ def main() -> int:
         "It is written here because it was measured, not chosen.",
         "",
     ]
-    stamp.write_text("\n".join(lines), encoding="utf-8")
+    stamp.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"wrote {stamp.relative_to(ROOT)}")
     for name, lo, hi, gate in BANDS:
         print(f"  {name:22s} {lo:5d} <= l < {hi:5d}   CAMB vs CLASS "

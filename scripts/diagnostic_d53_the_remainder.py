@@ -320,7 +320,7 @@ def run_pair(index: int) -> None:
     found = record_pair(index)
     _cache().mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".partial")
-    partial.write_text(json.dumps(found), encoding="utf-8")
+    partial.write_text(json.dumps(found), encoding="utf-8", newline="\n")
     os.replace(partial, path)
 
 
@@ -410,7 +410,7 @@ def report(found: list[dict], stamp: str) -> int:
         f"{max(max(r['drift_check'], r['drift_check_2']) for r in found):.1e}")
     for name, ok in checks.items():
         say(f"{'PASS' if ok else 'FAIL'}  {name}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if all(checks.values()) else 1
 
 

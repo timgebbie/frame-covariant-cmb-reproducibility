@@ -319,7 +319,7 @@ def write_recorded_result(peaks: dict, results: dict, damping_item: dict,
         r"\endgroup",
         "",
     ]
-    out.write_text("\n".join(lines), encoding="utf-8")
+    out.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)}")
 
 

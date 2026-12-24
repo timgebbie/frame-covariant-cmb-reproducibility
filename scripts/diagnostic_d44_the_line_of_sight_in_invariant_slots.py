@@ -464,7 +464,7 @@ def report(found: dict, stamp: str) -> int:
         say(f"   {ref:5s} maxima {acoustic_maxima(ell, d_ell(ell, cl))[:5]}")
 
     ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n",
-                                       encoding="utf-8")
+                                       encoding="utf-8", newline="\n")
     _draw({name: found[name]["cl"] for name in BACKGROUNDS})
     return 0
 

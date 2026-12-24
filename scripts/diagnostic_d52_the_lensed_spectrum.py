@@ -318,7 +318,7 @@ def report(rows, found, stamp: str) -> int:
         ok = value < TOLERANCE[key]
         sound &= ok
         say(f"{'PASS' if ok else 'FAIL'}  {name}: {value:.2e} against {TOLERANCE[key]:.0e}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if sound else 1
 
 

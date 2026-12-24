@@ -507,7 +507,7 @@ def report(found: dict, stamp: str) -> int:
                 + (", ".join(f"{m_:.0f}" for m_ in maxima) or "none"))
 
     ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n",
-                                       encoding="utf-8")
+                                       encoding="utf-8", newline="\n")
     _draw(found)
     return 0
 

@@ -212,7 +212,7 @@ def report(found: dict, stamp: str) -> int:
         + f"); {'below' if bound < EXPECTED else 'NOT below'} the expected {EXPECTED:.0e}")
     say(f"{'PASS' if sound else 'FAIL'}  the split sums back to the released transfer and "
         f"spectrum, below {CLOSURE:.0e}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if sound else 1
 
 

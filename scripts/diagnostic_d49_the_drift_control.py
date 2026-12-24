@@ -158,7 +158,7 @@ def run_pair(index: int) -> None:
     found = score_pair(index)
     _cache().mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".partial")
-    partial.write_text(json.dumps(found), encoding="utf-8")
+    partial.write_text(json.dumps(found), encoding="utf-8", newline="\n")
     os.replace(partial, path)
 
 
@@ -240,7 +240,7 @@ def report(found: list[dict], stamp: str) -> int:
     say(f"recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to {worst_full:.1e}")
     for name, ok in gates.items():
         say(f"{'PASS' if ok else 'FAIL'}  {name}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if all(gates.values()) else 1
 
 

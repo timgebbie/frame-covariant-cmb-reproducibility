@@ -165,7 +165,7 @@ def run(name: str, index: int, n_eta: int | None = None) -> dict:
         found = score_pair(index, n_eta)
         _cache().mkdir(parents=True, exist_ok=True)
         partial = path.with_suffix(".partial")
-        partial.write_text(json.dumps(found), encoding="utf-8")
+        partial.write_text(json.dumps(found), encoding="utf-8", newline="\n")
         os.replace(partial, path)
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -264,7 +264,7 @@ def report(found: list[dict], stamp: str) -> int:
             f"times, {refined[0]['s']:.1e} on {refined[0]['n_eta']:.0f}")
     for name, ok in gates.items():
         say(f"{'PASS' if ok else 'FAIL'}  {name}")
-    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ROOT.joinpath(*TXT_REL).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0 if all(gates.values()) else 1
 
 
