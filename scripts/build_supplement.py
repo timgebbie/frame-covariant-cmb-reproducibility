@@ -79,7 +79,11 @@ MAX_OVERFULL_PT = 35.0
 #: acceptable. The first one is a regression and should stop the build.
 MAX_VBOX_OVERFULL_PT = 0.0
 
-PASSES = 2
+#: pdflatex passes: at least two, then until the contents stop changing, at most five. Two passes
+#: from a fresh directory leave every contents entry at the page of a document without its own
+#: contents, four pages out in v1.7.2 (0 of 136 entries right); the pass that sees the contents
+#: at their own length puts them right, and the next one shows that nothing moves.
+MIN_PASSES, MAX_PASSES = 2, 5
 
 #: Fixed build clock, so the PDF is byte-reproducible --- finding **T-11**.
 #: `pdflatex` stamps `/CreationDate`, `/ModDate` and a random `/ID` into every
@@ -193,7 +197,9 @@ def build(root: Path, source: Path, target: Path) -> int:
         shutil.copy2(source, build / master)
 
         log = ""
-        for i in range(PASSES):
+        toc = build / f"{source.stem}.toc"
+        previous = None
+        for i in range(MAX_PASSES):
             import os
 
             env = dict(os.environ,
@@ -214,6 +220,14 @@ def build(root: Path, source: Path, target: Path) -> int:
                 for e in errs[:10]:
                     print("      " + e)
                 return 1
+            contents = toc.read_bytes() if toc.exists() else b""
+            if i + 1 >= MIN_PASSES and contents == previous:
+                print(f"      the contents settled on pass {i + 1}")
+                break
+            previous = contents
+        else:
+            print(f"FAIL  the contents still moved on pass {MAX_PASSES}")
+            return 1
 
         produced = build / f"{source.stem}.pdf"
         if not produced.exists():

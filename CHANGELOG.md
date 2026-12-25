@@ -5,6 +5,14 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### The supplement's contents at their own pages
+
+`scripts/build_supplement.py` ran pdflatex twice in a fresh directory, so every contents entry
+carried the page of a document without its own contents: four pages out in v1.7.2, 0 of 136
+entries right, and in every PDF since the contents grew, v1.6.0's included. It now runs at least
+two passes, then until the contents stop changing, at most five, and fails if they still move.
+v1.7.2 settles on the third pass.
+
 ### v1.7.0's build, against `sec:v170-construction`
 
 Built in the cloud on supplement v1.7.2's registration, every `functions/` change before the one
