@@ -78,6 +78,8 @@ from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import CubicSpline
+from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -117,6 +119,24 @@ def t21_cost(bg, omega_b_h2) -> tuple[float, float]:
     return float(as_called(eta_star)) * r_theta, float(loaded(eta_star)) * r_theta
 
 
+def visibility_width(bg, omega_b_h2) -> float:
+    r"""The visibility's full width at half maximum in $\eta$, helium included (v1.5.0): the
+    two half-maximum crossings of a cubic spline through `RecombinationHistory`'s samples,
+    each found between the samples that bracket it, and the peak at the spline's maximum."""
+    rec = RecombinationHistory.build(bg, omega_b_h2=omega_b_h2)
+    eta, g = np.asarray(rec.eta, dtype=float), np.asarray(rec.visibility, dtype=float)
+    i = int(np.argmax(g))
+    spline = CubicSpline(eta[i - 40:i + 41], g[i - 40:i + 41])
+    fine = np.linspace(eta[i - 1], eta[i + 1], 2001)
+    half = 0.5 * float(np.max(spline(fine)))
+    below = np.flatnonzero(g < half)
+    a, b = below[below < i][-1], below[below > i][0]
+    side = (CubicSpline(eta[a - 3:a + 5], g[a - 3:a + 5]), CubicSpline(eta[b - 4:b + 4], g[b - 4:b + 4]))
+    lo = brentq(lambda x: float(side[0](x)) - half, eta[a], eta[a + 1])
+    hi = brentq(lambda x: float(side[1](x)) - half, eta[b - 1], eta[b])
+    return hi - lo
+
+
 KEYS = ["Omega_m", "Omega_L", "Omega_r", "omega_b h^2", "h", "n_s",
         "eta_0", "eta_*", "a_*", "z_*", "R(eta_*)",
         "r_s", "r_theta", "l_A", "k_D"]
@@ -129,15 +149,22 @@ def notes() -> dict[str, str]:
     _, planck_bg, planck_omega_b_h2, _, _ = next(m for m in MODELS if m[0] == "PLANCK")
     as_called, loaded = t21_cost(planck_bg, planck_omega_b_h2)
     f_2 = Fraction(F2_DEFAULT).limit_denominator(100)
+    widths = [(m[0], visibility_width(m[1], m[2])) for m in MODELS]
     return {
         "Omega_r": "zero on Einstein--de Sitter alone, where **A-3 and T(k) are "
                    "both identically inapplicable**, which is what makes it the "
                    "control. `LCDM` carries its photons since v1.5.0, "
                    "$\\Omega_r=\\Omega_\\gamma h^2/h^2$ at its $h$, which "
                    "repairs **T-81c**",
-        "eta_*": "conformal time at the visibility peak, not at kappa = 1",
+        "eta_*": "conformal time at the visibility peak, not at kappa = 1. The "
+                 "visibility's full width at half maximum, helium included since "
+                 "v1.5.0, is " + ", ".join(f"$\\Delta\\eta={w:.6g}$ on `{name.split()[0]}`"
+                                           for name, w in widths) + "; D20's widths are "
+                 "hydrogen's alone",
         "R(eta_*)": "baryon loading; sets the acoustic amplitude (1+3R)/3 and the "
-                    "offset -R",
+                    "offset -R. **This row is its current value on each background**; "
+                    "values quoted before v1.5.0's helium (T-201's 0.627922 on `PLANCK`) "
+                    "are superseded by it",
         "r_s": "sound horizon at eta_*, integrated from the big bang (T-51/S40)",
         "r_theta": "eta_0 - eta_*, the angular-diameter distance in these units",
         "l_A": "**pi r_theta / r_s -- where the acoustic peaks sit.** A difference "

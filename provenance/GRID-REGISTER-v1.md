@@ -20,7 +20,7 @@ being possible.
 | **open** | 1 | a chosen literal whose convergence is **not** established. This status is the point of the register. |
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 14 | a chosen literal whose convergence has been measured, with the number stated. |
-| **described** | 23 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
+| **described** | 24 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
 | **index** | 49 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
@@ -481,7 +481,7 @@ against a residual of 3.6e-6, which is the transfer's own trapezoid in eta.
 four external recursions match at 1e-13 to 1e-14 at scale exactly 1, which no
 under-resolved grid produces.
 
-## described — 23
+## described — 24
 
 ### `offsets` — the patch's pixels, n across `side`, as angles from its centre (the aberration's map)
 
@@ -682,6 +682,14 @@ As F3, and deliberately the same grid: F6 reports RATIOS against the F3 configur
 `scripts/figure_f7_frames.py:113`, `np.arange`
 
 As F2, raised to 1900 by finding T-32, with `check_k` guarding the probe modes after T-34.
+
+### `fine` — the visibility's peak, read from a cubic spline on 2001 points across the two samples beside its largest
+
+`scripts/make_model_table.py:130`, `np.linspace`
+
+Sets the half maximum the width is measured at. Read on ten times the points, the width moves
+by at most 5.7e-10 of itself, on Einstein-de Sitter; the crossings are found by root-finding on the
+spline between the samples that bracket them, not on any grid.
 
 ## index — 49
 

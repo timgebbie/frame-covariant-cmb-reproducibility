@@ -1094,3 +1094,11 @@ key = "scripts/diagnostic_d52_the_lensed_spectrum.py::sampled"
 what = "the six modes (z2)'s record of the residual reads, evenly across the grid of modes"
 status = "index"
 note = """Indices into the transfer's own grid of modes."""
+
+[[grid]]
+key = "scripts/make_model_table.py::fine"
+what = "the visibility's peak, read from a cubic spline on 2001 points across the two samples beside its largest"
+status = "described"
+note = """Sets the half maximum the width is measured at. Read on ten times the points, the width moves
+by at most 5.7e-10 of itself, on Einstein-de Sitter; the crossings are found by root-finding on the
+spline between the samples that bracket them, not on any grid."""
