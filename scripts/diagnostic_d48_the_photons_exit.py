@@ -12,6 +12,10 @@ configuration that gate (k) holds, and A-5's, F9's own.
    step in eta that stands off the median of the ten steps about it by more
    than 5e-3 and by ten times their spread. The count on each path is
    registered in `config/photon-exit.toml`; a count that differs fails D48.
+   From v1.7.0 (T-222) the modes whose exit window runs past eta_0 keep their
+   photons to eta_0 and have no crossing: the pair at the edge of that band is
+   T-222's edge, listed apart and not counted, since neither of its modes'
+   exits is on a crossing the other has left.
 2. THE TRANSFER EITHER SIDE, score (ii). At both modes of every place, and at
    F9's modes nearest k = 850, 860, ..., 920, and at every mode of F9's grid below
    k = 30 (the low-k sample, added at v1.6.0's regeneration), the three-slot transfer against
@@ -180,6 +184,15 @@ def transfer_gap(path: str, k: float) -> tuple[float, float]:
     got = _transfers(path, k, two_frame.mode_history(k, env))
     kept = _transfers(path, k, two_frame.mode_history(k, env, exit_fraction=0.0))
     return tuple(float(np.max(np.abs(g - r)) / np.max(np.abs(r))) for g, r in zip(got, kept))
+
+
+def t222_edges(pairs, ks: np.ndarray, exits: np.ndarray) -> tuple[list, list]:
+    """`pairs` split into the places proper and T-222's edges: a pair one of whose modes keeps
+    its photons to eta_0 (its exit is eta_0), which has no crossing to move between."""
+    eta_0 = float(PLANCK_MODEL.eta_0)
+    kept = {round(float(k), 9) for k, e in zip(ks, exits) if float(e) >= eta_0 - 1e-9}
+    edge = [p for p in pairs if round(p[0], 9) in kept or round(p[1], 9) in kept]
+    return [p for p in pairs if p not in edge], edge
 
 
 def places(ks: np.ndarray, exits: np.ndarray) -> list[tuple[float, float, float]]:
@@ -420,7 +433,7 @@ def report(found: dict, stamp: str) -> int:
     say("1. THE PLACES, score (i-b): neighbouring modes of F9's grid on different crossings")
     for p in PATHS:
         ks, ex = found["grid"][p]
-        pairs = places(ks, ex)
+        pairs, edges = t222_edges(places(ks, ex), ks, ex)
         registered = register.get(p)
         if smoke:
             verdict = "smoke"
@@ -434,6 +447,9 @@ def report(found: dict, stamp: str) -> int:
         for lo, hi, move in pairs:
             say(f"      k {lo:8.3f} -> {hi:8.3f}  move {move:+.4f}  = "
                 f"{abs(move) / (2 * math.pi / lo):.2f} look-aheads 2 pi/k")
+        for lo, hi, move in edges:
+            say(f"      T-222's edge, not a place: k {lo:8.3f} -> {hi:8.3f}  move {move:+.4f}; "
+                f"below it the photons are kept to eta_0")
     say()
     say(f"2. THE TRANSFER EITHER SIDE, score (ii): against the photons kept to eta_0, "
         f"below {photon_exit.EXIT_TOLERANCE:.0e}")

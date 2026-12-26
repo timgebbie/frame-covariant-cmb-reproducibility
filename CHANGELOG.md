@@ -5,6 +5,16 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### D48: T-222's band edge is not a place
+
+Score (i-b) counts neighbouring modes of F9's grid whose exits lie on different crossings of the
+share's period mean, against the registered 51 (held) and 3 (a5). Under T-222 the modes below
+$k\simeq4.75$ keep their photons to $\eta_0$ and have no crossing, so the pair at the band's
+edge, $k=4.737\to5.072$, is not a move between crossings. The regeneration on UCT counted it,
+52 and 4; D48 now lists it apart as T-222's edge, and the counts are the registered 51 and 3.
+Read again on UCT's own caches in the cloud: every D48 score passes, score (ii) at
+$9.4\times10^{-5}$ ($k=5.407$), the two modes that failed at v1.6.0 now kept and exact.
+
 ### The supplement's contents at their own pages
 
 `scripts/build_supplement.py` ran pdflatex twice in a fresh directory, so every contents entry
