@@ -5,6 +5,17 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### D52's grid of modes by background (T-225), and the ladder's top rung (T-226)
+
+The backgrounds' regeneration on UCT returned every record but Einstein–de Sitter's D52:
+the interface's guard refused its spectrum, its transfer still undamped at F9's top
+$k=1500$. D52 now takes 2400 there and 1500 on Planck and ΛCDM, and is recomputed on all
+three. The ladder's top rung reads its truncation check as not a number: the PSTF
+normalisation overflows beyond 1030 rows (T-226), so the control is shown converged to
+rank 384 on Planck, 391 on ΛCDM and 240 on Einstein–de Sitter, and at the top rung its
+truncation is not tested. D50's steps between levels are the largest difference over
+$\ell$ between the primary records at successive levels.
+
 ### D48: T-222's band edge is not a place
 
 Score (i-b) counts neighbouring modes of F9's grid whose exits lie on different crossings of the

@@ -293,7 +293,7 @@ the cross-spectra add to the spectrum F9 draws.
 
 ### `grid` — the k grid D48 scores the photons' exit on: F9's
 
-`scripts/diagnostic_d48_the_photons_exit.py:135`, `np.linspace`
+`scripts/diagnostic_d48_the_photons_exit.py:139`, `np.linspace`
 
 `required_k_points(1500, r_theta)` on PLANCK_MODEL, exactly F9's grid
 (T-56), so the places it counts are the places on the grid the figure is
@@ -467,7 +467,7 @@ side of anything the grid could contribute.
 
 ### `x` — (z2)'s independent quadrature in x = k chi, at steps 0.05 and 0.025
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:203`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:207`, `np.arange`
 
 Cumulative Simpson, the last part to X by five-point Gauss-Legendre. On a
 small Einstein-de Sitter grid the two steps agree to 3e-9 of the transfer's largest,
@@ -627,7 +627,7 @@ interpolated at 3, 10 and 30 eta_*.
 
 ### `fine` — (z2)'s record of the residual: the transfer's eta grid made four times finer
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:238`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:242`, `np.arange`
 
 Linear in the grid's index, so it keeps the grid's own clustering. Recorded and not gated:
 on a small Einstein-de Sitter grid the trapezoid's miss falls from 3.3e-6 on the transfer's grid
@@ -881,7 +881,7 @@ Every CHUNKS-th index of the interface's grid of modes, from the chunk's own.
 
 ### `ell` — every multipole of the remapping's inputs, as the interface splines them
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:269`, `np.arange`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:273`, `np.arange`
 
 Exact integers from 0 to the remapping's top; the samples themselves are
 `TEMPERATURE_SAMPLE` and `LENSING_SAMPLE`, carried to 3000 on the released
@@ -890,7 +890,7 @@ measures.
 
 ### `sampled` — the six modes (z2)'s record of the residual reads, evenly across the grid of modes
 
-`scripts/diagnostic_d52_the_lensed_spectrum.py:239`, `np.linspace`
+`scripts/diagnostic_d52_the_lensed_spectrum.py:243`, `np.linspace`
 
 Indices into the transfer's own grid of modes.
 

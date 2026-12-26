@@ -448,7 +448,7 @@ def test_einstein_de_sitter_lensing_is_its_geometric_integral():
     spec = importlib.util.spec_from_file_location("d52_for_test", script)
     d52 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(d52)
-    d52.MODEL, d52.K_MAX = "CDM", 30.0
+    d52.MODEL, d52.K_MAXES = "CDM", {**d52.K_MAXES, "CDM": 30.0}
     lens = np.array([2, 5, 12, 30, 60])
     tr = s24.transfer("CDM", configuration=s24.RELEASED, ells=np.array([2, 10]), k_max=30.0,
                       lensing_ells=lens, halves=True)

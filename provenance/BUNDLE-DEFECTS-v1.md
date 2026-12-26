@@ -13651,3 +13651,31 @@ solve takes different steps on the two machines at that level. Every real
 change the test has recorded moved a value by $6.6\times10^{-5}$ or more, so
 the tolerance is $10^{-6}$: it still sees any of them, and it no longer fails
 on the machine that runs the release's regenerations.
+
+## T-225 — One grid of modes for every background stops short on Einstein–de Sitter
+
+Raised 2026-12-26, in v1.7.0's regeneration of the backgrounds. D52 computed the
+transfer to $k=1500$ on every background, F9's grid. Einstein–de Sitter's last
+scattering is at 0.62 of Planck's distance ($\chi_*=1.94$ against 3.13) and its
+damping scale is 1.52 times Planck's ($k_D=887$ against 583), so at $k=1500$ its
+transfer is still $5.7\times10^{-2}$ of undamped, against Planck's $1.3\times10^{-3}$.
+The interface's own guard refused the spectrum: dropping the top tenth of the grid
+moved $C_\ell$ by $1.8\times10^{-3}$ at $\ell\ge1840$, above its $10^{-3}$. D52 now
+takes its grid's top by background: 1500 on Planck and ΛCDM, 2400 on Einstein–de
+Sitter, where its reach in $k\chi_*$ (4660) and its damping at the top
+($6.6\times10^{-4}$) are Planck's at 1500. D52 is recomputed on all three
+backgrounds, since its stamp covers the script.
+
+## T-226 — The doubled truncation overflows the PSTF normalisation beyond 1030 rows
+
+Raised 2026-12-26, in v1.7.0's seamless ladder (D55). D49's check (v) doubles the
+drift rows' truncation. Its amplitudes carry the PSTF normalisation
+$\beta_m=m!/(2m-1)!!$, which falls as $2^{-m}$; $1/\beta_m$ overflows double precision
+at $m=1030$. The ladder's top rung, $k_T=240$, needs 1654 rows doubled on Planck,
+1684 on ΛCDM and 1080 on Einstein–de Sitter, so (v) is not a number there and the
+rung reads as not converged. Its (q) is $2.6\times10^{-12}$, $2.8\times10^{-12}$ and
+$1.2\times10^{-12}$ of the drift. The record states the control shown converged to
+rank 384, 391 and 240; at the top rung its truncation was not tested, which is not a
+failure of the control. The repair carries the Legendre coefficients $\beta_mt_m$ in
+`functions/spectra/drift_control.py` in place of $t_m$, and goes in with v1.8.0's
+regeneration, since it moves every stamp.

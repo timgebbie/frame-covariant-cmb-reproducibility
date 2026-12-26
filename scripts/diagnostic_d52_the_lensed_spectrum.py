@@ -77,8 +77,12 @@ from scipy.special import spherical_jn  # noqa: E402
 CSV_REL = ("diagnostics", "d52-the-lensed-spectrum.csv")
 TXT_REL = ("diagnostics", "d52-the-lensed-spectrum-v1.6.0.txt")
 MODEL = "PLANCK"
-#: F9's grid of modes (T-56).
-K_MAX = 1500.0
+#: F9's grid of modes (T-56), on Planck and LCDM. Einstein-de Sitter's last scattering is at
+#: 0.62 of Planck's distance and its damping scale is 1.52 times Planck's, so at k = 1500 its
+#: transfer is still 5.7e-2 of undamped and dropping the top tenth of the grid moved C_l by
+#: 1.8e-3 at l >= 1840 (T-225). At 2400 its reach in k chi_* (4660) and its damping at the top
+#: (6.6e-4) are Planck's at 1500 (4690, 1.3e-3).
+K_MAXES = {"PLANCK": 1500.0, "LCDM": 1500.0, "CDM": 2400.0}
 CHUNKS = 6
 TOP = s24.REMAPPING_TOP
 RAISED = 3 * TOP // 2
@@ -104,7 +108,7 @@ def _samples(top: int) -> tuple[np.ndarray, np.ndarray]:
 def _arguments(setting: str) -> dict:
     configuration, top = SETTINGS[setting]
     ells, lens = _samples(top)
-    return dict(configuration=configuration, ells=ells, k_max=K_MAX, lensing_ells=lens,
+    return dict(configuration=configuration, ells=ells, k_max=K_MAXES[MODEL], lensing_ells=lens,
                 halves=setting == "released")
 
 
@@ -220,7 +224,7 @@ def geometric_integral(lens_ell, k, chi_star: float, step: float) -> np.ndarray:
 def geometric_check(tr: s24.Transfer) -> dict:
     r"""(z2) on Einstein--de Sitter: the lensing transfer against $-2\Phi_A(k)G_L(k)$ over $L\le2000$,
     as a share of its largest, at both steps; and how far $\Phi_A+\Phi_H$ is from zero today."""
-    env = s24.environment(MODEL, tr.configuration, K_MAX)
+    env = s24.environment(MODEL, tr.configuration, K_MAXES[MODEL])
     chi_star = float(env.background.eta_0) - float(env.eta_star)
     keep = tr.lensing_ell <= TOP
     ours = np.asarray(tr.lensing)[keep]
@@ -367,7 +371,7 @@ def report(rows, found, stamp: str) -> int:
     say()
     say(f"sources: {stamp}")
     say(f"background: {bgs.NAME[found.get('model', 'PLANCK')]}, at Planck's (A_s, n_s)")
-    say(f"modes: {found['k_modes']} to k = {K_MAX:.0f}; production top {found['top']}, "
+    say(f"modes: {found['k_modes']} to k = {K_MAXES[MODEL]:.0f}; production top {found['top']}, "
         f"raised to {found['raised']}")
     say(f"the k grid: dropping its top tenth moves C_l by {found['truncation']:.1e} and "
         f"C^psi_L by {found['lensing_truncation']:.1e}; the samples' interpolation "
