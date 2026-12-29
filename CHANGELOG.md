@@ -18,6 +18,10 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [1.7.0] — 2026-12-29
 
+Tag `v1.7.0` on `9c87471`. Archive `frame-covariant-cmb-reproducibility-v1.7.0.zip`, 473 files, SHA-256
+`b211b29cfa36e7c867ef3d49c0906a652b2e0dc89b5f48ee0b7964ada6c91bfe`, the same file built on
+Windows and on Linux (T-218).
+
 ### The release commit
 
 - **Version stamps to v1.7.0**, dated 29 December 2026: the README's labels and its *Last
