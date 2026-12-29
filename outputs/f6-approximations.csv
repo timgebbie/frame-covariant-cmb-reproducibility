@@ -1,24 +1,24 @@
-# sources: 9105d1d00979e492
+# sources: 3c2a9308ac4dd4bd
 # C_l(approximate)/C_l(fuller), standard CDM
 approximation,ell,ratio
-visibility weighting,2,3.232963205174e+05
-visibility weighting,3,2.099063560948e+05
-visibility weighting,4,1.125902333839e+05
-visibility weighting,5,4.986460475402e+04
-visibility weighting,7,2.836295983353e+04
-visibility weighting,10,3.493197121014e+04
-visibility weighting,13,3.449269298057e+04
-visibility weighting,18,3.008996197746e+04
-visibility weighting,24,2.506909438248e+04
+visibility weighting,2,3.232963205175e+05
+visibility weighting,3,2.099063560949e+05
+visibility weighting,4,1.125902333840e+05
+visibility weighting,5,4.986460475403e+04
+visibility weighting,7,2.836295983354e+04
+visibility weighting,10,3.493197121015e+04
+visibility weighting,13,3.449269298058e+04
+visibility weighting,18,3.008996197747e+04
+visibility weighting,24,2.506909438249e+04
 visibility weighting,33,1.966558131527e+04
 visibility weighting,45,1.507609024128e+04
 visibility weighting,62,1.109214360932e+04
-visibility weighting,84,7.824046355041e+03
-visibility weighting,115,4.719541029229e+03
-visibility weighting,157,1.983707155268e+03
-visibility weighting,214,2.985237925718e+02
-visibility weighting,293,4.673242701399e+01
-visibility weighting,400,2.245573032098e+02
+visibility weighting,84,7.824046355044e+03
+visibility weighting,115,4.719541029230e+03
+visibility weighting,157,1.983707155269e+03
+visibility weighting,214,2.985237925719e+02
+visibility weighting,293,4.673242701401e+01
+visibility weighting,400,2.245573032099e+02
 $k_D$ stipulated at $\eta_*$,2,1.000000132275e+00
 $k_D$ stipulated at $\eta_*$,3,1.000000151654e+00
 $k_D$ stipulated at $\eta_*$,4,1.000000135034e+00
@@ -37,21 +37,21 @@ $k_D$ stipulated at $\eta_*$,157,1.000008246596e+00
 $k_D$ stipulated at $\eta_*$,214,1.000003695960e+00
 $k_D$ stipulated at $\eta_*$,293,9.999984828438e-01
 $k_D$ stipulated at $\eta_*$,400,1.000003039493e+00
-B-18's cost: the printed term,2,1.787529697733e-07
-B-18's cost: the printed term,3,1.280410752104e-07
-B-18's cost: the printed term,4,1.372978177130e-07
-B-18's cost: the printed term,5,2.490125975599e-07
-B-18's cost: the printed term,7,3.237604481518e-06
-B-18's cost: the printed term,10,1.829157430533e-03
-B-18's cost: the printed term,13,1.125474167057e+00
-B-18's cost: the printed term,18,1.291734879615e+00
-B-18's cost: the printed term,24,1.272653075652e+00
-B-18's cost: the printed term,33,1.228309134963e+00
-B-18's cost: the printed term,45,1.154212581788e+00
-B-18's cost: the printed term,62,1.065347269614e+00
-B-18's cost: the printed term,84,1.035786145765e+00
-B-18's cost: the printed term,115,1.058834031233e+00
-B-18's cost: the printed term,157,9.327654448932e-01
-B-18's cost: the printed term,214,9.849563438576e-01
-B-18's cost: the printed term,293,7.868473562891e-01
-B-18's cost: the printed term,400,6.934204920869e-01
+B-18's cost: the printed term,2,1.787529709613e-07
+B-18's cost: the printed term,3,1.280410754353e-07
+B-18's cost: the printed term,4,1.372978161260e-07
+B-18's cost: the printed term,5,2.490125910474e-07
+B-18's cost: the printed term,7,3.237604335002e-06
+B-18's cost: the printed term,10,1.829157325492e-03
+B-18's cost: the printed term,13,1.125474157243e+00
+B-18's cost: the printed term,18,1.291734879138e+00
+B-18's cost: the printed term,24,1.272653075131e+00
+B-18's cost: the printed term,33,1.228309134447e+00
+B-18's cost: the printed term,45,1.154212581257e+00
+B-18's cost: the printed term,62,1.065347269205e+00
+B-18's cost: the printed term,84,1.035786145368e+00
+B-18's cost: the printed term,115,1.058834031963e+00
+B-18's cost: the printed term,157,9.327654440662e-01
+B-18's cost: the printed term,214,9.849563434816e-01
+B-18's cost: the printed term,293,7.868473559408e-01
+B-18's cost: the printed term,400,6.934204922368e-01

@@ -1,6 +1,6 @@
 D52: v1.6.0's Step 2 on the production route: the lensed spectrum, gates (t), (u), (v), (w).
 
-PLANCK's transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
+The transfer through S24 (`functions.spectra.interface`), the temperature and the lensing
 potential from the same modes on F9's grid, at the two polarisation settings (u) names:
 $\bar f_2=\tfrac1{10}$, the released (`F2_ANISOTROPIC`), and $\tfrac14$ (`F2_POLARISED`). The
 released setting carries its samples to 3000 for (v). Every gate reads the production range,
@@ -20,17 +20,27 @@ $(A_s,n_s)$, over $2\le\ell\le1000$:
 - **(v)** the input range: raising the production's top, 2000, by half moves the lensed spectrum
   by less than $5\times10^{-4}$ of $C_\ell$;
 - **(w1)** the interface at $2A_s$ and at a second $n_s$ against the production route computed
-  directly there, to $10^{-10}$; **(w2)** Eq. (90) at $2A_s$ less twice at $A_s$ against twice the
+  directly there, to $10^{-10}$; **(w2)** Eq. (78) at $2A_s$ less twice at $A_s$ against twice the
   change, to $10^{-10}$; **(w3)** recorded: on the whole-sky remapping the same difference departs
   from $2\Delta C_\ell$ by the remapping's higher orders, and (t1) bounds it. Both measure the
   orders beyond the second, (t1) by scaling $\psi$ and (w3) by scaling $A_s$; with one next order
   alone, $\Delta C_\ell(x C^\psi)=xQ_\ell+x^2S_\ell$, (w3) in (t1)'s measure is $8/3$ of (t1).
 
+**On Einstein--de Sitter (v1.7.0)**, where nothing carries an anisotropic stress and the
+potentials are constant: **(z1)** $C^\psi_L$ from $\Phi_A$ alone and from $-\Phi_H$ alone agree to
+$10^{-12}$ of either; **(z2)** the lensing transfer equals $-2\Phi_A(k)$ times its geometric integral,
+$\int_0^{\chi_*}d\chi\,\frac{\chi_*-\chi}{\chi_*\chi}j_L(k\chi)$, taken here by an independent quadrature
+(cumulative Simpson in $x=k\chi$, at two steps), to $10^{-4}$ of its largest over $L\le2000$, the
+quadrature's two steps agreeing to below $10^{-6}$ of it, so the reference is not the limiting
+error. D52 runs on each background with `--model`, at Planck's
+$(A_s,n_s)$.
+
 The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_s,n_s)$ on the
 released setting, at every $\ell$ to the production's top (rows `delta`), so its zeros and its
 size are read from the bundle. CAMB enters only (t3), as a check run on the bundle's own inputs.
 
-sources: 8db0913b091799d3
+sources: 28515a8a2c0514ba
+background: Planck, at Planck's (A_s, n_s)
 modes: 4481 to k = 1500; production top 2000, raised to 3000
 the k grid: dropping its top tenth moves C_l by 2.0e-04 and C^psi_L by 1.4e-01; the samples' interpolation 3.6e-05
 the lensing change, largest: 4.26e-02 of C_l over l = 2 to 1000; Delta C_l at every l to 2000 is in the record (rows 'delta')
@@ -41,8 +51,8 @@ the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by 1
 PASS  (t1) quartic, in D_l: 3.78e-02 against 5e-02
 PASS  (t2) the variance is conserved: 6.31e-04 against 1e-03
 PASS  (t3) CAMB's correlation-function method on the same inputs: 3.82e-10 against 1e-03
-PASS  (u) the two settings' changes, one C^psi: 1.06e-16 against 1e-10
+PASS  (u) the two settings' changes, one C^psi: 1.30e-16 against 1e-10
 PASS  (v) the top raised by half: 8.19e-05 against 5e-04
 PASS  (w1) the interface against the direct route: 0.00e+00 against 1e-10
-PASS  (w2) Eq. (90) quadratic in A_s: 3.23e-16 against 1e-10
+PASS  (w2) Eq. (78) quadratic in A_s: 3.04e-16 against 1e-10
 PASS  (s) production: the lensed spectrum in the two threadings: 5.41e-15 against 1e-12

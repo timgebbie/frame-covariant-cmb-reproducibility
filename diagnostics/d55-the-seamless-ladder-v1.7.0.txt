@@ -1,0 +1,32 @@
+D55: v1.7.0's seamless control on a ladder in rank, recorded and not gated.
+
+The control compares one order with one order: Step 1's drift and its target are both the
+linear step of the same map, so $\ell\sigma$ does not enter, and where the hierarchy route stops
+converging is numerical, set by its truncation and grid (sec:v170-construction). Its range is
+recorded as the rank to which it is shown converged, on a ladder at $k_T=60$, 120 and 240 with
+$k_L=15$ at 60 degrees, ranks near $k_T\eta_0$, on each background. Each rung is D49's scoring
+(`diagnostic_d49_the_drift_control.score`) in an environment that resolves $k_T+k_L$:
+
+- **(q)** the drift against its target, through the source's position;
+- **(v)** the rows' truncation doubled;
+- the rung is **converged** where both are below 1% of the drift's largest, as D49 gates them.
+
+The physical edge, where the map's higher orders matter, is the closed-form comparison's (F13).
+
+sources: 5ec3eca882683450
+
+background            k_T   rank   l top    (q)       (v)       twice   converged
+Planck                  60    192    225   1.7e-13   2.0e-12   1.00    yes
+Planck                 120    384    415   4.8e-13   4.9e-12   1.00    yes
+Planck                 240    768    794   2.6e-12   nan   1.00    NO
+LCDM                    60    195    229   2.2e-13   3.3e-12   1.00    yes
+LCDM                   120    391    422   1.5e-12   6.4e-12   1.00    yes
+LCDM                   240    782    809   2.8e-12   nan   1.00    NO
+Einstein-de Sitter      60    120    140   5.6e-13   7.3e-12   1.00    yes
+Einstein-de Sitter     120    240    261   7.8e-13   7.5e-12   1.00    yes
+Einstein-de Sitter     240    480    496   1.2e-12   nan   1.00    NO
+
+RECORDED  Planck: the control shown converged to rank 384; not at rank 768
+RECORDED  LCDM: the control shown converged to rank 391; not at rank 782
+RECORDED  Einstein-de Sitter: the control shown converged to rank 240; not at rank 480
+PASS  the negative control, counted twice, misses by the drift's size on every rung

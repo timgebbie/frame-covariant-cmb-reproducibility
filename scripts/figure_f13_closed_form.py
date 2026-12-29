@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import _backgrounds as bgs  # noqa: E402
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
+from figure_f12_principal_figure import check_furniture  # noqa: E402
 
 from functions.plotting.style import INK, SERIES, SERIES_DASH, use_house_style  # noqa: E402
 from functions.spectra import interface as s24  # noqa: E402
@@ -123,8 +124,8 @@ def main() -> int:
             ax.axvline(f["edge"], color=SERIES[i], linestyle=SERIES_DASH[i], linewidth=0.8,
                        alpha=0.8)
     ax.axvline(RECOVERED, color=INK["muted"], linestyle=(0, (1.0, 2.0)), linewidth=0.8)
-    ax.text(RECOVERED + 15, 2e-7, "recovered range ends;\nabove, the map on the\nbundle's own spectrum",
-            fontsize=6.8, color=INK["muted"], va="bottom")
+    ax.text(RECOVERED - 15, 2e-7, "recovered range ends;\nabove, the map on the\nbundle's own spectrum",
+            fontsize=6.8, color=INK["muted"], va="bottom", ha="right")
     ax.set_yscale("log")
     ax.set_xlim(2, OUT_TOP)
     ax.set_ylim(1e-7, 1.0)
@@ -133,11 +134,18 @@ def main() -> int:
     ax.set_title("The finite map against its closed form, on three backgrounds\n"
                  r"vertical lines: $\ell\sigma=1$ from each background's own lensing potential",
                  fontsize=9.2)
-    ax.legend(loc="lower right", fontsize=7.4, frameon=False)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.03, 0.99), fontsize=7.4, frameon=False)
     fig.text(0.5, 0.005, f"sources {stamp}: D52 on Planck, LCDM and Einstein-de Sitter "
              "(the production route).", ha="center", va="bottom", fontsize=7.0,
              color=INK["muted"])
     fig.tight_layout(rect=(0, 0.03, 1, 1))
+    ax._tag = "F13"
+    problems = check_furniture(fig)
+    for p in problems:
+        print("furniture:", p)
+    print(f"furniture: {len(problems)} problem(s)")
+    if problems:
+        return 1
     for rel in (PNG_REL, PDF_REL):
         fig.savefig(ROOT.joinpath(*rel), dpi=DPI, facecolor=INK["surface"],
                     metadata={"CreationDate": None} if rel[1].endswith(".pdf") else None)

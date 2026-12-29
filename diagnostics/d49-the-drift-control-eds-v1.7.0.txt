@@ -1,0 +1,58 @@
+D49: v1.6.0's Step 1, the seamless control, scored on the pairs named before the run.
+
+For each pair (`functions.spectra.drift_control.PAIRS`: $k_T\in\{15,30\}$, $k_L\in\{3,10,30\}$,
+angles $0^\circ,60^\circ,90^\circ$) the hierarchy's drift, from Table I's aberration rows, is
+integrated along the background ray and set against (q)'s target, each source lensed by its own
+$\psi_s$ with the aberration at emission. Everything is compared by the angular amplitude
+$A_\ell=[\sum_m|a_{\ell m}|^2/(2\ell+1)]^{1/2}$ over the control's range of $\ell$, from 2 to where the
+drift's $A_\ell$ falls below $10^{-3}$ of its largest, as a fraction of the drift's largest:
+
+- **(q)** the drift against its target, the gradient through the source's position: below 1%;
+  beside it the registered second form, the whole sky's gradient with
+  $-(\Delta\mathbf e_\perp-\boldsymbol\alpha_s)$, and the reading v1.6.9 withdrew, the whole
+  sky's gradient with $-\Delta\mathbf e_\perp$;
+- **the negative control**, the deflection counted twice: must miss by the drift's own size;
+- **(r)** $\mathcal D_A$ from $\Phi_A$ and $\mathcal D_H$ from $-\Phi_H$, each against its own target,
+  and their sum against the drift of $\Phi_A-\Phi_H$;
+- **(p)** zero when either factor is zero, to the last bit; $\lambda\mu$ under scaling;
+- **(v)** the rows' truncation doubled: below 1%;
+- the rows themselves: their $(G\cdot\mathbf e)$ part zero, their transverse part $\partial_\mu F$.
+
+Every pair is scored in both orderings: as named, and with the roles swapped
+(`drift_control.PAIRS_SECOND`), the temperature mode's $G$ on the lens mode's $\partial_e\tau$.
+(q) and (r) are registered on the first; the second is recommended, and is the drift's second
+ordering the remainder is compared with.
+
+sources: 65de88d23683192e
+background: Einstein-de Sitter (v1.7.0: the 18 pairs in one role order, as registered)
+
+ord  k_T  k_L  angle  l top    (q)      second   withdrawn twice    (r) A    (r) H    A+H      (v)      rows B
+  1   15    3     0     43  4.2e-14  4.2e-14  3.3e-02  1.00     2.1e-14  2.1e-14  0.0e+00  1.9e-13  1.5e-10
+  1   15    3    60     42  1.6e-13  1.6e-13  3.3e-02  1.00     8.2e-14  8.2e-14  0.0e+00  1.1e-12  1.5e-10
+  1   15    3    90     40  4.1e-13  4.1e-13  2.9e-02  1.00     2.0e-13  2.0e-13  0.0e+00  2.4e-12  1.5e-10
+  1   15   10     0     56  9.5e-14  9.5e-14  3.5e-02  1.00     4.7e-14  4.7e-14  0.0e+00  4.4e-13  1.7e-10
+  1   15   10    60     50  1.6e-13  1.6e-13  3.2e-02  1.00     8.2e-14  8.2e-14  0.0e+00  2.0e-12  1.7e-10
+  1   15   10    90     42  9.5e-13  9.5e-13  2.5e-02  1.00     4.8e-13  4.8e-13  0.0e+00  1.8e-11  1.7e-10
+  1   15   30     0     94  2.6e-13  2.6e-13  3.6e-02  1.00     1.3e-13  1.3e-13  0.0e+00  4.7e-13  2.0e-10
+  1   15   30    60     83  3.7e-13  3.7e-13  3.1e-02  1.00     1.9e-13  1.9e-13  0.0e+00  9.2e-13  2.0e-10
+  1   15   30    90     72  2.5e-12  2.5e-12  2.4e-02  1.00     1.2e-12  1.2e-12  0.0e+00  3.4e-11  2.0e-10
+  1   30    3     0     76  1.2e-13  1.2e-13  4.5e-02  1.00     5.9e-14  5.9e-14  0.0e+00  7.6e-13  9.0e-10
+  1   30    3    60     74  9.3e-13  9.3e-13  4.0e-02  1.00     4.6e-13  4.6e-13  0.0e+00  6.9e-12  9.0e-10
+  1   30    3    90     71  1.6e-12  1.6e-12  2.0e-02  1.00     8.2e-13  8.2e-13  0.0e+00  1.1e-11  9.0e-10
+  1   30   10     0     88  2.6e-13  2.6e-13  5.5e-02  1.00     1.3e-13  1.3e-13  0.0e+00  1.9e-12  9.8e-10
+  1   30   10    60     79  3.8e-13  3.8e-13  2.6e-02  1.00     1.9e-13  1.9e-13  0.0e+00  6.7e-12  9.8e-10
+  1   30   10    90     71  4.0e-12  4.0e-12  1.8e-02  1.00     2.0e-12  2.0e-12  0.0e+00  5.1e-11  9.8e-10
+  1   30   30     0    126  6.3e-13  6.3e-13  5.8e-02  1.00     3.1e-13  3.1e-13  0.0e+00  2.4e-12  1.1e-09
+  1   30   30    60    108  5.1e-13  5.1e-13  2.4e-02  1.00     2.6e-13  2.6e-13  0.0e+00  1.9e-12  1.1e-09
+  1   30   30    90     89  9.6e-12  9.6e-12  1.7e-02  1.00     4.8e-12  4.8e-12  0.0e+00  8.2e-11  1.1e-09
+
+recorded: the registered second form, the whole sky's gradient with -(De_perp - alpha_s), scores as the first to 1.8e-16
+recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to 5.8e-02
+recorded, each threading's attribution: the Newtonian halves' skies as shares of the drift, Phi_A's 0.500 to 0.500, -Phi_H's 0.500 to 0.500
+PASS  (q) the drift is its target, the gradient through position
+PASS  the negative control, counted twice, misses by the drift's size
+PASS  (r) each half is its own target, and the halves sum
+PASS  (q) and (r) on the second ordering, the roles swapped (recommended)
+PASS  (p) zero when a factor is zero; bilinear under scaling
+PASS  (v) the rows' truncation doubled
+PASS  the rows: (G.e) part zero, transverse part dF/dmu

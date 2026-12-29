@@ -11,6 +11,10 @@ configuration that gate (k) holds, and A-5's, F9's own.
    step in eta that stands off the median of the ten steps about it by more
    than 5e-3 and by ten times their spread. The count on each path is
    registered in `config/photon-exit.toml`; a count that differs fails D48.
+   From v1.7.0 (T-222) the modes whose exit window runs past eta_0 keep their
+   photons to eta_0 and have no crossing: the pair at the edge of that band is
+   T-222's edge, listed apart and not counted, since neither of its modes'
+   exits is on a crossing the other has left.
 2. THE TRANSFER EITHER SIDE, score (ii). At both modes of every place, and at
    F9's modes nearest k = 850, 860, ..., 920, and at every mode of F9's grid below
    k = 30 (the low-k sample, added at v1.6.0's regeneration), the three-slot transfer against
@@ -38,9 +42,9 @@ configuration that gate (k) holds, and A-5's, F9's own.
    1e-4 share, so a factor of two in the share is compatible with what doubling
    ell_max moves the transfer by, gate (l), read from D47's record below.
 
-gate (l), from D47's record: doubling ell_max moves the transfer by 1.8e-08 of its maximum
+D47's record is stale: its sources have moved since it was made
 
-sources: 9d84d3c10d8e6b23
+sources: 0714ec3f19c98126
 
 1. THE PLACES, score (i-b): neighbouring modes of F9's grid on different crossings
    held  4481 modes, exit 0.2551 to 3.1987: 51 places, registered 51   PASS
@@ -95,22 +99,24 @@ sources: 9d84d3c10d8e6b23
       k 1408.932 -> 1409.266  move +0.0440  = 9.88 look-aheads 2 pi/k
       k 1489.286 -> 1489.621  move -0.0235  = 5.57 look-aheads 2 pi/k
       k 1495.313 -> 1495.647  move -0.0083  = 1.99 look-aheads 2 pi/k
+      T-222's edge, not a place: k    4.737 ->    5.072  move -1.3321; below it the photons are kept to eta_0
    a5    4481 modes, exit 0.5612 to 3.1987: 3 places, registered 3   PASS
       k  272.920 ->  273.255  move +0.0290  = 1.26 look-aheads 2 pi/k
       k  303.388 ->  303.723  move +0.0205  = 0.99 look-aheads 2 pi/k
       k  329.503 ->  329.838  move +0.0097  = 0.51 look-aheads 2 pi/k
+      T-222's edge, not a place: k    4.737 ->    5.072  move -1.3321; below it the photons are kept to eta_0
 
 2. THE TRANSFER EITHER SIDE, score (ii): against the photons kept to eta_0, below 1e-04
-   held  199 modes: largest 2.15e-04 at k = 3.063   FAIL
-   a5    104 modes: largest 2.22e-04 at k = 3.063   FAIL
+   held  199 modes: largest 9.42e-05 at k = 5.407   PASS
+   a5    104 modes: largest 9.45e-05 at k = 5.407   PASS
 
 3. THE EXIT IS THE MODE'S, score (i-a): the largest move of the exit under each leg
-   held  tolerances 146 modes: 5.0e-11 (allowed 1e-06)   PASS
-   held  steps      146 modes: 1.4e-11 (allowed 1e-06)   PASS
-   held  quadrature 146 modes: 1.7e-05 (allowed 2e-05)   PASS; 9 place modes change crossing, (i-b)'s: 305.062, 339.548, 413.206, 485.860, 710.183, 1090.862, 1183.939, 1343.309, 1402.905
-   a5    tolerances 51 modes: 5.8e-12 (allowed 1e-06)   PASS
-   a5    steps      51 modes: 9.3e-14 (allowed 1e-06)   PASS
-   a5    quadrature 51 modes: 7.4e-06 (allowed 2e-05)   PASS; 1 place modes change crossing, (i-b)'s: 303.388
+   held  tolerances 148 modes: 5.0e-11 (allowed 1e-06)   PASS
+   held  steps      148 modes: 1.4e-11 (allowed 1e-06)   PASS
+   held  quadrature 148 modes: 1.7e-05 (allowed 2e-05)   PASS; 10 place modes change crossing, (i-b)'s: 5.072, 305.062, 339.548, 413.206, 485.860, 710.183, 1090.862, 1183.939, 1343.309, 1402.905
+   a5    tolerances 53 modes: 5.9e-12 (allowed 1e-06)   PASS
+   a5    steps      53 modes: 1.1e-12 (allowed 1e-06)   PASS
+   a5    quadrature 53 modes: 7.4e-06 (allowed 2e-05)   PASS; 2 place modes change crossing, (i-b)'s: 5.072, 303.388
 
 4. THE CLOSURE, recorded: the places in the bands at each ell_max
    held  ell_max  32: 7 places in [470, 545], [860, 920]: 485.52 (-0.007), 485.86 (-0.121), 528.72 (+0.119), 539.76 (+0.029), 880.27 (+0.050), 887.30 (+0.020), 906.05 (+0.028)
@@ -120,4 +126,4 @@ sources: 9d84d3c10d8e6b23
    a5    ell_max  48: 0 places in [265, 335]: 
    a5    ell_max  64: 3 places in [265, 335]: 271.25 (+0.028), 301.04 (+0.021), 327.49 (+0.010)
 
-FAIL: transfer on held, transfer on a5
+PASS

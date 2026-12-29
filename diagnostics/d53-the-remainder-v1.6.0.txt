@@ -40,7 +40,7 @@ the excluded terms and is indicative; L3 does not, since $Y$ and $\frac14\ln\Pi$
 $O(\varepsilon)$. P1-T's expected sizes beside
 it: L3 near $2\cot\theta_T/(k_L\chi_*)$, L2 a few per cent, T1--T6 and the conversion near $10^{-3}$.
 
-sources: 7570a74ec7aac9e2
+sources: 4bb2514aeaa0e9aa
 
 THE REMAINDER: the pair's cross field, both orderings summed; each a share of that field's drift
 k_T  k_L  angle       L1      L2      L3      T1      T2      T3      T4      T5      T6conversion    total  less L3   <2eta*   after   leads

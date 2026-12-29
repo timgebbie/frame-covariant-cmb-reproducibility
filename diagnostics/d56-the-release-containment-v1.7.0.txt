@@ -1,0 +1,38 @@
+D56: gate (x), containment against the previous release, recomputed on this machine.
+
+With T-222 in place, every mode whose exit window ends before $\eta_0$ must return v1.6.0's
+transfer **bit for bit**, against a reference recomputed from v1.6.0's code on the machine that
+runs the release (sec:v170-construction). The same driver computes Planck's production transfer
+(S24's released configuration, the temperature and the lensing potential at the production's
+samples, on F9's grid of modes) once with this tree's `functions/` and once with the reference
+tree's, each in its own process, and the two are compared mode by mode, in both threadings and
+in the lensing potential. A mode whose exit window, v1.6.0's exit plus $2\pi/k$, runs past
+$\eta_0$ is T-222's: it is listed with its move and is not required to agree. (x)'s third clause
+is read here too: on every such mode this tree's transfer equals its own reference with the
+photons kept in the constraints to $\eta_0$ (exit fraction 0, score (ii)'s reference), exactly.
+The rest of (x), every v1.6.0 gate on Planck keeping its verdict, is the regeneration's own
+records.
+
+sources: 4c9a51432f89def0
+Planck, 4481 modes to k = 1500; eta_0 = 3.19871
+
+the modes whose exit window runs past eta_0 (T-222's), 15, and their moves:
+      k     v1.6.0's exit  window end   now       Newtonian  CDM        lensing
+    0.050     3.1987     128.8624     3.1987  0.0e+00    0.0e+00    0.0e+00
+    0.385     3.1987      19.5267     3.1987  0.0e+00    0.0e+00    0.0e+00
+    0.720     3.1987      11.9300     3.1987  0.0e+00    0.0e+00    0.0e+00
+    1.054     3.1987       9.1575     3.1987  0.0e+00    0.0e+00    0.0e+00
+    1.389     3.1987       7.7215     3.1987  0.0e+00    0.0e+00    0.0e+00
+    1.724     3.1987       6.8431     3.1987  0.0e+00    0.0e+00    0.0e+00
+    2.059     3.0233       6.0750     3.1987  4.5e-07    4.5e-07    7.0e-08
+    2.394     2.7471       5.3720     3.1987  9.4e-06    9.4e-06    2.6e-07
+    2.728     2.5380       4.8408     3.1987  4.6e-05    4.6e-05    2.2e-07
+    3.063     2.3853       4.4364     3.1987  9.6e-05    9.6e-05    2.5e-07
+    3.398     2.2668       4.1159     3.1987  1.2e-04    1.2e-04    5.2e-07
+    3.733     2.1639       3.8471     3.1987  7.6e-05    7.6e-05    1.0e-06
+    4.068     2.0673       3.6119     3.1987  2.2e-05    2.2e-05    1.4e-06
+    4.403     1.9762       3.4033     3.1987  1.1e-05    1.1e-05    1.3e-06
+    4.737     1.8931       3.2195     3.1987  2.8e-05    2.8e-05    7.2e-07
+
+PASS  (x) on every kept mode, 15, the transfer equals its own reference with the photons kept to eta_0, bit for bit
+PASS  (x) every other mode, 4466, bit for bit in both threadings and the lensing potential

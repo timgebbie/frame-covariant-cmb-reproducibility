@@ -1,0 +1,55 @@
+D51: v1.6.0's Step 3, gate (s): the CDM threading's drift, relabelled at the receiver.
+
+On Step 1's pairs in both orderings (`drift_control.PAIRS` and `PAIRS_SECOND`), the CDM
+threading's drift is built from its three parts (`functions.spectra.frame_control`: the shear
+from Eq. (61)'s rows, the sections' conformal factor from Eq. (42)'s rows with
+$A\to-\nabla\Phi_C$, the tilt against the chart) on the same first-order input as Step 1, and
+integrated along the ray. Everything is compared by the angular amplitude over the pair's range
+of $\ell$, from 3 (output ranks up to two lie outside) to where the Newtonian drift falls below
+$10^{-3}$ of its largest, as a share of the Newtonian drift's largest:
+
+- **(s)** $\tau^C_{\rm drift}-R_{\rm obs}$ against $\tau^N_{\rm drift}-E_{\rm emit}$: below 1%; beside it
+  the residual without $E_{\rm emit}$;
+- **the control**, the relabelling switched off: must miss by $R_{\rm obs}-E_{\rm emit}$;
+- **recorded**, each showing one part is needed: the tilt switched off; the Newtonian sections
+  in the CDM threading ($\Phi_C=\Phi_H$); and the CDM drift on the temperature mode's CDM dipole,
+  $-\mathbf v_T\cdot\mathbf e$, which v1.6.0 leaves to the remainder;
+- **the pre-checks**: the solve's $v_c$ against the CDM's equation by finite differences; Eq.
+  (61)'s rows against their direction-space form; Eq. (64)'s rows against theirs;
+- **the quadrature**: one pair with the time grid halved, where the residual must fall.
+
+sources: d315513db85695b6
+background: Einstein-de Sitter (v1.7.0: the 18 pairs in one role order, as registered)
+
+ord  k_T  k_L  angle  l top    (s)      no E     control  R_obs    E_emit   no tilt  N sect.  dipole   CDM eq.
+  1   15    3     0     43  1.0e-08  3.8e-04  0.400    0.400    3.8e-04  0.165    0.333    0.63     6.8e-07
+  1   15    3    60     42  1.2e-08  4.4e-04  0.409    0.409    4.4e-04  0.167    0.333    1.53     6.8e-07
+  1   15    3    90     40  1.3e-08  4.3e-04  0.473    0.473    4.3e-04  0.168    0.333    0.81     6.8e-07
+  1   15   10     0     56  1.3e-07  6.6e-04  0.895    0.895    6.6e-04  0.165    0.333    1.32     6.8e-07
+  1   15   10    60     50  1.3e-07  7.6e-04  0.786    0.786    7.6e-04  0.168    0.333    6.41     6.8e-07
+  1   15   10    90     42  3.6e-07  1.0e-03  1.326    1.326    1.0e-03  0.168    0.333    12.82     6.8e-07
+  1   15   30     0     94  2.9e-06  1.1e-03  2.364    2.364    1.1e-03  0.166    0.333    2.47     6.8e-07
+  1   15   30    60     83  2.5e-06  1.1e-03  1.739    1.739    1.1e-03  0.168    0.333    13.31     6.8e-07
+  1   15   30    90     72  9.6e-06  1.5e-03  3.954    3.954    1.5e-03  0.168    0.333    31.37     6.8e-07
+  1   30    3     0     76  1.2e-08  5.1e-04  0.387    0.387    5.1e-04  0.162    0.333    0.78     6.8e-07
+  1   30    3    60     74  1.1e-08  5.6e-04  0.388    0.388    5.6e-04  0.174    0.333    1.95     6.8e-07
+  1   30    3    90     71  1.2e-08  3.2e-04  0.445    0.445    3.2e-04  0.173    0.333    0.36     6.8e-07
+  1   30   10     0     88  1.9e-07  1.1e-03  0.931    0.931    1.1e-03  0.161    0.333    1.85     6.8e-07
+  1   30   10    60     79  9.2e-08  7.4e-04  0.526    0.526    7.4e-04  0.174    0.333    7.30     6.8e-07
+  1   30   10    90     71  2.7e-07  6.4e-04  1.157    1.157    6.4e-04  0.173    0.333    8.32     6.8e-07
+  1   30   30     0    126  4.2e-06  2.0e-03  2.436    2.436    2.0e-03  0.161    0.333    4.09     6.8e-07
+  1   30   30    60    108  1.5e-06  1.1e-03  0.983    0.983    1.1e-03  0.172    0.333    22.03     6.8e-07
+  1   30   30    90     89  7.1e-06  1.9e-03  3.474    3.474    1.9e-03  0.171    0.333    71.06     6.8e-07
+
+recorded: without E_emit (s) misses by up to 2.0e-03; E_emit is up to 2.0e-03 of the drift
+recorded: the tilt switched off misses by 0.16 to 0.17; the Newtonian sections by 0.33 to 0.33
+recorded, each threading's attribution: the CDM drift's parts as shares of the Newtonian drift, the sections' conformal factor 0.833 to 0.833, the shear's aberration 0.268 to 3.954, the tilt 0.161 to 0.174
+recorded: the CDM drift on the temperature mode's CDM dipole, up to 71.06 of the drift (the remainder's)
+pre-check: the solve's v_c against the CDM's equation, up to 6.8e-07 of |k Phi_A|: second-order central differences on the ray's interior, eta > 2 eta_* and the last point left out
+the control, each pair's unrelabelled miss beside its R_obs: in the table's 'control' and 'R_obs' columns
+quadrature: (s) on pair 16, 1.5e-06 on 8000 times, 3.8e-07 on 16000
+PASS  (s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit
+PASS  (s) on the second ordering, the roles swapped
+PASS  the control: unrelabelled, it misses by the relabelling
+PASS  the rows: Eq. (61)'s and Eq. (64)'s against direction space
+PASS  the quadrature: the residual falls with the time grid halved

@@ -5,6 +5,38 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.7.0 in preparation
 
+### v1.7.0's regeneration, landed
+
+Three run packages from the held build, gated here on Linux: PLANCK and gate (x) on UCT
+(25–26 December), ΛCDM, Einstein–de Sitter and the ladder on UCT (26 December), and D52 on all
+three backgrounds on HOME (26 December), its grid by background (T-225).
+
+- **(x), D56:** 4466 modes bit for bit against v1.6.0's code recomputed on UCT, in both
+  threadings and the lensing potential; the 15 modes T-222 keeps equal their fully coupled
+  reference bit for bit. **(o):** bit for bit on all three backgrounds.
+- **D52 on every background, (t3) run here with CAMB:**
+
+  | | PLANCK | ΛCDM | Einstein–de Sitter |
+  |---|---|---|---|
+  | (t1) quartic | 3.78e-2 | 3.77e-2 | 4.42e-2 |
+  | (t2) variance | 6.31e-4 | 6.24e-4 | 3.83e-5 |
+  | (t3) standard lensing | 3.82e-10 | 3.87e-10 | 1.68e-9 |
+  | (v) input range | 8.19e-5 | 8.98e-5 | 3.38e-4 |
+  | (s) production, two threadings | 5.41e-15 | 5.47e-15 | 8.74e-15 |
+  | (w3) higher orders, recorded | 1.14e-2 | 1.16e-2 | 2.24e-2 |
+
+  (u), (w1) and (w2) are below $10^{-15}$ on all three. On Einstein–de Sitter, **(z1)** the
+  halves' $C^\psi_L$ agree exactly, and **(z2)** the lensing transfer is its geometric integral to
+  $4.49\times10^{-5}$, against $10^{-4}$, the residual the transfer's own trapezoid in $\eta$.
+- **D49 and D51 pass on ΛCDM and Einstein–de Sitter**; D48, D53 and D56 pass on PLANCK.
+- **Recorded:** D50's primary bias (at most $3.7\times10^{-5}$, $3.8\times10^{-5}$ and
+  $1.3\times10^{-4}$ of $C_\ell$ at 8 parts, the last not yet converged in value); D55's ladder
+  (T-226); D54's observer's frame, redrawn here from the new PLANCK record; F13, where the closed
+  form's accumulated $\Delta\chi^2$ reaches 0.1 at $\ell=858$, 849 and 665 and $\ell\sigma=1$ at
+  1229, 1224 and 1013.
+- **F12 and F13 redrawn here**; F13's legend and note moved clear of its curves, and F13 now runs
+  F12's furniture check and fails on any label that touches a line.
+
 ### D52's grid of modes by background (T-225), and the ladder's top rung (T-226)
 
 The backgrounds' regeneration on UCT returned every record but Einstein–de Sitter's D52:
