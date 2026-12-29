@@ -187,12 +187,12 @@ class _Mode:
     """
 
     def __init__(self, k, background, omega_b_h2, f_2, gravity, ell_max, eta_of_a,
-                 external=None):
+                 external=None, nu_ell_max=None, neutrinos="free"):
         self.k = k = float(k)
         self.h0 = float(background.h0)
         self.o_r, self.o_m = float(background.omega_r), float(background.omega_m)
         self.o_k, self.o_l = float(background.omega_k), float(background.omega_lambda)
-        self.c_g = 1.5 * self.h0**2 * self.o_r
+        self.c_g = 1.5 * self.h0**2 * float(background.omega_gamma)
         self.r_per_a = float(baryon_photon_ratio(1.0, omega_b_h2=omega_b_h2))
         self.c_b = (4.0 / 3.0) * self.r_per_a * self.c_g
         self.c_c = 1.5 * self.h0**2 * self.o_m - self.c_b
@@ -225,6 +225,51 @@ class _Mode:
         self.static = static
         self.w = w
         self.w2 = float(w[2])
+        # The neutrinos (v1.8.0): eq:transport-exact with kappa' = 0, in the photons'
+        # variables, appended after each phase's rows. They act only through the
+        # constraints, so without gravity, or without neutrinos, their rows are absent
+        # and every array is v1.7.0's (G-38). "fluid" keeps their monopole and dipole
+        # alone: the perfect fluid of the recorded first step, with no stress.
+        self.c_n = 1.5 * self.h0**2 * float(background.omega_nu)
+        if neutrinos not in ("free", "fluid"):
+            raise ValueError("neutrinos is 'free' or 'fluid'")
+        self.fluid = neutrinos == "fluid"
+        self.ln = int(lm if nu_ell_max is None else nu_ell_max)
+        if self.c_n > 0.0 and self.g:
+            if not self.fluid and self.ln < 3:
+                raise ValueError("the neutrinos' ell_max must be at least 3")
+            self.nn = 2 if self.fluid else self.ln + 1
+        else:
+            self.nn = 0
+        self.stress_n = 0.0 if self.fluid else (16.0 / 15.0) * self.c_n / k**2
+        self.wn = _free_streaming_weights(self.ln)
+        self.wn2 = float(self.wn[2])
+
+    # ---- the neutrinos' rows, wherever they are appended --------------------
+
+    def nu_rows(self, a, nu, d_phi_h, phi_a):
+        r"""$\nu_\ell'$: the photons' rows without collisions, closed by the free-streaming truncation."""
+        k = self.k
+        dn = np.empty_like(nu)
+        if self.fluid:
+            dn[0] = -k / 3.0 * nu[1] + d_phi_h
+            dn[1] = k * nu[0] - k * phi_a
+            return dn
+        ln = self.ln
+        dn[:-1] = -k * self.wn[:-1, None] * nu[1:] if nu.ndim > 1 else -k * self.wn[:-1] * nu[1:]
+        dn[1:-1] += k * nu[:-2]
+        dn[0] = dn[0] + d_phi_h
+        dn[1] = dn[1] - k * phi_a
+        dn[-1] = k * (2.0 * ln + 1.0) / ln * nu[-2] - (ln + 1.0) / self.eta(a) * nu[-1]
+        return dn
+
+    def nu_stress_prime(self, a, nu, h):
+        r"""$\tfrac{\rm d}{{\rm d}\eta}(\text{stress}_\nu\,\nu_2/a^2)$, the neutrinos' part of $\Phi_A'$."""
+        if self.fluid:
+            return 0.0
+        k = self.k
+        d_nu2 = k * (nu[1] - self.wn2 * nu[3])
+        return self.stress_n / a**2 * (d_nu2 - 2.0 * h * nu[2])
 
     def hubble(self, a):
         if isinstance(a, float):
@@ -246,17 +291,25 @@ class _Mode:
 
     # ---- the gravitational couplings, one definition ----------------------
 
-    def potentials(self, a, phi_h, v_c, v_b, tau_1, tau_2):
+    def potentials(self, a, phi_h, v_c, v_b, tau_1, tau_2, nu=None):
         r"""$\Phi_A$ from the stress constraint and $\Phi_H'$ from the momentum constraint.
 
         Or, with a potential handed in, that potential: $(\Phi_A,\Phi_H')$ at $a$.
+        `nu` is the neutrinos' block where they are carried, eq:v180-stress.
         """
         if self.external is not None:
             return self.external(a)
         h = self.hubble(a)
-        phi_a = self.g * (-phi_h + self.stress / a**2 * tau_2)
+        if nu is None:
+            phi_a = self.g * (-phi_h + self.stress / a**2 * tau_2)
+            d_phi_h = self.g * (h * phi_a + (self.c_c / a * v_c + self.c_b / a * v_b
+                                             + 4.0 / 3.0 * self.c_g / a**2 * tau_1) / self.k)
+            return phi_a, d_phi_h
+        nu_2 = 0.0 if self.fluid else nu[2]
+        phi_a = self.g * (-phi_h + self.stress / a**2 * tau_2 + self.stress_n / a**2 * nu_2)
         d_phi_h = self.g * (h * phi_a + (self.c_c / a * v_c + self.c_b / a * v_b
-                                         + 4.0 / 3.0 * self.c_g / a**2 * tau_1) / self.k)
+                                         + 4.0 / 3.0 * self.c_g / a**2 * tau_1
+                                         + 4.0 / 3.0 * self.c_n / a**2 * nu[1]) / self.k)
         return phi_a, d_phi_h
 
     # ---- tight coupling, eq:a5-tight ---------------------------------------
@@ -267,7 +320,12 @@ class _Mode:
         `y` is $(\Phi_H,\delta_c,v_c,\tau_0,\tau_1,\delta_b)$, vectorised in `a`.
         """
         k = self.k
-        phi_h, d_c, v_c, t0, t1, d_b = y
+        if self.nn:
+            phi_h, d_c, v_c, t0, t1, d_b = y[:6]
+            nu = y[6:]
+        else:
+            phi_h, d_c, v_c, t0, t1, d_b = y
+            nu = None
         h, dh = self.hubble(a), self.hubble_prime(a)
         r = self.r_per_a * a
         kpp = h * dkp_dlna
@@ -276,7 +334,7 @@ class _Mode:
         dcoef = h * r / ((1.0 + r) ** 2 * kp) - r * kpp / ((1.0 + r) * kp**2)
         slip = -coef * (k * t0 + h * t1)
         v_b = t1 + slip
-        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, t1, t2)
+        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, t1, t2, nu)
         d_t0 = -k / 3.0 * t1 + d_phi_h
         # The summed rows, with Delta' still to be supplied.
         force = -h * r * t1 + k * t0 - (1.0 + r) * k * phi_a - 4.0 / 15.0 * k * t2
@@ -296,7 +354,14 @@ class _Mode:
         fields = dict(phi_a=phi_a, phi_h=phi_h, phi_a_prime=phi_a_prime,
                       phi_h_prime=d_phi_h, delta_c=d_c, v_c=v_c, delta_b=d_b, v_b=v_b,
                       v_b_prime=d_t1 + d_slip, tau_0=t0, tau_1=t1, tau_2=t2)
+        if nu is not None:
+            deriv = deriv + tuple(self.nu_rows(a, nu, d_phi_h, phi_a))
+            fields["phi_a_prime"] = phi_a_prime + self.g * self.nu_stress_prime(a, nu, h)
+            fields.update(self._nu_fields(nu))
         return deriv, fields
+
+    def _nu_fields(self, nu):
+        return dict(nu_0=nu[0], nu_1=nu[1], nu_2=(0.0 * nu[0] if self.fluid else nu[2]))
 
     # ---- the hierarchy, eq:a5-hierarchy -------------------------------------
 
@@ -305,6 +370,8 @@ class _Mode:
         k, n = self.k, self.n
         h = float(self.hubble(a))
         r = self.r_per_a * a
+        if self.nn:
+            return self._matrix_nu(a, kp, h, r)
         m = self.static.copy()
         # Thomson: the drag both ways, the quadrupole at f_2, the rest in full.
         m[_T0 + 1, _VB] += kp
@@ -334,13 +401,62 @@ class _Mode:
             m[_T0 + 1] -= k * phi_a
         return m
 
+    def _matrix_nu(self, a, kp, h, r):
+        r"""`matrix` with the neutrinos' block appended and in the constraints."""
+        k, n, nn = self.k, self.n, self.nn
+        size = n + nn
+        m = np.zeros((size, size))
+        m[:n, :n] = self.static
+        m[_T0 + 1, _VB] += kp
+        m[_T0 + 1, _T0 + 1] -= kp
+        m[_VB, _T0 + 1] += kp / r
+        m[_VB, _VB] -= kp / r
+        m[_T0 + 2, _T0 + 2] -= self.f_2 * kp
+        diag = np.arange(_T0 + 3, n)
+        m[diag, diag] -= kp
+        m[n - 1, n - 1] -= (self.lm + 1.0) / self.eta(a)
+        m[_VC, _VC] -= h
+        m[_VB, _VB] -= h
+        if self.fluid:
+            m[n, n + 1] = -k / 3.0
+            m[n + 1, n] = k
+        else:
+            ln = self.ln
+            for ell in range(ln):
+                m[n + ell, n + ell + 1] = -k * self.wn[ell]
+                if ell:
+                    m[n + ell, n + ell - 1] = k
+            m[n + ln, n + ln - 1] = k * (2.0 * ln + 1.0) / ln
+            m[n + ln, n + ln] = -(ln + 1.0) / self.eta(a)
+        if self.g:
+            phi_a = np.zeros(size)
+            phi_a[_PH], phi_a[_T0 + 2] = -1.0, self.stress / a**2
+            if not self.fluid:
+                phi_a[n + 2] = self.stress_n / a**2
+            d_phi_h = h * phi_a
+            d_phi_h[_VC] += self.c_c / a / k
+            d_phi_h[_VB] += self.c_b / a / k
+            d_phi_h[_T0 + 1] += 4.0 / 3.0 * self.c_g / a**2 / k
+            d_phi_h[n + 1] += 4.0 / 3.0 * self.c_n / a**2 / k
+            m[_PH] += d_phi_h
+            m[_DC] -= 3.0 * d_phi_h
+            m[_DB] -= 3.0 * d_phi_h
+            m[_T0] += d_phi_h
+            m[_VC] -= k * phi_a
+            m[_VB] -= k * phi_a
+            m[_T0 + 1] -= k * phi_a
+            m[n] += d_phi_h
+            m[n + 1] -= k * phi_a
+        return m
+
     def hierarchy_rhs(self, a, y, kp):
         r"""$My$ without forming $M$: the same rows, for the explicit stretch and the stiff one."""
         k, lm = self.k, self.lm
         h = float(self.hubble(a))
         r = self.r_per_a * a
-        t = y[_T0:]
-        phi_a, d_phi_h = self.potentials(a, y[_PH], y[_VC], y[_VB], t[1], t[2])
+        nu = y[self.n:] if self.nn else None
+        t = y[_T0:self.n] if self.nn else y[_T0:]
+        phi_a, d_phi_h = self.potentials(a, y[_PH], y[_VC], y[_VB], t[1], t[2], nu)
         dt = np.empty_like(t)
         dt[:-1] = -k * self.w[:-1] * t[1:]
         dt[1:-1] += k * t[:-2]
@@ -356,7 +472,11 @@ class _Mode:
         out[_VC] = -h * y[_VC] - k * phi_a
         out[_DB] = k * y[_VB] - 3.0 * d_phi_h
         out[_VB] = -h * y[_VB] - k * phi_a + kp / r * (t[1] - y[_VB])
-        out[_T0:] = dt
+        if nu is None:
+            out[_T0:] = dt
+        else:
+            out[_T0:self.n] = dt
+            out[self.n:] = self.nu_rows(a, nu, d_phi_h, phi_a)
         return out
 
     def stiffness(self, a, kp):
@@ -369,31 +489,49 @@ class _Mode:
         k = self.k
         phi_h, d_c, v_c, d_b, v_b = y[_PH], y[_DC], y[_VC], y[_DB], y[_VB]
         t0, t1, t2, t3 = y[_T0], y[_T0 + 1], y[_T0 + 2], y[_T0 + 3]
+        nu = y[self.n:] if self.nn else None
         h = self.hubble(a)
-        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, t1, t2)
+        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, t1, t2, nu)
         d_t2 = k * (t1 - self.w2 * t3) - self.f_2 * kp * t2
         phi_a_prime = self.g * (-d_phi_h + self.stress / a**2 * (d_t2 - 2.0 * h * t2))
         r = self.r_per_a * a
-        return dict(phi_a=phi_a, phi_h=phi_h, phi_a_prime=phi_a_prime,
-                    phi_h_prime=d_phi_h, delta_c=d_c, v_c=v_c, delta_b=d_b, v_b=v_b,
-                    v_b_prime=-h * v_b - k * phi_a + kp / r * (t1 - v_b),
-                    tau_0=t0, tau_1=t1, tau_2=t2)
+        fields = dict(phi_a=phi_a, phi_h=phi_h, phi_a_prime=phi_a_prime,
+                      phi_h_prime=d_phi_h, delta_c=d_c, v_c=v_c, delta_b=d_b, v_b=v_b,
+                      v_b_prime=-h * v_b - k * phi_a + kp / r * (t1 - v_b),
+                      tau_0=t0, tau_1=t1, tau_2=t2)
+        if nu is not None:
+            fields["phi_a_prime"] = phi_a_prime + self.g * self.nu_stress_prime(a, nu, h)
+            fields.update(self._nu_fields(nu))
+        return fields
 
     # ---- after the photons leave the constraints ---------------------------
 
-    def matter(self, a, y):
-        r"""The CDM and the baryons as dust, $\Phi_A=-\Phi_H$; vectorised in `a`."""
+    def matter(self, a, y, with_nu=False):
+        r"""The CDM and the baryons as dust, $\Phi_A=-\Phi_H$; vectorised in `a`.
+
+        `with_nu`: the neutrinos still in the constraints after the photons left,
+        their block after the five rows, and their stress in $\Phi_A$.
+        """
         k = self.k
-        phi_h, d_c, v_c, d_b, v_b = y
+        if with_nu:
+            phi_h, d_c, v_c, d_b, v_b = y[:5]
+            nu = y[5:]
+        else:
+            phi_h, d_c, v_c, d_b, v_b = y
+            nu = None
         h = self.hubble(a)
         zero = 0.0 * phi_h
-        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, zero, zero)
+        phi_a, d_phi_h = self.potentials(a, phi_h, v_c, v_b, zero, zero, nu)
         deriv = (d_phi_h, k * v_c - 3.0 * d_phi_h, -h * v_c - k * phi_a,
                  k * v_b - 3.0 * d_phi_h, -h * v_b - k * phi_a)
         nan = np.full_like(np.asarray(phi_h, dtype=float), np.nan)
         fields = dict(phi_a=phi_a, phi_h=phi_h, phi_a_prime=-d_phi_h,
                       phi_h_prime=d_phi_h, delta_c=d_c, v_c=v_c, delta_b=d_b, v_b=v_b,
                       v_b_prime=deriv[4], tau_0=nan, tau_1=nan, tau_2=nan)
+        if nu is not None:
+            deriv = deriv + tuple(self.nu_rows(a, nu, d_phi_h, phi_a))
+            fields["phi_a_prime"] = -d_phi_h + self.g * self.nu_stress_prime(a, nu, h)
+            fields.update(self._nu_fields(nu))
         return deriv, fields
 
     def energy_residual(self, a, f):
@@ -412,6 +550,12 @@ class _Mode:
                  w_b * f["delta_b"], 3.0 * w_b * h * f["v_b"] / k, 4.0 * w_g * photon_d,
                  4.0 * w_g * h * photon_v / k)
         energy = terms[0] - (terms[1] - terms[2] + terms[3] - terms[4] + terms[5] - terms[6])
+        if self.nn and "nu_0" in f:
+            w_n = self.c_n / a**2
+            nu_terms = (4.0 * w_n * -np.nan_to_num(f["nu_0"]),
+                        4.0 * w_n * h * np.nan_to_num(f["nu_1"]) / k)
+            energy = energy - (nu_terms[0] - nu_terms[1])
+            terms = terms + nu_terms
         return energy / np.maximum(sum(np.abs(x) for x in terms), 1e-300)
 
 
@@ -437,6 +581,10 @@ def solve_transition(
     rtol: float = 1e-11,
     rtol_stiff: float | None = None,
     atol: float = 1e-15,
+    nu_ell_max: int | None = None,
+    neutrinos: str = "free",
+    nu_exit_fraction: float | None = None,
+    rtol_tight: float | None = None,
 ) -> SolvedMode:
     r"""One mode through the transition, from $\eta_i$ to $\eta_0$, on `eta`.
 
@@ -472,7 +620,8 @@ def solve_transition(
         raise ValueError(f"slip_derivative is one of {SLIP_DERIVATIVES}")
     eta_of_a, a_of = background.eta_of_a, background.a_of_eta
     mode = _Mode(k, background, omega_b_h2, f_2, gravity, ell_max, eta_of_a,
-                 external=potential)
+                 external=potential, nu_ell_max=nu_ell_max, neutrinos=neutrinos)
+    nu_fraction = exit_fraction if nu_exit_fraction is None else float(nu_exit_fraction)
     a_i, a_star = float(a_of(eta_i)), float(a_of(eta_star))
     a_read_end = min(max(float(a_read_end), a_star), 1.0)
 
@@ -500,6 +649,21 @@ def solve_transition(
         a = math.exp(x)
         return np.array(mode.matter(a, y)[0], dtype=float) / mode.hubble(a)
 
+    def matter_nu_rhs(x, y):
+        a = math.exp(x)
+        return np.array(mode.matter(a, y, with_nu=True)[0], dtype=float) / mode.hubble(a)
+
+    def nu_share(x, ys):
+        """The neutrinos' share of the momentum constraint after the photons left."""
+        a = np.exp(x)
+        f = mode.matter(a, ys, with_nu=True)[1]
+        w_n = mode.c_n / a**2
+        neutrinos = 4.0 / 3.0 * w_n * np.sqrt(ys[6] ** 2 + 3.0 * ys[5] ** 2) / k
+        total = (np.abs(np.asarray(mode.hubble(a), dtype=float) * f["phi_a"])
+                 + np.abs(mode.c_c / a * ys[_VC] / k) + np.abs(mode.c_b / a * ys[_VB] / k)
+                 + 4.0 / 3.0 * w_n * np.abs(ys[6]) / k)
+        return neutrinos / total
+
     def share(x, ys):
         """The photons' share of the momentum constraint, vectorised in x = ln a."""
         a = np.exp(x)
@@ -509,14 +673,25 @@ def solve_transition(
         total = (np.abs(np.asarray(mode.hubble(a), dtype=float) * f["phi_a"])
                  + np.abs(mode.c_c / a * ys[_VC] / k) + np.abs(mode.c_b / a * ys[_VB] / k)
                  + 4.0 / 3.0 * w_g * np.abs(ys[_T0 + 1]) / k)
+        if mode.nn:
+            total = total + 4.0 / 3.0 * mode.c_n / a**2 * np.abs(ys[mode.n + 1]) / k
         return photons / total
 
     scale = (abs(float(phi_i)) if constrained
              else max(abs(float(initial[0])), abs(float(initial[1])), 1e-300))
 
-    def run(rhs, a0, a1, y0, method, jac=None):
+    # **The neutrinos' tight stretch at a hundredth of rtol.** The momentum-constraint
+    # system amplifies any energy-constraint violation by a_eq/a over the radiation era
+    # (T-194's mode); the neutrinos' quadrupole is integrated there, and its error feeds
+    # Phi_A through the stress constraint. At rtol it leaves the energy constraint at
+    # 1.4e-8 at eta_* on Planck's k = 30, against 3.2e-10 for the photons alone; at
+    # rtol/100 it is below the photons' (G-42).
+    tight_tol = (rtol if not mode.nn else rtol * 1e-2) if rtol_tight is None else float(rtol_tight)
+
+    def run(rhs, a0, a1, y0, method, jac=None, tol=None):
         options = dict(jac=jac) if jac is not None else {}
-        tol = rtol if jac is None or rtol_stiff is None else rtol_stiff
+        if tol is None:
+            tol = rtol if jac is None or rtol_stiff is None else rtol_stiff
         sol = solve_ivp(rhs, (math.log(a0), math.log(a1)), y0, method=method,
                         rtol=tol, atol=atol * scale, dense_output=True,
                         **options)
@@ -526,7 +701,9 @@ def solve_transition(
 
     # Tight coupling from the one start, on the growing mode (gravity) or on
     # the photons' given state (gate (i)).
-    if constrained:
+    if constrained and mode.nn:
+        y = _start_with_neutrinos(mode, background, k, eta_i, phi_i, kp_at, slip_derivative)
+    elif constrained:
         g = growing_mode(k, background, eta_i, phi_i)
         y = np.array([g[0], g[1], g[2], -g[3], g[4], g[5]], dtype=float)
     else:
@@ -539,15 +716,17 @@ def solve_transition(
                                    min(a_star, a_end), switch)
     pieces = []
     if a_switch > a_i:
-        sol = run(tight_rhs, a_i, a_switch, y, "DOP853")
+        sol = run(tight_rhs, a_i, a_switch, y, "DOP853", tol=tight_tol)
         pieces.append(("tight", a_i, a_switch, sol))
         y = sol.y[:, -1]
     # The hand-over: the first-order slip and quadrupole, the higher ranks zero.
     kp_s, dkp_s = kp_at(a_switch)
     _, f = mode.tight(a_switch, y, float(kp_s), float(dkp_s), slip_derivative)
-    state = np.zeros(mode.n)
+    state = np.zeros(mode.n + mode.nn)
     state[[_PH, _DC, _VC, _DB, _VB]] = (y[0], y[1], y[2], y[5], float(f["v_b"]))
     state[_T0:_T0 + 3] = (y[3], y[4], float(f["tau_2"]))
+    if mode.nn:
+        state[mode.n:] = y[6:]
     # Implicit while the slip relaxes far faster than anything it drives, then
     # explicit: the same rows, and only the integrator changes.
     a_explicit = _stiff_until(mode, kp_at, a_switch, min(a_read_end, a_end))
@@ -576,6 +755,27 @@ def solve_transition(
             a = a_end
         else:
             a = a_exit = math.exp(x_exit)
+    a_exit_nu = float("nan")
+    if mode.nn:
+        # The neutrinos stay in the constraints after the photons, and leave by the
+        # photons' rule on their own share, their window opening where the photons
+        # left (sec:v180-construction).
+        a_exit_nu = 1.0
+        if a < a_end:
+            y_mn = np.concatenate((state[:_T0], state[mode.n:]))
+            runs, x_nu = integrate_to_exit(
+                [(matter_nu_rhs, math.log(a_end))], math.log(a), y_mn, share=nu_share,
+                eta_of_x=lambda x: float(background.eta_of_a(math.exp(x))),
+                x_of_eta=lambda e: np.log(np.minimum(np.asarray(a_of(e), dtype=float), 1.0)),
+                k=k, fraction=nu_fraction, rtol=rtol, atol=atol * scale)
+            for _, _, x1, sol in runs:
+                pieces.append(("matter_nu", a, a_end if x_nu is None else math.exp(x1), sol))
+                y_mn = sol.y[:, -1]
+            state = np.concatenate((y_mn[:_T0], np.zeros(mode.n - _T0)))
+            if x_nu is None:
+                a = a_end
+            else:
+                a = a_exit_nu = math.exp(x_nu)
     if a < a_end:
         if not constrained:
             a_exit = a        # the photons are dropped where they stop being read
@@ -583,7 +783,42 @@ def solve_transition(
         pieces.append(("matter", a, a_end, sol))
     return _assemble(mode, background, eta, pieces, kp_at, slip_derivative,
                      a_star=a_star, a_exit=a_exit, a_switch=a_switch,
-                     constrained=constrained)
+                     constrained=constrained, a_exit_nu=a_exit_nu)
+
+
+def _start_with_neutrinos(mode, background, k, eta_i, phi_i, kp_at, slip_derivative):
+    r"""The growing mode with the neutrinos, exactly on both constraints (sec:v180-construction).
+
+    At unit $\Phi_A$: the neutrinos' quadrupole $\nu_2=-\tfrac14(k\eta_i)^2$ (the photons'
+    variables, $s^\nu_2=-\nu_2$), $\Phi_H$ from the stress constraint, the common velocity
+    from the momentum constraint at $\Phi_H'=0$ and the common $\delta T$ from the energy
+    constraint, so the start lies on both, as `radiation_era.growing_mode` places it, and
+    what the leading order leaves out is a decaying admixture (G-39). The state is then
+    scaled so that the comoving curvature, read from the solver's own fields,
+    $\mathcal R=\Phi_H+\tfrac23(\Phi_H'/\mathcal H-\Phi_A)/(1+w)$, is $-\tfrac32\Phi_i$:
+    $-\tfrac53$ at the released $\Phi_i=\tfrac{10}9$, so $A_s$ keeps its meaning (G-40c)
+    and $\Phi_A$ starts at $\tfrac{10}9/(1+\tfrac4{15}f_\nu)$.
+    """
+    a = float(background.a_of_eta(eta_i))
+    h = float(mode.hubble(a))
+    w_m = (mode.c_c + mode.c_b) / a
+    w_r = (mode.c_g + mode.c_n) / a**2
+    nu_2 = 0.0 if mode.fluid else -0.25 * (k * eta_i) ** 2
+    phi_h = -1.0 + mode.stress_n / a**2 * nu_2
+    v = -k * h / (w_m + 4.0 / 3.0 * w_r)
+    d_t = h * v / k + k**2 * phi_h / (3.0 * w_m + 4.0 * w_r)
+    nu = np.zeros(mode.nn)
+    nu[0], nu[1] = -d_t, v
+    if not mode.fluid:
+        nu[2] = nu_2
+    y = np.concatenate((np.array([phi_h, 3.0 * d_t, v, -d_t, v, 3.0 * d_t]), nu))
+    kp, dkp = kp_at(a)
+    _, f = mode.tight(a, y, float(kp), float(dkp), slip_derivative)
+    o_r, o_m, o_l = mode.o_r / a**4, mode.o_m / a**3, mode.o_l
+    one_plus_w = (4.0 / 3.0 * o_r + o_m) / (o_r + o_m + o_l)
+    curvature = float(f["phi_h"]) + 2.0 / 3.0 * (float(f["phi_h_prime"]) / h
+                                                - float(f["phi_a"])) / one_plus_w
+    return y * (-1.5 * float(phi_i) / curvature)
 
 
 def _stiff_until(mode, kp_at, a_start, a_stop, ratio=None):
@@ -608,11 +843,13 @@ def _fields(mode, phase, a, state, kp_at, slip_derivative):
         return mode.tight(a, state, kp, dkp, slip_derivative)[1]
     if phase == "hierarchy":
         return mode.hierarchy_fields(a, state, kp)
+    if phase == "matter_nu":
+        return mode.matter(a, state, with_nu=True)[1]
     return mode.matter(a, state)[1]
 
 
 def _assemble(mode, background, eta, pieces, kp_at, slip_derivative, *,
-              a_star, a_exit, a_switch, constrained) -> SolvedMode:
+              a_star, a_exit, a_switch, constrained, a_exit_nu=float("nan")) -> SolvedMode:
     n = eta.size
     names = ("phi_a", "phi_h", "phi_a_prime", "phi_h_prime", "delta_c", "v_c",
              "delta_b", "v_b", "v_b_prime", "tau_0", "tau_1", "tau_2")
@@ -668,4 +905,7 @@ def _assemble(mode, background, eta, pieces, kp_at, slip_derivative, *,
         stress_max=float(np.max(np.abs(stress[after]))) if after.any() else 0.0,
         eta_switch=float(background.eta_of_a(a_switch)),
         v_b_prime=out["v_b_prime"],
+        eta_exit_nu=(float("nan") if not np.isfinite(a_exit_nu)
+                     else float(background.eta_of_a(a_exit_nu)) if a_exit_nu < 1.0
+                     else float(background.eta_0)),
     )

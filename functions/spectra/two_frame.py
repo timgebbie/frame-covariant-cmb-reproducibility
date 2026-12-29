@@ -36,7 +36,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 from scipy.interpolate import CubicSpline
 
-from functions.background.flrw import Background
+from functions.background.flrw import OMEGA_GAMMA_H2, Background
 from functions.spectra.acoustic import (
     TIGHT_COUPLING_FACTOR as ACOUSTIC_TIGHT_COUPLING_FACTOR,
     acoustic_start_eta,
@@ -346,6 +346,7 @@ def build_environment(
     recombination_n_eta: int | None = None,
     potential: str = "released",
     transition: str = "held",
+    nu_fraction: float = 0.0,
 ) -> TwoFrameEnvironment:
     r"""The $k$-independent half: background, recombination, potentials.
 
@@ -354,8 +355,15 @@ def build_environment(
     $\Omega$'s. $R'=\mathcal HR$ is exact because $R\propto a$, so nothing here
     is splined except the potentials, whose derivative (179) needs anyway.
     """
+    # **The neutrinos' share of omega_r (v1.8.0).** Zero is v1.7.0's photons alone. A
+    # radiation density above the photons' at hubble_h with no share named is refused:
+    # it would solve the neutrinos as photons, which no gate would see (G-38's guard).
+    photons_only = OMEGA_GAMMA_H2 / float(hubble_h) ** 2
+    if float(nu_fraction) == 0.0 and float(omega_r) > photons_only * (1.0 + 1e-9):
+        raise ValueError(f"omega_r = {omega_r} is above the photons' {photons_only} at "
+                         f"h = {hubble_h}: name the neutrinos' share, nu_fraction")
     background = Background(omega_m=omega_m, omega_lambda=omega_lambda,
-                            omega_r=omega_r)
+                            omega_r=omega_r, nu_fraction=float(nu_fraction))
     # T-108: the background's own h, named at the call site rather than left
     # to RecombinationHistory.build's 0.674. Under RECOMBINATION_H ==
     # "released" it is ignored and 0.674 is used, so nothing moves until

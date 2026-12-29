@@ -591,7 +591,8 @@ def environment(model: str, configuration: Configuration, k_max: float):
     background = spec.background
     return _two_frame.build_environment(
         k_max, omega_m=background.omega_m, omega_lambda=background.omega_lambda,
-        omega_r=background.omega_r, omega_b_h2=spec.omega_b_h2,
+        omega_r=background.omega_r, nu_fraction=background.nu_fraction,
+        omega_b_h2=spec.omega_b_h2,
         transfer_gamma=shape_parameter(background.omega_m, spec.hubble_h),
         hubble_h=spec.hubble_h, f_2=configuration.f_2,
         line_of_sight_weight=configuration.line_of_sight_weight,

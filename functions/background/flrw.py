@@ -72,6 +72,20 @@ class Background:
     omega_r: float = 0.0
     h0: float = 1.0
     n_panels: int = 400
+    #: The neutrinos' share of `omega_r`, $f_\nu=\Omega_\nu/(\Omega_\gamma+\Omega_\nu)$
+    #: (v1.8.0, `sec:v180-construction`). Zero carries no neutrinos: the photons
+    #: are all the radiation, and every solver keeps its v1.7.0 rows (G-38).
+    nu_fraction: float = 0.0
+
+    @property
+    def omega_gamma(self) -> float:
+        """The photons' density today: `omega_r` less the neutrinos' share."""
+        return self.omega_r if self.nu_fraction == 0.0 else self.omega_r * (1.0 - self.nu_fraction)
+
+    @property
+    def omega_nu(self) -> float:
+        """The massless neutrinos' density today."""
+        return 0.0 if self.nu_fraction == 0.0 else self.omega_r * self.nu_fraction
 
     # ---- the constraint itself -------------------------------------------
 
@@ -229,8 +243,8 @@ _LCDM_OR = OMEGA_GAMMA_H2 / LCDM_H**2
 #: matter-only background has no radiation era to drive the oscillator.
 #: Einstein--de Sitter keeps $\Omega_r=0$: it is the antecedent's model, and
 #: *(g1)* and *(g2)* are measured on it alone from this step on.
-LCDM_MODEL = Background(omega_m=0.3, omega_lambda=0.7 - _LCDM_OR,
-                        omega_r=_LCDM_OR, h0=1.0)
+LCDM_MODEL_PHOTONS = Background(omega_m=0.3, omega_lambda=0.7 - _LCDM_OR,
+                                omega_r=_LCDM_OR, h0=1.0)
 
 #: **The stamped Planck 2018 VI column, with a radiation era, for criterion 5b
 #: and nothing else.**
@@ -267,9 +281,49 @@ PLANCK_Y_HE = 0.245
 _PLANCK_OM = (PLANCK_OMEGA_B_H2 + PLANCK_OMEGA_C_H2) / PLANCK_H**2
 _PLANCK_OR = OMEGA_GAMMA_H2 / PLANCK_H**2
 
-PLANCK_MODEL = Background(
+PLANCK_MODEL_PHOTONS = Background(
     omega_m=_PLANCK_OM,
     omega_lambda=1.0 - _PLANCK_OM - _PLANCK_OR,
     omega_r=_PLANCK_OR,
     h0=1.0,
 )
+
+# ---------------------------------------------------------------------------
+# v1.8.0: the neutrinos, massless at N_eff = 3.044 (sec:v180-construction).
+# ---------------------------------------------------------------------------
+
+#: $\Omega_\nu/\Omega_\gamma$ per neutrino species, $\tfrac78(\tfrac4{11})^{4/3}$.
+NEUTRINO_PER_PHOTON = 7.0 / 8.0 * (4.0 / 11.0) ** (4.0 / 3.0)
+
+#: $N_{\rm eff}$, an import labelled as one: neutrino decoupling with its
+#: corrections. It arrives through a registered interface when the
+#: nucleosynthesis project supplies one.
+N_EFF = 3.044
+
+
+def with_neutrinos(background: Background, n_eff: float = N_EFF) -> Background:
+    r"""`background` with massless neutrinos added to its photons.
+
+    $\Omega_r=\Omega_\gamma[1+\tfrac78(\tfrac4{11})^{4/3}N_{\rm eff}]$, $\Omega_m$
+    and $h$ kept, and $\Lambda$ set by the curvature `background` had, so a flat
+    model stays flat. $N_{\rm eff}=0$ returns `background` itself.
+    """
+    if float(n_eff) == 0.0:
+        return background
+    if background.nu_fraction != 0.0:
+        raise ValueError("the background already carries neutrinos")
+    ratio = NEUTRINO_PER_PHOTON * float(n_eff)
+    omega_r = background.omega_r * (1.0 + ratio)
+    return Background(
+        omega_m=background.omega_m,
+        omega_lambda=background.omega_lambda - (omega_r - background.omega_r),
+        omega_r=omega_r, h0=background.h0, n_panels=background.n_panels,
+        nu_fraction=ratio / (1.0 + ratio))
+
+
+#: **The released backgrounds from v1.8.0 carry the neutrinos** at $N_{\rm eff}=3.044$.
+#: `PLANCK_MODEL_PHOTONS` and `LCDM_MODEL_PHOTONS` are v1.7.0's, photons alone,
+#: kept for G-38's containment; Einstein--de Sitter has no radiation and no
+#: neutrinos, and stays the control.
+PLANCK_MODEL = with_neutrinos(PLANCK_MODEL_PHOTONS)
+LCDM_MODEL = with_neutrinos(LCDM_MODEL_PHOTONS)

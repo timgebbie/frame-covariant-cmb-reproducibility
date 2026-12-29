@@ -137,7 +137,7 @@ def matter_weight(background: Background, a: np.ndarray | float) -> np.ndarray:
 
 def photon_weight(background: Background, a: np.ndarray | float) -> np.ndarray:
     r"""$\tfrac32\mathcal H^2\Omega_\gamma(a)=\tfrac32H_0^2\Omega_{r0}/a^2$."""
-    return 1.5 * background.h0**2 * background.omega_r / np.asarray(a, dtype=float) ** 2
+    return 1.5 * background.h0**2 * background.omega_gamma / np.asarray(a, dtype=float) ** 2
 
 
 def kodama_sasaki(y: np.ndarray | float) -> tuple[np.ndarray, np.ndarray]:
@@ -256,6 +256,9 @@ class SolvedMode:
     #: them through the transition (`transition`); `None` here, where they
     #: move with the pair and the Thomson term reads (152)'s $\tau_1'$.
     v_b_prime: np.ndarray | None = None
+    #: Where the neutrinos left the constraints (`transition`, v1.8.0): $\eta_0$ if
+    #: they never did; NaN where the background carries none.
+    eta_exit_nu: float = float("nan")
 
 
 def _free_streaming_weights(ell_max: int) -> np.ndarray:
@@ -340,6 +343,9 @@ def solve_mode(
     if baryons not in ("own", "dust"):
         raise ValueError("baryons is 'own' (step 3) or 'dust' (step 2, (g1)'s control)")
     eta_couple = min(float(eta_couple), eta_0)
+    if float(background.nu_fraction) != 0.0:
+        raise ValueError("the held predecessor carries no neutrinos: solve the background "
+                         "with them in `transition`, or this one without them")
 
     eta_of_a = background.eta_of_a
     h0, o_r, o_m = float(background.h0), float(background.omega_r), float(background.omega_m)
