@@ -482,6 +482,49 @@ ARTEFACTS: list[Artefact] = [
                   "configuration and provenance, at release scale in D52; gate (o), "
                   "scripts/check_containment.py: bit for bit against F9 on three "
                   "backgrounds in both threadings"),
+
+    # ---- v1.7.0: the second order in the shear on every background, sec:v170-construction ----
+    # Promoted to S by the release commit (29 December 2026): built in the tree
+    # before it, every stamped artefact regenerated under it (cf89d14), and
+    # scored as registered by supplement v1.7.5 (2105177).
+    Artefact("the photons' exit decided over whole periods only (T-222)", "S", "v1.7.0",
+             module="functions.spectra.photon_exit",
+             objects=("integrate_to_exit", "PHOTON_EXIT_FRACTION", "SAMPLES_PER_PERIOD"),
+             script="scripts/diagnostic_d48_the_photons_exit.py",
+             tests=("test_a_window_past_the_end_decides_nothing",
+                    "test_an_exit_leaves_a_whole_period_before_eta_0"),
+             note="below k ~ 4.75 the exit's window runs past eta_0 and the photons are "
+                  "kept to it; D48's places stand at 51 and 3 with T-222's edge listed "
+                  "apart, (ii) 9.4e-5 against 1e-4; gate (x), D56: 4466 modes bit for bit "
+                  "against v1.6.0's code, the 15 kept modes exact"),
+    Artefact("v1.6.0's construction on every background, gates (y), (z1) and (z2)", "S", "v1.7.0",
+             module="functions.spectra.interface",
+             objects=("transfer", "spectrum", "MODELS"),
+             script="scripts/diagnostic_d52_the_lensed_spectrum.py",
+             tests=("test_einstein_de_sitter_lensing_is_its_geometric_integral",
+                    "test_the_lensing_halves_sum_to_the_lensing_potential",
+                    "test_the_cdm_drift_is_the_sum_of_its_three_parts"),
+             note="D49, D51 and D52 on PLANCK, LCDM and Einstein-de Sitter: (t3) 3.8e-10, "
+                  "3.9e-10 and 1.7e-9 against CAMB's method on the bundle's own inputs; "
+                  "(z1) exact, (z2) 4.49e-5 against 1e-4; Einstein-de Sitter's grid to "
+                  "k = 2400 (T-225)"),
+    Artefact("the source's own width in distance, recorded (D50's primary part)", "S", "v1.7.0",
+             module="functions.spectra.source_distance",
+             objects=("primary_record", "accumulated_chi2", "PARTS"),
+             script="scripts/diagnostic_d50_the_source_distance.py",
+             tests=("test_the_recombination_shell_splits_at_the_visibilitys_quantiles",
+                    "test_every_part_lensed_at_chi_star_records_nothing"),
+             note="3.7e-5, 3.8e-5 and 1.3e-4 of C_l at 8 parts, its Delta chi^2 far below "
+                  "the 0.1 at which a term enters production; on Einstein-de Sitter "
+                  "converging in its steps, not yet in its value"),
+    Artefact("the observer's own frame on the key figure's patch, recorded (D54)", "S", "v1.7.0",
+             module="functions.spectra.patch",
+             objects=("aberration_map", "aberrated", "lensed"),
+             script="scripts/diagnostic_d54_the_observers_frame.py",
+             tests=("test_no_motion_is_the_identity",
+                    "test_the_local_scale_and_the_doppler_factor_are_the_exact_aberrations"),
+             note="beta = 1.2e-3 on a 10-degree patch: the local scale changes by beta cos "
+                  "theta to 9.2e-7, the Doppler factor to 1.6e-6, the control 3.8e-10"),
 ]
 
 #: What each release is waiting on, beyond its own artefacts.
@@ -503,6 +546,9 @@ GATES: dict[str, tuple[str, ...]] = {
     "v1.6.0": ("none. The registered test of sec:v160-construction passes: "
                "(n) to (w), scored by supplement v1.6.14 on D49 to D53 and gate (o); "
                "D48's score (ii) fails on two low-k modes, a stated limit (T-222)",),
+    "v1.7.0": ("none. The registered test of sec:v170-construction passes: "
+               "(x), (o), (y), (z1) and (z2), scored by supplement v1.7.5 on D48 to D56; "
+               "D55's top rung is not tested for truncation, a stated limit (T-226)",),
 }
 
 #: **The R -> S promotion is part of the release act, not a follow-up.**

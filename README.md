@@ -1,6 +1,6 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.7.0-dev** — the second order in the shear on every background:
+Version: **v1.7.0** — the second order in the shear on every background:
 v1.6.0's construction, the deflection taken as a remapping and the bounded
 remainder carried in the hierarchy, through the full chain on Einstein–de
 Sitter, ΛCDM and Planck, with the quartic contribution measured against its
@@ -8,12 +8,12 @@ analytic size, the seamless route's convergence in rank, each source lensed
 on its own path, each threading's attribution of the deflection, and the
 observer's own frame. From this line Paper 1's source is its second frozen
 edition, v1.2.5 (arXiv v5). The supplement registered the test on 24 December,
-before any of it is built.
-**Last release: v1.6.0** — 24 December 2026. The previous release, v1.5.1
-(tagged 2026-12-10), was a patch to v1.5.0: the photons' exit from the
-potential's constraints decided over a period, so that it no longer
-depended on where in an oscillation it fell (T-217); every registered
-score held, and no gate's verdict changed.
+before any of it was built, and scored it in v1.7.5: every gate passes on all
+three backgrounds.
+**Last release: v1.7.0** — 29 December 2026. The previous release, v1.6.0
+(tagged 2026-12-24), kept Paper 1's $\mathcal O(\varepsilon^2\ell)$
+couplings on Planck, the hierarchy's own route to lensing, and found standard
+lensing and nothing beyond it; every gate passed.
 
 Supplement: **v1.7.5** — `supplementary-materials/main.tex`, rendered as
 `SUPPLEMENTARY-MATERIAL-v1.7.5.pdf`. The supplement has its own version line.
@@ -669,7 +669,7 @@ correction moves, and changes no gate's verdict.
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
-| **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame. The photons' exit at low $k$ (T-222) comes first. Paper 1's source is its second frozen edition, v1.2.5 | F12 · **current** |
+| **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame. The photons' exit at low $k$ (T-222) comes first. Paper 1's source is its second frozen edition, v1.2.5 | F12 · released |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -754,7 +754,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.7.0-dev
+## Current situation: v1.7.0
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -1138,7 +1138,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.6.0; this tree is v1.7.0-dev.** Every artefact carries a
+**Released as v1.7.0; this tree is v1.7.0.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1173,9 +1173,9 @@ This file does not assert where the released tag sits. The repository carries
 that, so this file carries the check (T-30):
 
 ```
-git tag --list v1.6.0                                  # does it exist
-git log --oneline -1 v1.6.0                            # where does it point
-git merge-base --is-ancestor v1.6.0 HEAD; echo $?      # 0 if it is behind the tip
+git tag --list v1.7.0                                  # does it exist
+git log --oneline -1 v1.7.0                            # where does it point
+git merge-base --is-ancestor v1.7.0 HEAD; echo $?      # 0 if it is behind the tip
 ```
 
 `PORTABLE-MANIFEST-SHA256.txt` is the manifest that binds: it excludes the

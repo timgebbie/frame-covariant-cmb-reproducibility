@@ -3,7 +3,18 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
-## [Unreleased] — v1.7.0 in preparation
+## [1.7.0] — 2026-12-29
+
+### The release commit
+
+- **Version stamps to v1.7.0**, dated 29 December 2026: the README's labels and its *Last
+  release* paragraph, `CITATION.cff`, and the supplement's computational version line.
+- **The release status:** v1.7.0's four rows promoted to S with their evidence (T-222's exit,
+  v1.6.0's construction on every background, the source's own width in distance, the observer's
+  own frame), and its gate reads none, with D55's top rung a stated limit (T-226).
+- **`RELEASE-NOTES-v1.7.0.md`** at the root; v1.6.0's notes moved to `release-notes/`.
+- **`captions/F13-closed-form.md`**, with P1-T's caption, so the evidence section reads F13's
+  caption from its file.
 
 ### v1.7.0's regeneration, landed
 
