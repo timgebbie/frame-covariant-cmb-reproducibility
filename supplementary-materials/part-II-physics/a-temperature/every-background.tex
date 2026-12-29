@@ -188,7 +188,7 @@ $k\simeq5$, by at most $2.2\times10^{-4}$ of the transfer (D48), which reaches
 $C_\ell$ only at $\ell\lesssim10$, where \eqref{eq:v170-cosmic-variance} is tens
 of per cent: below the noise. The closed-form comparison is $1.1\times10^{-2}$
 of $C_\ell$ on Planck below $\ell=1000$ and grows toward $\ell\sigma=1$: above the
-noise at high $\ell$, which is why B is drawn. The primary source-distance bias
+noise at high $\ell$, which is why it is drawn as the release's figure. The primary source-distance bias
 is expected below the noise, as D50's secondary is, at no more than
 $7.3\times10^{-6}$ of $C_\ell$: it is recorded to say where the noise is. Each
 threading's parts depend on the threading by construction, and (s) gates their
@@ -202,3 +202,165 @@ should not, and the exit rule is repaired before anything else is scored. If
 background's construction, adjudicated before it is a result. If (z1) fails,
 the halves' two paths differ in the code. If (z2) fails, the lensing kernel,
 its weight or its sign is wrong.
+
+\subsection{Test scores}
+\label{sec:v170-scored}
+
+The scores are read from the regeneration's records on the three backgrounds.
+
+\paragraph{The test's precise forms.} Four readings fix what the registered
+words measure, each set before any of v1.7.0's records existed. The noise over
+a range is the accumulated diagonal
+\begin{equation}
+  \Delta\chi^2=\sum_\ell\tfrac12(2\ell+1)f_{\rm sky}
+  \Big(\frac{\Delta C_\ell}{C_\ell}\Big)^2,\qquad f_{\rm sky}=1,
+  \label{eq:v170-delta-chi2}
+\end{equation}
+and a term enters the production path when $\Delta\chi^2$ over the target range
+reaches $0.1$: $\sqrt{\Delta\chi^2}$ bounds the shift the term can give any
+one parameter, in standard deviations, and a smooth term below the band of
+\eqref{eq:v170-cosmic-variance} at every $\ell$ can still accumulate past it.
+The band stays as the figure's. The ladder's ranks are $k_T\eta_0$ on each
+background's own $\eta_0$: 192, 384 and 768 on Planck, 195, 391 and 782 on
+$\Lambda$CDM, 120, 240 and 480 on Einstein--de~Sitter. In (z2) the
+independent quadrature is converged when its two steps agree to $10^{-6}$ of
+the transfer's largest value, a hundredth of the gate. And the
+$1.1\times10^{-2}$ quoted beside the closed-form comparison is (w3)'s reading
+at twice the amplitude.
+
+\paragraph{Containment, (x).} With T-222 in place every mode whose exit window
+ends before $\eta_0$ returns v1.6.0's records bit for bit, against v1.6.0's code
+recomputed on the machine that ran the release: $4466$ modes, in both
+threadings and in the lensing potential (D56). The fifteen modes T-222 keeps,
+$k=0.05$ to $4.07$, equal their reference exactly, and they move from v1.6.0 by
+at most $1.2\times10^{-4}$ of the transfer ($k=3.398$). They include the two
+modes at which v1.6.0's score~(ii) failed, $k=3.063$ and $3.398$. Gate~(o) is
+again bit for bit on all three backgrounds, and every v1.6.0 gate on Planck
+keeps its verdict.
+
+\paragraph{The photon exit.} Score~(i-b) lists every $k$ at which the exit moves
+to a later crossing: $51$ on the predecessor's path and $3$ under A-5, the
+numbers registered (D48). The boundary of T-222's band, between $k=4.737$ and
+$5.072$, moves the exit from no crossing to the first one, by $-1.33$ in
+$\eta$. It is set by whether a mode's exit window ends before today, so it does
+not depend on the integration path, which is what (i) scores; it is listed
+apart with the transfer on either side, and counted in, the detector's numbers
+would be $52$ and $4$. Score~(ii) reaches $9.4\times10^{-5}$ at $k=5.407$,
+inside its $10^{-4}$, just above the band, where a mode's exit window ends
+nearest to today.
+
+\paragraph{The null on every background, (y).} Step~1 (D49) passes on
+$\Lambda$CDM and Einstein--de~Sitter as on Planck: (q), (r), (p), (v), the rows
+and the control. The second form of (q) agrees with the first to
+$2.8\times10^{-16}$ and $1.8\times10^{-16}$, and the withdrawn form misses by
+$7.7\times10^{-2}$ and $5.8\times10^{-2}$ of the drift, so (q) separates the two
+forms on every background. Each threading's Newtonian halves carry $0.500$ of
+the drift each. Step~3 (D51) passes in both orders, with its control, its rows
+and its quadrature. The emission term reaches $4.2\times10^{-3}$ of the drift on
+$\Lambda$CDM and $2.0\times10^{-3}$ on Einstein--de~Sitter. With the sections'
+tilt left out the comparison misses by $0.16$--$0.54$ and $0.16$--$0.17$ of the
+drift, and with Newtonian sections by $0.38$--$0.53$ and $0.33$, so both parts of
+the CDM threading's sections are needed on every background.
+Step~2 (D52) passes on all three backgrounds, Einstein--de~Sitter's
+spectrum taken to $k=2400$ for the same reach in $\ell$ that $k=1500$ gives
+Planck, since its last scattering is nearer and its damping scale higher:
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+gate & Planck & $\Lambda$CDM & Einstein--de~Sitter & against\\
+\midrule
+(t1) quartic scaling, in $D_\ell$ & $3.78\times10^{-2}$ & $3.77\times10^{-2}$ & $4.42\times10^{-2}$ & $5\times10^{-2}$\\
+(t2) variance conserved & $6.31\times10^{-4}$ & $6.24\times10^{-4}$ & $3.83\times10^{-5}$ & $10^{-3}$\\
+(t3) the correlation-function method & $3.8\times10^{-10}$ & $3.9\times10^{-10}$ & $1.7\times10^{-9}$ & $10^{-3}$\\
+(u) both settings of $\bar f_2$ & $1.3\times10^{-16}$ & $1.7\times10^{-16}$ & $7.2\times10^{-16}$ & $10^{-10}$\\
+(v) the input range's top raised by half & $8.2\times10^{-5}$ & $9.0\times10^{-5}$ & $3.38\times10^{-4}$ & $5\times10^{-4}$\\
+(w1) the interface against the direct route & $0$ & $0$ & $0$ & $10^{-10}$\\
+(w2) Eq.~(78) quadratic in $A_s$ & $3.0\times10^{-16}$ & $2.8\times10^{-16}$ & $3.0\times10^{-16}$ & $10^{-10}$\\
+(s) production, two threadings & $5.4\times10^{-15}$ & $5.5\times10^{-15}$ & $8.7\times10^{-15}$ & $10^{-12}$\\
+(w3) at twice the amplitude & $1.14\times10^{-2}$ & $1.16\times10^{-2}$ & $2.24\times10^{-2}$ & recorded\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent (t1) measures the orders beyond the second that the remapping of the
+whole sky forms. Einstein--de~Sitter's lensing potential is the strongest of
+the three, $\sigma=3.39'$ against $2.80'$ on Planck, so its (t1) and (w3) are
+the largest, (t1) at $88\%$ of its allowance, and its (v) stands at $68\%$ of
+its tolerance. (t3) compares with CAMB's correlation-function method on the bundle's
+own unlensed spectrum and lensing potential, so it checks the remapping and
+not the inputs.
+
+\paragraph{Einstein--de~Sitter's lensing potential.} With $\Phi_A=\Phi_H$ the
+two halves give the same $C^\psi_L$ exactly, (z1). The bundle's lensing transfer equals its geometric integral,
+\eqref{eq:v170-eds-psi}, to $4.49\times10^{-5}$ of its largest value over
+$L\le2000$, against $10^{-4}$, (z2). The residual is the transfer's own trapezoid in
+$\eta$, with $\Phi_A$ held, since the independent quadrature's two steps agree
+to $4.9\times10^{-7}$ of the transfer's largest value.
+
+\paragraph{The finite map against its closed form.} F13 (Part~III)
+draws the departure of the lensed spectrum, computed to all orders in the
+deflection, from Paper~1's Eq.~(78), truncated at second order. Accumulated by
+\eqref{eq:v170-delta-chi2} it reaches $0.1$ at $\ell=858$ on Planck, $849$ on
+$\Lambda$CDM and $665$ on Einstein--de~Sitter, while one multipole's cosmic
+variance first falls below it at $\ell=1959$, $1938$ and $1426$. From those
+multipoles the finite map belongs in the production path by the noise rule,
+and the production already lenses to all orders. $\ell\sigma=1$ falls at
+$1229$, $1224$ and $1013$ ($\sigma=2.80'$, $2.81'$, $3.39'$, each from its own
+background's lensing potential). Above $\ell=1000$ the unlensed spectrum is the
+bundle's own, outside the recovered range, which is the damping tail's
+question.
+
+\paragraph{The observer's own frame.} On a $10^\circ$ patch with
+$\beta=1.2\times10^{-3}$ the relabelling at the receiver changes the local
+angular scale by $\beta\cos\theta$, to $9.2\times10^{-7}$, and gives the
+Doppler factor $\gamma(1+\beta\cos\theta)$ at the patch's centre, to
+$1.6\times10^{-6}$; the patch's modes decorrelate as $\ell$ and $|\cos\theta|$
+grow, and at $\beta=0$ the relabelling is the identity to $3.8\times10^{-10}$
+(D54).
+
+\paragraph{Each threading's parts.} In the CDM threading the parts of the
+drift are not small, and they cancel. The sections' conformal factor carries
+$0.879$--$1.030$ of the drift on $\Lambda$CDM and $0.833$ on Einstein--de~Sitter,
+the shear's aberration $0.336$--$5.939$ and $0.268$--$3.954$, and the CDM drift
+acting on the CDM dipole reaches $89$ and $71$ times the drift. Those terms are
+bounded in rank but not in amplitude. Only the sum, relabelled at the
+receiver, is the same sky in both threadings, and (s) gates the sum.
+
+\paragraph{The primary source-distance bias.} Lensing each part of the last
+scattering shell at its own distance moves $C_\ell$ by $3.7\times10^{-5}$ on
+Planck at eight parts ($\ell=861$), $3.8\times10^{-5}$ on $\Lambda$CDM
+($\ell=851$) and $1.3\times10^{-4}$ on Einstein--de~Sitter ($\ell=1000$, the top of
+the record) (D50). On Planck and $\Lambda$CDM it converges as the split is
+refined, the largest difference over $\ell$ between successive levels falling
+from $1.8\times10^{-5}$ to $8.9\times10^{-6}$ and from $2.0\times10^{-5}$ to
+$9.9\times10^{-6}$. On Einstein--de~Sitter it rises with the split while those
+differences fall, from $5.1\times10^{-5}$ to $3.1\times10^{-5}$: it converges in
+its steps and not yet in its value. Its $\Delta\chi^2$ is $1.5\times10^{-4}$ on
+$\Lambda$CDM and $1.0\times10^{-3}$ on Einstein--de~Sitter, far below $0.1$, so the
+bias is recorded and stays out of the production path. The secondary bias
+stays below $7.3\times10^{-6}$ on Planck and $\Lambda$CDM and $1.1\times10^{-5}$ on
+Einstein--de~Sitter.
+
+\paragraph{The seamless control's ladder.} The control converges at
+$k_T=60$ and $120$ on all three backgrounds (D55): (q) holds to
+$1.7\times10^{-13}$--$1.5\times10^{-12}$ and its truncation test, (v), to
+$2.0\times10^{-12}$--$7.5\times10^{-12}$, so the control is converged to rank 384
+on Planck, 391 on $\Lambda$CDM and 240 on Einstein--de~Sitter. At $k_T=240$ (q)
+holds to $2.6\times10^{-12}$, $2.8\times10^{-12}$ and $1.2\times10^{-12}$, but the
+truncation is not tested: doubling it needs $1080$ to $1684$ rows, and the
+reciprocal of the PSTF normalisation overflows double precision beyond
+$m=1030$ (T-226). The negative control misses by the drift's size on every
+rung.
+
+\paragraph{Scope of the result.} The second order in the shear, carried in
+the exact hierarchy and taken as a remapping, gives standard lensing on
+Einstein--de~Sitter and $\Lambda$CDM as on Planck: the deflection counted once,
+both halves of the bending, and the same sky in the two threadings at one
+receiver. The primary source-distance bias and the remainder stay below the
+noise and are recorded; the parts of each threading are large and cancel in
+their sum; the finite map is needed above $\ell\simeq850$ on Planck and
+$\Lambda$CDM and $\ell\simeq665$ on Einstein--de~Sitter, where the production
+path already carries it. Nothing here is new power, and CAMB and CLASS enter
+only as checks.
+

@@ -164,6 +164,28 @@ low-$k$ modes equal to their reference exactly.
   solve differs between machines at that level. Every real change the test
   has recorded moved a value by $6.6\times10^{-5}$ or more.
 
+### Supplement v1.7.5: v1.7.0 scored; the physics map; Figure 2 kept current
+
+- **v1.7.0 is scored on all three backgrounds,** and every gate passes: Steps 1 and 3
+  hold on Einstein–de Sitter and ΛCDM as on Planck; Step 2's gates (t1) to (w2) and
+  (s)'s production clause hold on each, with Einstein–de Sitter's (t1) at 88% of its
+  allowance because its lensing potential is the strongest (σ = 3.39′); (z1) and (z2)
+  hold; containment (x) holds bit for bit on 4466 modes. Recorded beside them: each
+  threading's parts, the primary and secondary source-distance biases, the seamless
+  control's ladder, the observer's own frame on a patch, and the finite map against
+  Paper 1's closed form, which the noise rule puts in production above ℓ ≈ 850 on
+  Planck and ΛCDM and ℓ ≈ 665 on Einstein–de Sitter (F13).
+- **The physics map** is Figure 1: the physics in dependency order, each box with the
+  section that treats it and the release that added it, planned work dashed.
+- **The thermal-history figure, now Figure 2, is current:** the reduced transport with
+  aB on the left as Eq. (transport-exact) has it, f̄₂ = 1/10, A-3 and A-5 built, the
+  hierarchy read to 7.9η\*, and the visibility's width with helium, Δη = 0.0090 on
+  Planck. Its caption no longer cites a file that never existed.
+- **R(η\*) = 0.623** on Planck, with helium, replaces the 0.61 and 0.62 quoted before.
+- **Part I, the abstract, the release record and the status table** describe v1.7.0 as
+  scored; the status table gains the tight-coupling transition, the photon exit and the
+  second order in the shear. F12 and F13 enter the evidence section.
+
 ### Supplement v1.7.4: headings that name their objects; the release record to v1.7.0
 
 - **Headings name their objects.** A heading carries no status (*The test,

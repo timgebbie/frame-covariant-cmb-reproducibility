@@ -12,8 +12,11 @@ in \S\ref{sec:v160-construction}, then built and scored in
 \S\ref{sec:v160-scored}, and every gate passes. The patch \texttt{v1.5.1}
 (\S\ref{sec:release-v151}) made the photon exit from the constraints
 independent of where in an oscillation its threshold is met. The
-\texttt{v1.7.0-dev} line is open, and its tests are registered in
-\S\ref{sec:v170-construction}. The released Python reconstruction has progressed from
+\texttt{v1.7.0} carries v1.6.0's construction to the Einstein--de~Sitter and
+$\Lambda$CDM backgrounds: it was registered in \S\ref{sec:v170-construction},
+then built and scored in \S\ref{sec:v170-scored}, and every gate passes on all
+three backgrounds. Figure~\ref{fig:physics-map} shows where each part of the
+physics is developed and which release admitted it. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
@@ -25,8 +28,9 @@ and \textsc{lcdm}'s radiation, again in three steps registered before any was
 built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
 second order in the shear followed in v1.6.0, the deflection taken as a
 remapping and the bounded remainder carried in the hierarchy
-(\S\ref{sec:v160-construction}, \S\ref{sec:v160-scored}); the next release is
-v1.7.0 (\S\ref{sec:future-situation}).
+(\S\ref{sec:v160-construction}, \S\ref{sec:v160-scored}), and v1.7.0 carried it
+to every background (\S\ref{sec:v170-scored}); the next release is v1.8.0
+(\S\ref{sec:future-situation}).
 At v1.3.0 oscillations had been recovered and the physical spectrum had
 \emph{not}: the primary peak placement, the low-$\ell$ plateau and the
 secondary peak structure were unresolved, as the repository's own
@@ -48,8 +52,12 @@ existing Python files verify distinct
 algebraic and numerical steps, rather than certifying every assumption
 or the complete observed sky.
 
+\input{tikz/figure-physics-map.tex}
+
+
 The following table records the principal claims in the order of the
-seven-step calculation. Each is paired with its evidence and the limits of that
+calculation: the seven steps of the first-order chain, then the second order in
+the shear as step~8. Each is paired with its evidence and the limits of that
 evidence. Claims without a completed test are listed separately in
 \S\ref{sec:asserted-not-gated}. The status terms distinguish analytical
 statements, numerical measurements and unresolved implementation tests.

@@ -5,6 +5,9 @@
 % Schematic epoch positions and opacity curves are not simulation outputs.
 % Source on physics terms: published Annals II, hierarchy/source section;
 % Paper 1 v4 Secs II-III for exact brightness hierarchy and first-order boosts.
+% Kept current (2026-12-25, at the PI's request): each status as of the
+% v1.7.0-dev line; the reduced transport written as Eq. (transport-exact), with
+% a*B on the left; the visibility width from the bundle's record.
 \clearpage
 \begin{landscape}
 \begingroup
@@ -36,11 +39,11 @@
 \node[anchor=north west,align=left,text width=5.00cm] at (5.70,1.81)
  {$\tau_{A_\ell}\approx0$ for $\ell>2$ in the tight-coupling approximation;\\ rank two is not exactly zero};
 \node[anchor=north west,align=left,text width=5.00cm] at (11.30,1.81)
- {$\mathcal V$ has a finite width;\\ $\Delta\eta=0.00972$ in the recorded code normalisation};
+ {$\mathcal V$ has a finite width;\\ full width at half maximum $\Delta\eta=0.0090$ on Planck};
 \node[anchor=north west,align=left,text width=5.00cm] at (16.90,1.81)
- {$\kappa'\rightarrow0$, $W\rightarrow1$;\\ small-tilt frame law applies only at first order};
+ {$\kappa'\rightarrow0$, $W\rightarrow1$;\\ the deflection as a remapping;\\ one sky in both threadings};
 \draw[->,thick] (0.12,0.34)--(22.90,0.34) node[right] {$\eta$};
-\foreach \xx/\lab in {5.40/{$\eta_{\rm eq}$},11.35/{$\eta_*$},17.30/{$6\eta_*$},22.62/{$\eta_0$}} {
+\foreach \xx/\lab in {5.40/{$\eta_{\rm eq}$},11.35/{$\eta_*$},17.30/{$7.9\,\eta_*$},22.62/{$\eta_0$}} {
  \draw[tick] (\xx,0.21)--(\xx,0.47);
  \node[below=1pt,font=\scriptsize] at (\xx,0.21) {\lab};
 }
@@ -57,42 +60,40 @@
  $\mathcal B_0=-\tfrac13\mathrm D^a\tau_a$;\quad
  $\mathcal B_a=\mathrm D_a\ln T+A_a$;\\[2pt]
  $\mathcal B_{ab}=\sigma_{ab}$.\quad
- The reduced transport contains $a\mathcal B_{A_\ell}$, not $\mathcal B_{A_\ell}$ alone.\\[2pt]
+ The reduced transport carries $a\mathcal B_{A_\ell}$ on its left-hand side.\\[2pt]
  All three vanish in the exact FLRW limit.};
 \node[source] at (11.45,-1.85) {\emph{In-scattered source under $\mathcal V$}\\[3pt]
  $\mathcal S_a=\bar f_1 v^B_a$,\quad
  $\mathcal S_{ab}=\bar f_2\tau_{ab}$.\\[2pt]
- The release sets $\bar f_2=0$ (A-5); this is an implementation approximation, not a consequence of the small-tilt frame law.\\[2pt]
+ The release carries $\bar f_1=1$ and $\bar f_2=\tfrac1{10}$, from the unpolarised Thomson phase function; the polarised $\bar f_2=\tfrac14$ is recorded beside it.\\[2pt]
  Frame comparison: Paper 1 and GDE99 (37), at first order only.};
 % The algebraic integrating-factor identity, with rank-0 caveat.
 \node[rulebox] at (0.10,-4.38)
- {\emph{Reduced transport, for the propagated multipoles (the rank-zero temperature definition is a separate constraint):}\\[2pt]
+ {\emph{Reduced transport, \eqref{eq:transport-exact}, for the propagated multipoles (the rank-zero temperature definition is a separate constraint):}\\[2pt]
  $\displaystyle
-  \tau'_{A_\ell}+F_{A_\ell}+\kappa'\tau_{A_\ell}
-     =a\mathcal B_{A_\ell}+\kappa'\mathcal S_{A_\ell}
+  \tau'_{A_\ell}+F_{A_\ell}+a\mathcal B_{A_\ell}+\kappa'\tau_{A_\ell}
+     =\kappa'\mathcal S_{A_\ell}
   \quad\Longrightarrow\quad
-  (W\tau_{A_\ell})'+W F_{A_\ell}
-     =W a\mathcal B_{A_\ell}+\mathcal V\mathcal S_{A_\ell}$\\[2pt]
+  (W\tau_{A_\ell})'+W F_{A_\ell}+W a\mathcal B_{A_\ell}
+     =\mathcal V\mathcal S_{A_\ell}$\\[2pt]
  $W'=\mathcal V=\kappa'W$. This is a product-rule identity for the reduced system; it is not the exact nonlinear brightness hierarchy.};
 % Five original timed diagnostic sites, without promoting a hypothesis to theorem.
 \node[check] at (0.10,-6.40)
- {C3 --- radiation driving\\ prescribed $\Phi$ and static $T(k)$;\\ amplitude and acoustic phase;\\ A-3: open};
+ {C3 --- radiation driving\\ the potential solved from one start in the radiation era, the photons' stress closing it;\\ A-3: built, v1.4.0 (\S\ref{sec:a3-construction})};
 \node[check] at (4.66,-6.40)
- {C5 --- diffusion $k_D$ evaluated at $R=0$ though $R(\eta_*)\simeq0.61$;\\ damping scale;\\ T-81: measured};
+ {C5 --- diffusion $k_D$ once evaluated at $R=0$;\\ now the hierarchy damps the photons itself, and T-21's $R(\eta)$ envelope is its check (\S\ref{sec:a5-construction})};
 \node[check] at (9.22,-6.40)
- {A4/A5 --- monopole matching\\ $\alpha_2$ was applied where $\alpha_0$ belongs;\\ separate $a\mathcal B_0$ insertion rejected by T-107};
+ {A4/A5 --- monopole matching\\ $\alpha_2$ was applied where $\alpha_0$ belongs;\\ with Paper~1's source, $a\mathcal B_0$ is carried in $C_0$ with $a\mathcal B_1$ (\S\ref{sec:ell-zero-row})};
 \node[check] at (13.78,-6.40)
- {C4 --- evolution frozen at $6\eta_*$;\\ slip, quadrupole and polarisation not evolved thereafter;\\ A-5: open};
+ {C4 --- no hold: the photons carried on their own hierarchy until $1-W<10^{-4}$, $7.9\,\eta_*$ on Planck;\\ A-5: built, v1.5.0 (\S\ref{sec:a5-construction})};
 \node[check] at (18.34,-6.40)
- {C6 --- late diffusion factor $\mathcal D(k)$ where $W\simeq1$;\\ impact on the late ISW;\\ T-81b: open};
+ {C6 --- late diffusion factor $\mathcal D(k)$ where $W\simeq1$;\\ off the released path since A-5;\\ the late integrated term: $20\%$ of today's $C_2$ (F11)};
 \node[rulebox] at (0.10,-8.76)
- {\emph{A1 --- source weighting is not confined to one epoch.} The recorded (102) implementation carries $\kappa'$ inside $C_1$ before differentiation; $\mathcal V\kappa''\widehat v_B$ accounts for $93$--$97\%$ of the reported Newtonian-frame integrand in the cited diagnostic (T-94). The legacy figure described this as ``three powers of $\kappa'$''; that scaling is not an algebraic identity. The $W$-weighted transport form above avoids differentiating that $\kappa'$ at source construction, but its complete observable-level equivalence has not been established.\\[2pt]
+ {\emph{A1 --- source weighting is not confined to one epoch.} \emph{Annals~II}'s (102) as built carries $\kappa'$ inside $C_1$ before differentiation; $\mathcal V\kappa''\widehat v_B$ accounts for $94$--$98\%$ of its Newtonian-frame integrand (T-94). The legacy figure described this as ``three powers of $\kappa'$''; that holds only at the visibility maximum. The $W$-weighted form above does not differentiate that $\kappa'$; with Paper~1's source its slots are each frame-invariant (D44), and that it closes the frame gap is asserted, not gated (\S\ref{sec:asserted-not-gated}).\\[2pt]
  Instrument: \texttt{tests/frame/c7\_kappa\_ledger.py}. Source discussion: \S\ref{sec:w-form}, \S\ref{sec:ell-zero-row}, \S\ref{sec:kappa-ledger}, \S\ref{sec:frame-discrepancy}.};
-\node[anchor=north west,font=\scriptsize,text=black!60] at (0.1,-11.25)
- {Original v1.4.0 TikZ retained unchanged; this is the v1.3.7 source-controlled redraw.};
 \end{tikzpicture}
 \captionsetup{width=\linewidth,justification=raggedright,singlelinecheck=false}
-\captionof{figure}[Photon history, source weights and 1+3 covariant limitations]{The photon's history and the source-weighting and matching questions in the reconstructed $1+3$ radiation transport. The positions on the conformal-time axis and the opacity curves are schematic. The $\mathcal B_{A_\ell}$ definitions and the first-order frame qualifier follow the published $1+3$ antecedents and Paper~1, while the five numbered diagnostics and A1 are statements about the repository reconstruction, not additional covariant identities. The reduced integrating-factor identity is distinguished from the exact brightness hierarchy. The original Figure~1 TikZ remains available for literal comparison under \texttt{tikz/figure-history-flow-v1.4.0.tex}; the detailed claim and source reconciliation is in \texttt{FIGURE-1-AUDIT-v1.3.7.md}.}
+\captionof{figure}[Photon history, source weights and 1+3 covariant limitations]{The photon's history and the source-weighting and matching questions in the reconstructed $1+3$ radiation transport. The positions on the conformal-time axis and the opacity curves are schematic. The $\mathcal B_{A_\ell}$ definitions and the first-order frame qualifier follow the published $1+3$ antecedents and Paper~1, while the five numbered diagnostics and A1 are statements about the repository reconstruction, each with where it stands, not additional covariant identities. The reduced integrating-factor identity is distinguished from the exact brightness hierarchy.}
 \label{fig:history-flow}
 \endgroup
 \end{landscape}

@@ -15,8 +15,8 @@ potential's constraints decided over a period, so that it no longer
 depended on where in an oscillation it fell (T-217); every registered
 score held, and no gate's verdict changed.
 
-Supplement: **v1.7.4** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.7.4.pdf`. The supplement has its own version line.
+Supplement: **v1.7.5** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.7.5.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -32,7 +32,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.7.4.pdf](SUPPLEMENTARY-MATERIAL-v1.7.4.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.7.5.pdf](SUPPLEMENTARY-MATERIAL-v1.7.5.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -615,7 +615,15 @@ Working and checked:
   and one lensed spectrum to $5.4\times10^{-15}$; the change in $C_\ell$ scales
   as the square of the potential within the registered 5%, conserves the
   variance, and meets CAMB's full-sky method on the same inputs to
-  $3.8\times10^{-10}$ of $C_\ell$ (D49–D52, F12, v1.6.0).
+  $3.8\times10^{-10}$ of $C_\ell$ (D49–D52, F12, v1.6.0);
+- the same construction on Einstein–de Sitter and ΛCDM: every gate holds on
+  all three backgrounds, Einstein–de Sitter's quartic scaling at 88% of its
+  allowance since its deflection is the largest ($\sigma=3.39'$); every mode
+  outside the photons' kept band returns v1.6.0's transfer bit for bit; and the
+  finite map departs from Paper 1's closed form enough to matter, by
+  accumulated $\Delta\chi^2=0.1$, above $\ell\simeq850$ on Planck and ΛCDM and
+  $\ell\simeq665$ on Einstein–de Sitter, where the production already lenses to
+  all orders (D49–D56, F13, v1.7.0).
 
 Not yet right:
 
@@ -790,7 +798,7 @@ lensed sky at one receiver to $5.4\times10^{-15}$.
 
 ### Artefacts
 
-Twelve figures and forty diagnostics, each aimed at one physical
+Thirteen figures and forty-three diagnostics, each aimed at one physical
 question.
 A figure's suffix is the release in which it was first drawn, so F1, F3 and F4
 read `v1.0.0`, and F9, first drawn at v1.2.0, was redrawn from the v1.3.0
@@ -804,6 +812,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | Figure | Evidence for | Version |
 |---|---|---|
 | **F12** the temperature spectrum and the change lensing makes, $1+3$ covariant | v1.6.0's key figure: $D_\ell$ unlensed and lensed against CAMB and CLASS; frame equivalence at first order (D44, $1.9\times10^{-14}$) and for the lensed spectrum, gate (s) ($5.4\times10^{-15}$); the change lensing makes against CAMB's, gate (t3) $3.8\times10^{-10}$ on identical inputs; the lensing potential's two halves in the Newtonian threading, agreeing to $10^{-4}$ | `v1.6.0` |
+| **F13** the finite map against its closed form, on three backgrounds | v1.7.0's figure: the lensed spectrum to all orders in the deflection, less Paper 1's Eq. (78) at second order, as a fraction of $C_\ell$ on Planck, ΛCDM and Einstein–de Sitter, beside one multipole's cosmic variance and $\ell\sigma=1$ ($\sigma=2.80'$, $2.81'$, $3.39'$). Accumulated, the departure reaches $\Delta\chi^2=0.1$ at $\ell=858$, 849 and 665 | `v1.7.0` |
 | **F9** angular spectrum with the acoustic peaks | the release's deliverable: $D_\ell$ for CDM, ΛCDM and the Planck set, shape-normalised at $\ell=30$, from the frame-invariant assembly, against CAMB and CLASS as context (S4c). Every mode starts deep in the radiation era, and on Planck its potential is solved with the CDM, the baryons and the photons (steps 2 and 3). Since v1.5.0 the photons pass through the tight-coupling transition (A-5) and ΛCDM carries its radiation. First maxima at 153.4, 204.0 and 206.0, against CAMB's 206.1, and on Planck the maxima and the first minimum fall where CAMB's do; the two frames agree to $1.9\times10^{-14}$ | `v1.4.0` |
 | **F11** formation surface, the radiation era solved | v1.4.0's lead figure: F10 on the potential solved through the radiation era, to $\ell=910$. The late integrated Sachs–Wolfe term deposits a positive share at every multipole but $\ell\simeq520$ to $620$, where it takes back at most 0.1%: 20% of $C_2$ and 19% at $\ell=90$, and the cancellation F10 shows at $\ell=2$ to $25$ is gone; the $\eta_0$ column reproduces the full integral to $2.2\times10^{-14}$ | `v1.4.0` |
 | **F10** formation surface | $C_\ell(\eta)/C_\ell(\eta_0)$ on Planck, CDM frame, from the three slots. The late integrated Sachs–Wolfe term deposits 1 to 14% of today's $C_\ell$ above $\ell\simeq30$ and cancels 4 to 49% of it from $\ell=2$ to $25$, 33% at the quadrupole; the $\eta_0$ column reproduces the full integral to $2.0\times10^{-14}$. Drawn from (102), it showed no late power (T-128) | `v1.3.0` |
@@ -858,6 +867,9 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D51** the frame control, v1.6.0's Step 3 | the CDM threading's drift, built from the CDM shear (Paper 1's Eq. (72)), the sections' conformal factor (Eq. (53)) and the tilt, relabelled at the one receiver, against the Newtonian drift less its emission term: one sky to $4.0\times10^{-5}$ of the drift against 1%, (s). Without the relabelling it misses by at least 0.39 of the drift on all 36 pairs, so the comparison sees the relabelling, and with the time grid halved the residual falls | `v1.6.0` |
 | **D52** the lensed spectrum, v1.6.0's Step 2 | PLANCK's spectrum remapped through S24 by the bundle's own lensing potential, over $2\le\ell\le1000$: the change at half the potential is a quarter of the change to $3.8\times10^{-2}$ against 5%, (t1); the variance is conserved to $6.3\times10^{-4}$, (t2); CAMB's full-sky method on the same inputs agrees to $3.8\times10^{-10}$ of $C_\ell$, a check of the implementation, (t3); the polarisation setting is held fixed to $10^{-16}$, (u); raising the input range moves it by $8.2\times10^{-5}$, (v); the interface holds, (w1, w2); and the remapping's orders beyond the second, $1.1\times10^{-2}$ of $C_\ell$ at twice the amplitude, are recorded, (w3). F12 is drawn from it | `v1.6.0` |
 | **D53** the remainder | every product of two first-order quantities in Paper 1's second-order operator other than the drift, on the control's pairs, recorded and not gated. Summed over both orderings it is the gravitational time delay, up to 1.2 of the drift on the pairs at right angles, and the rest, up to $7.4\times10^{-2}$, which is indicative because it depends on the brightness variable at the level of the terms v1.6.0 excludes | `v1.6.0` |
+| **D54** the observer's own frame | the exact relabelling between two four-velocities at the receiver, $\Pi_C=\mathcal D^4\Pi_N$ with the exact aberration, applied to the key figure's $10^\circ$ patch at $\beta=1.2\times10^{-3}$: the local angular scale changes by $\beta\cos\theta$ to $9.2\times10^{-7}$ and the Doppler factor is $\gamma(1+\beta\cos\theta)$ to $1.6\times10^{-6}$; at $\beta=0$ it is the identity to $3.8\times10^{-10}$. Recorded and not gated | `v1.7.0` |
+| **D55** the seamless control's ladder | Step 1's control at $k_T=60$, 120 and 240 on each background: converged to rank 384 on Planck, 391 on ΛCDM and 240 on Einstein–de Sitter; at the top rung (q) holds but the truncation cannot be doubled, since the PSTF normalisation overflows double precision beyond rank 1030 (T-226). Recorded and not gated | `v1.7.0` |
+| **D56** containment against v1.6.0 | gate (x): Planck's production transfer recomputed with this tree and with v1.6.0's code on the same machine: 4466 modes agree bit for bit in both threadings and the lensing potential, and the 15 modes whose exit window runs past $\eta_0$ equal their own reference with the photons kept to the present, exactly | `v1.7.0` |
 
 ### Compute cost
 
@@ -1188,7 +1200,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.7.4.pdf](SUPPLEMENTARY-MATERIAL-v1.7.4.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.7.5.pdf](SUPPLEMENTARY-MATERIAL-v1.7.5.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

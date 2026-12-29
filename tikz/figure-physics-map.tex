@@ -1,0 +1,138 @@
+% ---------------------------------------------------------------------------
+% Where the physics is: the 1+3 calculation in dependency order, each box the
+% physical object, the section that develops it and the release that admitted
+% it.  Hard-edged, black and white: solid boxes released, dashed boxes
+% registered or planned; nothing is distinguished by colour.  Self-contained:
+% needs tikz with positioning, arrows.meta and calc; set in landscape.
+% ---------------------------------------------------------------------------
+\clearpage
+\begin{landscape}
+\begingroup
+\centering
+\hypersetup{linkcolor=black}% black and white throughout
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\footnotesize, >={Stealth[length=5pt]},
+  obj/.style={draw, thick, align=left, anchor=north west, inner sep=3.5pt,
+              text width=3.90cm, minimum height=1.20cm, font=\scriptsize},
+  todo/.style={obj, dashed},
+  band/.style={font=\footnotesize\bfseries, anchor=south west, align=left},
+  dep/.style={->, thick},
+]
+\def\MapCa{0.00} \def\MapCb{4.60} \def\MapCc{9.20} \def\MapCd{13.80} \def\MapCe{18.40}
+\def\MapRa{0.00} \def\MapRb{-1.95} \def\MapRc{-3.90} \def\MapRd{-5.85} \def\MapRe{-7.80}
+
+% ---- the smallness parameters, across the top ---------------------------------
+\node[draw, thick, align=center, anchor=south west, inner sep=4pt, text width=22.1cm]
+ (egs) at (0,1.05)
+ {The almost-EGS bounds set the smallness parameters $\varepsilon$ on the shear, the vorticity and
+  the acceleration, and with them which products of first-order quantities the exact hierarchy keeps
+  (App.~\ref{sec:egs})};
+
+% ---- the bands ------------------------------------------------------------
+\node[band] at (\MapCa,0.12)  {Background and sources};
+\node[band] at (\MapCb,0.12) {The $1+3$ transport};
+\node[band] at (\MapCc,0.12) {Tight coupling};
+\node[band] at (\MapCd,0.12) {Projection onto the sky};
+\node[band] at (\MapCe,0.12) {Second order in the shear};
+
+% ---- the background and its sources ---------------------------------------------
+\node[obj] (bg) at (\MapCa,\MapRa)
+ {The FL background from the $1+3$ constraints: EdS, $\Lambda$CDM, Planck\\
+  {\scriptsize\itshape \S\ref{sec:model-parameters}\quad v1.0.0}};
+\node[obj] (vis) at (\MapCa,\MapRb)
+ {Recombination, with helium; the opacity $\kappa'$ and the weights $W$ and $\mathcal V$\\
+  {\scriptsize\itshape \S\ref{sec:assembly-rederived}\quad v1.1.0, v1.5.0}};
+\node[obj] (src) at (\MapCa,\MapRc)
+ {The gravitational source by rank; the potentials $\Phi_A$ and $\Phi_H$\\
+  {\scriptsize\itshape \S\ref{sec:source-derivatives}}\quad{\scriptsize the matter's enters here}};
+\node[obj] (rad) at (\MapCa,\MapRd)
+ {The radiation era: the potential solved from one start\\
+  {\scriptsize\itshape \S\ref{sec:a3-construction}\quad v1.4.0}};
+
+% ---- the transport ---------------------------------------------------------------
+\node[obj] (pstf) at (\MapCb,\MapRa)
+ {PSTF multipoles $\tau_{A_\ell}$ about $u^a$, and their harmonic normalisation\\
+  {\scriptsize\itshape \S\ref{sec:conventions}\quad v1.0.0}};
+\node[obj] (hier) at (\MapCb,\MapRb)
+ {The exact brightness hierarchy (Paper~1, Eq.~(16)) and its reduced transport\\
+  {\scriptsize\itshape \S\ref{sec:hierarchy}\quad v1.0.0}};
+\node[obj] (coll) at (\MapCb,\MapRc)
+ {Thomson scattering: $\bar f_1=1$ and $\bar f_2=\tfrac1{10}$ from the phase function\\
+  {\scriptsize\itshape \S\ref{sec:a5-collision}\quad v1.5.0}};
+\node[obj] (thr) at (\MapCb,\MapRd)
+ {Threadings, Newtonian and CDM, and the frame law between two observers\\
+  {\scriptsize\itshape \S\ref{sec:frames-specialisation}\quad v1.3.0}};
+
+% ---- tight coupling ------------------------------------------------------------
+\node[obj] (osc) at (\MapCc,\MapRa)
+ {The acoustic oscillator and the sound horizon\\
+  {\scriptsize\itshape \S\ref{sec:oscillator}\quad v1.0.0}};
+\node[obj] (a5) at (\MapCc,\MapRb)
+ {The tight-coupling transition: the photons carried on their own hierarchy\\
+  {\scriptsize\itshape \S\ref{sec:a5-construction}\quad v1.5.0}};
+\node[obj] (exit) at (\MapCc,\MapRc)
+ {The photon exit from the constraints, independent of the oscillation's phase\\
+  {\scriptsize\itshape \S\ref{sec:release-v151}\quad v1.5.1}};
+
+% ---- projection --------------------------------------------------------------------
+\node[obj] (fs) at (\MapCd,\MapRa)
+ {Free streaming: the recursion (F.1)--(F.4)\\
+  {\scriptsize\itshape \S\ref{sec:free-streaming}\quad v1.0.0}};
+\node[obj] (los) at (\MapCd,\MapRb)
+ {The line of sight: the $W$-form, three frame conditions, the invariant assembly\\
+  {\scriptsize\itshape \S\ref{sec:w-form}\quad v1.3.0}};
+\node[obj] (cl) at (\MapCd,\MapRc)
+ {The angular spectrum $C_\ell$ and the first acoustic peak\\
+  {\scriptsize\itshape \S\ref{sec:spectrum}, \S\ref{sec:first-peak}\quad v1.2.0, v1.4.0}};
+
+% ---- the second order --------------------------------------------------------------
+\node[obj] (coup) at (\MapCe,\MapRa)
+ {The $\mathcal O(\varepsilon^2\ell)$ couplings: acceleration, shear, vorticity\\
+  {\scriptsize\itshape \S\ref{sec:v160-operator}\quad v1.6.0}\quad{\scriptsize the transport's}};
+\node[obj] (remap) at (\MapCe,\MapRb)
+ {The deflection, taken as a remapping of the sky\\
+  {\scriptsize\itshape \S\ref{sec:v160-steps}\quad v1.6.0}\quad{\scriptsize the map's}};
+\node[obj] (rem) at (\MapCe,\MapRc)
+ {The bounded remainder, carried in the hierarchy\\
+  {\scriptsize\itshape \S\ref{sec:v160-steps}\quad v1.6.0}\quad{\scriptsize the transport's}};
+\node[obj] (null) at (\MapCe,\MapRd)
+ {Relabelling at one receiver; the null, standard lensing\\
+  {\scriptsize\itshape \S\ref{sec:v160-scored}\quad v1.6.0}};
+\node[todo] (every) at (\MapCe,\MapRe)
+ {Every background; the primary source-distance bias; each threading's attribution\\
+  {\scriptsize\itshape \S\ref{sec:v170-construction}\quad v1.7.0, registered}};
+
+% ---- planned, along the bottom ------------------------------------------------------
+\def\MapRf{-10.05}
+\node[todo] (nu)  at (\MapCa,\MapRf)  {Massless neutrinos\\{\scriptsize\itshape v1.8.0}};
+\node[todo] (re)  at (\MapCb,\MapRf) {Reionisation\\{\scriptsize\itshape v1.9.0}};
+\node[todo] (pol) at (\MapCc,\MapRf) {The polarised return to the temperature\\{\scriptsize\itshape v1.10.0}};
+\node[todo] (dt)  at (\MapCd,\MapRf) {The damping tail\\{\scriptsize\itshape v1.11.0}};
+\node[todo] (pb)  at (\MapCe,\MapRf) {Part~B: the coupled temperature and polarisation\\{\scriptsize\itshape v3.x}};
+
+% ---- dependencies: within each column, and from each column to the next --------------
+\foreach \a/\b in {bg/vis, vis/src, src/rad, pstf/hier, hier/coll, osc/a5, a5/exit,
+                   fs/los, los/cl, coup/remap, remap/rem, rem/null, null/every}
+  \draw[dep] (\a.south) -- (\b.north);
+\foreach \x in {\MapCb, \MapCc, \MapCd, \MapCe}
+  \draw[dep, very thick] ([xshift=-0.40cm]\x,-2.95) -- ([xshift=-0.04cm]\x,-2.95);
+\draw[dep, dashed] (every.west) -| (nu.north);
+\foreach \a/\b in {nu/re, re/pol, pol/dt, dt/pb}
+  \draw[dep, dashed] (\a.east) -- (\b.west);
+
+% ---- legend -------------------------------------------------------------------------
+\node[anchor=north west, font=\scriptsize, align=left, text width=22.1cm] at (0,-11.55)
+ {Each column needs those to its left. Solid boxes are released, dashed boxes registered or
+  planned. \emph{The transport's} and \emph{the map's} mark where those sources of nonlinearity
+  enter; the matter's enters only through the potentials.};
+\end{tikzpicture}
+\captionsetup{width=\linewidth,justification=raggedright,singlelinecheck=false}
+\captionof{figure}[Where the physics is]{Where the physics is. The $1+3$ calculation in the
+order its parts depend on one another: the background and the sources it drives, the transport
+and its collision term, tight coupling, the projection onto the sky, and Paper~1's second order
+in the shear, with the releases planned after it along the bottom. Each box names the physical
+object, the section that develops it and the release that admitted it.}
+\label{fig:physics-map}
+\endgroup
+\end{landscape}
+\clearpage

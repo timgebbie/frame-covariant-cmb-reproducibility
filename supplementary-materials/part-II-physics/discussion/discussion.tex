@@ -198,7 +198,7 @@ about the transport that holds whatever the oscillator does.
 
 \paragraph{The deposit window and the sampling resolution.} Two widths bound how many acoustic features
 survive, and neither binds. The first is the deposit window itself, drawn in
-Figure~\ref{fig:history-flow} and recorded there at \(\Delta\eta=0.00972\) in
+Figure~\ref{fig:history-flow}, of full width at half maximum \(\Delta\eta=0.0090\) on Planck in
 the code normalisation. The second is the resolution at which the transport is
 sampled, and it is not one resolution. The oscillator is integrated mode by
 mode on a grid of its own, and the projection is integrated on the shared
@@ -250,7 +250,7 @@ one, and the window does not carry the conclusion either.
 the second feature by nine parts in a thousand. Its effect on a feature is
 its own
 Fourier weight at that feature's phase, which needs no assumption about
-whether \(\Delta\eta=0.00972\) is a width or a standard deviation:
+the window's shape:
 \begin{equation}
   \mathcal C(k)=\frac{\big|\int\mathcal V(\eta)\,
       e^{\,\mathrm ikr_s(\eta)}\,\mathrm d\eta\big|}
