@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 r"""Generate the stamped CAMB and CLASS reference spectra for criterion 5b.
 
-    python scripts/make_reference_spectra.py
+    python scripts/make_reference_spectra.py                  v1.2.0's set, the photons alone
+    python scripts/make_reference_spectra.py --set v1.8.0     v1.8.0's set, the neutrinos
+
+**Two matched sets, one per route** (v1.8.0, sec:v180-test). Every comparison names its set:
+`v1.2.0` specialises both codes to the photons alone ($N_{\rm eff}=0$), the predecessor's
+routes and every record before v1.8.0; `v1.8.0` carries three massless neutrinos
+($N_{\rm eff}=3.044$, no massive species) as the released route now does. Everything else is
+the same in both: helium at $Y_{He}=0.245$ given explicitly, no reionisation, no lensing,
+no tensors.
 
 **Ring-fenced, and the fence is the point.** CAMB and CLASS are *not*
 dependencies of this bundle and must never become them: a reader reproducing F1
@@ -44,6 +52,7 @@ makes the band comparison meaningful at all.
 
 from __future__ import annotations
 
+import argparse
 import sys
 from datetime import date
 from pathlib import Path
@@ -57,15 +66,18 @@ from functions.background.flrw import (  # noqa: E402
     PLANCK_A_S,
     PLANCK_H,
     PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
     PLANCK_OMEGA_C_H2,
     PLANCK_Y_HE,
     OMEGA_GAMMA_H2,
+    N_EFF,
 )
 
-VERSION = "v1.2.0"
 L_MAX = 2500
+#: The matched sets: each one's massless neutrinos, and the bundle's background it matches.
+SETS = {"v1.2.0": 0.0, "v1.8.0": N_EFF}
 
 #: The bands criterion 5b reports in, duplicated from `tests/test_external_codes`
 #: so this script can be read alone. Only the acoustic band gates.
@@ -88,13 +100,13 @@ def band_difference(ell: np.ndarray, a: np.ndarray, b: np.ndarray,
     return float(np.max(np.abs(a[inside] / ra - b[inside] / rb) / (a[inside] / ra)))
 
 
-def camb_spectrum() -> tuple[np.ndarray, dict, str]:
+def camb_spectrum(n_eff: float) -> tuple[np.ndarray, dict, str]:
     import camb
 
     pars = camb.CAMBparams()
     pars.set_cosmology(
         H0=100.0 * PLANCK_H, ombh2=PLANCK_OMEGA_B_H2, omch2=PLANCK_OMEGA_C_H2,
-        tau=0.0, mnu=0.0, num_massive_neutrinos=0, nnu=0.0, YHe=PLANCK_Y_HE,
+        tau=0.0, mnu=0.0, num_massive_neutrinos=0, nnu=n_eff, YHe=PLANCK_Y_HE,
     )
     pars.InitPower.set_params(As=PLANCK_A_S, ns=PLANCK_N_S)
     pars.set_for_lmax(L_MAX, lens_potential_accuracy=0)
@@ -107,7 +119,7 @@ def camb_spectrum() -> tuple[np.ndarray, dict, str]:
                 if k in d}, camb.__version__
 
 
-def class_spectrum() -> tuple[np.ndarray, dict, str]:
+def class_spectrum(n_eff: float) -> tuple[np.ndarray, dict, str]:
     import classy
 
     cosmo = classy.Class()
@@ -115,7 +127,7 @@ def class_spectrum() -> tuple[np.ndarray, dict, str]:
         "output": "tCl", "lensing": "no", "l_max_scalars": L_MAX,
         "omega_b": PLANCK_OMEGA_B_H2, "omega_cdm": PLANCK_OMEGA_C_H2,
         "h": PLANCK_H, "A_s": PLANCK_A_S, "n_s": PLANCK_N_S,
-        "N_ncdm": 0, "N_ur": 0.0, "YHe": PLANCK_Y_HE,
+        "N_ncdm": 0, "N_ur": n_eff, "YHe": PLANCK_Y_HE,
         # NOT tau_reio = 0: CLASS fits z_reio to a target tau and cannot reach
         # zero, failing inside thermodynamics_solve. reio_none is the switch.
         "reio_parametrization": "reio_none",
@@ -131,9 +143,14 @@ def class_spectrum() -> tuple[np.ndarray, dict, str]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="the comparators' matched spectra")
+    ap.add_argument("--set", choices=sorted(SETS), default="v1.2.0", dest="version")
+    VERSION = ap.parse_args().version
+    n_eff = SETS[VERSION]
+    background = PLANCK_MODEL if n_eff else PLANCK_MODEL_PHOTONS
     try:
-        camb_cl, camb_derived, camb_version = camb_spectrum()
-        class_cl, class_derived, class_version = class_spectrum()
+        camb_cl, camb_derived, camb_version = camb_spectrum(n_eff)
+        class_cl, class_derived, class_version = class_spectrum(n_eff)
     except ImportError as exc:
         print(f"CAMB and/or CLASS are not installed ({exc}).")
         print("They are deliberately not dependencies of this bundle; the stamped")
@@ -150,7 +167,8 @@ def main() -> int:
         path = out / f"{name}-tt-{VERSION}.csv"
         with path.open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(f"# TT, unlensed scalar, muK^2, raw C_l. {name.upper()} "
-                     f"specialised to N_eff=0, no reionisation, no lensing.\n")
+                     f"specialised to N_eff={n_eff:g} (massless), no reionisation, "
+                     "no lensing.\n")
             fh.write("ell,cl_tt_muK2\n")
             for l, v in zip(ell, values):
                 fh.write(f"{int(l)},{v:.12e}\n")
@@ -177,10 +195,10 @@ def main() -> int:
         "## The specialisation",
         "",
         "Both codes are specialised **down** to what this bundle contains, so the",
-        "comparison is like for like. Massive neutrinos, massless neutrinos,",
-        "reionisation, lensing and tensors are all off; helium is on at",
-        f"`YHe = {PLANCK_Y_HE}`, given explicitly because CLASS's BBN interpolation",
-        "does not cover $N_{eff}=0$.",
+        "comparison is like for like. Massive neutrinos, reionisation, lensing and",
+        f"tensors are all off; massless neutrinos at $N_{{eff}}={n_eff:g}$, the set's own; helium",
+        f"is on at `YHe = {PLANCK_Y_HE}`, given explicitly (CLASS's BBN interpolation does",
+        "not cover $N_{eff}=0$, and one value serves both sets).",
         "",
         "| parameter | value |",
         "|---|---|",
@@ -190,22 +208,22 @@ def main() -> int:
         f"| `ns` | {PLANCK_N_S} |",
         f"| `As` | {PLANCK_A_S} |",
         f"| `YHe` | {PLANCK_Y_HE} |",
-        "| `N_eff` | 0 — CAMB `nnu=0`, CLASS `N_ur=0` |",
+        f"| `N_eff` | {n_eff:g}, massless — CAMB `nnu={n_eff:g}`, CLASS `N_ur={n_eff:g}` |",
         "| reionisation | CAMB `tau=0`; CLASS `reio_parametrization=reio_none` |",
         "",
         "## Derived parameters, and the independent check",
         "",
         "| quantity | CAMB | CLASS | this bundle |",
         "|---|---|---|---|",
-        f"| $z_*$ | {camb_derived.get('zstar', float('nan')):.2f} | "
+        f"| $z_\\ast$ | {camb_derived.get('zstar', float('nan')):.2f} | "
         f"{class_derived.get('z_rec', float('nan')):.2f} | — |",
-        f"| $r_s(z_*)$ [Mpc] | {camb_derived.get('rstar', float('nan')):.3f} | "
+        f"| $r_s(z_\\ast)$ [Mpc] | {camb_derived.get('rstar', float('nan')):.3f} | "
         f"{class_derived.get('rs_rec', float('nan')):.3f} | — |",
         f"| $z_{{eq}}$ | {camb_derived.get('zeq', float('nan')):.1f} | "
         f"{class_derived.get('z_eq', float('nan')):.1f} | "
-        f"**{PLANCK_MODEL.omega_m / PLANCK_MODEL.omega_r - 1:.1f}** |",
+        f"**{background.omega_m / background.omega_r - 1:.1f}** |",
         "",
-        f"`PLANCK_MODEL` reaches $z_{{eq}}$ independently: $\\Omega_\\gamma h^2 = "
+        f"The bundle's background reaches $z_{{eq}}$ independently: $\\Omega_\\gamma h^2 = "
         f"{OMEGA_GAMMA_H2:.6e}$ derived from $T_{{CMB}}=2.7255$ K and the physical",
         "constants, not quoted from either code. It lands on theirs.",
         "",

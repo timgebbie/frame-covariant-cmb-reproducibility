@@ -93,8 +93,10 @@ from scipy.interpolate import CubicSpline
 from functions.background.flrw import (
     CDM_MODEL,
     LCDM_MODEL,
+    LCDM_MODEL_PHOTONS,
     PLANCK_H,
     PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
     Background,
@@ -131,6 +133,23 @@ MODELS: dict[str, Model] = {
     "LCDM": Model(LCDM_MODEL, 0.0224, 0.7),
     "PLANCK": Model(PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H),
 }
+
+#: v1.7.0's backgrounds, the photons alone: the predecessor's routes and the
+#: controls (G-38's containment, the first of the two recorded steps). Named
+#: apart so nothing that iterates `MODELS` meets them.
+PHOTONS_ONLY: dict[str, Model] = {
+    "LCDM_PHOTONS": Model(LCDM_MODEL_PHOTONS, 0.0224, 0.7),
+    "PLANCK_PHOTONS": Model(PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H),
+}
+
+
+def model_spec(model: str) -> Model:
+    """A released background by name, or one of v1.7.0's photons-only controls."""
+    if model in MODELS:
+        return MODELS[model]
+    if model in PHOTONS_ONLY:
+        return PHOTONS_ONLY[model]
+    raise KeyError(f"no background {model!r}: one of {sorted(MODELS) + sorted(PHOTONS_ONLY)}")
 
 
 @dataclass(frozen=True)
@@ -238,6 +257,10 @@ class Certificate:
     #: $C_\ell$, over the $n_s$ envelope at `REFERENCE_A_S`. `None` where the
     #: transfer carries no lensing inputs to `REMAPPING_TOP`.
     lensing_interpolation: float | None = None
+    #: $\max_k|E(\eta_*)|$: the energy constraint, never integrated, at last scattering
+    #: on every mode, as a fraction of its terms (gate (m), G-42). `None` where no
+    #: mode reports one.
+    energy_constraint: float | None = None
 
 
 @dataclass(frozen=True)
@@ -421,13 +444,13 @@ class _Plan:
 def _plan(model, configuration, ells, k_max, lensing_ells, halves=False) -> _Plan:
     if halves and lensing_ells is None:
         raise ValueError("the lensing potential's halves need lensing_ells")
-    if model not in MODELS:
+    if model not in MODELS and model not in PHOTONS_ONLY:
         raise ValueError(f"{model!r} is not a background this release validates: "
-                         f"{sorted(MODELS)}")
+                         f"{sorted(MODELS)}, or v1.7.0's photons-only {sorted(PHOTONS_ONLY)}")
     if not isinstance(configuration, Configuration):
         raise TypeError("configuration must be a Configuration; RELEASED is the "
                         "released path")
-    spec = MODELS[model]
+    spec = model_spec(model)
     ell = _ells(ells, ELL_RANGE if lensing_ells is None else LENSING_L_RANGE)
     lens = None if lensing_ells is None else _ells(lensing_ells, LENSING_L_RANGE)
     k_max = float(k_max)
@@ -465,6 +488,7 @@ def _plan(model, configuration, ells, k_max, lensing_ells, halves=False) -> _Pla
 def _blocks(plan: _Plan) -> dict:
     blocks = {"newtonian": np.zeros((plan.ell.size, plan.k.size))}
     blocks["cdm"] = np.zeros_like(blocks["newtonian"])
+    blocks["constraints"] = np.full((1, plan.k.size), np.nan)
     if plan.lens is not None:
         blocks["lensing"] = np.zeros((plan.lens.size, plan.k.size))
     if plan.halves:
@@ -486,6 +510,7 @@ def _mode(plan: _Plan, j: int, blocks: dict) -> None:
             kj, env, source="paper 1", history=history)):
         sources, damping = _two_frame.line_of_sight_inputs(kj, coefficients, env)
         blocks[name][:, j] = three_slots(kernels, sources).transfer(damping)
+    blocks["constraints"][0, j] = float(getattr(history.solved, "energy_residual_star", np.nan))
     if plan.lens is not None:
         chi = eta_0 - env.eta
         weyl = (history.phi_a - history.phi_h) * plan.weight
@@ -516,6 +541,8 @@ def _certified(plan: _Plan, blocks: dict) -> Transfer:
             _interpolation_error(ell, newtonian, k, lens, blocks["lensing"],
                                  plan.spec.hubble_h)
             if lens is not None and _reaches(ell) and _reaches(lens) else None),
+        energy_constraint=(float(np.nanmax(np.abs(blocks["constraints"])))
+                           if np.any(np.isfinite(blocks["constraints"])) else None),
     )
     return Transfer(model=plan.model, configuration=plan.configuration, ell=_frozen(ell),
                     k=_frozen(k), values=_frozen(newtonian),
@@ -547,7 +574,7 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
     if keep < 8:
         raise ValueError("too few k modes to measure convergence on")
     power = primordial_power(k, n_s=n_s, amplitude=primordial_amplitude(
-        a_s, n_s, MODELS[transfer.model].hubble_h))
+        a_s, n_s, model_spec(transfer.model).hubble_h))
     computed = _quadrature(ell, k, values, power)
     cut = _quadrature(ell, k[:keep], values[:, :keep], power[:keep])
     change = np.abs(cut - computed) / np.maximum(np.abs(computed), 1e-300)
@@ -591,7 +618,7 @@ def spectrum(transfer: Transfer, *, a_s: float, n_s: float) -> Spectrum:
 
 def environment(model: str, configuration: Configuration, k_max: float):
     """The two-frame environment a transfer of `model` under `configuration` is computed in."""
-    spec = MODELS[model]
+    spec = model_spec(model)
     background = spec.background
     return _two_frame.build_environment(
         k_max, omega_m=background.omega_m, omega_lambda=background.omega_lambda,
@@ -627,7 +654,7 @@ def _ells(ells, bounds: tuple[int, int] = ELL_RANGE) -> np.ndarray:
 def _record(model: str, configuration: Configuration, ell: np.ndarray,
             k_max: float, n_k: int, recorded: dict, lens=None) -> dict:
     """Everything a transfer's numbers depend on beyond the code itself."""
-    spec = MODELS[model]
+    spec = model_spec(model)
     return {
         "model": model,
         "background": {name: getattr(spec.background, name, None)

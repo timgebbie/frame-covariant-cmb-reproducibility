@@ -110,6 +110,8 @@ CONDITION_K = np.arange(2.0, 401.0, 2.0)
 IDENTITY_EVERY = 75
 CSV_REL = ("diagnostics", "d44-line-of-sight-invariant-slots.csv")
 TXT_REL = ("diagnostics", f"d44-line-of-sight-invariant-slots-{VERSION}.txt")
+#: The comparators' set matched to this route (v1.8.0): CAMB and CLASS with N_eff = 3.044.
+REFERENCE_SET = "v1.8.0"
 PNG_REL = ("diagnostics", f"d44-line-of-sight-invariant-slots-{VERSION}.png")
 SUMMARY_REL = ("diagnostics", "d44-line-of-sight-invariant-slots-summary.csv")
 
@@ -452,10 +454,11 @@ def report(found: dict, stamp: str) -> int:
     say("   (c) is section 2-3's 'identity (c)' column, transfer level.")
 
     say()
-    say("CONTEXT, NOT TARGET: CAMB and CLASS maxima of D_l (same rule)")
+    say(f"CONTEXT, NOT TARGET: CAMB and CLASS maxima of D_l (same rule), their {REFERENCE_SET} set "
+        "(N_eff = 3.044, matched to this route)")
     for ref in ("camb", "class"):
         ell, cl = [], []
-        path = ROOT / "reference" / f"{ref}-tt-v1.2.0.csv"
+        path = ROOT / "reference" / f"{ref}-tt-{REFERENCE_SET}.csv"
         for r in csv.reader(path.open(encoding="utf-8")):
             if r and not r[0].startswith("#") and r[0] != "ell":
                 ell.append(int(r[0]))

@@ -461,11 +461,20 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     # Its parts checkpoint outside the tree; `--replot` refuses a stamp this tree
     # did not compute.
     ("D55 v1.7.0's seamless ladder", "scripts/diagnostic_d55_the_seamless_ladder.py --replot"),
-    # D56 is gate (x): Planck's production transfer, mode by mode, against v1.6.0's
-    # code recomputed on the same machine; T-222's modes listed with their moves.
-    # Its chunks run in the release's package; `--replot` refuses a stamp this
-    # tree did not compute.
-    ("D56 v1.7.0's containment against v1.6.0", "scripts/check_release_containment.py --replot"),
+    # v1.8.0 (sec:v180-test): the neutrinos on the released route. D57 is their start and
+    # the constraints they enter, G-39 to G-42 on Planck and LCDM, G-42 read from D52's
+    # certificates, so it follows D52. D58 is G-38, the released route with the neutrinos
+    # off against v1.7.0's code on Planck and LCDM, and the predecessor's records and
+    # Einstein-de Sitter's against v1.7.0's registered tables. D59 is G-44, both species'
+    # exits on D48's sample. D60 is G-43, the neutrinos' closure, with the two recorded
+    # steps on Planck. Their chunks run in the release's packages; `--replot` refuses a
+    # stamp this tree did not compute.
+    ("D57 v1.8.0's neutrinos' start", "scripts/diagnostic_d57_the_neutrinos_start.py --replot"),
+    ("D58 v1.8.0's containment, the neutrinos off",
+     "scripts/check_photons_only_containment.py --replot"),
+    ("D59 v1.8.0's exits of both species", "scripts/diagnostic_d59_the_neutrinos_exit.py --replot"),
+    ("D60 v1.8.0's neutrinos on Planck: the closure and two steps",
+     "scripts/diagnostic_d60_the_neutrinos_on_planck.py --replot"),
 ]
 
 

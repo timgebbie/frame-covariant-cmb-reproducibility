@@ -85,9 +85,10 @@ from functions.plotting.style import (  # noqa: E402
 #: the line-of-sight grid (T-191) moves every transfer at the 1e-3 level.
 VERSION = "v1.4.0"
 
-#: The external spectra's own stamp: the CAMB and CLASS runs of v1.2.0
-#: (`reference/REFERENCE-STAMP-v1.2.0.md`), which a new F9 does not rerun.
-REFERENCE_VERSION = "v1.2.0"
+#: The external spectra's own stamp, matched to F9's route (v1.8.0): the CAMB and CLASS runs
+#: with three massless neutrinos, $N_{\rm eff}=3.044$ (`reference/REFERENCE-STAMP-v1.8.0.md`),
+#: which a new F9 does not rerun. The photons-only set, v1.2.0, is the predecessor's routes'.
+REFERENCE_VERSION = "v1.8.0"
 
 #: Linear across the acoustic band, as `compare_criterion_5b.py` is and for the
 #: same reason: the peaks sit near 200, 410 and 610, and a logarithmic grid

@@ -273,18 +273,18 @@ def report(found: list[dict], stamp: str) -> int:
     first = [r for r in found if r["ordering"] == 1.0]
     second = [r for r in found if r["ordering"] == 2.0]
     gates = {
-        "(q) the drift is its target, the gradient through position": all(
+        "G-28 (q) the drift is its target, the gradient through position": all(
             r["q_position"] < TOLERANCE for r in first),
         "the negative control, counted twice, misses by the drift's size": all(
             r["negative"] > 1.0 - TOLERANCE for r in found),
-        "(r) each half is its own target, and the halves sum": all(
+        "G-29 (r) each half is its own target, and the halves sum": all(
             max(r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in first),
-        "(q) and (r) on the second ordering, the roles swapped (recommended)": (
+        "G-28 and G-29, (q) and (r), on the second ordering, the roles swapped (recommended)": (
             MODEL != "PLANCK" or bool(second)) and all(
             max(r["q_position"], r["r_a"], r["r_h"], r["r_sum"]) < TOLERANCE for r in second),
-        "(p) zero when a factor is zero; bilinear under scaling": all(
+        "G-27 (p) zero when a factor is zero; bilinear under scaling": all(
             r["p_zero"] == 1.0 and r["p_scale"] < 1e-12 for r in found),
-        "(v) the rows' truncation doubled": all(r["v_rows"] < TOLERANCE for r in found),
+        "G-33 (v) the rows' truncation doubled": all(r["v_rows"] < TOLERANCE for r in found),
         "the rows: (G.e) part zero, transverse part dF/dmu": all(
             r["rows_a"] == 0.0 and r["rows_b"] < 1e-6 for r in found),
     }

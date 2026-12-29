@@ -241,9 +241,9 @@ def report(found: list[dict], stamp: str) -> int:
     by = {i: [r for r in pairs if r["ordering"] == float(i)] for i in (1, 2)}
     base = [r for r in pairs if r["index"] == REFINED_PAIR]
     gates = {
-        "(s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit": all(
+        "G-30 (s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit": all(
             r["s"] < TOLERANCE for r in by[1]),
-        "(s) on the second ordering, the roles swapped": (MODEL != "PLANCK" or bool(by[2])) and all(
+        "G-30 (s) on the second ordering, the roles swapped": (MODEL != "PLANCK" or bool(by[2])) and all(
             r["s"] < TOLERANCE for r in by[2]),
         "the control: unrelabelled, it misses by the relabelling": all(
             r["control"] > 10.0 * TOLERANCE for r in pairs),

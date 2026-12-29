@@ -1019,7 +1019,7 @@ status = "index"
 note = """Exact integers, the spectrum's own (moved from F12's script, v1.7.0)."""
 
 [[grid]]
-key = "scripts/figure_f12_principal_figure.py::<inline:154>"
+key = "scripts/figure_f12_principal_figure.py::<inline:157>"
 what = "the simulated sky's pixel indices, for the deflection's arrows"
 status = "index"
 note = """Exact integers, the pixels' own."""
@@ -1061,7 +1061,7 @@ status = "index"
 note = """Exact integers; the parts cover every row once, or the assembly raises."""
 
 [[grid]]
-key = "scripts/diagnostic_d49_the_drift_control.py::<inline:152>"
+key = "scripts/diagnostic_d49_the_drift_control.py::<inline:153>"
 what = "the sky's rows, to check the parts cover them once each"
 status = "index"
 note = """Exact integers."""
@@ -1102,3 +1102,21 @@ status = "described"
 note = """Sets the half maximum the width is measured at. Read on ten times the points, the width moves
 by at most 5.7e-10 of itself, on Einstein-de Sitter; the crossings are found by root-finding on the
 spline between the samples that bracket them, not on any grid."""
+
+[[grid]]
+key = "scripts/diagnostic_d60_the_neutrinos_on_planck.py::multipole"
+what = "every multipole from 2 to the sample's top, the spectrum splined onto it for the acoustic maxima"
+status = "index"
+note = """Exact integers; the spline is the remapping's (`interface._every_multipole`)."""
+
+[[grid]]
+key = "scripts/diagnostic_d60_the_neutrinos_on_planck.py::every"
+what = "every multipole to 1000 and to 2000, the two steps' shares interpolated onto it for the accumulated delta chi^2"
+status = "index"
+note = """Exact integers; the shares are interpolated linearly between the temperature sample's multipoles, every 15th."""
+
+[[grid]]
+key = "scripts/diagnostic_d60_the_neutrinos_on_planck.py::<inline:194>"
+what = "every multipole to 1000 and to 2000, the sum's own index for the accumulated delta chi^2"
+status = "index"
+note = """Exact integers."""

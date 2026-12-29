@@ -50,9 +50,12 @@ CSV_REL = ("outputs", "f12-principal-figure.csv")
 D52_SCRIPT = ROOT / "scripts" / "diagnostic_d52_the_lensed_spectrum.py"
 D52_CSV = ROOT / "diagnostics" / "d52-the-lensed-spectrum.csv"
 D44_CSV = ROOT / "diagnostics" / "d44-line-of-sight-invariant-slots.csv"
-CAMB_TT = ROOT / "reference" / "camb-tt-v1.2.0.csv"
-CLASS_TT = ROOT / "reference" / "class-tt-v1.2.0.csv"
-CAMB_LENSING = ROOT / "reference" / "camb-lensing-v1.6.0.csv"
+#: The comparators' set matched to the released route (v1.8.0): three massless neutrinos,
+#: $N_{\rm eff}=3.044$, as the bundle carries them (`reference/REFERENCE-STAMP-v1.8.0.md`).
+REFERENCE_SET = "v1.8.0"
+CAMB_TT = ROOT / "reference" / f"camb-tt-{REFERENCE_SET}.csv"
+CLASS_TT = ROOT / "reference" / f"class-tt-{REFERENCE_SET}.csv"
+CAMB_LENSING = ROOT / "reference" / f"camb-lensing-{REFERENCE_SET}.csv"
 
 LENS, PHI_A, PHI_H = "#2a78d6", "#eb6834", "#1baf7a"      # validated set, light surface
 FLOOR = "#d6d5cf"                                        # the CAMB-CLASS band, darker than the grid

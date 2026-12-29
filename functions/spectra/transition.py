@@ -78,6 +78,7 @@ against it where tight coupling holds.
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
@@ -101,8 +102,11 @@ __all__ = [
     "READ_END",
     "SLIP_DERIVATIVES",
     "SWITCH",
+    "StartReadings",
+    "comoving_curvature",
     "read_end_scale_factor",
     "solve_transition",
+    "start_readings",
     "switch_scale_factor",
 ]
 
@@ -625,11 +629,7 @@ def solve_transition(
     a_i, a_star = float(a_of(eta_i)), float(a_of(eta_star))
     a_read_end = min(max(float(a_read_end), a_star), 1.0)
 
-    def kp_at(a):
-        kp, dkp = kappa_prime_at(a)
-        if isinstance(a, float):
-            return float(kp), float(dkp)
-        return np.asarray(kp, dtype=float), np.asarray(dkp, dtype=float)
+    kp_at = _as_kp(kappa_prime_at)
 
     def tight_rhs(x, y):
         a = math.exp(x)
@@ -814,11 +814,74 @@ def _start_with_neutrinos(mode, background, k, eta_i, phi_i, kp_at, slip_derivat
     y = np.concatenate((np.array([phi_h, 3.0 * d_t, v, -d_t, v, 3.0 * d_t]), nu))
     kp, dkp = kp_at(a)
     _, f = mode.tight(a, y, float(kp), float(dkp), slip_derivative)
-    o_r, o_m, o_l = mode.o_r / a**4, mode.o_m / a**3, mode.o_l
-    one_plus_w = (4.0 / 3.0 * o_r + o_m) / (o_r + o_m + o_l)
-    curvature = float(f["phi_h"]) + 2.0 / 3.0 * (float(f["phi_h_prime"]) / h
-                                                - float(f["phi_a"])) / one_plus_w
+    curvature = float(comoving_curvature(background, a, f["phi_a"], f["phi_h"], f["phi_h_prime"]))
     return y * (-1.5 * float(phi_i) / curvature)
+
+
+def _as_kp(kappa_prime_at: KappaPrime):
+    r"""$\kappa'(a)$ and its derivative as floats for a float, as arrays for an array."""
+    def kp_at(a):
+        kp, dkp = kappa_prime_at(a)
+        if isinstance(a, float):
+            return float(kp), float(dkp)
+        return np.asarray(kp, dtype=float), np.asarray(dkp, dtype=float)
+    return kp_at
+
+
+def comoving_curvature(background: Background, a, phi_a, phi_h, phi_h_prime):
+    r"""The comoving curvature $\mathcal R=\Phi_H+\tfrac23(\Phi_H'/\mathcal H-\Phi_A)/(1+w)$.
+
+    $w$ is the whole background's, the neutrinos and $\Lambda$ in it: the quantity
+    the start is normalised by (G-40c) and that G-41 carries through equality.
+    """
+    a = np.asarray(a, dtype=float)
+    o_r, o_m, o_l = background.omega_r / a**4, background.omega_m / a**3, background.omega_lambda
+    one_plus_w = (4.0 / 3.0 * o_r + o_m) / (o_r + o_m + o_l)
+    hubble = np.asarray(background.conformal_hubble(a), dtype=float)
+    return phi_h + 2.0 / 3.0 * (phi_h_prime / hubble - phi_a) / one_plus_w
+
+
+@dataclass(frozen=True)
+class StartReadings:
+    r"""One mode's start, read from the solver's own fields at $\eta_i$ (G-40a, G-40c)."""
+
+    k_com: float
+    eta_i: float
+    a_i: float
+    phi_a: float
+    phi_h: float
+    #: $(\Phi_A+\Phi_H)/\Phi_A$, against $-\tfrac25f_\nu$ outside the horizon.
+    stress: float
+    curvature: float
+    nu_2: float
+
+
+def start_readings(k_com: float, background: Background, *, eta_i: float,
+                   kappa_prime_at: KappaPrime, phi_i: float = 1.0, omega_b_h2: float = 0.0224,
+                   f_2: float = F2_ANISOTROPIC, ell_max: int = STEP_TWO_ELL_MAX,
+                   slip_derivative: str = "trajectory", nu_ell_max: int | None = None,
+                   neutrinos: str = "free") -> StartReadings:
+    r"""The start `solve_transition` makes, read without integrating.
+
+    The same `_Mode`, the same `_start_with_neutrinos` and the same `tight` fields as the
+    solve, so a reading here is the solve's start and not a second construction of it.
+    """
+    if not background.nu_fraction:
+        raise ValueError("the start's readings are the neutrinos' (sec:v180-test); "
+                         "this background carries none")
+    mode = _Mode(k_com, background, omega_b_h2, f_2, True, ell_max, background.eta_of_a,
+                 external=None, nu_ell_max=nu_ell_max, neutrinos=neutrinos)
+    kp_at = _as_kp(kappa_prime_at)
+    y = _start_with_neutrinos(mode, background, k_com, eta_i, phi_i, kp_at, slip_derivative)
+    a = float(background.a_of_eta(eta_i))
+    kp, dkp = kp_at(a)
+    _, f = mode.tight(a, y, float(kp), float(dkp), slip_derivative)
+    phi_a, phi_h = float(f["phi_a"]), float(f["phi_h"])
+    return StartReadings(
+        k_com=float(k_com), eta_i=float(eta_i), a_i=a, phi_a=phi_a, phi_h=phi_h,
+        stress=(phi_a + phi_h) / phi_a,
+        curvature=float(comoving_curvature(background, a, phi_a, phi_h, f["phi_h_prime"])),
+        nu_2=float(y[y.size - mode.nn + 2]) if mode.nn > 2 else 0.0)
 
 
 def _stiff_until(mode, kp_at, a_start, a_stop, ratio=None):

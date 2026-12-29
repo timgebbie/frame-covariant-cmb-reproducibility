@@ -72,6 +72,7 @@ from functions.spectra.potentials import (
 )
 from functions.spectra.radiation_era import SolvedMode, solve_mode
 from functions.spectra.transition import READ_END, read_end_scale_factor, solve_transition
+from functions.spectra.transition import start_readings as transition_start_readings
 from functions.spectra.transfer import (
     ANNALS_II_GAMMA,
     transfer_function,
@@ -85,6 +86,8 @@ __all__ = [
     "cl_cross",
     "coefficient_sets",
     "mode_history",
+    "solved_mode",
+    "start_readings",
     "transfer_by_rank",
 ]
 
@@ -623,6 +626,21 @@ def mode_history(k_com: float, env: TwoFrameEnvironment,
         shift=cdm_frame_shift(eta, phi_a, float(k_com), background=bg))
 
 
+def start_readings(k: float, env: TwoFrameEnvironment, eta_i: float | None = None):
+    r"""The released route's start for one mode, read at `eta_i` (G-40a, G-40c).
+
+    The solve's own start (`transition.start_readings`) with the environment's
+    recombination, baryons and closure, so it is the start `mode_history` integrates from.
+    """
+    if not solves_potential(env) or env.transition != "a5":
+        raise ValueError("the start's readings are the released route's (A-5, the solved potential)")
+    kappa_prime_at, _ = _kappa_prime_at(env, READ_END)
+    return transition_start_readings(
+        k, env.background, eta_i=float(env.eta_i if eta_i is None else eta_i),
+        kappa_prime_at=kappa_prime_at, phi_i=SOLVED_PHI_I, omega_b_h2=env.omega_b_h2,
+        f_2=env.f_2, nu_ell_max=env.nu_ell_max, neutrinos=env.neutrinos)
+
+
 def _kappa_prime_at(env: TwoFrameEnvironment, read_end: float = READ_END):
     r"""The environment's $\kappa'(a)$, built once per recombination history, and the read end.
 
@@ -644,6 +662,40 @@ def _kappa_prime_at(env: TwoFrameEnvironment, read_end: float = READ_END):
 _KAPPA_PRIME_AT: dict = {}
 
 
+def _transition_arguments(env: TwoFrameEnvironment, options: dict) -> tuple[dict, float]:
+    """The transition solve's arguments from the environment, and the read end.
+
+    One construction for `_transition_history` and `solved_mode`, so a mode read off the
+    environment's grid is the same solve. `options` reach the solve; two are the
+    environment's: `read_end` ((l) moves it: 1e-4 registered, 1e-5 its convergence) and
+    `eta_i` (G-39 starts the same mode earlier; the grid is unchanged).
+    """
+    options = dict(options)
+    kappa_prime_at, a_read_end = _kappa_prime_at(env, options.pop("read_end", READ_END))
+    common = dict(eta_i=float(options.pop("eta_i", env.eta_i)), eta_star=float(env.eta_star),
+                  kappa_prime_at=kappa_prime_at, a_read_end=a_read_end,
+                  omega_b_h2=env.omega_b_h2, f_2=env.f_2, **options)
+    if solves_potential(env):
+        common.update(phi_i=SOLVED_PHI_I, neutrinos=env.neutrinos, nu_ell_max=env.nu_ell_max)
+    elif common["eta_i"] != float(env.eta_i):
+        raise ValueError("an earlier start is the solved potential's (G-39): the handed "
+                         "potential's photons start where its history does")
+    return common, a_read_end
+
+
+def solved_mode(k: float, env: TwoFrameEnvironment, eta: np.ndarray, **options):
+    r"""The released route's solve for one mode, read on `eta` instead of the environment's grid.
+
+    The environment's grid begins after equality; the start's gates read the mode in the
+    radiation era (G-40b at $3a_i$, G-41 at $30a_{\rm eq}$), so they read it here, from the
+    one construction `mode_history` integrates.
+    """
+    if not solves_potential(env) or env.transition != "a5":
+        raise ValueError("a mode off the grid is the released route's (A-5, the solved potential)")
+    common, _ = _transition_arguments(env, options)
+    return solve_transition(k, env.background, np.asarray(eta, dtype=float), **common)
+
+
 def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHistory:
     r"""**A-5** (`sec:a5-construction`): one mode with the photons carried through the transition.
 
@@ -657,14 +709,9 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
     hierarchy is not held, and past the read end the photons supply no source.
     """
     eta, bg = env.eta, env.background
-    # (l) moves the read end: 1e-4 is registered, 1e-5 its convergence.
-    kappa_prime_at, a_read_end = _kappa_prime_at(env, options.pop("read_end", READ_END))
-    common = dict(eta_i=env.eta_i, eta_star=float(env.eta_star),
-                  kappa_prime_at=kappa_prime_at, a_read_end=a_read_end,
-                  omega_b_h2=env.omega_b_h2, f_2=env.f_2, **options)
+    common, a_read_end = _transition_arguments(env, options)
     if solves_potential(env):
-        mode = solve_transition(k, bg, eta, phi_i=SOLVED_PHI_I, neutrinos=env.neutrinos,
-                                nu_ell_max=env.nu_ell_max, **common)
+        mode = solve_transition(k, bg, eta, **common)
         phi_a, phi_h = mode.phi_a, mode.phi_h
         phi_a_prime, phi_h_prime = mode.phi_a_prime, mode.phi_h_prime
         shift = FrameShift(

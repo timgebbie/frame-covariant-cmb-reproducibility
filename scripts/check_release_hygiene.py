@@ -782,6 +782,11 @@ STAMPED_DOCUMENTS = (
 FROZEN = (
     "diagnostics/d15-f9-b-slot-repair.csv",
     "diagnostics/d37-f9-split-by-parts.csv",
+    # D56, gate (x) of v1.7.0 against v1.6.0's code: its question was v1.7.0's, and from
+    # v1.8.0 its released background carries the neutrinos, so it is not recomputed. The
+    # record stays as v1.7.0 wrote it, which the supplement's scoring cites; G-38 (D58) is
+    # v1.8.0's containment.
+    "diagnostics/d56-the-release-containment.csv",
 )
 
 #: **Frozen records written before stamps were.** D36 and D41 measured the (102)

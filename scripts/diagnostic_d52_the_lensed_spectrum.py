@@ -379,32 +379,32 @@ def report(rows, found, stamp: str) -> int:
     g = gates(rows, found)
     say(f"the lensing change, largest: {g['largest_change']:.2e} of C_l over l = 2 to 1000; "
         f"Delta C_l at every l to {TOP} is in the record (rows 'delta')")
-    say(f"(w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the "
+    say(f"G-34c (w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the "
         f"change by {g['w3']:.2e} of C_l; in (t1)'s measure {g['w3_t1']:.2e}, "
         f"{g['w3_t1'] / g['t1']:.2f} times (t1) (8/3 with one next order alone): (t1) bounds it")
-    say(f"(u) recorded: C^psi_L moves by {g['u_psi']:.1e} between the settings; the lensed "
+    say(f"G-32 (u) recorded: C^psi_L moves by {g['u_psi']:.1e} between the settings; the lensed "
         f"spectrum's change moves by {g['u_shift']:.1e} of C_l")
     if g.get("halves") is not None:
         say(f"the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by "
             f"{g['halves']:.1e} at most, L = 2 to {TOP}")
     say()
-    names = {"t1": "(t1) quartic, in D_l", "t2": "(t2) the variance is conserved",
-             "t3": "(t3) CAMB's correlation-function method on the same inputs",
-             "u": "(u) the two settings' changes, one C^psi", "v": "(v) the top raised by half",
-             "w1": "(w1) the interface against the direct route",
-             "w2": "(w2) Eq. (78) quadratic in A_s",
-             "s_production": "(s) production: the lensed spectrum in the two threadings"}
+    names = {"t1": "G-31a (t1) quartic, in D_l", "t2": "G-31b (t2) the variance is conserved",
+             "t3": "G-31c (t3) CAMB's correlation-function method on the same inputs",
+             "u": "G-32 (u) the two settings' changes, one C^psi", "v": "G-33 (v) the top raised by half",
+             "w1": "G-34a (w1) the interface against the direct route",
+             "w2": "G-34b (w2) Eq. (78) quadratic in A_s",
+             "s_production": "G-30 (s) production: the lensed spectrum in the two threadings"}
     if found.get("model") == "CDM":
         z = found["z2"]
-        say(f"(z2) the independent quadrature: {z['misses'][0]:.1e} at step {z['steps'][0]}, "
+        say(f"G-37b (z2) the independent quadrature: {z['misses'][0]:.1e} at step {z['steps'][0]}, "
             f"{z['misses'][1]:.1e} at {z['steps'][1]}; its two steps agree to {z['steps_agree']:.1e} "
             f"of the transfer's largest (the reference is converged below a hundredth of the gate); "
             f"chi_* = {z['chi_star']:.5f}; Phi_A + Phi_H today, at most {z['stress']:.1e} of Phi_A")
-        say("(z2) recorded, where the residual comes from: the transfer's own trapezoid in eta with "
+        say("G-37b (z2) recorded, where the residual comes from: the transfer's own trapezoid in eta with "
             "Phi_A held, at k = " + ", ".join(f"{k:.1f}" for k in z["modes"]) + ", misses the "
             "reference by " + ", ".join(f"{v:.1e} on {n}" for n, v in z["trapezoid"].items()))
-        names["z1"] = "(z1) Einstein-de Sitter: the halves' C^psi_L agree"
-        names["z2"] = "(z2) Einstein-de Sitter: the lensing transfer is its geometric integral"
+        names["z1"] = "G-37a (z1) Einstein-de Sitter: the halves' C^psi_L agree"
+        names["z2"] = "G-37b (z2) Einstein-de Sitter: the lensing transfer is its geometric integral"
     sound = True
     for key, name in names.items():
         value = g[key]

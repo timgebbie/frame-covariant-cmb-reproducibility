@@ -237,6 +237,9 @@ def report(found: dict, stamp: str) -> int:
                     if n != finest_parts)
         + f"; the parts sum to the shell to {found['primary_partition']:.1e}")
     steps = found["primary_steps"]
+    say("  between levels, each the largest difference over l between two successive levels' "
+        "records, as a share of C_l: the steps converge where they shrink, which the value at "
+        "the finest level need not yet show")
     say("  between levels: " + ", ".join(f"{a} to {b} parts {s:.1e}" for (a, b), s in zip(
         zip(sd.PARTS, sd.PARTS[1:]), steps)) + (
         "; converging" if all(x > y for x, y in zip(steps, steps[1:])) else "; NOT yet converging"))

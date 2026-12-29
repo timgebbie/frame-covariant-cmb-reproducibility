@@ -102,7 +102,7 @@ def main() -> int:
             same = np.array_equal(shape, theirs)
             worst = float(np.max(np.abs(shape - theirs) / np.abs(theirs)))
             sound &= same
-            print(f"{'PASS' if same else 'FAIL'}  (o) {model}, {frame}: the interface against "
+            print(f"{'PASS' if same else 'FAIL'}  G-26 (o) {model}, {frame}: the interface against "
                   f"F9's record, {'bit for bit' if same else f'differs by up to {worst:.1e}'}")
     return 0 if sound else 1
 

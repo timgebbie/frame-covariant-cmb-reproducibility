@@ -13679,3 +13679,48 @@ rank 384, 391 and 240; at the top rung its truncation was not tested, which is n
 failure of the control. The repair carries the Legendre coefficients $\beta_mt_m$ in
 `functions/spectra/drift_control.py` in place of $t_m$, and goes in with v1.8.0's
 regeneration, since it moves every stamp.
+
+## N-227 — The neutrinos' quadrupole carries the integration's error into the energy constraint
+
+Raised 2026-12-29, in v1.8.0's build. The first defect under the prefix N-, which
+continues T-'s numbers. With the neutrinos carried, the energy constraint at $\eta_\ast$
+on Planck's $k=30$ came out $1.4\times10^{-8}$ of its terms, against
+$3.2\times10^{-10}$ with the photons alone and gate (m)'s $10^{-9}$. It scaled with
+`rtol`, so it is integration error, which the momentum-constraint system amplifies
+by $a_{\rm eq}/a$ through the radiation era (T-194's mode); the neutrinos'
+quadrupole, integrated there, feeds $\Phi_A$ through the stress constraint. The
+tight-coupling stretch now runs at a hundredth of `rtol` when the neutrinos are
+carried (`functions/spectra/transition.py`), and the constraint is
+$6.6\times10^{-11}$, $8.8\times10^{-12}$ and $5.9\times10^{-12}$ at $k=30$, 300 and
+1500, below the photons' alone at each. The photons-only solve is unchanged, so G-38
+holds bit for bit.
+
+## N-228 — A second radiation species could be read as the photons
+
+Raised 2026-12-29, in v1.8.0's build. Every background before v1.8.0 had one
+radiation species, so code that took $\Omega_r$ for the photons' density was right.
+With the neutrinos in `PLANCK_MODEL` and `LCDM_MODEL` it would put their density
+into the photons' rows, silently. Two guards in
+`functions/spectra/two_frame.build_environment` close it: radiation beyond the
+photons' $\Omega_\gamma h^2$ is refused unless the neutrinos' share is named
+(`nu_fraction`), and a named share is refused on any route but the released one,
+the solved potential through A-5, where the neutrinos are carried (the PI's
+decision of 29 December). The predecessor's routes and every older record take
+v1.7.0's photons-only backgrounds, `PLANCK_MODEL_PHOTONS` and `LCDM_MODEL_PHOTONS`,
+by name; the held predecessor's solve refuses the neutrinos itself.
+
+## N-229 — At the edge of T-222's band the photons' exit passes its tolerance once the neutrinos are carried
+
+Raised 2026-12-30, in v1.8.0's build (D59). On the released route the transfer with both species
+leaving by the exit rule, against both kept in the constraints to $\eta_0$, is
+$1.68\times10^{-4}$ of its largest value at $k=5.407$ and $1.33\times10^{-4}$ at $k=5.072$ on Planck
+with the neutrinos, above $10^{-4}$; on v1.7.0's photons-only Planck the same $k=5.407$ is
+$9.45\times10^{-5}$, D48's (ii) worst at v1.7.0. Tighter tolerances move none of the three. Both
+modes sit just above T-222's band, where the exit window ends nearest $\eta_0$, so the defect is
+the rule's at that edge and not the neutrinos': a second species moves the band's edge and the
+mode that was within 6% of the tolerance passes it. Its effect is at $\ell\approx15$, far below
+cosmic variance there. G-44 as registered, the neutrinos' exit alone, passes at
+$6.7\times10^{-5}$ (P1-T's ruling of 30 December), and D59 records the comparison of both. The
+repair, both species kept to $\eta_0$ at the band's edge, moves those modes, so it is registered at
+v1.9.0 with its own containment; made now it would break G-38 on the photons-only backgrounds.
+The release notes state it as a limit.

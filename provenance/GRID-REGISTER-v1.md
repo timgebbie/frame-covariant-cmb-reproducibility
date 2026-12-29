@@ -21,7 +21,7 @@ being possible.
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 14 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 24 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 49 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 52 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -60,7 +60,7 @@ which ends where the drift's amplitude falls below 1e-3 of its largest.
 
 ### `k` — the k grid S24's transfer is computed on
 
-`functions/spectra/interface.py:606`, `np.linspace`
+`functions/spectra/interface.py:639`, `np.linspace`
 
 F9's grid as a call: linear from 0.05 to `k_max`, its count from
 `required_k_points(k_max, r_theta)` (T-56). Convergence is then measured on the
@@ -70,7 +70,7 @@ scale does even at l = 2.
 
 ### `multipole` — every multipole from 2 to the remapping's top, 2000, its inputs splined onto
 
-`functions/spectra/interface.py:698`, `np.arange`
+`functions/spectra/interface.py:731`, `np.arange`
 
 Exact integers; what is derived is the sampling they are splined from,
 `TEMPERATURE_SAMPLE` (every 15 above l = 40) and `LENSING_SAMPLE` (every 25), in
@@ -103,7 +103,7 @@ spanning a factor of two thousand in k, which is why no number is chosen.
 
 ### `eta` — the eta grid for the two-frame evaluation of (102): F2, F5, F7
 
-`functions/spectra/two_frame.py:390`, `np.linspace`
+`functions/spectra/two_frame.py:412`, `np.linspace`
 
 `required_n_eta(k_max, span)` when `n_eta is None`, which is how every
 figure calls it, and `check_k` RAISES when a caller asks for a mode the grid
@@ -113,7 +113,7 @@ nothing in the bundle does.
 
 ### `mode_eta` — one acoustic mode's integration grid on the (102) generic-u^a route
 
-`functions/spectra/two_frame.py:564`, `np.linspace`
+`functions/spectra/two_frame.py:587`, `np.linspace`
 
 The same construction as `pipeline.py::mode_eta` and in the same
 release, because **T-51 had one instance per route**: `pipeline.run`,
@@ -264,7 +264,7 @@ truncation.
 
 ### `k_com` — the k grid of D44's spectra
 
-`scripts/diagnostic_d44_the_line_of_sight_in_invariant_slots.py:180`, `np.linspace`
+`scripts/diagnostic_d44_the_line_of_sight_in_invariant_slots.py:182`, `np.linspace`
 
 F9's grid, from the same `required_k_points` per background (T-56), so
 the two instruments sample C_l alike and `required_k_points` raises where the
@@ -312,7 +312,7 @@ the last place a grid may be chosen by eye.
 
 ### `k_com` — the k grid F10's accumulation is integrated over
 
-`scripts/figure_f10_formation_surface.py:176`, `np.linspace`
+`scripts/figure_f10_formation_surface.py:179`, `np.linspace`
 
 `required_k_points(K_MAX, eta_0 - eta_*)`, K_MAX = 400 for F10 and
 1500 for F11 (`--radiation-era`), F9's. It was 300 when it matched D30, and
@@ -323,7 +323,7 @@ fails, so an aliased grid stops the artefact rather than appearing in it.
 
 ### `k_com` — the k grid the released angular spectrum is integrated on
 
-`scripts/figure_f9_acoustic_spectrum.py:159`, `np.linspace`
+`scripts/figure_f9_acoustic_spectrum.py:160`, `np.linspace`
 
 `required_k_points(1500, r_theta)`, per background because r_theta is.
 **Was `np.arange(0.05, 1500.0, np.pi/3)` until 2026-10-17** --- 0.96 samples
@@ -337,7 +337,7 @@ kernel read along the other axis.
 
 ### `u` — the panel division of the conformal-time integral eta(a)
 
-`functions/background/flrw.py:138`, `np.linspace`
+`functions/background/flrw.py:152`, `np.linspace`
 
 `n_panels=400`. **Converged to 8e-12**, measured 2026-10-15 over
 400 -> 3200 on both LCDM and PLANCK_MODEL: eta_0 moves by 1e-15 and a(eta_0/2)
@@ -374,7 +374,7 @@ there, so the slope is -2.
 
 ### `m` — the PSTF orders of the first-order field the drift's rows act on
 
-`functions/spectra/drift_control.py:174`, `np.arange`
+`functions/spectra/drift_control.py:190`, `np.arange`
 
 Truncated at k_T eta_0 + 60. D49's (v) doubles it: the control's field
 moves by at most 4.8e-11 of the drift's largest amplitude, and the rows' sum
@@ -403,7 +403,7 @@ three-slot transfer by at most 7e-10 of the mode's maximum, at k = 30, 400,
 
 ### `ell` — the multipoles of the photon hierarchy after eta_*, 0..ell_max
 
-`functions/spectra/radiation_era.py:262`, `np.arange`
+`functions/spectra/radiation_era.py:265`, `np.arange`
 
 An index array whose length is the truncation `STEP_TWO_ELL_MAX = 32`,
 closed by Ma and Bertschinger's free-streaming truncation. Measured on
@@ -502,7 +502,7 @@ printed at the three levels, as D50's late shells are.
 
 ### `grid` — the released potential handed to A-5's photons where Omega_r = 0: 400 geometric points from eta_i to the history's start, then 4000 uniform to eta_0
 
-`functions/spectra/two_frame.py:694`, `np.geomspace`
+`functions/spectra/two_frame.py:762`, `np.geomspace`
 
 Only Einstein-de Sitter reaches it, where the released potential is
 constant (D/a = 1) and the spline is exact. The potential the line of sight
@@ -546,7 +546,7 @@ damping tail resolved; F9 owns that and runs to 1000.
 
 ### `K_GRID` — the k grid D42 looks for the acoustic oscillation on
 
-`scripts/diagnostic_d42_does_the_source_oscillate_in_k.py:188`, `np.arange`
+`scripts/diagnostic_d42_does_the_source_oscillate_in_k.py:189`, `np.arange`
 
 `arange(2, 601, 1)`. The rule is the fit's: each acoustic window, one
 period 2 pi / r_s = 170.6 wide, must hold at least four samples per fitted
@@ -691,7 +691,7 @@ Sets the half maximum the width is measured at. Read on ten times the points, th
 by at most 5.7e-10 of itself, on Einstein-de Sitter; the crossings are found by root-finding on the
 spline between the samples that bracket them, not on any grid.
 
-## index — 49
+## index — 52
 
 ### `phase` — the i^ell phase factor
 
@@ -707,7 +707,7 @@ Consecutive integers. There is no resolution to get wrong.
 
 ### `ell` — the multipoles the control's amplitudes are read at
 
-`functions/spectra/drift_control.py:292`, `np.arange`
+`functions/spectra/drift_control.py:310`, `np.arange`
 
 Exact integers from 0 to the sky grid's own limit, n_theta - 1.
 
@@ -792,7 +792,7 @@ Indices into the interface's own grid of modes; a chunk takes every n-th.
 
 ### `diag` — the hierarchy's ranks l >= 3, which Thomson scattering empties at the full rate kappa'
 
-`functions/spectra/transition.py:315`, `np.arange`
+`functions/spectra/transition.py:419`, `np.arange`
 
 An index array into the transition's state, l = 3..ell_max: the diagonal
 entries -kappa' of eq:a5-hierarchy's rows above the quadrupole. ell_max is
@@ -869,15 +869,15 @@ the spectrum F9 draws. Each ell is an independent quadrature.
 F9's own ELLS, so gate (l) and the heights are read on the multipoles F9
 draws; l = 840 is on it. Each ell is an independent quadrature.
 
-### `<inline:152>` — the sky's rows, to check the parts cover them once each
+### `<inline:153>` — the sky's rows, to check the parts cover them once each
 
-`scripts/diagnostic_d49_the_drift_control.py:152`, `np.arange`
+`scripts/diagnostic_d49_the_drift_control.py:153`, `np.arange`
 
 Exact integers.
 
 ### `picked` — the sky's rows one part computes: every parts-th from part
 
-`scripts/diagnostic_d49_the_drift_control.py:114`, `np.arange`
+`scripts/diagnostic_d49_the_drift_control.py:115`, `np.arange`
 
 Exact integers; the parts cover every row once, or the assembly raises.
 
@@ -907,6 +907,24 @@ Indices into the transfer's own grid of modes.
 `scripts/diagnostic_d5_sachs_wolfe.py:56`, `np.arange`
 
 `arange(2, 21)` --- the criterion's own range, derived by `derive_ell_range.py` rather than chosen here.
+
+### `<inline:194>` — every multipole to 1000 and to 2000, the sum's own index for the accumulated delta chi^2
+
+`scripts/diagnostic_d60_the_neutrinos_on_planck.py:194`, `np.arange`
+
+Exact integers.
+
+### `every` — every multipole to 1000 and to 2000, the two steps' shares interpolated onto it for the accumulated delta chi^2
+
+`scripts/diagnostic_d60_the_neutrinos_on_planck.py:192`, `np.arange`
+
+Exact integers; the shares are interpolated linearly between the temperature sample's multipoles, every 15th.
+
+### `multipole` — every multipole from 2 to the sample's top, the spectrum splined onto it for the acoustic maxima
+
+`scripts/diagnostic_d60_the_neutrinos_on_planck.py:153`, `np.arange`
+
+Exact integers; the spline is the remapping's (`interface._every_multipole`).
 
 ### `ELLS` — the multipoles F10's surface is drawn over
 
@@ -940,7 +958,7 @@ level set that stopped at 0.90 could not show the thing the figure is for.
 
 ### `levels` — the filled contour levels of F10's panel (b) above 1, when the data go there
 
-`scripts/figure_f10_formation_surface.py:340`, `np.arange`
+`scripts/figure_f10_formation_surface.py:343`, `np.arange`
 
 `LEVELS` extended by `arange(1.05, top + 0.05, 0.05)`, where `top` is
 the largest $C_\ell(\eta)/C_\ell(\eta_0)$ on the surface. **Drawing levels,
@@ -951,7 +969,7 @@ panel's ceiling at 1 had hidden it. Equal to `LEVELS` when nothing exceeds 1.
 
 ### `post` — the conformal times F10 samples AFTER recombination
 
-`scripts/figure_f10_formation_surface.py:172`, `np.geomspace`
+`scripts/figure_f10_formation_surface.py:175`, `np.geomspace`
 
 `eta_* + geomspace(span*1e-4, span, N_SLICES-4)`, ten slices.
 Geometric because the visibility is narrow and a linear grid would put every
@@ -961,7 +979,7 @@ distinguishable and enough to read a progression.
 
 ### `pre` — the conformal times F10 samples ACROSS recombination
 
-`scripts/figure_f10_formation_surface.py:171`, `np.linspace`
+`scripts/figure_f10_formation_surface.py:174`, `np.linspace`
 
 `linspace(eta_floor, eta_star, 4)`. **Linear, not geometric, and
 deliberately so**: the PI asked for the autocorrelation *just before
@@ -972,28 +990,28 @@ with real accumulation rather than an empty panel. It SELECTS and does not
 compute --- the bulk is accumulated inside the released quadrature in one pass
 and interpolated onto these abscissae.
 
-### `<inline:154>` — the simulated sky's pixel indices, for the deflection's arrows
+### `<inline:157>` — the simulated sky's pixel indices, for the deflection's arrows
 
-`scripts/figure_f12_principal_figure.py:154`, `np.arange`
+`scripts/figure_f12_principal_figure.py:157`, `np.arange`
 
 Exact integers, the pixels' own.
 
 ### `Lc` — CAMB's lens multipoles drawn in (e), to 400
 
-`scripts/figure_f12_principal_figure.py:319`, `np.arange`
+`scripts/figure_f12_principal_figure.py:322`, `np.arange`
 
 Exact integers from 2 to 400, the panel's range.
 
 ### `dense` — the points the hybrid multipole axis draws its scale on
 
-`scripts/figure_f12_principal_figure.py:428`, `np.arange`
+`scripts/figure_f12_principal_figure.py:431`, `np.arange`
 
 The axis furniture of (a) and (b), logarithmic to 30 and linear above, as
 Planck draws it; no number is read from it.
 
 ### `ell` — the multipoles F12 draws, every one to the remapping's top
 
-`scripts/figure_f12_principal_figure.py:96`, `np.arange`
+`scripts/figure_f12_principal_figure.py:99`, `np.arange`
 
 Exact integers; the spectra on them are D52's samples splined as the interface
 splines the remapping's inputs.
@@ -1054,7 +1072,7 @@ Selection only, with the dipole prepended so the probe is on the figure.
 
 ### `ELLS` — the multipoles F9 is drawn at
 
-`scripts/figure_f9_acoustic_spectrum.py:97`, `np.arange`
+`scripts/figure_f9_acoustic_spectrum.py:98`, `np.arange`
 
 Linear at 30 across the acoustic band. Each ell is an independent
 quadrature, so this selects which points are drawn and changes no value ---
@@ -1066,7 +1084,7 @@ grid still constrains a claim, and this is the row that says so.*
 
 ### `ell` — the multipoles the stamped CAMB and CLASS spectra are written at
 
-`scripts/make_reference_spectra.py:144`, `np.arange`
+`scripts/make_reference_spectra.py:161`, `np.arange`
 
 Every integer 2..2000. The external codes return per-multipole values; nothing is interpolated.
 

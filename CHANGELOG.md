@@ -5,6 +5,62 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.8.0 in preparation
 
+### The neutrinos built, held for the regeneration
+
+- **The background carries them** (`functions/background/flrw.py`): `with_neutrinos` adds massless
+  neutrinos at $N_{\rm eff}=3.044$ to a background, keeping $\Omega_m$ and $h$ and closing the
+  curvature with $\Lambda$; `PLANCK_MODEL` and `LCDM_MODEL` carry them, so equality is at
+  $z=3402.9$ and 3513.6, and v1.7.0's photons-only backgrounds stay as `PLANCK_MODEL_PHOTONS` and
+  `LCDM_MODEL_PHOTONS`. CAMB and CLASS, given the same inputs, report $z_{\rm eq}=3402.9$.
+- **The transition's solve carries them** (`functions/spectra/transition.py`): their rows, the
+  photons' without the collision term and with the free-streaming closure at $\ell_{\max}=32$, or
+  their first two alone as a fluid (the recorded step); their monopole, dipole and quadrupole in
+  the constraints; the start exact on both constraints and normalised to $\mathcal R=-\tfrac53$
+  (`_start_with_neutrinos`); their exit after the photons', by the photons' rule on their own share.
+  Without the neutrinos their rows are absent and the solve is v1.7.0's bit for bit.
+- **The released route alone carries them** (the PI's decision of 29 December, N-228): the
+  environment refuses radiation beyond the photons unless the neutrinos' share is named, and
+  refuses a named share on any route but the solved potential through A-5. The held predecessor,
+  the released potential and every older record take the photons-only backgrounds by name.
+- **The tight stretch at a hundredth of `rtol`** when the neutrinos are carried (N-227), so the
+  energy constraint at $\eta_\ast$ stays below its photons-only level.
+- **The start read without integrating** (`transition.start_readings`, `two_frame.start_readings`)
+  and **a mode read off the environment's grid** (`two_frame.solved_mode`), from the one
+  construction of the solve's arguments, for the start's gates in the radiation era.
+- **The energy constraint on every production mode** is carried by the transfer's certificate
+  (`energy_constraint`), so G-42 is read from the production's own solve.
+- **T-226 repaired**: the drift rows from Legendre coefficients (`drift_control.legendre_coefficients`,
+  `drift_rows(..., legendre=True)`), finite at any truncation; D49 uses them, and they equal the
+  PSTF route to $10^{-12}$ where both are finite.
+
+### The gates' records
+
+- **D57**, the neutrinos' start and the constraints they enter: G-39 to G-42 on Planck and ΛCDM,
+  with the stress ratio through equality beside the photons'.
+- **D58**, G-38: the released route with the neutrinos off against v1.7.0's code, every mode of
+  Planck and ΛCDM, on one machine; and the predecessor's records and Einstein–de Sitter's against
+  v1.7.0's, their tables' digests at the tag registered in the script. Einstein–de Sitter's D49
+  is not among them: T-226's repair moves its arithmetic below $10^{-12}$.
+- **D59**, G-44 on D48's sample: the neutrinos' exit against them kept to $\eta_0$, as registered;
+  both species' exits against both kept recorded beside it, the released route's check of the
+  photons' exit (N-229 where it passes $10^{-4}$ at T-222's band edge).
+- **D60**, G-43, the neutrinos' closure from $\ell_{\max}=32$ to 48 on Planck, and the two recorded
+  steps: the photons alone to the neutrinos as a fluid, then to free streaming, each with its
+  $\Delta\chi^2$ and its acoustic maxima.
+- **D56's generator is retired** (`provenance/RETIRED-v1.md`): v1.7.0's containment against v1.6.0
+  is v1.7.0's question. Its record stays as a frozen record, which the supplement's scoring cites.
+- **D50** says what its steps between levels are: the largest difference over $\ell$ between two
+  successive levels' records.
+
+### The comparators, matched on each route
+
+- **Two sets** (`scripts/make_reference_spectra.py --set`, `scripts/make_lensing_reference.py
+  --set`): v1.2.0's and v1.6.0's with the photons alone, for the predecessor's routes, and
+  v1.8.0's with three massless neutrinos ($N_{\rm eff}=3.044$, no massive species, $Y_P=0.245$,
+  no reionisation), `reference/camb-tt-v1.8.0.csv`, `class-tt-v1.8.0.csv` and
+  `camb-lensing-v1.8.0.csv`, stamped in `REFERENCE-STAMP-v1.8.0.md` (CAMB 2.0.5, CLASS 3.4.5).
+  F9, F12 and D44 read v1.8.0's set and name it.
+
 ### Supplement v1.8.3 and the README: references in scientific form
 
 - **Papers are cited by author and year** in the supplement and in the README's prose; a gate or
