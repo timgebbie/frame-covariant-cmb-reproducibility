@@ -278,6 +278,11 @@ def title_failures(title):
     (*The test, scored*: the content says it is scored), no contrast
     (*Suppression, not truncation*), no parallel (*Two weights, two jobs*)
     and no count in place of naming its object (*Three repairs*).
+
+    And his of 29 December, two more: no label (*Criterion 5b's tolerance*,
+    *Finding T-17*) and no equation number (*The operation in (102)*) in a
+    heading, since the reader would have to look either up. Labels and
+    equation numbers are cited in the text.
     """
     ws = _words(title)
     bad = []
@@ -305,6 +310,11 @@ def title_failures(title):
     if re.match(r'(The\s+)?(one|two|three|four|five|six|seven|eight|nine|ten)'
                 r'\s+\w', plain, re.I):
         bad.append('a count in place of the object')
+    if (re.match(r'(Criterion|Criteria|Finding|Approximation|Gate|Score)\b', plain)
+            or re.search(r'\b[ABDGNT]-\d+[a-z]?\b', plain)):
+        bad.append('a label: name the physics, and cite the label in the text')
+    if re.search(r'\(\d+[a-z]?\)|\([A-J]\.?\d+\)|\bEqs?\.', plain):
+        bad.append('an equation number: name the physics, and cite the equation in the text')
     return bad
 
 
@@ -354,6 +364,16 @@ TITLE_EXEMPLARS = (
     ('Asserted, not gated', False),            # likewise
     ('Ungated assertions.', True),
     ('The almost-EGS bounds', True),
+    ("Criterion 5b's tolerance", False),       # the PI's rule of 29 December
+    ('Finding T-17.', False),
+    ('T-105 and T-107.', False),
+    ('The collision term and A-5.', False),
+    ('Underflow in the harmonic normalisation (T-17).', False),
+    ("B-8: the constant term of \\emph{Annals~II}'s (181).", False),
+    ('The operation in (102)', False),
+    ('The acoustic pair and Eq.~(154)', False),
+    ('Underflow in the harmonic normalisation.', True),
+    ('The weight outside the derivative', True),
     ('Markovianity and memory', True),
 )
 

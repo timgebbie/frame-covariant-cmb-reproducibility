@@ -5,6 +5,25 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.8.0 in preparation
 
+### Supplement v1.8.1: Appendix E, the local expansion rate
+
+- **Appendix E, *The local expansion rate: resolution, selection and depth*,** writes a local
+  estimate of the expansion rate in Paper 1's variables: the redshift between two endpoint
+  observers from the rate $\tfrac13\Theta+A_ae^a+\sigma_{ab}e^ae^b$ (Paper 1's Eq. (17)), its
+  ranks and a selection's moments, the threading's change as an endpoint term (Eq. (I9)), the
+  first-order kernel over depth and direction, where the unresolved scales enter (the source's and
+  the observer's endpoints, the latter Paper 1's frame question at the observer), and the condition
+  that a complete prediction does not depend on the resolution. It registers nothing and gives no
+  estimate of $H_0$.
+- **Paper 1's bibliography entry** names version 5 (v1.2.5), the source from v1.7.0, and version 4.
+- **The README's F2 row** names *Annals II*'s Appendix E, so it is not read as the supplement's.
+- **Headings name the physics, with no label and no equation number:** *Criterion 5b's tolerance* is
+  now *The tolerance between the two assembly orders*, *The operation in (102)* is *The weight outside
+  the derivative*, and *Annals II*'s (102) is named in headings as *the antecedent's integral*; 31
+  headings change, the labels and equation numbers moving into the text where it did not already
+  cite them. Check F gates both. The README's F3 section is headed *The almost-Friedmann–Lemaître
+  spectrum*.
+
 ### Supplement v1.8.0 and the README: v1.8.0-dev opens
 
 - **v1.7.0 is recorded as released,** and the v1.8.0-dev line is open: the neutrinos, massless

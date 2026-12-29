@@ -16,8 +16,8 @@ recorded. Every gate passes on all three backgrounds, and the finite map
 departs from Paper 1's closed form enough to matter above $\ell\simeq850$ on
 Planck and ΛCDM, where the production already lenses to all orders.
 
-Supplement: **v1.8.0** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.8.0.pdf`. The supplement has its own version line.
+Supplement: **v1.8.1** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.8.1.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -33,7 +33,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.8.0.pdf](SUPPLEMENTARY-MATERIAL-v1.8.0.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.8.1.pdf](SUPPLEMENTARY-MATERIAL-v1.8.1.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -689,7 +689,7 @@ shear itself is computed: `cdm_frame_shear` returns $\sigma$, $\dot\sigma$ and
 $\ddot\sigma$, and `tests/` holds Appendix G's $\dot\sigma$ against the Euler
 equation at $10^{-9}$. It does not yet enter the dynamics.
 
-## The almost-Friedmann–Lemaître spectrum, *Annals II*'s (186)
+## The almost-Friedmann–Lemaître spectrum
 
 ![F3 — the angular power spectrum of Annals II (186), computed by the mode route and by the covariant route](figures/f3-angular-spectrum-v1.0.0.png)
 
@@ -821,7 +821,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **F11** formation surface, the radiation era solved | v1.4.0's lead figure: F10 on the potential solved through the radiation era, to $\ell=910$. The late integrated Sachs–Wolfe term deposits a positive share at every multipole but $\ell\simeq520$ to $620$, where it takes back at most 0.1%: 20% of $C_2$ and 19% at $\ell=90$, and the cancellation F10 shows at $\ell=2$ to $25$ is gone; the $\eta_0$ column reproduces the full integral to $2.2\times10^{-14}$ | `v1.4.0` |
 | **F10** formation surface | $C_\ell(\eta)/C_\ell(\eta_0)$ on Planck, CDM frame, from the three slots. The late integrated Sachs–Wolfe term deposits 1 to 14% of today's $C_\ell$ above $\ell\simeq30$ and cancels 4 to 49% of it from $\ell=2$ to $25$, 33% at the quadrupole; the $\eta_0$ column reproduces the full integral to $2.0\times10^{-14}$. Drawn from (102), it showed no late power (T-128) | `v1.3.0` |
 | **F1** Appendix F match | criterion 1: the free-streaming chain against four external hierarchies in four conventions, two normalisations and two phase conventions, residuals below $10^{-13}$ | `v1.0.0` |
-| **F2** truncation convergence, both frames | Appendix E made quantitative, on (102). What a truncation discards falls off in $k$ at $\ell\simeq k\Delta\eta$; what it destroys, the shear and with it ranks 0 and 2, has no $\ell_{\max}$ in it: 0.06% at $\ell=2$ and 34% by $\ell=600$ under the printed weight (T-197). Footnote 29 (p. 365) holds: the cost is identically zero in the Newtonian frame, which has no shear to lose. The covariant sectors supply no excess at low $\ell$: their share is 0.03% at $\ell=4$ and grows with $\ell$ (T-31) | `v1.2.0` |
+| **F2** truncation convergence, both frames | *Annals II*'s Appendix E made quantitative, on (102). What a truncation discards falls off in $k$ at $\ell\simeq k\Delta\eta$; what it destroys, the shear and with it ranks 0 and 2, has no $\ell_{\max}$ in it: 0.06% at $\ell=2$ and 34% by $\ell=600$ under the printed weight (T-197). Footnote 29 (p. 365) holds: the cost is identically zero in the Newtonian frame, which has no shear to lose. The covariant sectors supply no excess at low $\ell$: their share is 0.03% at $\ell=4$ and grows with $\ell$ (T-31) | `v1.2.0` |
 | **F3** angular spectrum, both routes | criteria 3 and 4: (186) by the mode route and the covariant route, agreeing exactly since T-17 put the combined coefficients in $\mathbb Q$ | `v1.0.0` |
 | **F4** real-space correlation | the round trip $C_\ell\to C(\theta)\to C_\ell$, residual $1.24\times10^{-13}$ on ΛCDM, at 0.62 of the bound derived at each multipole, $N\varepsilon\kappa_\ell$ | `v1.0.0` |
 | **F5** source decomposition, two frames | (102) as built, decomposed by rank (S28). (102)'s frame disagreement is total: median 89%, worst 99.9% over $2\le\ell\le400$ (T-59); D44 measures the assembly that replaced it | `v1.2.0` |
@@ -1204,7 +1204,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.0.pdf](SUPPLEMENTARY-MATERIAL-v1.8.0.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.1.pdf](SUPPLEMENTARY-MATERIAL-v1.8.1.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

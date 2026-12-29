@@ -1,0 +1,179 @@
+% --------------------------------------------------------------------------
+% The local expansion rate against resolution, selection and depth.  A
+% formulation in Paper 1's variables (v1.2.5): no gate, no record, and no
+% estimate of H_0.  Equation numbers are Paper 1 v1.2.5's.
+\section{The local expansion rate: resolution, selection and depth}
+\label{sec:local-rate}
+
+A local estimate of the expansion rate is read from the redshifts and
+distances of sources at low redshift, with a selection over directions and a
+range of depths. A forward model for it resolves structure down to some
+physical scale $L$ and must treat what lies below $L$ as unresolved, so its
+estimate $\hat H_0$ and its theoretical uncertainty $\sigma_{H_0}$ are
+functions of $L$, of the selection's angular content $\ell$ and of the depth
+$z$. This appendix writes that dependence in Paper~1's variables. It
+registers nothing, computes nothing and gives no estimate of $H_0$, and
+nothing in the bundle's releases rests on it; its use here is that the
+redshift rate, the threading's change and the observer's own frame it needs
+are the ones the bundle already carries for the microwave background.
+
+\subsection{The resolution}
+
+The redshift of a photon and the distance of its source are fixed by the
+spacetime the photon crosses, so the data do not depend on $L$: $L$ labels
+the model, and it has to be supplied from outside the transport. Two
+constructions supply it, and they are different objects. A coarse-graining
+$\mathcal C_L$ maps a resolved solution of the exact equations to effective
+fields at resolution $L$: an effective congruence with its expansion
+$\Theta$, acceleration $A_a$, shear $\sigma_{ab}$ and vorticity
+$\omega_a$, and effective sources of stress, flux and exchange. Tensors
+survive it, so every channel of the redshift rate below is defined. A domain
+average \citep{Buchert2000} gives scalar averages over a domain of a chosen
+foliation, with its backreaction; it carries no acceleration or shear field,
+so it cannot supply the dipole and quadrupole channels, and its foliation is
+itself a choice of threading. A prediction at resolution $L$ states which it
+uses, and in which threading.
+
+\subsection{The redshift between two endpoints}
+
+Along a ray with $p^a=E(u^a+e^a)$, Paper~1's Eq.~(17)
+\citep{Gebbie2026Paper1} gives
+\begin{equation}
+  \frac{\mathrm dE}{\mathrm d\lambda}=-E^2\,\mathcal Z_u(e),\qquad
+  \mathcal Z_u(e)=\tfrac13\Theta+A_ae^a+\sigma_{ab}e^ae^b ,
+  \label{eq:local-rate}
+\end{equation}
+the rate that enters the Liouville operator of its Eq.~(20), and Eq.~(69) of
+\citet{MaartensGebbieEllis1999}. Here $e^a$ is the direction of propagation
+and $n^a=-e^a$ the observed direction. With $\mathrm dt_u=E\,\mathrm
+d\lambda$, and with observers of their own at the emitter and the receiver,
+\begin{equation}
+  1+z=\frac{\mathcal D_{\rm em}}{\mathcal D_{\rm obs}}
+  \exp\!\int_{\rm em}^{\rm obs}\mathcal Z_u\,\mathrm dt_u ,\qquad
+  \mathcal D=\tilde E/E=1-v_ae^a ,
+  \label{eq:local-redshift}
+\end{equation}
+the second by Paper~1's Eq.~(D1). The microwave background's temperature is
+this relation with the emitter on the last-scattering surface, and it is the
+rate the bundle's line of sight carries; a supernova host is the same
+relation with a nearer emitter.
+
+$\mathcal Z_u$ has ranks zero, one and two only, so the local Hubble law at
+first order in distance \citep{KristianSachs1966} has a monopole, a dipole
+and a quadrupole, and rank three first enters at second order in distance,
+through $e^ae^be^c\mathrm D_a\sigma_{bc}$. For a normalised selection
+$W(n,z)$ with moments $m^a=\langle n^a\rangle_W$ and
+$Q^{ab}=\langle n^{\langle a}n^{b\rangle}\rangle_W$, the shear being
+trace-free,
+\begin{equation}
+  \langle\mathcal Z_u\rangle_W=\tfrac13\Theta-A_am^a+\sigma_{ab}Q^{ab}.
+  \label{eq:local-selection}
+\end{equation}
+
+Under a change of threading, $\tilde u^a=u^a+v^a$ with $w=v_ae^a$, Paper~1's
+Eq.~(I9) gives
+\begin{equation}
+  \Delta\mathcal Z=\frac{\mathrm dw}{\mathrm dt}+Hw ,
+  \label{eq:local-thread}
+\end{equation}
+the $Hw$ coming from the change of clock, $\mathrm dt_{\tilde
+u}=(1-w)\,\mathrm dt_u$. The Doppler factor $\mathcal D=1-w$ absorbs it, so
+the integral of the change is an endpoint term and the redshift between two
+named endpoint observers is the same in every threading. The split of its
+anisotropy is not. In the Newtonian threading, $\tilde\sigma_{ab}=0$, it is
+an acceleration dipole with Doppler factors at both ends; in the CDM
+threading, $\tilde A_a=0$, it is a shear quadrupole with comoving endpoints.
+This is the lesson of gate (s) for the lensed sky: each threading's parts
+differ, and only their sum is the observable. A correction for peculiar
+velocities is the choice of a threading.
+
+Written in the threading $u_L$ resolved at $L$, the resolved rate integrates
+by \eqref{eq:local-thread} to the difference of the resolved flow between
+source and observer. Everything below $L$ enters through the endpoint
+factors: the source's and the observer's velocities relative to $u_L$, their
+potentials below $L$ as gravitational redshifts, and an integrated
+time-derivative term of Rees--Sciama type. At low redshift the leading
+perturbation of the distance is the Doppler convergence of the same source
+velocity, so the distance carries the same structure. At first order the
+small scales reach a local estimate through its endpoints.
+
+\subsection{The first-order null and the angular axis}
+
+In the CDM threading, at first order in the smallness parameters,
+$\mathcal Z_C-H=n^an^b\mathrm D_av_b=-fH\mu^2\delta$, with $v_a$ the CDM's
+velocity relative to the Newtonian threading, for a harmonic mode of the CDM
+density contrast $\delta$, with $\mu=\hat k\cdot n$ and $f$ that contrast's
+growth rate. A source at depth $r_i$ in direction $n_i$ returns
+$\delta\hat H_i/H=(Hr_i)^{-1}\int_0^{r_i}\delta\mathcal Z\,\mathrm dr$, so a
+sample with weights $q_i$ gives
+\begin{equation}
+  \frac{\delta\hat H}{H}=-f\int\!\frac{\mathrm d^3k}{(2\pi)^3}\,
+  F_L(k)\,\delta_{\mathbf k}\,G(\mathbf k),\qquad
+  G(\mathbf k)=\sum_iq_i\,\mu_i\,\frac{e^{\mathrm ikr_i\mu_i}-1}{\mathrm ikr_i},
+  \label{eq:local-kernel}
+\end{equation}
+with $F_L$ the resolution's filter, and its variance follows with the
+spectrum of $\delta$. In $G$ the exponential is the source's endpoint and
+the $-1$ the observer's: \eqref{eq:local-thread} in harmonic form. As
+$r_i\to0$, $G\to\langle\mu^2\rangle_W=\tfrac13+\hat k_a\hat k_bQ^{ab}$, which is
+\eqref{eq:local-selection}; on a complete, uniform sky
+$G=\langle j_1(kr)/(kr)\rangle_r$, which tends to $\tfrac13$ at small radius.
+
+For $kr\gg1$, $j_1(kr)/(kr)$ falls as $(kr)^{-2}$ and oscillates, and the
+average over depths suppresses it further. The resolved ray integral is
+therefore weighted away from modes much smaller than the sample's near edge,
+$k\gg1/r_{\min}$, whatever $L$ is, and the resolution matters to it only as
+$L$ approaches $r_{\min}$. Expanding $e^{\mathrm ikr\mu}$ in Legendre
+polynomials couples the selection's multipole $\ell$ to $j_{\ell\pm1}(kr)$,
+so angular structure at multipole $\ell$ and depth $r$ probes
+$k\simeq\ell/r$, the projection the line of sight makes for the microwave
+background. At fixed $\ell$ nearer sources reach smaller scales, and a
+sparse sample has window power at every $\ell$, so its near end is where the
+selection meets the matter's nonlinear regime.
+
+\subsection{The unresolved scales at the endpoints}
+
+The resolved ray integral is not where a theoretical error at small $L$
+hides, since its weight falls off for $k\gg1/r_{\min}$. The source endpoints
+are: each host's velocity relative to $u_L$ is unresolved by construction,
+and its budget as an incoherent dispersion per source is incomplete if host
+velocities are correlated through shared groups and clusters, are not
+Gaussian, depend on environment, or if the split between a reconstructed
+flow above $L$ and a dispersion below it counts a scale twice or leaves a
+gap. That term is weighted by $1/r$ and is largest at the near edge. So is
+the observer's endpoint: one velocity enters every source, weighted by $1/r$
+and by the selection's dipole $m^a$, and it is removed by taking the
+microwave background's dipole to be the observer's motion relative to the
+threading in which the hosts are at rest. That identification is the content
+of the test of \citet{EllisBaldwin1984}, and it is Paper~1's frame question
+asked at the observer; the exact relabelling it needs at the receiver,
+$\Pi_C(e_C)=\mathcal D^4\Pi_N(e_N)$, is the one v1.7.0 records on a patch
+(D54).
+
+A calculation at resolution $L$ carries four terms that the first-order
+budget omits, and they are left open here. Coarse-grained matter carries a
+velocity dispersion, so its energy frame is accelerated and the dipole
+channel $A_am^a$ reopens in the matter's threading. Vorticity does not enter
+the rate \eqref{eq:local-rate} but moves the rays' directions (Paper~1's
+Eqs.~(18) and (19)), and the CDM threading is single-valued only above shell
+crossing. Coarse-graining commutes neither with the evolution nor with the
+ray integral, and the residue moves the mean rather than adding scatter. And
+the observer is not a random point: it sits in a bound halo in a particular
+environment, which conditions the mean of the endpoint terms. Each needs a
+coarse-graining of the exact dynamics at resolution $L$, which this bundle
+does not compute.
+
+\subsection{Independence of the resolution}
+
+Because the observable does not depend on $L$, the resolved prediction and
+the unresolved budget must sum to a result that does not either:
+\begin{equation}
+  \frac{\partial}{\partial\ln L}\Big[\hat H_0^{\rm res}+b^{\rm unres}\Big]=0,
+  \qquad
+  \frac{\partial}{\partial\ln L}\Big[\sigma^2_{\rm res}+\sigma^2_{\rm unres}
+    +2\,\mathrm{cov}\Big]=0 ,
+  \label{eq:local-independence}
+\end{equation}
+at each $\ell$ and $z$. A total that varies with $L$ measures what the
+unresolved budget leaves out, so the dependence on resolution, which a
+forward model might plot as its result, is a test of the model.
