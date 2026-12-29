@@ -25,7 +25,7 @@ import pytest
 from functions.background.flrw import (
     CDM_MODEL,
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_OMEGA_B_H2,
 )
 from functions.spectra.decoupling import F2_ANISOTROPIC, F2_POLARISED
@@ -65,7 +65,7 @@ STEP_TWO = {
 
 
 def _planck(**options):
-    bg = PLANCK_MODEL
+    bg = PLANCK_MODEL_PHOTONS
     return build_environment(
         1500.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=shape_parameter(bg.omega_m, PLANCK_H),
@@ -189,7 +189,7 @@ def test_einstein_de_sitter_keeps_the_released_potential_under_a5():
 
 @pytest.mark.parametrize("omega_r, potential", [
     (0.0, "solved"),                      # Einstein-de Sitter: the released potential
-    (PLANCK_MODEL.omega_r, "released"),   # Planck, the released potential asked for (F10)
+    (PLANCK_MODEL_PHOTONS.omega_r, "released"),   # Planck, the released potential asked for (F10)
 ])
 def test_a5_starts_the_photons_where_the_predecessor_does(omega_r, potential):
     r"""A-5 changes the photons' passage through the transition and nothing before it (T-213).
@@ -203,7 +203,7 @@ def test_a5_starts_the_photons_where_the_predecessor_does(omega_r, potential):
     offset, $-\tfrac16\Phi_A(\eta_i)$, is a homogeneous solution of the driven
     pair and is carried outside the horizon unchanged.
     """
-    bg = PLANCK_MODEL if omega_r > 0.0 else CDM_MODEL
+    bg = PLANCK_MODEL_PHOTONS if omega_r > 0.0 else CDM_MODEL
     h = PLANCK_H if omega_r > 0.0 else 0.5
     held, a5 = (build_environment(
         400.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=omega_r,

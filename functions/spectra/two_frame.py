@@ -265,6 +265,11 @@ class TwoFrameEnvironment:
     #: collision term (T-206): the factor's coefficient $\tfrac45f_2^{-1}$ under
     #: `"held"`, and the hierarchy's and the fourth slot's under `"a5"`.
     f_2: float = F2_DEFAULT
+    #: The neutrinos' hierarchy under `"a5"` (v1.8.0): `"free"`, or `"fluid"` with
+    #: their rows from $\ell=2$ absent (the recorded first step), closed at
+    #: `nu_ell_max` (G-43 raises it). Without neutrinos in the background, unread.
+    neutrinos: str = "free"
+    nu_ell_max: int = 32
     #: The tabulated $r_s(\eta)$ from the big bang, and the single reference
     #: $\Phi_A$ is normalised at. `None` only on an environment built before
     #: these existed, which nothing now does.
@@ -347,6 +352,8 @@ def build_environment(
     potential: str = "released",
     transition: str = "held",
     nu_fraction: float = 0.0,
+    neutrinos: str = "free",
+    nu_ell_max: int = 32,
 ) -> TwoFrameEnvironment:
     r"""The $k$-independent half: background, recombination, potentials.
 
@@ -362,6 +369,10 @@ def build_environment(
     if float(nu_fraction) == 0.0 and float(omega_r) > photons_only * (1.0 + 1e-9):
         raise ValueError(f"omega_r = {omega_r} is above the photons' {photons_only} at "
                          f"h = {hubble_h}: name the neutrinos' share, nu_fraction")
+    if float(nu_fraction) != 0.0 and (str(potential) != "solved" or str(transition) != "a5"):
+        raise ValueError("the neutrinos are carried on the released route alone, the solved "
+                         "potential through A-5: the predecessors' routes are photons-only "
+                         "(v1.8.0, the PI's decision of 29 December)")
     background = Background(omega_m=omega_m, omega_lambda=omega_lambda,
                             omega_r=omega_r, nu_fraction=float(nu_fraction))
     # T-108: the background's own h, named at the call site rather than left
@@ -455,6 +466,7 @@ def build_environment(
         hubble_h=float(hubble_h), apply_transfer=bool(apply_transfer),
         damping_k=float(k_d(eta_star)), omega_b_h2=omega_b_h2,
         transition=str(transition), f_2=float(f_2),
+        neutrinos=str(neutrinos), nu_ell_max=int(nu_ell_max),
     )
 
 
@@ -651,7 +663,8 @@ def _transition_history(k: float, env: TwoFrameEnvironment, **options) -> ModeHi
                   kappa_prime_at=kappa_prime_at, a_read_end=a_read_end,
                   omega_b_h2=env.omega_b_h2, f_2=env.f_2, **options)
     if solves_potential(env):
-        mode = solve_transition(k, bg, eta, phi_i=SOLVED_PHI_I, **common)
+        mode = solve_transition(k, bg, eta, phi_i=SOLVED_PHI_I, neutrinos=env.neutrinos,
+                                nu_ell_max=env.nu_ell_max, **common)
         phi_a, phi_h = mode.phi_a, mode.phi_h
         phi_a_prime, phi_h_prime = mode.phi_a_prime, mode.phi_h_prime
         shift = FrameShift(

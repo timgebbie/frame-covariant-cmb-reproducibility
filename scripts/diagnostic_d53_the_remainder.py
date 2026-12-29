@@ -94,7 +94,7 @@ def environment():
     model = s24.MODELS["PLANCK"]
     bg = model.background
     return two_frame.build_environment(
-        ENV_K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        ENV_K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=model.omega_b_h2, transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential="solved", transition="a5")

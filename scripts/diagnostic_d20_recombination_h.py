@@ -49,7 +49,7 @@ SLUG = "d20-recombination-h"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, LCDM_MODEL, PLANCK_MODEL, PLANCK_H, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, LCDM_MODEL_PHOTONS, PLANCK_MODEL_PHOTONS, PLANCK_H, PLANCK_OMEGA_B_H2)
 from functions.spectra import decoupling as D  # noqa: E402
 from functions.spectra.two_frame import build_environment  # noqa: E402
 from functions.spectra.acoustic import sound_horizon_from_zero  # noqa: E402
@@ -59,8 +59,8 @@ CAMB_Z_STAR = 1088.5
 CAMB_FIRST_PEAK = 206.0
 
 MODELS = (("EdS", CDM_MODEL, 0.0224, 0.5),
-          ("LCDM", LCDM_MODEL, 0.0224, 0.7),
-          ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H))
+          ("LCDM", LCDM_MODEL_PHOTONS, 0.0224, 0.7),
+          ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H))
 
 
 def _measure(bg, obh2, h, mode):

@@ -4,7 +4,7 @@ r"""D32 --- P1-T's one-run discriminator for B-17 (i). Does the late ISW come ba
 **Specified by P1-T 2026-10-25T05:48Z, pre-registered here before it runs.**
 
 T-128 measured that the late share is `0.0000` on all three backgrounds, where
-$\Lambda$CDM and `PLANCK_MODEL` require $\mathcal O(0.1)$ and Einstein--de
+$\Lambda$CDM and `PLANCK_MODEL_PHOTONS` require $\mathcal O(0.1)$ and Einstein--de
 Sitter requires exactly zero. That is *consistent with* discrepancy (i) --- the
 bulk bracket riding at $\mathcal V\mathcal D$ where the exact by-parts wants
 $W$ --- and consistent with is not established.
@@ -81,7 +81,7 @@ SLUG = "d32-isw-discriminator"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, LCDM_MODEL, PLANCK_H, PLANCK_MODEL, PLANCK_N_S,
+    CDM_MODEL, LCDM_MODEL_PHOTONS, PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_N_S,
     PLANCK_OMEGA_B_H2)
 from functions.spectra import coefficients as _co  # noqa: E402
 from functions.spectra import two_frame as _tf  # noqa: E402
@@ -116,8 +116,8 @@ FRAMES = ("newtonian", "cdm")
 
 BACKGROUNDS = [
     ("EdS   (CDM_MODEL)", CDM_MODEL, 0.0224, 0.5, 0.48),
-    ("LCDM", LCDM_MODEL, 0.0224, 0.5, 0.48),
-    ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H, None),
+    ("LCDM", LCDM_MODEL_PHOTONS, 0.0224, 0.5, 0.48),
+    ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H, None),
 ]
 
 #: The control lattice. The released row is run every time and is NOT a

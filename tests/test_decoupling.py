@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL
+from functions.background.flrw import CDM_MODEL, LCDM_MODEL_PHOTONS
 from functions.spectra.decoupling import (
     RecombinationHistory,
     Weighting,
@@ -23,7 +23,7 @@ from functions.spectra.decoupling import (
 
 @pytest.fixture(scope="module")
 def history() -> RecombinationHistory:
-    return RecombinationHistory.build(LCDM_MODEL)
+    return RecombinationHistory.build(LCDM_MODEL_PHOTONS)
 
 
 # ---------------------------------------------------------------------------
@@ -160,7 +160,7 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
         diffusion_scale,
         quadrupole_from_f2,
     )
-    from functions.background.flrw import PLANCK_MODEL, PLANCK_OMEGA_B_H2
+    from functions.background.flrw import PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2
 
     # The paper's three values, as exact rationals where they are exact.
     assert F2_TIGHT_COUPLING == 1.0
@@ -185,11 +185,11 @@ def test_the_damping_uses_dif_damp_correct_and_f2_reaches_all_three_coefficients
 
     # And it moves k_D by the amount T-39 measured (619.92 -> 536.87 before
     # T-108 raised kappa'; 642.14 -> 556.11 after; 643.18 -> 557.01 since the
-    # recombination grid went to 8000) on PLANCK_MODEL, a factor of 0.866.
+    # recombination grid went to 8000) on PLANCK_MODEL_PHOTONS, a factor of 0.866.
     # **The ratio is what T-39 is about and it has not moved across any of
     # the three**: 0.8660 at every pinning, to four figures. The pins move
     # with the rate; the factor is the finding.
-    history = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=PLANCK_OMEGA_B_H2)
+    history = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=PLANCK_OMEGA_B_H2)
     zero = np.zeros_like(history.eta)
     tight = float(diffusion_scale(history, r_of_eta=zero,
                                   f_2=F2_TIGHT_COUPLING)(history.eta_star))
@@ -239,9 +239,9 @@ def test_t191_one_kappa_makes_the_visibility_the_derivative_of_the_opacity():
     before v1.4.0, froze the recombination grid's own trapezoid bias into
     every finer grid --- $8.6\times10^{-4}$ on Planck at any step.
     """
-    from functions.background.flrw import PLANCK_MODEL, PLANCK_OMEGA_B_H2
+    from functions.background.flrw import PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2
 
-    history = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=PLANCK_OMEGA_B_H2)
+    history = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=PLANCK_OMEGA_B_H2)
     kp, op, vi = history.weights_on(history.eta)
     assert np.array_equal(kp, history.kappa_prime)
     assert np.array_equal(op, history.opacity)

@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 from scipy.integrate import quad, solve_ivp
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL, PLANCK_MODEL
+from functions.background.flrw import CDM_MODEL, LCDM_MODEL_PHOTONS, PLANCK_MODEL_PHOTONS
 from functions.spectra.acoustic import baryon_photon_ratio, common_start_eta
 from functions.spectra.decoupling import RecombinationHistory
 from functions.spectra.radiation_era import (
@@ -39,9 +39,9 @@ K_MAX = 1500.0
 
 @pytest.fixture(scope="module")
 def planck():
-    rec = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=0.0224, h=0.674)
-    eta_i = common_start_eta(PLANCK_MODEL, K_MAX)
-    return PLANCK_MODEL, eta_i, float(rec.eta_star)
+    rec = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=0.0224, h=0.674)
+    eta_i = common_start_eta(PLANCK_MODEL_PHOTONS, K_MAX)
+    return PLANCK_MODEL_PHOTONS, eta_i, float(rec.eta_star)
 
 
 @pytest.fixture(scope="module")
@@ -54,10 +54,10 @@ def planck_as_registered():
     eta_* to 1e-8, which `planck` checks; the registered numbers are checked
     where they were registered.
     """
-    rec = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=0.0224, h=0.674,
+    rec = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=0.0224, h=0.674,
                                      y_he=0.0)
-    eta_i = common_start_eta(PLANCK_MODEL, K_MAX)
-    return PLANCK_MODEL, eta_i, float(rec.eta_star)
+    eta_i = common_start_eta(PLANCK_MODEL_PHOTONS, K_MAX)
+    return PLANCK_MODEL_PHOTONS, eta_i, float(rec.eta_star)
 
 
 def _solve(background, eta_i, eta_star, k, eta=None, **kw):
@@ -173,7 +173,7 @@ def test_g1_the_solve_is_d_over_a_where_omega_r_vanishes(background):
     """(g1): baryons as dust, no radiation, the solve equals D/a to 1e-10.
 
     On Einstein--de Sitter alone since v1.5.0's second step, which gives
-    `LCDM_MODEL` its photons (sec:a5-construction).
+    `LCDM_MODEL_PHOTONS` its photons (sec:a5-construction).
     """
     rec = RecombinationHistory.build(background, omega_b_h2=0.0224, h=0.674)
     eta_i = common_start_eta(background, K_MAX)
@@ -190,7 +190,7 @@ def test_g2_the_wiring_cannot_move_a_background_without_radiation(background):
 
     Restated at v1.5.0 (sec:a5-construction): Einstein--de Sitter keeps the
     released potential bit for bit, and its spectrum moves by helium and A-5
-    alone. `LCDM_MODEL` carries its photons since the second step.
+    alone. `LCDM_MODEL_PHOTONS` carries its photons since the second step.
     """
     kw = dict(omega_m=background.omega_m, omega_lambda=background.omega_lambda,
               omega_r=0.0, acoustic_start="radiation era", line_of_sight_weight="printed")
@@ -308,8 +308,8 @@ def test_the_hierarchy_is_closed_far_enough(planck):
 @pytest.fixture(scope="module")
 def solved_planck():
     return build_environment(
-        60.0, omega_m=PLANCK_MODEL.omega_m, omega_lambda=PLANCK_MODEL.omega_lambda,
-        omega_r=PLANCK_MODEL.omega_r, omega_b_h2=0.02237, hubble_h=0.6736,
+        60.0, omega_m=PLANCK_MODEL_PHOTONS.omega_m, omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda,
+        omega_r=PLANCK_MODEL_PHOTONS.omega_r, omega_b_h2=0.02237, hubble_h=0.6736,
         line_of_sight_weight="printed", acoustic_start="radiation era",
         potential="solved")
 

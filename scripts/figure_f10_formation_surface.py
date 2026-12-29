@@ -72,7 +72,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from functions.background.flrw import (  # noqa: E402
-    PLANCK_H, PLANCK_MODEL, PLANCK_N_S, PLANCK_OMEGA_B_H2)
+    PLANCK_H, PLANCK_MODEL, PLANCK_MODEL_PHOTONS, PLANCK_N_S, PLANCK_OMEGA_B_H2)
 from functions.plotting.style import (  # noqa: E402
     INK, SERIES, SERIES_DASH, save_figure, use_house_style)
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
@@ -155,11 +155,14 @@ NAMED = ("just before decoupling", "at decoupling", "after decoupling")
 
 def _accumulate():
     r"""$C_\ell$ at every slice, for both frames. One pass in $k$."""
+    # F11, on the released route, carries the neutrinos (v1.8.0); F10's released
+    # potential is a predecessor's route and stays on v1.7.0's photons-only Planck.
+    bg = PLANCK_MODEL if POTENTIAL == "solved" else PLANCK_MODEL_PHOTONS
     env = build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=bg.omega_m,
+        omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=PLANCK_OMEGA_B_H2,
-        transfer_gamma=shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H),
+        transfer_gamma=shape_parameter(bg.omega_m, PLANCK_H),
         hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential=POTENTIAL, transition="a5")
     eta_star, eta_0 = float(env.eta_star), float(env.background.eta_0)

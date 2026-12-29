@@ -142,12 +142,16 @@ class Configuration:
     acoustic_start: str
     potential: str
     transition: str
+    #: The neutrinos' hierarchy (v1.8.0): "free", or "fluid" (the recorded first
+    #: step), closed at `nu_ell_max`; unread on a background without them.
+    neutrinos: str
+    nu_ell_max: int
 
 
 #: The released path, as F9 computes it.
 RELEASED = Configuration(f_2=_decoupling.F2_DEFAULT, line_of_sight_weight="printed",
                          acoustic_start="radiation era", potential="solved",
-                         transition="a5")
+                         transition="a5", neutrinos="free", nu_ell_max=32)
 
 #: The multipoles this release computes and compares: F9's range, criterion 5b's.
 ELL_RANGE = (2, 1000)
@@ -597,7 +601,8 @@ def environment(model: str, configuration: Configuration, k_max: float):
         hubble_h=spec.hubble_h, f_2=configuration.f_2,
         line_of_sight_weight=configuration.line_of_sight_weight,
         acoustic_start=configuration.acoustic_start,
-        potential=configuration.potential, transition=configuration.transition)
+        potential=configuration.potential, transition=configuration.transition,
+        neutrinos=configuration.neutrinos, nu_ell_max=configuration.nu_ell_max)
 
 
 def mode_grid(env, k_max: float) -> np.ndarray:

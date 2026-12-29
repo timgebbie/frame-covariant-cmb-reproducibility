@@ -25,7 +25,7 @@ from scipy.integrate import quad
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
-from functions.background.flrw import PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2
+from functions.background.flrw import PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2
 from functions.spectra.acoustic import baryon_photon_ratio, common_start_eta
 from functions.spectra.decoupling import (
     F2_ANISOTROPIC,
@@ -67,9 +67,9 @@ RESTATED_EXPONENTS = {
 
 @pytest.fixture(scope="module")
 def planck():
-    rec = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=PLANCK_OMEGA_B_H2, h=PLANCK_H)
-    eta_i = common_start_eta(PLANCK_MODEL, K_MAX)
-    return PLANCK_MODEL, rec, eta_i, float(rec.eta_star), rec.kappa_prime_at()
+    rec = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=PLANCK_OMEGA_B_H2, h=PLANCK_H)
+    eta_i = common_start_eta(PLANCK_MODEL_PHOTONS, K_MAX)
+    return PLANCK_MODEL_PHOTONS, rec, eta_i, float(rec.eta_star), rec.kappa_prime_at()
 
 
 def _epoch(bg, kappa_prime_at, k, eta_star, x=0.1):

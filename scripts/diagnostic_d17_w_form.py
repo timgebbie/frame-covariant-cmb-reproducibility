@@ -62,7 +62,7 @@ SLUG = "d17-w-form"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, PLANCK_MODEL, PLANCK_H, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_MODEL_PHOTONS, PLANCK_H, PLANCK_OMEGA_B_H2)
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.coefficients import _solved_match  # noqa: E402
 from functions.spectra.integral_solution import integral_solution  # noqa: E402
@@ -160,7 +160,7 @@ def _report() -> None:
     print(f"  sigma from _solved_match(): p0 = {p0:.6g}, p1 = {p1:.6g}, "
           f"p2 = {p2:.6g}\n")
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
-                               ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
+                               ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H)):
         env = build_environment(400.0, omega_m=bg.omega_m,
                                 omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
                                 omega_b_h2=obh2, hubble_h=h,

@@ -25,7 +25,7 @@ def env():
     model = s24.MODELS["PLANCK"]
     bg = model.background
     return two_frame.build_environment(
-        16.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        16.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=model.omega_b_h2, transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential="solved", transition="a5")
@@ -141,3 +141,22 @@ def test_r_the_halves_carry_their_signs(env, built):
     for h in ("A", "H"):
         target = dc.target_sky(SMALL, grid, env, lens=halves[h], bracket=bracket)
         assert np.max(np.abs(fields[h] - target)) < 1e-6 * scale
+
+
+def test_the_legendre_route_is_the_pstf_route_and_holds_where_it_overflows():
+    """T-226: the rows from c_m = beta_m t_m equal the PSTF rows where both are finite,
+    and stay finite at 1700 rows, where 1/beta_m has overflowed (from m = 1030)."""
+    x, w = np.polynomial.legendre.leggauss(240)
+    field = np.exp(1j * 37.0 * x)[:, None] * np.array([1.0, 0.3])[None, :]
+    mu = np.linspace(-0.9, 0.9, 7)
+    pstf = dc.drift_rows(dc.multipole_amplitudes(field, x, w, 200), mu)
+    leg = dc.drift_rows(dc.legendre_coefficients(field, x, w, 200), mu, legendre=True)
+    for p_rows, l_rows in zip(pstf, leg):
+        assert np.max(np.abs(p_rows - l_rows)) <= 1e-12 * np.max(np.abs(p_rows))
+    x, w = np.polynomial.legendre.leggauss(1740)
+    field = np.exp(1j * 37.0 * x)[:, None]
+    big = dc.drift_rows(dc.legendre_coefficients(field, x, w, 1700), mu, legendre=True)
+    assert all(np.all(np.isfinite(r)) for r in big)
+    with np.errstate(all="ignore"):
+        assert not all(np.all(np.isfinite(r)) for r in dc.drift_rows(
+            dc.multipole_amplitudes(field, x, w, 1700), mu))

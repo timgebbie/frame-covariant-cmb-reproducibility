@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_OMEGA_B_H2,
 )
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
@@ -83,8 +83,8 @@ GATE = 1e-2
 @pytest.fixture(scope="module")
 def environment():
     env = build_environment(
-        float(max(KS)), omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        float(max(KS)), omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, hubble_h=PLANCK_H, f_2=F2_DEFAULT,
         apply_transfer=False, line_of_sight_weight="opacity")
     needed = required_multipoles(ELLS)
@@ -97,7 +97,7 @@ def environment():
 @pytest.fixture(scope="module")
 def arbiter():
     """(177)--(179) as `two_route` assembles it, which 5b gates (102) against."""
-    return {k: two_route_transfer(k, ELLS, background=PLANCK_MODEL,
+    return {k: two_route_transfer(k, ELLS, background=PLANCK_MODEL_PHOTONS,
                                   omega_b_h2=PLANCK_OMEGA_B_H2) for k in KS}
 
 

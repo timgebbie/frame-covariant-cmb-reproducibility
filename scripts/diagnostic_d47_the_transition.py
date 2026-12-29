@@ -7,7 +7,7 @@ QUESTION
     spectrum converged in the construction's own numerical choices, and what
     does A-5 do to the heights, step by step?
 
-WHAT IS MEASURED, on PLANCK_MODEL with F9's environment, k grid and multipoles
+WHAT IS MEASURED, on PLANCK_MODEL_PHOTONS with F9's environment, k grid and multipoles
     1. GATE (l), registered 26 November 2026: doubling the hierarchy's
        `ell_max`, halving both switch thresholds, and moving the end of the
        reading from $1-W=10^{-4}$ to $10^{-5}$ each move $D_\ell$ by less than
@@ -70,7 +70,7 @@ from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
 from functions.background.flrw import (  # noqa: E402
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
 )
@@ -124,7 +124,7 @@ IN_FOUR = ("step 2: the held pair, step 2's factor", "1. the factor removed",
 
 
 def environment(kind: str):
-    bg = PLANCK_MODEL
+    bg = PLANCK_MODEL_PHOTONS
     f_2 = {"a5": F2_ANISOTROPIC, "held": F2_POLARISED, "polarised": F2_POLARISED}[kind]
     return two_frame.build_environment(
         K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
@@ -410,7 +410,7 @@ def _from_csv() -> tuple[dict, str] | None:
 
 def report(found: dict, stamp: str) -> int:
     say = print
-    say("D47 --- the tight-coupling transition (A-5) on the spectrum, PLANCK_MODEL")
+    say("D47 --- the tight-coupling transition (A-5) on the spectrum, PLANCK_MODEL_PHOTONS")
     say(f"sources: {stamp}")
     say("\n1. GATE (l): max |dD_l| / max D_l over 2 <= l <= 1000   (registered < 1e-4)")
     worst = 0.0

@@ -115,7 +115,7 @@ def main() -> int:
         gamma = shape_parameter(background.omega_m, PLANCK_H)
         env = build_environment(
             K_MAX, omega_m=background.omega_m,
-            omega_lambda=background.omega_lambda, omega_r=background.omega_r,
+            omega_lambda=background.omega_lambda, omega_r=background.omega_r, nu_fraction=background.nu_fraction,
             omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma,
             hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed",
             acoustic_start="radiation era", potential="solved", transition="a5")

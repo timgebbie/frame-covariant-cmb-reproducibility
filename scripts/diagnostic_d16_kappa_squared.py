@@ -51,7 +51,7 @@ SLUG = "d16-kappa-squared"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, PLANCK_MODEL, PLANCK_H, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_MODEL_PHOTONS, PLANCK_H, PLANCK_OMEGA_B_H2)
 from functions.spectra.two_frame import build_environment, coefficient_sets  # noqa: E402
 
 KS = (10.0, 60.0, 300.0)
@@ -60,7 +60,7 @@ KS = (10.0, 60.0, 300.0)
 def _report() -> None:
     print(__doc__.split("WHAT THIS MEASURES")[0])
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
-                               ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
+                               ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H)):
         env = build_environment(400.0, omega_m=bg.omega_m,
                                 omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
                                 omega_b_h2=obh2, hubble_h=h,

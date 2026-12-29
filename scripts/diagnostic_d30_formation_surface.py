@@ -17,7 +17,7 @@ This shows the spectrum **being built**, and that changes what is askable:
     $\eta_0$; the profile says whether the gap was laid down at matching or
     accumulated in the bulk, which is T-85's question asked as a shape.
   * **A late ISW is a late-time accumulation and nothing else.** On
-    `PLANCK_MODEL` it must exist; on Einstein--de~Sitter $\Phi$ is exactly
+    `PLANCK_MODEL_PHOTONS` it must exist; on Einstein--de~Sitter $\Phi$ is exactly
     constant (Appendix~G) so it must be **exactly zero**. That is a null
     control, not a weak case, and it is the sharpest falsifier available.
 
@@ -69,7 +69,7 @@ SLUG = "d30-formation-surface"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, PLANCK_H, PLANCK_MODEL, PLANCK_N_S, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_N_S, PLANCK_OMEGA_B_H2)
 from functions.spectra import two_frame as _tf  # noqa: E402
 from functions.spectra.two_frame import diffusion_factor as _diffusion_factor  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
@@ -181,8 +181,8 @@ def main() -> int:
     keep = dict(_tf.BULK_SOURCE_CONTROLS)
     try:
         _surface("EdS  (CDM_MODEL)", CDM_MODEL, 0.0224, 0.5, 0.48)
-        _surface("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H,
-                 shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H))
+        _surface("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H,
+                 shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H))
     finally:
         _tf.BULK_SOURCE_CONTROLS = keep
     print("""

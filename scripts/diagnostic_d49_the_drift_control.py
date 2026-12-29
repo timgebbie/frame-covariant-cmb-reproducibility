@@ -75,7 +75,7 @@ def environment(k_max: float = ENV_K_MAX):
     model = s24.MODELS[MODEL]
     bg = model.background
     return two_frame.build_environment(
-        k_max, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        k_max, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=model.omega_b_h2, transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential="solved", transition="a5")
@@ -84,7 +84,8 @@ def environment(k_max: float = ENV_K_MAX):
 def _rows(pair, env, bracket, grid, top):
     x, w = np.polynomial.legendre.leggauss(top + 40)
     field, _ = dc.field_at_ray_time(pair.k_t, x, env, bracket)
-    return dc.drift_rows(dc.multipole_amplitudes(field, x, w, top), -grid.cos_theta)
+    return dc.drift_rows(dc.legendre_coefficients(field, x, w, top), -grid.cos_theta,
+                         legendre=True)
 
 
 ALL_PAIRS = dc.PAIRS + dc.PAIRS_SECOND

@@ -60,7 +60,7 @@ import numpy as np
 from functions.spectra import two_frame as _two_frame
 
 __all__ = ["Pair", "PAIRS", "Sky", "sky", "field_bracket", "field_at_ray_time",
-           "multipole_amplitudes", "drift_rows", "lens_potential", "second_order_sky",
+           "multipole_amplitudes", "legendre_coefficients", "drift_rows", "lens_potential", "second_order_sky",
            "target_sky", "harmonic_amplitude"]
 
 
@@ -158,7 +158,23 @@ def multipole_amplitudes(field: np.ndarray, mu: np.ndarray, weight: np.ndarray,
     return projection * ((2.0 * m + 1.0) / (2.0 * _beta(m)))[:, None]
 
 
-def drift_rows(t: np.ndarray, mu: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def legendre_coefficients(field: np.ndarray, mu: np.ndarray, weight: np.ndarray,
+                          ell_max: int) -> np.ndarray:
+    r"""$c_m=\beta_mt_m=\frac{2m+1}2\int FP_m\,d\mu$: the PSTF amplitudes with their
+    normalisation multiplied in, finite at every $m$ (T-226).
+
+    $\beta_m$ falls as $2^{-m}$ and $1/\beta_m$ overflows double precision at $m=1030$, so
+    $t_m$ cannot be held above it. `drift_rows(..., legendre=True)` reads $c_m$, and every
+    product it forms is $\beta_mt_m$ already.
+    """
+    m = np.arange(int(ell_max) + 1)
+    legendre = np.polynomial.legendre.legvander(np.asarray(mu, dtype=float), int(ell_max)).T
+    projection = (legendre * np.asarray(weight)[None, :]) @ field
+    return projection * ((2.0 * m + 1.0) / 2.0)[:, None]
+
+
+def drift_rows(t: np.ndarray, mu: np.ndarray, *, legendre: bool = False
+               ) -> tuple[np.ndarray, np.ndarray]:
     r"""Table I's aberration rows on the amplitudes `t`, contracted with $\mathbf e^{A_\ell}$.
 
     $\mathcal D(\mathbf e)=(G\cdot\mathbf e)\mathcal A+(G\cdot\hat k-\mu\,G\cdot\mathbf e)\mathcal B$. Row one,
@@ -172,7 +188,9 @@ def drift_rows(t: np.ndarray, mu: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     explicit tensors.
     """
     m = np.arange(t.shape[0])
-    beta = _beta(m)
+    # `legendre=True`: `t` holds c_m = beta_m t_m (`legendre_coefficients`), so the rows
+    # carry no beta of their own, and nothing overflows at any m (T-226).
+    beta = np.ones(m.size) if legendre else _beta(m)
     x = np.asarray(mu, dtype=float)
     legendre = np.polynomial.legendre.legvander(x, m[-1])               # (mu, m)
     derivative = np.zeros_like(legendre)

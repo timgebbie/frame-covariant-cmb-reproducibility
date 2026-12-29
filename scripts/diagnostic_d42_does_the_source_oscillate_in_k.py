@@ -177,6 +177,7 @@ from functions.spectra.two_frame import (  # noqa: E402
     build_environment, coefficient_sets, covariant_coefficient_sets,
     line_of_sight_inputs)
 from _model_scales import MODELS, row  # noqa: E402
+from functions.background.flrw import PLANCK_MODEL_PHOTONS  # noqa: E402
 
 SLUG = "d42-does-the-source-oscillate-in-k"
 VERSION = "v1.4.0"
@@ -294,8 +295,14 @@ def calibrate(k: np.ndarray, r_s: float, fits: list[Window]) -> float:
     return worst
 
 
+def _planck_photons():
+    """Planck as v1.7.0 had it, photons alone: D42 is v1.4.0's record on its route (v1.8.0)."""
+    label, _bg, omega_b_h2, h, n_s = MODELS[2]
+    return label, PLANCK_MODEL_PHOTONS, omega_b_h2, h, n_s
+
+
 def _env(config: str):
-    _label, bg, omega_b_h2, h, _n_s = MODELS[2]
+    _label, bg, omega_b_h2, h, _n_s = _planck_photons()
     return build_environment(
         K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda,
         omega_r=bg.omega_r, omega_b_h2=omega_b_h2,
@@ -342,7 +349,7 @@ def sweep(env) -> tuple[dict[str, np.ndarray], dict[str, float], float]:
 
 def _report(config: str) -> dict[str, np.ndarray]:
     print(__doc__.split("USAGE")[0])
-    r_s = float(row(*MODELS[2])["r_s"])
+    r_s = float(row(*_planck_photons())["r_s"])
     period = 2.0 * np.pi / r_s
     env = _env(config)
     print(f"{'=' * 78}\n  PLANCK, {config}: start {env.acoustic_start!r}, "

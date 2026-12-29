@@ -22,7 +22,7 @@ import numpy as np
 import pytest
 
 import functions.spectra.two_frame as two_frame
-from functions.background.flrw import PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2
+from functions.background.flrw import PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2
 from functions.spectra.decoupling import F2_ANISOTROPIC, F2_POLARISED
 from functions.spectra.line_of_sight import kernel_set, three_slots
 from functions.spectra.photon_exit import EXIT_TOLERANCE, PHOTON_EXIT_FRACTION, integrate_to_exit
@@ -93,7 +93,7 @@ def test_no_fraction_keeps_the_photons_to_the_end():
 # ---- the score, on the solved potential ------------------------------------
 
 def _planck(path):
-    bg = PLANCK_MODEL
+    bg = PLANCK_MODEL_PHOTONS
     f_2, transition = (F2_POLARISED, "held") if path == "held" else (F2_ANISOTROPIC, "a5")
     return two_frame.build_environment(
         1500.0, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,

@@ -151,7 +151,7 @@ def spectrum(background, omega_b_h2: float,
     gamma = shape_parameter(background.omega_m, hubble_h)
     env = build_environment(
         K_MAX, omega_m=background.omega_m,
-        omega_lambda=background.omega_lambda, omega_r=background.omega_r,
+        omega_lambda=background.omega_lambda, omega_r=background.omega_r, nu_fraction=background.nu_fraction,
         omega_b_h2=omega_b_h2, transfer_gamma=gamma, hubble_h=hubble_h,
         f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential=POTENTIAL, transition="a5")

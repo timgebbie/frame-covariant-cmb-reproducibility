@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, LCDM_MODEL, PLANCK_MODEL, PLANCK_OMEGA_B_H2,
+    CDM_MODEL, LCDM_MODEL_PHOTONS, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2,
 )
 from functions.spectra.acoustic import (  # noqa: E402
     ACOUSTIC_START_EPSILON, sound_horizon_from_zero,
@@ -73,8 +73,8 @@ K_REPORT = (10.0, 30.0, 100.0, 300.0, 600.0)
 
 MODELS = (
     ("CDM (Einstein-de Sitter)", CDM_MODEL, 0.0224),
-    ("LCDM", LCDM_MODEL, 0.0224),
-    ("PLANCK_MODEL", PLANCK_MODEL, PLANCK_OMEGA_B_H2),
+    ("LCDM", LCDM_MODEL_PHOTONS, 0.0224),
+    ("PLANCK_MODEL_PHOTONS", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2),
 )
 
 #: What `RecombinationHistory.build` starts at, and therefore what the acoustic

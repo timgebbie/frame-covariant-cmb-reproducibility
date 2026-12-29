@@ -70,7 +70,7 @@ SLUG = "d26-bulk-source-lattice"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    PLANCK_H, PLANCK_MODEL, PLANCK_N_S, PLANCK_OMEGA_B_H2)
+    PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_N_S, PLANCK_OMEGA_B_H2)
 from functions.spectra import two_frame as _tf  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
@@ -143,10 +143,10 @@ CONFIGS: list[tuple[str, dict]] = [
 
 
 def _env():
-    gamma = shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H)
+    gamma = shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H)
     return build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma, hubble_h=PLANCK_H,
         f_2=F2_DEFAULT, line_of_sight_weight="printed")
 

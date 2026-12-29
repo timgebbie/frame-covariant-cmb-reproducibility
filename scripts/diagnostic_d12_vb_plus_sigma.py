@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, PLANCK_MODEL, PLANCK_H, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_MODEL_PHOTONS, PLANCK_H, PLANCK_OMEGA_B_H2)
 from functions.spectra.two_frame import build_environment, coefficient_sets  # noqa: E402
 
 SLUG = "d12-vb-plus-sigma"
@@ -57,7 +57,7 @@ def rel(a, b):
 def _report() -> None:
     print(__doc__.split("Shapes")[0])
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
-                               ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
+                               ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H)):
         # `line_of_sight_weight` is named because the release gate requires it
         # (A-1, enforced after T-57). D12 never reaches the line-of-sight
         # integral, so it cannot depend on the choice; 'printed' is the T-69
@@ -105,7 +105,7 @@ def _report() -> None:
           f" {'corr(res, d/d.eta)':>20s}")
     print("  " + "-" * 66)
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
-                               ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
+                               ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H)):
         env = build_environment(400.0, omega_m=bg.omega_m,
                                 omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
                                 omega_b_h2=obh2, hubble_h=h,

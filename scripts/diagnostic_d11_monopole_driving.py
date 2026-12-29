@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (                                   # noqa
-    CDM_MODEL, PLANCK_MODEL, PLANCK_H, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_MODEL_PHOTONS, PLANCK_H, PLANCK_OMEGA_B_H2)
 from functions.spectra.acoustic import (                                  # noqa
     acoustic_start_eta, required_acoustic_points, solve_acoustic)
 from functions.spectra.potentials import potentials                       # noqa
@@ -60,7 +60,7 @@ def _report() -> None:
     print("  " + "-" * 70)
 
     for label, bg, obh2, h in (("EdS", CDM_MODEL, 0.0224, 0.5),
-                               ("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H)):
+                               ("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H)):
         # `line_of_sight_weight` is named because the release gate requires every
         # caller to name it (A-1, enforced after T-57), **not** because this
         # diagnostic depends on it: nothing below the environment build touches the

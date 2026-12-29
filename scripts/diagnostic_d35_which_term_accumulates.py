@@ -61,7 +61,7 @@ SLUG = "d35-which-term-accumulates"
 
 from dataclasses import replace  # noqa: E402
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL, PLANCK_N_S  # noqa: E402
+from functions.background.flrw import CDM_MODEL, LCDM_MODEL_PHOTONS, PLANCK_N_S  # noqa: E402
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
 from functions.spectra.integral_solution import (  # noqa: E402
@@ -103,7 +103,7 @@ TERMS = [
 ]
 
 BACKGROUNDS = [("EdS", CDM_MODEL, 0.0224, 0.5, 0.48),
-               ("LCDM", LCDM_MODEL, 0.0224, 0.5, 0.48)]
+               ("LCDM", LCDM_MODEL_PHOTONS, 0.0224, 0.5, 0.48)]
 
 
 def _late(bg, obh2, h, gamma, zero):

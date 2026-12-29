@@ -83,7 +83,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _fingerprint import source_fingerprint as _digest  # noqa: E402
 
-from functions.background.flrw import PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2  # noqa: E402
+from functions.background.flrw import PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2  # noqa: E402
 from functions.spectra import photon_exit, two_frame  # noqa: E402
 from functions.spectra.decoupling import F2_ANISOTROPIC, F2_POLARISED  # noqa: E402
 from functions.spectra.line_of_sight import kernel_set, three_slots  # noqa: E402
@@ -124,7 +124,7 @@ STRIDE = int(os.environ.get("D48_K_STRIDE", "1"))
 
 @functools.lru_cache(maxsize=None)
 def environment(path: str):
-    bg = PLANCK_MODEL
+    bg = PLANCK_MODEL_PHOTONS
     return two_frame.build_environment(
         K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=shape_parameter(bg.omega_m, PLANCK_H),
@@ -189,7 +189,7 @@ def transfer_gap(path: str, k: float) -> tuple[float, float]:
 def t222_edges(pairs, ks: np.ndarray, exits: np.ndarray) -> tuple[list, list]:
     """`pairs` split into the places proper and T-222's edges: a pair one of whose modes keeps
     its photons to eta_0 (its exit is eta_0), which has no crossing to move between."""
-    eta_0 = float(PLANCK_MODEL.eta_0)
+    eta_0 = float(PLANCK_MODEL_PHOTONS.eta_0)
     kept = {round(float(k), 9) for k, e in zip(ks, exits) if float(e) >= eta_0 - 1e-9}
     edge = [p for p in pairs if round(p[0], 9) in kept or round(p[1], 9) in kept]
     return [p for p in pairs if p not in edge], edge

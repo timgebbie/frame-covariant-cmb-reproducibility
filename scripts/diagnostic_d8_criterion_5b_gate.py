@@ -50,20 +50,20 @@ sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
     CDM_MODEL,
-    LCDM_MODEL,
-    PLANCK_MODEL,
+    LCDM_MODEL_PHOTONS,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_OMEGA_B_H2,
 )
 from functions.spectra.two_route import two_route_transfer  # noqa: E402
 
 #: Criterion 5b names **the CDM and ΛCDM spectra**, and the external context is
-#: run on `PLANCK_MODEL`. All three are gated, so the criterion's stated scope
+#: run on `PLANCK_MODEL_PHOTONS`. All three are gated, so the criterion's stated scope
 #: and the comparison's actual cosmology are both covered rather than one
 #: standing in for the other.
 BACKGROUNDS = (
     ("CDM (Einstein-de Sitter)", CDM_MODEL, 0.0224),
-    ("LCDM", LCDM_MODEL, 0.0224),
-    ("PLANCK_MODEL", PLANCK_MODEL, PLANCK_OMEGA_B_H2),
+    ("LCDM", LCDM_MODEL_PHOTONS, 0.0224),
+    ("PLANCK_MODEL_PHOTONS", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2),
 )
 
 #: **Logarithmic on purpose, and this is not T-32's mistake repeated.** That

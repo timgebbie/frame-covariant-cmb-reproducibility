@@ -13,7 +13,7 @@ to a different time.
 the measurement was that starting *earlier* than horizon entry is harmless:
 below `md_reference` the potential is held at its constant super-horizon value
 and a mode outside its sound horizon has nothing to oscillate about yet. **The
-measurement refuted it** --- on `PLANCK_MODEL` at $k_{\max}=1500$, a common
+measurement refuted it** --- on `PLANCK_MODEL_PHOTONS` at $k_{\max}=1500$, a common
 start moves $\tau_1$ at $\eta_{\rm couple}$ by up to $1.4\times10^{-2}$
 against an integrator running at `rtol=1e-10`.
 
@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
-    PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2)
+    PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2)
 from functions.spectra.acoustic import (  # noqa: E402
     acoustic_start_eta, required_acoustic_points, solve_acoustic)
 from functions.spectra.decoupling import F2_DEFAULT  # noqa: E402
@@ -82,10 +82,10 @@ K_MAX = 1500.0
 @pytest.fixture(scope="module")
 def setup():
     env = build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2,
-        transfer_gamma=shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H),
+        transfer_gamma=shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H),
         hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed")
     bg = env.background
     couple = min(float(bg.eta_0), TIGHT_COUPLING_FACTOR * float(env.eta_star))
@@ -139,7 +139,7 @@ def test_t192_the_start_rule_breaks_the_sachs_wolfe_source_on_planck(setup):
     r"""**T-192, and it stays pinned on the start that carries it.**
 
     A mode that reaches $k\,r_s=\varepsilon$ before $\eta_*$ starts there, on
-    the matter-era condition $\delta T=-\tfrac23\Phi_A$. On `PLANCK_MODEL` the
+    the matter-era condition $\delta T=-\tfrac23\Phi_A$. On `PLANCK_MODEL_PHOTONS` the
     potential has already decayed by then (A-3), while a mode that never
     reaches it starts at the table's first point and carries the decay through
     continuity. The Sachs--Wolfe source at last scattering therefore jumps
@@ -182,9 +182,9 @@ def test_the_one_start_is_deep_in_the_radiation_era_and_outside_every_horizon():
     from functions.spectra.acoustic import (
         RADIATION_ERA_START_A_FRACTION, RADIATION_ERA_START_K_ETA, common_start_eta)
 
-    eta_i = common_start_eta(PLANCK_MODEL, K_MAX)
-    a_eq = PLANCK_MODEL.omega_r / PLANCK_MODEL.omega_m
-    assert float(PLANCK_MODEL.a_of_eta(eta_i)) <= RADIATION_ERA_START_A_FRACTION * a_eq * (1 + 1e-6)
+    eta_i = common_start_eta(PLANCK_MODEL_PHOTONS, K_MAX)
+    a_eq = PLANCK_MODEL_PHOTONS.omega_r / PLANCK_MODEL_PHOTONS.omega_m
+    assert float(PLANCK_MODEL_PHOTONS.a_of_eta(eta_i)) <= RADIATION_ERA_START_A_FRACTION * a_eq * (1 + 1e-6)
     assert K_MAX * eta_i <= RADIATION_ERA_START_K_ETA * (1 + 1e-12)
     assert common_start_eta(CDM_MODEL, K_MAX) == pytest.approx(RADIATION_ERA_START_K_ETA / K_MAX)
 
@@ -218,10 +218,10 @@ def test_one_start_makes_the_sachs_wolfe_source_smooth_across_t192s_band():
         covariant_coefficient_sets, line_of_sight_inputs)
 
     env = build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2,
-        transfer_gamma=shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H),
+        transfer_gamma=shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H),
         hubble_h=PLANCK_H, f_2=F2_DEFAULT, line_of_sight_weight="printed",
         acoustic_start="radiation era")
     eta, v = np.asarray(env.eta), np.asarray(env.visibility)

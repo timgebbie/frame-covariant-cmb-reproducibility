@@ -11,23 +11,23 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from functions.background.flrw import PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2
+from functions.background.flrw import PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2
 from functions.spectra.acoustic import baryon_photon_ratio
 from functions.spectra.decoupling import (
     F2_POLARISED, Y_P, RecombinationHistory, _thomson_scale, diffusion_scale,
     saha_ionisation)
 
-#: c/H0 in Mpc on PLANCK_MODEL: the bundle's conformal time is in Hubble lengths.
+#: c/H0 in Mpc on PLANCK_MODEL_PHOTONS: the bundle's conformal time is in Hubble lengths.
 HUBBLE_LENGTH_MPC = 2997.92458 / PLANCK_H
 
 
 def _last_scattering(y_he: float) -> tuple[float, float]:
     """The visibility maximum's redshift and k_D there, at R(eta) with 16/15, in 1/Mpc."""
-    rec = RecombinationHistory.build(PLANCK_MODEL, omega_b_h2=PLANCK_OMEGA_B_H2,
+    rec = RecombinationHistory.build(PLANCK_MODEL_PHOTONS, omega_b_h2=PLANCK_OMEGA_B_H2,
                                      h=PLANCK_H, y_he=y_he)
     eta_star = rec.eta_star
-    z_star = 1.0 / float(PLANCK_MODEL.a_of_eta(eta_star)) - 1.0
-    loading = baryon_photon_ratio(PLANCK_MODEL.a_of_eta(rec.eta),
+    z_star = 1.0 / float(PLANCK_MODEL_PHOTONS.a_of_eta(eta_star)) - 1.0
+    loading = baryon_photon_ratio(PLANCK_MODEL_PHOTONS.a_of_eta(rec.eta),
                                   omega_b_h2=PLANCK_OMEGA_B_H2)
     k_d = diffusion_scale(rec, r_of_eta=loading, f_2=F2_POLARISED)(eta_star)
     return z_star, float(k_d) / HUBBLE_LENGTH_MPC

@@ -113,10 +113,10 @@ INTENDED = {
 #: **Re-frozen 2026-12-01, v1.5.0's first step: helium (T-208).** The
 #: recombination carries $n_{\rm H}=(1-Y_p)\,n_b$ with $Y_p=0.245$, which
 #: lowers $\kappa'$ and moves the visibility earlier; every configuration
-#: moves by the size on its row. The background is `LCDM_MODEL`, which v1.5.0's
+#: moves by the size on its row. The background is `LCDM_MODEL_PHOTONS`, which v1.5.0's
 #: second step gives its radiation, so these values move once more there.
 #:
-#: **Re-frozen 2026-12-01, v1.5.0's second step: `LCDM_MODEL`'s photons.** The
+#: **Re-frozen 2026-12-01, v1.5.0's second step: `LCDM_MODEL_PHOTONS`'s photons.** The
 #: background gains $\Omega_r=5.047\times10^{-5}$ ($z_{\rm eq}=5943$) and its
 #: potential is solved through the radiation era; the size of each move is on
 #: its row.
@@ -178,10 +178,10 @@ DIGESTS_T180: dict[str, str] = {
 
 @pytest.fixture(scope="module")
 def fixture():
-    from functions.background.flrw import LCDM_MODEL
+    from functions.background.flrw import LCDM_MODEL_PHOTONS
     env = build_environment(
-        60.0, omega_m=LCDM_MODEL.omega_m, omega_lambda=LCDM_MODEL.omega_lambda,
-        omega_r=LCDM_MODEL.omega_r, omega_b_h2=0.0224, transfer_gamma=0.48,
+        60.0, omega_m=LCDM_MODEL_PHOTONS.omega_m, omega_lambda=LCDM_MODEL_PHOTONS.omega_lambda,
+        omega_r=LCDM_MODEL_PHOTONS.omega_r, omega_b_h2=0.0224, transfer_gamma=0.48,
         # The configurations are the nine as they were frozen, and their
         # factor was the polarised 16/15: named, so v1.5.0's move of the
         # default to 9/10 (T-206) is not a move of any of them.

@@ -7,7 +7,7 @@ r"""D10 --- what approximation A-3 costs: the potential that does not decay.
 matter-domination reference, which is the first point of the recombination
 grid ($z_{\max}=3000$). Since **T-51** every mode's acoustic integration starts
 far earlier than that --- where $k\,r_s(\eta)\le0.1$, which for $k=300$ on
-`PLANCK_MODEL` is deep in radiation domination --- so the oscillator is driven
+`PLANCK_MODEL_PHOTONS` is deep in radiation domination --- so the oscillator is driven
 across the whole radiation era by a potential frozen at its super-horizon
 value. In the real universe it decays, and because it decays while the mode is
 oscillating it drives the oscillator **resonantly**. That amplification is the
@@ -15,10 +15,10 @@ one Hu \& Sugiyama compute analytically and it is absent from every peak height
 this bundle produces.
 
 **The control is the point of this diagnostic, not an afterthought.**
-`CDM_MODEL` and `LCDM_MODEL` carry $\Omega_r=0$: they have **no radiation era
+`CDM_MODEL` and `LCDM_MODEL_PHOTONS` carry $\Omega_r=0$: they have **no radiation era
 at all**, so A-3 is identically zero on them and the Sachs--Wolfe limit must
 come out at exactly $\tfrac13\Phi_A(0,k)$. Finding **T-62** measured that it
-does --- $1.0000$ on Einstein--de Sitter against $0.5996$ on `PLANCK_MODEL` ---
+does --- $1.0000$ on Einstein--de Sitter against $0.5996$ on `PLANCK_MODEL_PHOTONS` ---
 and that is what makes this measurable against a *known answer* rather than
 against a tolerance. A diagnostic whose control has no right answer is a
 diagnostic that cannot be wrong.
@@ -42,7 +42,7 @@ sys.path.insert(0, str(ROOT))
 from functions.background.flrw import (  # noqa: E402
     CDM_MODEL,
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_OMEGA_B_H2,
 )
 from functions.spectra.acoustic import (  # noqa: E402
@@ -62,13 +62,13 @@ from functions.spectra.potentials import (  # noqa: E402
 
 VERSION = "v1.3.0"
 
-#: Spanning the band: $k=10$ enters after equality on `PLANCK_MODEL` and
+#: Spanning the band: $k=10$ enters after equality on `PLANCK_MODEL_PHOTONS` and
 #: $k=600$ long before, so the columns below should separate.
 KS = (10.0, 30.0, 100.0, 300.0, 600.0)
 
 BACKGROUNDS = [
     ("CDM (Einstein-de Sitter)", CDM_MODEL, 0.0224, 0.5),
-    ("PLANCK_MODEL", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H),
+    ("PLANCK_MODEL_PHOTONS", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H),
 ]
 
 
@@ -82,7 +82,7 @@ def scope(background, omega_b_h2, k):
     grid**, and the failure is worth recording because it is the same class as
     four others found this week.
 
-    On `PLANCK_MODEL` at $k=10$ the splice changes $\Phi$ by at most
+    On `PLANCK_MODEL_PHOTONS` at $k=10$ the splice changes $\Phi$ by at most
     $1.3\times10^{-3}$ and changes $\delta T(\eta_*)$ from $-0.751$ to
     $+1.190$ --- a sign flip on a $0.13\%$ input. The oscillator is driven by
     $\Phi$ **and its derivative**, the acoustic grid puts only **three points**
@@ -178,7 +178,7 @@ def report() -> list[str]:
     a("")
     a("  --- what this diagnostic deliberately does not do ----------------")
     a("      It does not drive the oscillator twice and report a ratio. That")
-    a("      was the first draft and it failed: on PLANCK_MODEL at k = 10 a")
+    a("      was the first draft and it failed: on PLANCK_MODEL_PHOTONS at k = 10 a")
     a("      spliced Phi differing by 1.3e-03 moved delta_T(eta_*) from -0.751")
     a("      to +1.190, a sign flip on a 0.13% input, because the acoustic grid")
     a("      carries three points below equality and a splice on three points")

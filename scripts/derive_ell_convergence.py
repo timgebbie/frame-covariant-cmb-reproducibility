@@ -32,7 +32,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL  # noqa: E402
+from functions.background.flrw import CDM_MODEL, LCDM_MODEL_PHOTONS  # noqa: E402
 from functions.spectra.decoupling import Weighting  # noqa: E402
 from functions.spectra.pipeline import required_n_eta, run  # noqa: E402
 
@@ -71,7 +71,7 @@ def main() -> int:
     say()
 
     worst: dict[int, float] = {}
-    for name, model in (("standard CDM", CDM_MODEL), ("LambdaCDM", LCDM_MODEL)):
+    for name, model in (("standard CDM", CDM_MODEL), ("LambdaCDM", LCDM_MODEL_PHOTONS)):
         say(f"--- {name} " + "-" * max(0, 52 - len(name)))
         curves: dict[float, np.ndarray] = {}
         for k_max in CUTOFFS:

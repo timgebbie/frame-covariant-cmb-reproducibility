@@ -14,9 +14,11 @@ from functions.background.flrw import (
     CDM_MODEL,
     LCDM_H,
     LCDM_MODEL,
+    LCDM_MODEL_PHOTONS,
     OMEGA_GAMMA_H2,
     PLANCK_H,
     PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     Background,
     eds_scale_factor,
 )
@@ -63,17 +65,34 @@ def test_lambda_extends_conformal_time_beyond_the_eds_value():
     assert 3.0 < LCDM_MODEL.eta_0 < 3.5
 
 
+def test_the_released_backgrounds_carry_the_neutrinos():
+    """**v1.8.0** (`sec:v180-construction`). Planck and $\Lambda$CDM carry massless
+    neutrinos at $N_{\rm eff}=3.044$ beside the same photons, $\Omega_r=\Omega_\gamma
+    [1+\tfrac78(\tfrac4{11})^{4/3}N_{\rm eff}]$, flat, with equality where the
+    registration puts it; Einstein--de Sitter carries none."""
+    for released, photons in ((PLANCK_MODEL, PLANCK_MODEL_PHOTONS), (LCDM_MODEL, LCDM_MODEL_PHOTONS)):
+        assert released.omega_gamma == pytest.approx(photons.omega_r, rel=1e-14)
+        assert released.omega_nu / released.omega_gamma == pytest.approx(0.691315, rel=1e-5)
+        assert released.nu_fraction == pytest.approx(0.408744, rel=1e-5)
+        assert released.omega_m == photons.omega_m
+        assert released.omega_m + released.omega_lambda + released.omega_r == pytest.approx(1.0, abs=1e-12)
+    assert PLANCK_MODEL.omega_m / PLANCK_MODEL.omega_r - 1.0 == pytest.approx(3402.9, abs=0.1)
+    assert LCDM_MODEL.omega_m / LCDM_MODEL.omega_r - 1.0 == pytest.approx(3513.6, abs=0.1)
+    assert CDM_MODEL.nu_fraction == 0.0 and CDM_MODEL.omega_r == 0.0
+    assert PLANCK_MODEL_PHOTONS.nu_fraction == 0.0 and PLANCK_MODEL_PHOTONS.omega_nu == 0.0
+
+
 def test_lcdm_carries_its_photons_and_nothing_else():
-    """**v1.5.0's second step.** `LCDM_MODEL` carries the photons and no other
+    """**v1.5.0's second step.** `LCDM_MODEL_PHOTONS`, v1.7.0's $\\Lambda$CDM, carries the photons and no other
     radiation, as every background here does ($N_{\\rm eff}=0$, like the CAMB and
     CLASS runs F9 draws beside it): $\\Omega_r=\\Omega_\\gamma h^2/h^2$ at the
     $h=0.7$ its figures use, the same photon density Planck carries at its own
     $h$, and the matter and $\\Lambda$ fractions closing flat. Until v1.5.0 it
     carried $\\Omega_r=0$, a radiation era its potential could not have."""
-    assert LCDM_MODEL.omega_r == pytest.approx(OMEGA_GAMMA_H2 / LCDM_H**2, rel=1e-12)
-    assert PLANCK_MODEL.omega_r == pytest.approx(OMEGA_GAMMA_H2 / PLANCK_H**2, rel=1e-12)
-    assert LCDM_MODEL.omega_r == pytest.approx(5.047e-5, rel=1e-3)
-    assert LCDM_MODEL.omega_m + LCDM_MODEL.omega_lambda + LCDM_MODEL.omega_r == \
+    assert LCDM_MODEL_PHOTONS.omega_r == pytest.approx(OMEGA_GAMMA_H2 / LCDM_H**2, rel=1e-12)
+    assert PLANCK_MODEL_PHOTONS.omega_r == pytest.approx(OMEGA_GAMMA_H2 / PLANCK_H**2, rel=1e-12)
+    assert LCDM_MODEL_PHOTONS.omega_r == pytest.approx(5.047e-5, rel=1e-3)
+    assert LCDM_MODEL_PHOTONS.omega_m + LCDM_MODEL_PHOTONS.omega_lambda + LCDM_MODEL_PHOTONS.omega_r == \
         pytest.approx(1.0, abs=1e-12)
     assert CDM_MODEL.omega_r == 0.0
 

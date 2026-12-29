@@ -19,7 +19,7 @@ visibility-weighted line of sight. **A criterion that can only be failed is not
 a criterion**, and one met by construction is not one either --- what makes S4c
 sound is that the self-comparison *can* fail, and states what it does not cover.
 
-**Like for like, and that took work.** `PLANCK_MODEL` carries a photon-only
+**Like for like, and that took work.** `PLANCK_MODEL_PHOTONS` carries a photon-only
 radiation era reaching $z_{eq}=5756.0$ by an independent route (**T-37**); the
 transfer function drives the acoustic oscillation per mode (**T-37**); the
 polarised quadrupole $16/15$ makes the damping like for like, for this
@@ -57,7 +57,7 @@ from _peak import first_acoustic_peak  # noqa: E402
 
 from functions.background.flrw import (  # noqa: E402
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
 )
@@ -108,10 +108,10 @@ def bundle_spectrum(f_2: float) -> tuple[np.ndarray, dict]:
     """$C_\\ell$ in the **CDM frame** --- the frame the observer is in, and the
     one CLASS's synchronous gauge and CAMB both evolve in. Comparing across
     frames would not be comparing the same quantity."""
-    gamma = shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H)
+    gamma = shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H)
     env = build_environment(
-        float(K_COM.max()), omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        float(K_COM.max()), omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma, hubble_h=PLANCK_H,
         f_2=f_2, line_of_sight_weight="printed")
     needed = required_multipoles(ELLS)
@@ -329,7 +329,7 @@ def main() -> int:
           f"k to {K_COM.max():.0f} ({K_COM.size} modes)")
 
     cl_pol, meta = bundle_spectrum(F2_POLARISED)
-    print(f"  PLANCK_MODEL: z_* = {meta['z_star']:.1f}, k_D = {meta['k_D']:.1f}, "
+    print(f"  PLANCK_MODEL_PHOTONS: z_* = {meta['z_star']:.1f}, k_D = {meta['k_D']:.1f}, "
           f"Gamma = {meta['gamma']:.5f}, n_eta = {meta['n_eta']}")
     cl_printed, _ = bundle_spectrum(F2_TIGHT_COUPLING)
 

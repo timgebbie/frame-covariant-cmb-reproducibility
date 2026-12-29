@@ -52,7 +52,7 @@ sys.path.insert(0, str(ROOT))
 
 from functions.background.flrw import (  # noqa: E402
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
 )
@@ -92,10 +92,10 @@ FRAMES = ("newtonian", "cdm")
 
 def spectra(weight: str, frame: str) -> tuple[dict[int, np.ndarray], float, int]:
     """$C_\\ell$ by rank, at one line-of-sight weight and one frame."""
-    gamma = shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H)
+    gamma = shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H)
     env = build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma, hubble_h=PLANCK_H,
         f_2=F2_DEFAULT, line_of_sight_weight=weight)
     r_theta = float(env.background.eta_0 - env.eta_star)
@@ -120,10 +120,10 @@ def spectra(weight: str, frame: str) -> tuple[dict[int, np.ndarray], float, int]
 
 def acoustic_scale() -> tuple[float, float]:
     r"""$\ell_A=\pi r_\theta/r_s$, and $r_\theta$, from the bundle's own tables."""
-    gamma = shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H)
+    gamma = shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H)
     env = build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m,
-        omega_lambda=PLANCK_MODEL.omega_lambda, omega_r=PLANCK_MODEL.omega_r,
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m,
+        omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda, omega_r=PLANCK_MODEL_PHOTONS.omega_r,
         omega_b_h2=PLANCK_OMEGA_B_H2, transfer_gamma=gamma, hubble_h=PLANCK_H,
         f_2=F2_DEFAULT, line_of_sight_weight="opacity")
     r_theta = float(env.background.eta_0 - env.eta_star)
@@ -149,7 +149,7 @@ def report() -> list[str]:
     a("")
 
     ell_a, r_theta = acoustic_scale()
-    a(f"  PLANCK_MODEL   r_theta = {r_theta:.6f}   l_A = pi r_theta / r_s = {ell_a:.1f}")
+    a(f"  PLANCK_MODEL_PHOTONS   r_theta = {r_theta:.6f}   l_A = pi r_theta / r_s = {ell_a:.1f}")
     a("")
     a("  PHASE, and it is the whole diagnostic:")
     a(f"      rank 0, the monopole, goes as cos(k r_s)  ->  peaks at n l_A"

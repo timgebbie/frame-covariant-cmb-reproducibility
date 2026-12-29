@@ -113,7 +113,7 @@ def test_the_transfer_is_the_released_line_of_sight(coarse):
     model = s24.MODELS["PLANCK"]
     bg = model.background
     env = two_frame.build_environment(
-        K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=model.omega_b_h2,
         transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
@@ -140,7 +140,7 @@ def test_the_lensing_potential_is_the_weyl_potential_projected(coarse):
     model = s24.MODELS["PLANCK"]
     bg = model.background
     env = two_frame.build_environment(
-        K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r,
+        K_MAX, omega_m=bg.omega_m, omega_lambda=bg.omega_lambda, omega_r=bg.omega_r, nu_fraction=bg.nu_fraction,
         omega_b_h2=model.omega_b_h2,
         transfer_gamma=shape_parameter(bg.omega_m, model.hubble_h),
         hubble_h=model.hubble_h, f_2=F2_DEFAULT, line_of_sight_weight="printed",
@@ -361,7 +361,13 @@ def test_the_configuration_digest_moves_with_what_moves_the_numbers():
         s24._record("PLANCK", s24.RELEASED, ell, K_MAX, 60, controls, np.array([2, 10])),
         s24._record("LCDM", s24.RELEASED, ell, K_MAX, 60, controls),
         s24._record("PLANCK", s24.Configuration(0.75, "printed", "radiation era",
-                                                "solved", "a5"), ell, K_MAX, 60,
+                                                "solved", "a5", "free", 32), ell, K_MAX, 60,
+                    controls),
+        s24._record("PLANCK", s24.Configuration(s24.RELEASED.f_2, "printed", "radiation era",
+                                                "solved", "a5", "fluid", 32), ell, K_MAX, 60,
+                    controls),
+        s24._record("PLANCK", s24.Configuration(s24.RELEASED.f_2, "printed", "radiation era",
+                                                "solved", "a5", "free", 48), ell, K_MAX, 60,
                     controls),
         s24._record("PLANCK", s24.RELEASED, np.array([2, 5]), K_MAX, 60, controls),
         s24._record("PLANCK", s24.RELEASED, ell, K_MAX, 61, controls),

@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _fingerprint import stamp as _stamp  # noqa: E402
 
-from functions.background.flrw import CDM_MODEL, LCDM_MODEL  # noqa: E402
+from functions.background.flrw import CDM_MODEL, LCDM_MODEL_PHOTONS  # noqa: E402
 from functions.plotting.style import (  # noqa: E402
     INK,
     SERIES,
@@ -68,7 +68,7 @@ K_COM = np.arange(0.05, 420.0, np.pi / 6.0)
 #: sentences to publish and happens also to be the true one. At 1% they invert.
 CLAIMED_ELL_MAX = 20
 
-MODELS = (("standard CDM", CDM_MODEL, 1), (r"$\Lambda$CDM", LCDM_MODEL, 2))
+MODELS = (("standard CDM", CDM_MODEL, 1), (r"$\Lambda$CDM", LCDM_MODEL_PHOTONS, 2))
 
 
 def compute():

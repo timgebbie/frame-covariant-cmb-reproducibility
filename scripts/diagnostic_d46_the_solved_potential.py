@@ -7,7 +7,7 @@ QUESTION
     term in the constraint, does the solve reproduce the registered numbers,
     do its own checks hold, and does the spectrum depend on the start?
 
-WHAT IS MEASURED, on PLANCK_MODEL unless named
+WHAT IS MEASURED, on PLANCK_MODEL_PHOTONS unless named
     1. THE START (T-194). $\Phi_A(\eta_*)/\Phi_i$ at $k=10^{-3}$ from the
        leading-order eq:radiation-ic and from the start on both constraints,
        at $\eta_i$, $\eta_i/2$ and $\eta_i/4$, against Kodama and Sasaki.
@@ -74,7 +74,7 @@ from functions.background.flrw import (  # noqa: E402
     CDM_MODEL,
     Background,
     PLANCK_H,
-    PLANCK_MODEL,
+    PLANCK_MODEL_PHOTONS,
     PLANCK_N_S,
     PLANCK_OMEGA_B_H2,
 )
@@ -136,9 +136,9 @@ DIPOLE_TIMES = (3.0, 10.0, 30.0)
 
 def planck_environment(**kw):
     return build_environment(
-        K_MAX, omega_m=PLANCK_MODEL.omega_m, omega_lambda=PLANCK_MODEL.omega_lambda,
-        omega_r=PLANCK_MODEL.omega_r, omega_b_h2=PLANCK_OMEGA_B_H2,
-        transfer_gamma=shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H),
+        K_MAX, omega_m=PLANCK_MODEL_PHOTONS.omega_m, omega_lambda=PLANCK_MODEL_PHOTONS.omega_lambda,
+        omega_r=PLANCK_MODEL_PHOTONS.omega_r, omega_b_h2=PLANCK_OMEGA_B_H2,
+        transfer_gamma=shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H),
         hubble_h=PLANCK_H, f_2=F2_POLARISED, line_of_sight_weight="printed",
         acoustic_start="radiation era", potential="solved",
         # D46 is A-3's instrument: its registered numbers are scored on the
@@ -439,7 +439,7 @@ def _from_csv() -> tuple[dict, str] | None:
 
 def report(found: dict, stamp: str) -> int:
     say = print
-    say("D46 --- the solved potential, on PLANCK_MODEL")
+    say("D46 --- the solved potential, on PLANCK_MODEL_PHOTONS")
     say(f"sources: {stamp}")
     s = found["start"]
     say("\n1. THE START (T-194): Phi_A(eta_*)/Phi_i at k = 1e-3")

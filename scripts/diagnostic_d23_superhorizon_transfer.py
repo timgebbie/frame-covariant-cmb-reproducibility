@@ -98,7 +98,7 @@ SLUG = "d23-superhorizon-transfer"
 VERSION = "v1.3.0"
 
 from functions.background.flrw import (  # noqa: E402
-    CDM_MODEL, PLANCK_H, PLANCK_MODEL, PLANCK_OMEGA_B_H2)
+    CDM_MODEL, PLANCK_H, PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2)
 from functions.spectra.bessel_table import BesselTable  # noqa: E402
 from functions.spectra.integral_solution import required_multipoles  # noqa: E402
 from functions.spectra.transfer import shape_parameter  # noqa: E402
@@ -235,8 +235,8 @@ def main() -> int:
         "reference carries C_1 != 0")
     print(__doc__)
     _run("EdS  (CDM_MODEL, Gamma=0.48, h=0.5)", CDM_MODEL, 0.0224, 0.5, 0.48)
-    _run("PLANCK", PLANCK_MODEL, PLANCK_OMEGA_B_H2, PLANCK_H,
-         shape_parameter(PLANCK_MODEL.omega_m, PLANCK_H))
+    _run("PLANCK", PLANCK_MODEL_PHOTONS, PLANCK_OMEGA_B_H2, PLANCK_H,
+         shape_parameter(PLANCK_MODEL_PHOTONS.omega_m, PLANCK_H))
     print("""
   READING THIS
   ------------
