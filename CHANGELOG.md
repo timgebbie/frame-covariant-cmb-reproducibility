@@ -3,6 +3,19 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
+## [Unreleased] — v1.8.0 in preparation
+
+### Supplement v1.8.0 and the README: v1.8.0-dev opens
+
+- **v1.7.0 is recorded as released,** and the v1.8.0-dev line is open: the neutrinos, massless
+  at $N_{\rm eff}=3.044$, with their test to be registered before any of it is built. The
+  README's header describes v1.8.0 as planned and its *Last release* paragraph describes v1.7.0;
+  the main release-sequence table gains v1.8.0's row.
+- **The README's figure sections are headed by what they show,** with no ordinal: F3's is now
+  *The almost-Friedmann–Lemaître spectrum, Annals II's (186)*, F1's *The free-streaming recursion
+  against external hierarchies*. Each section's first sentence names its figure as a link to the
+  artefacts table.
+
 ## [1.7.0] — 2026-12-29
 
 ### The release commit
