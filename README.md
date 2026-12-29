@@ -5,8 +5,8 @@ $N_{\rm eff}=3.044$, where the baseline carries $N_{\rm eff}=0$, a second,
 collisionless species carried by the photons' own transport with Thomson
 scattering switched off. Its anisotropic stress enters the shear and the
 electric part of the Weyl tensor, and its density moves matter–radiation
-equality. Its test is to be registered in the supplement before any of it is
-built.
+equality. Its test is registered in the supplement before any of it is
+built, as gates G-38 to G-45.
 **Last release: v1.7.0** — 29 December 2026: the second order in the shear on
 every background. v1.6.0's construction, the deflection taken as a remapping
 and the bounded remainder carried in the hierarchy, through the full chain on
@@ -16,8 +16,8 @@ recorded. Every gate passes on all three backgrounds, and the finite map
 departs from Paper 1's closed form enough to matter above $\ell\simeq850$ on
 Planck and ΛCDM, where the production already lenses to all orders.
 
-Supplement: **v1.8.1** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.8.1.pdf`. The supplement has its own version line.
+Supplement: **v1.8.2** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.8.2.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -33,7 +33,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.8.1.pdf](SUPPLEMENTARY-MATERIAL-v1.8.1.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.8.2.pdf](SUPPLEMENTARY-MATERIAL-v1.8.2.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -1204,7 +1204,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.1.pdf](SUPPLEMENTARY-MATERIAL-v1.8.1.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.2.pdf](SUPPLEMENTARY-MATERIAL-v1.8.2.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

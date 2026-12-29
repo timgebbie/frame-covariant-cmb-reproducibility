@@ -5,6 +5,19 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.8.0 in preparation
 
+### Supplement v1.8.2: v1.8.0 registered; the gate register
+
+- **v1.8.0 is registered before any of it is built** (`sec:v180-construction`): the neutrinos,
+  massless at $N_{\rm eff}=3.044$, carried by Paper 1's hierarchy with the collision term off;
+  the constraints with their three lowest multipoles; the start exact on both constraints; the
+  normalisation that keeps $A_s$'s meaning, $\Phi_A=\tfrac{10}9/(1+\tfrac4{15}f_\nu)$ in the
+  radiation era; the exit on their own share. Gates G-38 to G-45: containment, the start halved
+  twice, the stress outside the horizon, the curvature through equality, the constraints, the
+  closure, the exit, and every v1.7.0 gate's verdict.
+- **The gate register** (Part III) numbers every registered gate G-$n$ in one running sequence and
+  maps the earlier labels (criteria 1 to 5b, G-a and G-b, (a) to (z2), scores (i) to (iv)) to their
+  numbers. The labels stay as printed where they were registered.
+
 ### Supplement v1.8.1: Appendix E, the local expansion rate
 
 - **Appendix E, *The local expansion rate: resolution, selection and depth*,** writes a local

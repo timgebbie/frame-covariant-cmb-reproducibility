@@ -1,0 +1,39 @@
+% --------------------------------------------------------------------------
+% The gate register.  One running number for every registered gate, never
+% reused; earlier labels are kept as printed and mapped here.
+\section{The gate register}
+\label{sec:gate-register}
+
+A registered gate is numbered G-$n$, with sub-gates G-$n$a, G-$n$b, in one
+running sequence across every release line, and a number is never reused.
+It is taken when the gate is registered. Gates registered before v1.8.0
+carried the labels printed in their sections, and those labels stay there
+and in the tagged releases' records; this table maps each to its number, in
+the order the gates were registered. v1.8.0's gates are the first to be
+registered with their numbers.
+
+\begin{center}\small
+\begin{longtable}{@{}lll@{}}
+\toprule
+gate & label as printed & registered in\\
+\midrule
+\endhead
+G-1 to G-4 & criteria 1 to 4 & \S\ref{sec:acceptance-spine} and the scope\\
+G-5, G-5a, G-5b & criteria 5, 5a and 5b & \S\ref{sec:acceptance-spine} and the scope\\
+G-6, G-7 & G-a, G-b & the search for a repair of (102), D27 and D26\\
+G-8 to G-11 & (a) to (d) & \S\ref{sec:transport-assembly}\\
+G-12, G-13 & (e), (f) & \S\ref{sec:a3-construction}\\
+G-14, G-14a, G-14b & (g), (g1), (g2) & \S\ref{sec:a3-construction}\\
+G-15 to G-20 & (h) to (m) & \S\ref{sec:a5-construction}\\
+G-21, G-21a, G-21b & score (i), (i-a), (i-b) & \S\ref{sec:release-v151}\\
+G-22 to G-24 & scores (ii) to (iv) & \S\ref{sec:release-v151}\\
+G-25 to G-30 & (n) to (s) & \S\ref{sec:v160-test}\\
+G-31, G-31a to G-31c & (t), (t1) to (t3) & \S\ref{sec:v160-test}\\
+G-32, G-33 & (u), (v) & \S\ref{sec:v160-test}\\
+G-34, G-34a to G-34c & (w), (w1) to (w3) & \S\ref{sec:v160-test}\\
+G-35, G-36 & (x), (y) & \S\ref{sec:v170-test}\\
+G-37a, G-37b & (z1), (z2) & \S\ref{sec:v170-test}\\
+G-38 to G-45 & as numbered & \S\ref{sec:v180-test}\\
+\bottomrule
+\end{longtable}
+\end{center}

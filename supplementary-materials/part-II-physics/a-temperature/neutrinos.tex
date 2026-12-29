@@ -1,0 +1,181 @@
+% --------------------------------------------------------------------------
+% v1.8.0: the neutrinos, massless.  Registered before any of it is built.
+% Paper 1's equation numbers are v1.2.5's.  Gates take G-numbers from the
+% gate register (sec:gate-register).
+\section{The neutrinos}
+\label{sec:neutrinos}
+
+\subsection{The construction}
+\label{sec:v180-construction}
+
+The temperature baseline carries $N_{\rm eff}=0$: the hierarchy has had one
+radiation species, the photons, and the comparators are set to match. v1.8.0
+puts the neutrinos back, massless at $N_{\rm eff}=3.044$, as a second,
+collisionless species with its own brightness hierarchy. Its density moves
+matter--radiation equality, and its quadrupole is an anisotropic stress that
+enters the shear and the electric part of the Weyl tensor. It comes first
+among the remaining temperature physics because every later release is
+scored on the early physics it moves. A mass is a later term of its own.
+
+\paragraph{The background and the perturbations together.} The neutrinos
+enter the expansion and the driving at once, since either alone changes one
+without the other. On $\Lambda$CDM and Planck the radiation density becomes
+$\Omega_r=\Omega_\gamma\big[1+\tfrac78(\tfrac4{11})^{4/3}N_{\rm eff}\big]$,
+so $\Omega_\nu/\Omega_\gamma=0.6913$ and the neutrinos' share of the
+radiation is $f_\nu=\Omega_\nu/(\Omega_\gamma+\Omega_\nu)=0.4087$. The
+baryon and CDM densities, $h$, $A_s$ and $n_s$ keep their released values,
+and $\Lambda$ is set by flatness. Equality moves from $z_{\rm eq}=5756$ to
+3403 on Planck and from 5943 to 3513 on $\Lambda$CDM. Einstein--de~Sitter
+keeps $\Omega_r=0$, carries no neutrinos and stays the control.
+
+\paragraph{The neutrinos' transport.} The neutrinos' brightness obeys
+Paper~1's exact hierarchy, its Eq.~(16), with the collision term set to
+zero: \eqref{eq:transport-exact} with $\kappa'=0$. Their kinematic couplings
+are the photons': the frame's expansion, acceleration, shear and vorticity.
+So the derivation, its frame covariance and the exact relabelling at the
+receiver, $\Pi_C(e_C)=\mathcal D^4\Pi_N(e_N)$ (Paper~1, Sec.~VI~B), hold for the
+neutrinos unchanged. They are carried in the photons' normalisation, as
+$s^\nu_\ell=(-1)^{\ell+1}\nu_\ell$, from the start and with no tight-coupling
+regime, and their hierarchy is closed at $\ell_{\max}=32$ by the photons'
+free-streaming truncation. Because they free-stream from the start, every
+mode passes that closure's turning point, $k\eta=\ell_{\max}$, deep in the
+radiation era, earliest at the highest $k$; the closure is tested there.
+
+\paragraph{The constraints.} The constraints gain the neutrinos' three lowest
+multipoles, each weighted by $\tfrac32\mathcal H^2\Omega_\nu(a)$ as the
+photons' are (\S\ref{sec:a3-construction}). The energy constraint carries
+$\Delta_\nu=\delta_\nu-4\mathcal Hv_\nu/k$ with $\delta_\nu=4\delta T_\nu$;
+the momentum constraint \eqref{eq:momentum-constraint} carries
+$\tfrac43\Omega_\nu(a)\,v_\nu$ with $v_\nu=\nu_1$; and since
+$\pi^\nu_{ab}=\tfrac8{15}\rho_\nu\nu_{ab}$ by \eqref{eq:photon-stress}'s own
+steps, the stress constraint \eqref{eq:stress-constraint} becomes
+\begin{equation}
+  k^2(\Phi_A+\Phi_H)=\tfrac85\,\mathcal H^2\big[\Omega_\gamma(a)\tau_2
+    +\Omega_\nu(a)\nu_2\big].
+  \label{eq:v180-stress}
+\end{equation}
+
+\paragraph{The start.} Every mode starts on the adiabatic growing mode,
+exactly on both constraints, with the neutrinos' three lowest multipoles
+added to the start the bundle already makes. At leading order in
+$(k\eta_i)^2$ and $a_i/a_{\rm eq}$, $\delta T_\nu=\delta T_\gamma=-\tfrac12\Phi_A$,
+$\nu_1=\tau_1=-\tfrac12k\eta_i\Phi_A$ and
+$s^\nu_2=\tfrac14(k\eta_i)^2\Phi_A$, from $s_1'=-k(s_0+\Phi_A)$ and
+$s_2'=-ks_1$; with $\mathcal H=1/\eta$ and $\Omega_\nu(a)=f_\nu$,
+\eqref{eq:v180-stress} then gives
+\begin{equation}
+  \frac{\Phi_A+\Phi_H}{\Phi_A}=-\tfrac25f_\nu .
+  \label{eq:v180-start-stress}
+\end{equation}
+$\Phi_H$ is taken from the stress constraint, so \eqref{eq:v180-start-stress}
+holds at the start by construction. A start off the energy constraint
+excites a mode that grows by $a_{\rm eq}/a_i$ (T-194); an exact start leaves
+only a decaying admixture, which falls.
+
+\paragraph{The normalisation.} The comoving curvature perturbation, in the
+bundle's variables,
+$\mathcal R=\Phi_H+\tfrac23\big(\Phi_H'/\mathcal H-\Phi_A\big)/(1+w)$ with $w$
+the total pressure over density, starts at $-\tfrac53$ on every mode, so
+$\Phi_A=1$ in the matter era as $k\to0$ and $A_s$ keeps its meaning. In the
+radiation era this puts
+\begin{equation}
+  \Phi_A=\frac{10/9}{1+\tfrac4{15}f_\nu}=1.0019 ,
+  \label{eq:v180-normalisation}
+\end{equation}
+where the solved potential starts at $\tfrac{10}9$ without the neutrinos.
+The starting value becomes a function of the background, with $f_\nu=0$ on
+Einstein--de~Sitter. Left at $\tfrac{10}9$, every spectrum would rise by
+$(1+\tfrac4{15}f_\nu)^2=1.23$ at fixed $A_s$.
+
+\paragraph{The exit.} The neutrinos leave the constraints by the photons'
+rule, decided on their own share over a whole period (T-217, T-222), and
+never enter the line of sight. They reach the observed temperature only
+through $\Phi_A$ and $\Phi_H$. The line of sight's slots, the lensing route,
+the relabelling between threadings and Einstein--de~Sitter do not change.
+
+\paragraph{Placement.} The neutrinos are a species of the transport, first
+order in the smallness parameters, and add no nonlinearity of any of the
+three kinds (\S\ref{sec:v170-principles}). $N_{\rm eff}=3.044$ is an import,
+labelled: neutrino decoupling with its corrections. They are above the noise
+by every measure, since equality moves by a factor 1.69 and the radiation
+era's potential at fixed curvature by 0.902.
+
+\subsection{The test}
+\label{sec:v180-test}
+
+\emph{G-38}~Containment. With $N_{\rm eff}=0$ the neutrinos' rows are absent
+from the state, not zero, and every record of v1.7.0 is returned bit for bit
+on one machine.
+
+\emph{G-39}~The start. On each background's lowest mode the solution started
+at $\eta_i$, $\eta_i/2$ and $\eta_i/4$ agrees at $\eta_*$ to $10^{-5}$. It
+separates a decaying admixture, which falls, from a constraint violation,
+which grows.
+
+\emph{G-40}~The stress outside the horizon. \emph{G-40a}: at every mode's
+start, \eqref{eq:v180-start-stress} holds to $10^{-2}$ of $\tfrac25f_\nu$.
+\emph{G-40b}: on the lowest mode at $a=3a_i$, still deep in the radiation
+era, it holds to the same, and since the quadrupole grows ninefold from the
+start, this reading tests the rows and not only the start. \emph{G-40c}:
+$\mathcal R=-\tfrac53$ at the start to $10^{-6}$.
+
+\emph{G-41}~The curvature through equality. On the lowest mode of $\Lambda$CDM
+and Planck, $\mathcal R$ at $a=30a_{\rm eq}$ equals $\mathcal R$ at the start
+to $10^{-3}$ of itself, with the neutrinos' stress and $\Lambda$ present. At
+finite $k$ the curvature's own drift is of order $(k\eta)^2$, which the
+scales alone put near $10^{-4}$ there, so the tolerance scores the
+construction and not the mode's physics; the reading is recorded. It
+follows that the potential outside the horizon crosses equality by
+$\tfrac9{10}(1+\tfrac4{15}f_\nu)=0.998$, against $\tfrac9{10}$ without the
+neutrinos.
+
+\emph{G-42}~The constraints throughout. The energy constraint, with the
+neutrinos' monopole and dipole in it, holds at every mode to the level it
+holds at v1.7.0.
+
+\emph{G-43}~The neutrinos' closure. Raising their $\ell_{\max}$ from 32 to 48
+moves Planck's $C_\ell$ at $\ell\le1000$ by less than $10^{-4}$ of $C_\ell$, on a
+grid that includes the production's highest $k$.
+
+\emph{G-44}~The neutrinos' exit. It moves the transfer by less than
+$10^{-4}$ of its largest value against the neutrinos kept to $\eta_0$, on
+D48's sample.
+
+\emph{G-45}~Every gate of v1.7.0 keeps its verdict on $\Lambda$CDM and Planck
+with the neutrinos, and Einstein--de~Sitter returns v1.7.0's values bit for
+bit.
+
+\emph{Recorded and not gated.} What the neutrinos do, in two steps on
+Planck: from v1.7.0 to the neutrinos as a perfect fluid, their rows for
+$\ell\ge2$ absent, then to free streaming, each step's change in $C_\ell$
+with its accumulated $\Delta\chi^2$ \eqref{eq:v170-delta-chi2} and the
+acoustic maxima read by one estimator. The first step is the density:
+equality later, radiation driving for longer, the sound horizon and the
+damping scale moved. The second is at one background, so the acoustic scale
+does not move and the step isolates the free streaming; its signs are
+registered and its sizes are the record's. The stress lowers the potentials
+at horizon entry by $1/(1+\tfrac4{15}f_\nu)=0.902$ at fixed curvature, so
+the maxima fall, and the free-streaming neutrinos run ahead of the sound
+front and advance the oscillation's phase, so the maxima move to lower
+$\ell$. Beside them: $(\Phi_A+\Phi_H)/\Phi_A$ through equality and after
+horizon entry on a few modes, beside the photons'; the two Newtonian halves
+of the deflection on Planck, whose difference is the late stress, now with
+the neutrinos' part; and D55's top rung on Planck, tested once the PSTF
+normalisation is computed in Legendre coefficients (T-226).
+
+\emph{Each failure's reading.} If G-38 fails, the neutrinos leak into the
+baseline when switched off. If G-39 fails, the start is off a constraint
+beyond leading order and its $\mathcal O(a_i/a_{\rm eq})$ coefficient with
+$f_\nu$ is derived before anything else is scored. If G-40 fails, the stress
+constraint's neutrino term, its coefficient, its sign or $\nu_2$'s
+normalisation, or the start is wrong. If G-41 fails, the start is off the
+growing mode or a neutrino term in the momentum or stress constraint is
+wrong. If G-42 fails, a neutrino term in the energy or momentum constraint
+is wrong. If G-43 fails, the free-streaming closure does not serve the
+neutrinos at that $\ell_{\max}$. If G-44 fails, the exit is wrong. If G-45
+fails, it is a finding about the construction with a second species,
+adjudicated before it is a result.
+
+\emph{The comparators,} as checks: CAMB with $N_{\rm eff}=3.044$ massless,
+CLASS with $N_{\rm ur}=3.044$ and no massive species, both with
+$Y_P=0.245$ and no reionisation until v1.9.0.
