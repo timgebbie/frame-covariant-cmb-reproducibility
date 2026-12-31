@@ -15,14 +15,21 @@ neutrinos free-streaming at $N_{\rm eff}=3.044$:
   $10^{-3}$ of itself; the reading is recorded, with $\Phi_A$ across equality beside
   $\tfrac9{10}(1+\tfrac4{15}f_\nu)$.
 - **G-42**, the energy constraint with the neutrinos' monopole and dipole in it, at $\eta_*$ on
-  every mode to gate (m)'s $10^{-9}$ of its terms: read from D52's transfer, whose certificate
-  carries its largest over the production's modes, so it is the production's own solve. Beside
-  it, on a sample of modes, the same with the photons alone (v1.7.0's backgrounds).
+  every mode, "to the level it holds at v1.7.0", as registered: no tolerance of its own. The
+  constraint is $E=k^2\Phi_H-\sum_iW_i\Delta_i$ over the sum of its terms' magnitudes
+  (`transition._Mode.energy_residual`), the neutrinos' terms in both. With the neutrinos its
+  largest over the production's modes is D52's certificate, so the production's own solve. The
+  level at v1.7.0 is the same quantity over the same grid of modes on v1.7.0's photons-only
+  backgrounds, computed here (`--chunk`). G-38 shows these solves are v1.7.0's code bit for bit.
+  On Planck it is checked against D60's photons-only certificate, the same quantity from
+  another record. G-42 passes where the neutrinos' largest is at or below v1.7.0's. Beside it,
+  on a sample of modes, both, mode by mode.
 
 Recorded beside them: $(\Phi_A+\Phi_H)/\Phi_A$ at the start, $a_{\rm eq}$, $\eta_*$ and
 $30a_{\rm eq}$ on three modes, with the neutrinos and with the photons alone.
 
 USAGE
+    python scripts/diagnostic_d57_the_neutrinos_start.py --chunk 0 --chunks 6   (run package)
     python scripts/diagnostic_d57_the_neutrinos_start.py            compute, write, report
     python scripts/diagnostic_d57_the_neutrinos_start.py --replot   the report from the CSV
 """
@@ -32,8 +39,11 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
+import hashlib
 import math
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -60,8 +70,8 @@ FIELDS = ("phi_a", "phi_h", "delta_c", "v_c", "delta_b", "v_b", "delta_t", "tau_
 #: The recorded stress ratio's modes beside the lowest, and G-42's sample (nearest grid modes).
 STRESS_K = (30.0, 300.0)
 ENERGY_K = (30.0, 100.0, 300.0, 600.0, 1000.0, 1500.0)
-TOLERANCE = {"G-39": 1e-5, "G-40a": 1e-2, "G-40b": 1e-2, "G-40c": 1e-6, "G-41": 1e-3,
-             "G-42": 1e-9}
+TOLERANCE = {"G-39": 1e-5, "G-40a": 1e-2, "G-40b": 1e-2, "G-40c": 1e-6, "G-41": 1e-3}
+CHUNKS = 6
 COLUMNS = ("model", "quantity", "k", "value")
 
 
@@ -140,8 +150,53 @@ def record(model: str) -> list[tuple]:
     return rows
 
 
-def compute() -> list[tuple]:
-    return [row for model in MODELS for row in record(model)]
+def _baseline_key() -> str:
+    """What the baseline's solves depend on: `functions/` alone, not this report."""
+    digest = hashlib.sha256()
+    for path in sorted((ROOT / "functions").rglob("*.py")):
+        digest.update(path.relative_to(ROOT).as_posix().encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def _baseline_path(model: str, chunk: int, chunks: int) -> Path:
+    base = Path(os.environ.get("D57_CACHE", Path(tempfile.gettempdir()) / "fccmb-d57"))
+    base.mkdir(parents=True, exist_ok=True)
+    return base / f"d57-{_baseline_key()}-{model}-{chunk}-of-{chunks}.npz"
+
+
+def run_chunk(chunk: int, chunks: int) -> None:
+    """G-42's level at v1.7.0: |E(eta_*)| on every chunks-th mode of each photons-only grid."""
+    for model, control in MODELS.items():
+        path = _baseline_path(model, chunk, chunks)
+        if path.exists():
+            continue
+        env = s24.environment(control, s24.RELEASED, K_MAXES[model])
+        ks = s24.mode_grid(env, K_MAXES[model])[chunk::chunks]
+        values = np.array([abs(float(two_frame.mode_history(float(k), env).solved.energy_residual_star))
+                           for k in ks])
+        tmp = path.with_name(path.name + ".partial.npz")
+        np.savez(tmp, k=ks, energy=values)
+        os.replace(tmp, path)
+
+
+def baseline(chunks: int) -> list[tuple]:
+    rows = []
+    for model in MODELS:
+        ks, values = [], []
+        for chunk in range(chunks):
+            run_chunk(chunk, chunks)
+            with np.load(_baseline_path(model, chunk, chunks)) as z:
+                ks.append(z["k"])
+                values.append(z["energy"])
+        k, v = np.concatenate(ks), np.concatenate(values)
+        rows += [(model, "G-42 photons-only modes", 0.0, float(k.size)),
+                 (model, "G-42 photons-only worst", float(k[int(np.argmax(v))]), float(v.max()))]
+    return rows
+
+
+def compute(chunks: int = CHUNKS) -> list[tuple]:
+    return [row for model in MODELS for row in record(model)] + baseline(chunks)
 
 
 def _write_csv(rows: list[tuple], stamp: str) -> None:
@@ -169,18 +224,27 @@ def _from_csv() -> tuple[list[tuple], str] | None:
     return [(m, q, float(k), float(v)) for m, q, k, v in table[1:]], here
 
 
-def d52_energy(model: str) -> float | None:
-    """G-42 on every mode: the largest energy constraint D52's released transfer certified."""
-    path = ROOT / "diagnostics" / D52_RECORDS[model]
+def certified_energy(record: str, setting: str | None = None) -> tuple[float, int] | None:
+    """A record's certified largest energy constraint and its count of modes, if it has one.
+
+    D52's record carries the released transfer's certificate in its summary line; D60's carries
+    one per setting.
+    """
+    path = ROOT / "diagnostics" / record
     if not path.exists():
         return None
     with path.open(encoding="utf-8") as fh:
         for line in fh:
-            if line.startswith("# summary: "):
-                summary = ast.literal_eval(line.removeprefix("# summary: ").strip())
-                value = summary.get("certificate", {}).get("energy_constraint")
-                return None if value is None else float(value)
-    return None
+            if setting is None and line.startswith("# summary: "):
+                cert = ast.literal_eval(line.removeprefix("# summary: ").strip()).get("certificate", {})
+                break
+            if setting is not None and line.startswith("# certificates: "):
+                cert = ast.literal_eval(line.removeprefix("# certificates: ").strip()).get(setting, {})
+                break
+        else:
+            return None
+    value = cert.get("energy_constraint")
+    return None if value is None else (float(value), int(cert["n_k"]))
 
 
 def report(rows: list[tuple], stamp: str) -> int:
@@ -217,13 +281,22 @@ def report(rows: list[tuple], stamp: str) -> int:
             ok = math.isfinite(value) and value < TOLERANCE[gate]
             verdicts[f"{gate} {model}"] = ok
             say(f"{'PASS' if ok else 'FAIL'}  {gate} {text}: {value:.1e} against {TOLERANCE[gate]:.0e}")
-        every = d52_energy(model)
-        ok = every is not None and every < TOLERANCE["G-42"]
+        every = certified_energy(D52_RECORDS[model])
+        level = get["G-42 photons-only worst"]
+        ok = every is not None and every[0] <= level[1]
         verdicts[f"G-42 {model}"] = ok
         say(f"{'PASS' if ok else 'FAIL'}  G-42 the energy constraint at eta_* on every production "
-            f"mode (D52's certificate): "
+            "mode, with the neutrinos (D52's certificate) against v1.7.0's level (the photons "
+            "alone, the same grid): "
             + ("not read: D52's record carries no certificate from this code" if every is None
-               else f"{every:.1e} against {TOLERANCE['G-42']:.0e}"))
+               else f"{every[0]:.2e} on {every[1]} modes against {level[1]:.2e} on "
+                    f"{int(get['G-42 photons-only modes'][1])} (worst at k = {level[0]:.3f})"))
+        if model == "PLANCK":
+            check = certified_energy("d60-the-neutrinos-on-planck.csv", "photons")
+            say("  the level against D60's photons-only certificate, the same quantity: "
+                + ("not read" if check is None else
+                   f"{check[0]:.2e} on {check[1]} modes, "
+                   f"{'equal' if check[0] == level[1] else 'NOT EQUAL'}"))
         say("  beside it, the sample, |E(eta_*)| with the neutrinos and with the photons alone:")
         for m, q, k, v in rows:
             if m == model and q == "energy neutrinos":
@@ -252,11 +325,16 @@ def report(rows: list[tuple], stamp: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--chunk", type=int, help="one chunk of G-42's level at v1.7.0")
+    ap.add_argument("--chunks", type=int, default=CHUNKS)
     ap.add_argument("--replot", action="store_true",
                     help="write the report from the stamped CSV alone")
     args = ap.parse_args()
+    if args.chunk is not None:
+        run_chunk(args.chunk, args.chunks)
+        return 0
     if not args.replot:
-        _write_csv(compute(), _digest(__file__))
+        _write_csv(compute(args.chunks), _digest(__file__))
     loaded = _from_csv()
     if loaded is None:
         return 1

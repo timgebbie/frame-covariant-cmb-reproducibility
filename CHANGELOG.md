@@ -36,7 +36,10 @@ All notable changes to this bundle are recorded here. The version policy is in
 ### The gates' records
 
 - **D57**, the neutrinos' start and the constraints they enter: G-39 to G-42 on Planck and ΛCDM,
-  with the stress ratio through equality beside the photons'.
+  with the stress ratio through equality beside the photons'. G-42 is read as registered, against
+  v1.7.0's level: the energy constraint's largest over the production's grid with the photons
+  alone, computed in D57's chunks (v1.7.0's code by G-38), against D52's with the neutrinos; on
+  Planck the level is checked against D60's photons-only certificate.
 - **D58**, G-38: the released route with the neutrinos off against v1.7.0's code, every mode of
   Planck and ΛCDM, on one machine; and the predecessor's records and Einstein–de Sitter's against
   v1.7.0's, their tables' digests at the tag registered in the script, the column that says when
