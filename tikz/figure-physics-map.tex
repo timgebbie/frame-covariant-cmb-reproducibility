@@ -102,6 +102,12 @@
  {Every background; the primary source-distance bias; each threading's attribution\\
   {\scriptsize\itshape \S\ref{sec:v170-scored}\quad v1.7.0}};
 
+% ---- v1.6.0, the release the associated paper cites: a shaded frame behind its boxes ----
+\begin{scope}[on background layer]
+  \node[draw, thin, fill=black!7, rounded corners=2pt, inner sep=4pt,
+        fit=(coup)(remap)(rem)(null)] (v160) {};
+\end{scope}
+
 % ---- the releases after v1.7.0, along the bottom, and the calibrations below --------
 \path (every.south) ++(0,-0.70) coordinate (rowf);
 \node[obj]  (nu)  at (\MapCa,0 |- rowf) {Massless neutrinos\\{\scriptsize\itshape \S\ref{sec:v180-scored}\quad v1.8.0}};
@@ -137,7 +143,8 @@ calibrations against measured spectra, each from the tag that completes its phys
 names the physical object, the section that develops it and the release that admitted it. Each
 column needs those to its left. Solid boxes are released, dashed boxes registered or planned.
 \emph{The transport's} and \emph{the map's} mark where those sources of nonlinearity enter; the
-matter's enters only through the potentials.}
+matter's enters only through the potentials. The shaded frame marks v1.6.0, the release
+\citet{Gebbie2026Paper1} cites.}
 \label{fig:physics-map}
 \endgroup
 \end{landscape}

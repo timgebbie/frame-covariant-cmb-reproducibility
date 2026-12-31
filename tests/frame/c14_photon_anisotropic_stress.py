@@ -39,7 +39,7 @@ C14c  the size after decoupling.  Outside the horizon the free-streaming
       Its matter-era closed form, -(16/15) Omega_g(eta_*) (eta_*/eta)^2
       (1 - (eta_*/eta)^2), peaks at -(4/15) Omega_g(eta_*) at sqrt(2) eta_*;
       the control recovers it with last scattering deep in matter
-      domination, and the PLANCK_MODEL value (a_*/a_eq = 5.33) is reported
+      domination, and the photons-only Planck value, PLANCK_MODEL_PHOTONS (a_*/a_eq = 5.33), is reported
       and asserted.  The sign is the covariant one, independent of the
       phase: a hierarchy in the opposite phase paired with [C14] gives the
       opposite sign, and that pairing is the negative control.
@@ -230,13 +230,13 @@ r_neg, _, _, _ = extremum(5.33, phase=-1)
 pred = -(4 / 15) * om_ctl
 print(f'  C14c  matter-era control: extremum {r_ctl:+.4e} at {at_ctl:.3f} eta_*;'
       f'  closed form {pred:+.4e} at {np.sqrt(2):.3f}')
-print(f'  C14c  PLANCK_MODEL (a_*/a_eq = 5.33, Omega_g = {om_pl:.4f}): extremum {r_pl:+.4f}'
+print(f'  C14c  PLANCK_MODEL_PHOTONS (a_*/a_eq = 5.33, Omega_g = {om_pl:.4f}): extremum {r_pl:+.4f}'
       f' at {at_pl:.3f} eta_*; {r10_pl:+.5f} at 10 eta_*')
 print(f'  C14c  opposite phase with the same constraint: {r_neg:+.4f}')
 report('C14c  matter-era control recovers -(4/15) Omega_g(eta_*) at sqrt(2) eta_*',
        abs(r_ctl / pred - 1) < 1e-2 and abs(at_ctl / np.sqrt(2) - 1) < 2e-2,
        f'{r_ctl/pred:.4f}, {at_ctl:.3f}')
-report('C14c  PLANCK_MODEL extremum -0.042 near 1.6 eta_*, negative as the covariant sign requires',
+report('C14c  PLANCK_MODEL_PHOTONS extremum -0.042 near 1.6 eta_*, negative as the covariant sign requires',
        r_pl < 0 and abs(r_pl + 0.0423) < 5e-4 and abs(at_pl - 1.645) < 0.05,
        f'{r_pl:+.4f} at {at_pl:.2f}')
 report('C14c  the opposite phase paired with [C14] reverses the sign (negative control)',

@@ -1,20 +1,18 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.8.0** — the neutrinos, built and scored: massless at
-$N_{\rm eff}=3.044$, a second, collisionless species carried by the photons'
-own transport with Thomson scattering switched off. Its anisotropic stress
-enters the shear and the electric part of the Weyl tensor, and its density
-moves matter–radiation equality. Every gate registered for it, G-38 to G-45,
-passes, and on Planck the first three maxima stand where CAMB's do with the
-same neutrinos.
-**Last release: v1.8.0** — 31 December 2026. The previous release, v1.7.0
-(tagged 2026-12-29), carried the second order in the shear to every background;
-every gate passed on all three, and the finite map departs from the associated
-paper's closed form enough to matter above $\ell\simeq850$ on Planck and ΛCDM,
-where the production already lenses to all orders.
+Version: **v1.9.0-dev** — reionisation, planned: a second epoch of the
+visibility through the Thomson term the hierarchy already carries, with the
+optical depth $\tau=0.0544$ imported. For the temperature spectrum it is
+mostly a suppression degenerate with the amplitude. Its first step sets the
+band of modes kept to the present for two species. Its test is registered in
+the supplement before any of it is built.
+**Last release: v1.8.0** — 31 December 2026: the massless neutrinos, at
+$N_{\rm eff}=3.044$, carried by the photons' own transport with Thomson
+scattering switched off. Every gate registered for them passes, and on Planck
+the first three maxima stand where CAMB's do with the same neutrinos.
 
-Supplement: **v1.8.4** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.8.4.pdf`. The supplement has its own version line.
+Supplement: **v1.9.0** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.9.0.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -30,7 +28,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.8.4.pdf](SUPPLEMENTARY-MATERIAL-v1.8.4.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.9.0.pdf](SUPPLEMENTARY-MATERIAL-v1.9.0.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -673,6 +671,12 @@ precondition for the next, so the version numbers follow the physics. A patch
 puts none back: it corrects the computation, names every number the
 correction moves, and changes no gate's verdict.
 
+> [!NOTE]
+> **Coming from the associated paper?** The release it cites is
+> [**v1.6.0**](#release-v160), the second order in the shear: its row is marked
+> below, its key figure is [F12](#f12), and its records are [D49](#d49) to
+> [D53](#d53), whose names are set in bold in the artefact table.
+
 | | the physical question | the term it puts back, and where | evidence |
 |---|---|---|---|
 | **v1.0.0** | *Is the reconstruction faithful?* Free streaming alone: the $\ell$-coupling of step 1 with the source switched off | the recursion itself: `functions/harmonics/free_streaming.py`, `angular.py`, `two_route.py`. Four external hierarchies in two normalisations and two phase conventions; (186) by both routes; the Sachs–Wolfe limit | F1, F3, F4 · released |
@@ -682,9 +686,10 @@ correction moves, and changes no gate's verdict.
 | **v1.4.0** | *What drives the oscillator?* Radiation-era driving (A-3) | the potential solved through the radiation era with the CDM, the baryons and the photons, the photons' anisotropic stress closing it after decoupling, in the oscillator and in both slots; one initial condition and start for every mode, deep in the radiation era (T-192, T-193) | [D10](#d10), F11 · released |
 | **v1.5.0** | *What happens when tight coupling ends?* The tight-coupling transition (A-5) | helium in the recombination on every background, as CAMB and CLASS carry it, and $\Omega_r$ restored to `LCDM_MODEL`; then the photon pair carried through the transition, with the baryons' slip and a growing quadrupole in place of the moments held after $6\eta_\ast$; Thomson scattering's unpolarised feedback on the quadrupole, with the polarised feedback measured beside it; the diffusion factor removed, with $k_D$ at the baryon loading (T-21) kept as the envelope the hierarchy is scored against | F9 · released |
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
-| **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
+| **v1.6.0** | <a id="release-v160"></a>**The release the associated paper cites.** *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
 | **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame. The photons' exit at low $k$ (T-222) comes first. Paper 1's source is its second frozen edition, v1.2.5 | F12 · released |
 | **v1.8.0** | *What do free-streaming neutrinos do?* The neutrinos, massless at $N_{\rm eff}=3.044$, where the baseline carries $N_{\rm eff}=0$ | a second, collisionless species with its own brightness hierarchy, the photons' transport with Thomson scattering switched off; its anisotropic stress enters the shear and the electric part of the Weyl tensor, and its density moves matter–radiation equality. A mass, if calibration needs one, is a later term of its own | F9 · released |
+| **v1.9.0** | *What does reionisation do?* Reionisation, with $\tau=0.0544$ imported, where the baseline carries none | a second epoch of the visibility, through the Thomson term the hierarchy already carries; for the temperature spectrum, mostly a suppression degenerate with the amplitude. Its first step sets the band of modes kept to the present for two species (N-229) | F9 · **current** |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -769,7 +774,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.8.0
+## Current situation: v1.9.0-dev
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -828,7 +833,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 
 | Figure | Evidence for | Version |
 |---|---|---|
-| **F12**<a id="f12"></a> the temperature spectrum and the change lensing makes, $1+3$ covariant | v1.6.0's key figure: $D_\ell$ unlensed and lensed against CAMB and CLASS; frame equivalence at first order ([D44](#d44), $2.3\times10^{-14}$) and for the lensed spectrum, gate [(s)](#g-30) ($5.4\times10^{-15}$); the change lensing makes against CAMB's, gate [(t3)](#g-31c) $3.8\times10^{-10}$ on identical inputs; the lensing potential's two halves in the Newtonian threading, agreeing to $10^{-4}$ | `v1.6.0` |
+| **F12**<a id="f12"></a> **the temperature spectrum and the change lensing makes, $1+3$ covariant** | v1.6.0's key figure: $D_\ell$ unlensed and lensed against CAMB and CLASS; frame equivalence at first order ([D44](#d44), $2.3\times10^{-14}$) and for the lensed spectrum, gate [(s)](#g-30) ($5.4\times10^{-15}$); the change lensing makes against CAMB's, gate [(t3)](#g-31c) $3.8\times10^{-10}$ on identical inputs; the lensing potential's two halves in the Newtonian threading, agreeing to $10^{-4}$ | `v1.6.0` |
 | **F13**<a id="f13"></a> the finite map against its closed form, on three backgrounds | v1.7.0's figure: the lensed spectrum to all orders in the deflection, less Paper 1's Eq. (78) at second order, as a fraction of $C_\ell$ on Planck, ΛCDM and Einstein–de Sitter, beside one multipole's cosmic variance and $\ell\sigma=1$ ($\sigma=2.80'$, $2.81'$, $3.39'$). Accumulated, the departure reaches $\Delta\chi^2=0.1$ at $\ell=858$, 849 and 665 | `v1.7.0` |
 | **F9**<a id="f9"></a> angular spectrum with the acoustic peaks | the release's deliverable: $D_\ell$ for CDM, ΛCDM and the Planck set, shape-normalised at $\ell=30$, from the frame-invariant assembly, against CAMB and CLASS as context (S4c). Every mode starts deep in the radiation era, and on Planck its potential is solved with the CDM, the baryons and the photons (steps 2 and 3). Since v1.5.0 the photons pass through the tight-coupling transition (A-5) and ΛCDM carries its radiation. First maxima at 153.4, 204.0 and 206.0, against CAMB's 206.1, and on Planck the maxima and the first minimum fall where CAMB's do; the two frames agree to $2.3\times10^{-14}$. Since v1.8.0 Planck and ΛCDM carry the neutrinos, and CAMB and CLASS are drawn with the same: on Planck the first three maxima at 221, 536 and 814 against CAMB's 221, 537 and 816 | `v1.4.0` |
 | **F11**<a id="f11"></a> formation surface, the radiation era solved | v1.4.0's lead figure: F10 on the potential solved through the radiation era, to $\ell=910$. The late integrated Sachs–Wolfe term deposits a positive share at every multipole but $\ell\simeq520$ to $620$, where it takes back at most 0.1%: 20% of $C_2$ and 19% at $\ell=90$, and the cancellation F10 shows at $\ell=2$ to $25$ is gone; the $\eta_0$ column reproduces the full integral to $2.2\times10^{-14}$ | `v1.4.0` |
@@ -879,11 +884,11 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D46**<a id="d46"></a> the solved potential, scored as registered | the radiation era's construction: Kodama and Sasaki's super-horizon fall to $3\times10^{-10}$, the energy constraint, which the solve never integrates, to $3.5\times10^{-10}$ at every $k$, $D/a$ to $2.6\times10^{-11}$ on the backgrounds without radiation, and the photons' anisotropic stress, $(\Phi_A+\Phi_H)/\Phi_A=-0.0435$ at $1.63\thinspace\eta_\ast$ against the registered $-0.042$. With F9 it carries the registered test: the first maximum at 206.0 inside $206\pm6$, the first interior minimum at 360. With helium, $\Phi_A(\eta_\ast)/\Phi_i$ is 0.92553 and the Sachs–Wolfe source 0.37931, beside the registered 0.92539 and 0.37906 | `v1.4.0` |
 | **D47**<a id="d47"></a> the tight-coupling transition, scored as registered | v1.5.0's construction (A-5) step by step: the spectrum at each step, the photons carried through the end of tight coupling on their own hierarchy, and gate [(l)](#g-19), the spectrum converged to $3.2\times10^{-5}$ of its maximum with $\ell_{\max}$ doubled, the switch thresholds halved and the read end moved. Recorded and not gated, the Planck heights beside CAMB's and CLASS's: within 4.8% of CAMB's at $\ell=210$, 480 and 720 and 3.67% rms over $30\le\ell\le990$, and 1.33% rms with the polarised feedback, which the release does not carry | `v1.5.0` |
 | **D48**<a id="d48"></a> the photons' exit, decided over a period | v1.5.1's registered score (T-217): every place on F9's grid where the exit moves to another crossing, counted and gated, [(i-b)](#g-21b); the exit unmoved, to $1.7\times10^{-5}$ against $2\times10^{-5}$, when the integration is tightened, its steps held or its period's mean sampled twice as finely, [(i-a)](#g-21a); and the transfer either side of the exit against the photons kept in the constraints, [(ii)](#g-22). The modes below $k=30$, added at v1.6.0's regeneration, fail [(ii)](#g-22) at $k=3.063$ and 3.398, $2.2\times10^{-4}$ at most against $10^{-4}$, where the exit's period runs past today: a stated limit, T-222, for a later release | `v1.5.1` |
-| **D49**<a id="d49"></a> the drift control, v1.6.0's Step 1 | on 18 pairs of modes named before the run, in both orderings, the hierarchy's drift from Paper 1's Table I aberration rows, integrated along the ray, against the deflection's gradient through the source's position: to $3.8\times10^{-11}$ of the drift, [(q)](#g-28); each half, from $\Phi_A$ and from $-\Phi_H$, against its own target to $1.9\times10^{-11}$, [(r)](#g-29). The deflection counted twice misses by the drift's own size, so the target counts it once | `v1.6.0` |
-| **D50**<a id="d50"></a> the source distance | each part of the sky lensed by its own kernel, the recombination shell and up to 16 late shells, against the production's single remapping at the recombination distance: below $7.3\times10^{-6}$ of $C_\ell$ over $2\le\ell\le1000$, recorded and not gated. It is an upper bound that falls as the split is refined, $2.3\times10^{-5}$ at 4 shells and $1.2\times10^{-5}$ at 8, and the visibility's own width in distance is not in it | `v1.6.0` |
-| **D51**<a id="d51"></a> the frame control, v1.6.0's Step 3 | the CDM threading's drift, built from the CDM shear (Paper 1's Eq. (72)), the sections' conformal factor (Eq. (53)) and the tilt, relabelled at the one receiver, against the Newtonian drift less its emission term: one sky to $4.0\times10^{-5}$ of the drift against 1%, [(s)](#g-30). Without the relabelling it misses by at least 0.39 of the drift on all 36 pairs, so the comparison sees the relabelling, and with the time grid halved the residual falls | `v1.6.0` |
-| **D52**<a id="d52"></a> the lensed spectrum, v1.6.0's Step 2 | PLANCK's spectrum remapped through S24 by the bundle's own lensing potential, over $2\le\ell\le1000$: the change at half the potential is a quarter of the change to $3.8\times10^{-2}$ against 5%, [(t1)](#g-31a); the variance is conserved to $6.3\times10^{-4}$, [(t2)](#g-31b); CAMB's full-sky method on the same inputs agrees to $3.8\times10^{-10}$ of $C_\ell$, a check of the implementation, [(t3)](#g-31c); the polarisation setting is held fixed to $10^{-16}$, [(u)](#g-32); raising the input range moves it by $8.2\times10^{-5}$, [(v)](#g-33); the interface holds, (w1, w2); and the remapping's orders beyond the second, $1.1\times10^{-2}$ of $C_\ell$ at twice the amplitude, are recorded, [(w3)](#g-34c). F12 is drawn from it | `v1.6.0` |
-| **D53**<a id="d53"></a> the remainder | every product of two first-order quantities in Paper 1's second-order operator other than the drift, on the control's pairs, recorded and not gated. Summed over both orderings it is the gravitational time delay, up to 1.2 of the drift on the pairs at right angles, and the rest, up to $7.4\times10^{-2}$, which is indicative because it depends on the brightness variable at the level of the terms v1.6.0 excludes | `v1.6.0` |
+| **D49**<a id="d49"></a> **the drift control, v1.6.0's Step 1** | on 18 pairs of modes named before the run, in both orderings, the hierarchy's drift from Paper 1's Table I aberration rows, integrated along the ray, against the deflection's gradient through the source's position: to $3.8\times10^{-11}$ of the drift, [(q)](#g-28); each half, from $\Phi_A$ and from $-\Phi_H$, against its own target to $1.9\times10^{-11}$, [(r)](#g-29). The deflection counted twice misses by the drift's own size, so the target counts it once | `v1.6.0` |
+| **D50**<a id="d50"></a> **the source distance** | each part of the sky lensed by its own kernel, the recombination shell and up to 16 late shells, against the production's single remapping at the recombination distance: below $7.3\times10^{-6}$ of $C_\ell$ over $2\le\ell\le1000$, recorded and not gated. It is an upper bound that falls as the split is refined, $2.3\times10^{-5}$ at 4 shells and $1.2\times10^{-5}$ at 8, and the visibility's own width in distance is not in it | `v1.6.0` |
+| **D51**<a id="d51"></a> **the frame control, v1.6.0's Step 3** | the CDM threading's drift, built from the CDM shear (Paper 1's Eq. (72)), the sections' conformal factor (Eq. (53)) and the tilt, relabelled at the one receiver, against the Newtonian drift less its emission term: one sky to $4.0\times10^{-5}$ of the drift against 1%, [(s)](#g-30). Without the relabelling it misses by at least 0.39 of the drift on all 36 pairs, so the comparison sees the relabelling, and with the time grid halved the residual falls | `v1.6.0` |
+| **D52**<a id="d52"></a> **the lensed spectrum, v1.6.0's Step 2** | PLANCK's spectrum remapped through S24 by the bundle's own lensing potential, over $2\le\ell\le1000$: the change at half the potential is a quarter of the change to $3.8\times10^{-2}$ against 5%, [(t1)](#g-31a); the variance is conserved to $6.3\times10^{-4}$, [(t2)](#g-31b); CAMB's full-sky method on the same inputs agrees to $3.8\times10^{-10}$ of $C_\ell$, a check of the implementation, [(t3)](#g-31c); the polarisation setting is held fixed to $10^{-16}$, [(u)](#g-32); raising the input range moves it by $8.2\times10^{-5}$, [(v)](#g-33); the interface holds, (w1, w2); and the remapping's orders beyond the second, $1.1\times10^{-2}$ of $C_\ell$ at twice the amplitude, are recorded, [(w3)](#g-34c). F12 is drawn from it | `v1.6.0` |
+| **D53**<a id="d53"></a> **the remainder** | every product of two first-order quantities in Paper 1's second-order operator other than the drift, on the control's pairs, recorded and not gated. Summed over both orderings it is the gravitational time delay, up to 1.2 of the drift on the pairs at right angles, and the rest, up to $7.4\times10^{-2}$, which is indicative because it depends on the brightness variable at the level of the terms v1.6.0 excludes | `v1.6.0` |
 | **D54**<a id="d54"></a> the observer's own frame | the exact relabelling between two four-velocities at the receiver, $\Pi_C=\mathcal D^4\Pi_N$ with the exact aberration, applied to the key figure's $10^\circ$ patch at $\beta=1.2\times10^{-3}$: the local angular scale changes by $\beta\cos\theta$ to $9.2\times10^{-7}$ and the Doppler factor is $\gamma(1+\beta\cos\theta)$ to $1.6\times10^{-6}$; at $\beta=0$ it is the identity to $3.8\times10^{-10}$. Recorded and not gated | `v1.7.0` |
 | **D55**<a id="d55"></a> the seamless control's ladder | Step 1's control at $k_T=60$, 120 and 240 on each background: converged to rank 384 on Planck, 391 on ΛCDM and 240 on Einstein–de Sitter; at the top rung [(q)](#g-28) holds but the truncation cannot be doubled, since the PSTF normalisation overflows double precision beyond rank 1030 (T-226). Recorded and not gated | `v1.7.0` |
 | **D57**<a id="d57"></a> the neutrinos' start and constraints | on Planck and ΛCDM: the lowest mode from $\eta_i$, $\eta_i/2$ and $\eta_i/4$ agrees at $\eta_\ast$ to $4.6\times10^{-11}$, [G-39](#g-39); the stress outside the horizon to $1.1\times10^{-4}$ of $\tfrac25f_\nu$ at every start and $3.6\times10^{-4}$ at $a=3a_i$, [G-40](#g-40); $\mathcal R=-\tfrac53$ at the start to $4.0\times10^{-16}$; the curvature through equality to $1.4\times10^{-6}$, [G-41](#g-41); and the energy constraint at $5.13\times10^{-10}$ and $5.31\times10^{-10}$ against v1.7.0's $7.12\times10^{-10}$ and $7.65\times10^{-10}$ with the photons alone, [G-42](#g-42) | `v1.8.0` |
@@ -1229,7 +1234,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.8.0; this tree is v1.8.0.** Every artefact carries a
+**Released as v1.8.0; this tree is v1.9.0-dev.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1291,7 +1296,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.4.pdf](SUPPLEMENTARY-MATERIAL-v1.8.4.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.9.0.pdf](SUPPLEMENTARY-MATERIAL-v1.9.0.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

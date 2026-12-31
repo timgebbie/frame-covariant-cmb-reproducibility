@@ -3,6 +3,18 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
+## [Unreleased] — v1.9.0 in preparation
+
+### Supplement v1.9.0 and the README: v1.9.0-dev opens
+
+- **v1.9.0-dev is open** on v1.8.0's tag: reionisation, planned, with $\tau=0.0544$ imported; its
+  first step sets the band of modes kept to the present for two species. Its test is registered
+  before any of it is built.
+- **v1.6.0, the release the associated paper cites, is marked** for readers coming from the paper:
+  a note above the README's release table, its row, its records' names in bold, and a shaded frame
+  around its boxes in Figure 1. c14 names the photons-only Planck model, and the theory audit is
+  regenerated.
+
 ## [1.8.0] — 2026-12-31
 
 ### The release commit
