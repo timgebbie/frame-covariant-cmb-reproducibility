@@ -37,6 +37,18 @@ All notable changes to this bundle are recorded here. The version policy is in
   today's height; the $\eta_0$ column agrees to $2.0\times10^{-14}$ in v1.8.0's run. v1.7.0's
   readings are kept beside them. Missed at v1.8.0's landing; D61 found it.
 
+### Supplement v1.9.1 and the README: the temperature spectrum's features
+
+- **The features of the temperature spectrum, release by release** (`sec:feature-ledger`): one fixed
+  set of features, each tied to the $1+3$ quantity that sets it, read by D61 from each release's own
+  records and drawn as F14, on definitions and directions fixed before v1.8.0's records existed;
+  21 of 21 directions read as fixed. Recorded, not gated. F14 spliced; F11 re-spliced to v1.8.0's
+  record; D61 in the diagnostics register.
+- **The README:** rows F14 and D61; eleven quotes carried from earlier regenerations brought to their
+  records (D50, D52, D54, F12), with their entries in the README-numbers register; F11's row read
+  from v1.8.0's record; F10's and F11's $\eta_0$ figures as v1.8.0's run reads them; v1.11.0's row
+  described as the damping tail, as the supplement states it.
+
 ### Supplement v1.9.0 and the README: v1.9.0-dev opens
 
 - **v1.9.0-dev is open** on v1.8.0's tag: reionisation, planned, with $\tau=0.0544$ imported; its

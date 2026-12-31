@@ -1,0 +1,103 @@
+% ---------------------------------------------------------------------------
+% The temperature spectrum's features, release by release (the TT feature
+% ledger).  Definitions fixed on 29 December 2026, before any v1.8.0 record
+% existed; read by D61 and drawn as F14.  Recorded, never gated.
+% ---------------------------------------------------------------------------
+\section{The features of the temperature spectrum}
+\label{sec:feature-ledger}
+
+Each release adds one physical term, so the change in the temperature spectrum from one release to
+the next is that term's effect. One fixed set of features is read the same way at every release,
+each tied to the $1+3$ quantity that sets it, so that what a term moves, and in which direction, can
+be read directly. The definitions and the directions expected for v1.8.0 were fixed before any of
+its records existed. \diag{D61} reads them from each release's own records, retrieved from its tag,
+and Figure~\ref{fig:f14} draws them. The ledger is recorded and gates nothing. The matched
+comparator spectra enter only as its last columns, as a check; a feature's distance from them is
+what that feature has not yet recovered.
+
+\paragraph{The features and their scales.} Planck on the released route, at fixed $A_s$ and $n_s$, with
+$D_\ell=\ell(\ell+1)C_\ell/2\pi$ in $\mu$K$^2$. Every feature is read on the unlensed spectrum except
+the contrasts, which are read on both. The three scales come from the background and the transport,
+not from the curve: the acoustic scale $\ell_A=\pi r_\theta/r_s$, the sound horizon of the
+baryon--photon oscillator at $\eta_*$, with $c_s^2=1/[3(1+R)]$, against the comoving angular
+distance; equality's multipole $\ell_{\rm eq}=k_{\rm eq}r_\theta$, the mode entering at
+matter--radiation equality; and the damping scale $\ell_D=k_D(\eta_*)r_\theta$, from the diffusion
+integral with $R(\eta)$, which enters as the ratio $\ell_D/\ell_A$. From the curve: the plateau $P$,
+the mean of $D_\ell$ over $2\le\ell\le10$, set by the Sachs--Wolfe term $(\delta T+\Phi_A)$ at last
+scattering and the integrated term after it; its tilt $s$, the least-squares slope of $\ln D_\ell$
+on $\ln\ell$ over $2\le\ell\le30$; the share of $C_2$ and $C_{10}$ laid down after last scattering,
+as Figure~\ref{fig:f11} counts it; the maxima $\ell_m$ and the troughs $\ell_{m+1/2}$, where the
+oscillator's phase at $\eta_*$ is a multiple of $\pi$; their phases $\varphi_m=m-\ell_m/\ell_A$ (and
+$m+\tfrac12-\ell_{m+1/2}/\ell_A$), the oscillator's phase beyond the geometry; the heights
+$H_1=D_{\ell_1}/D_{10}$, $H_2=D_{\ell_2}/D_{\ell_1}$ and $H_3=D_{\ell_3}/D_{\ell_2}$, which carry the
+radiation driving and the early integrated term, the baryon loading's alternation, and the damping;
+the amplitude $A_1=D_{\ell_1}$; and the contrast
+$c_m=(D_{\ell_m}-D_{\ell_{m+1/2}})/(D_{\ell_m}+D_{\ell_{m+1/2}})$, on both spectra, whose difference
+is the remapping's smoothing. Features above $\ell=1000$ carry the note that the damping tail is
+v1.11.0's.
+
+\paragraph{The extrema and their grid.} The extrema are found by the prominence rule F9 and D44 use,
+which accepts a trough only if it lies a tenth of the first maximum below its neighbours. Each is
+placed at the vertex of the parabola through the three multipoles about it, on every multipole of
+the cubic spline in $D_\ell$ through the record's samples, the spline the remapping itself evaluates.
+The lensed and unlensed spectra are therefore read on one grid. The samples are every 15 in $\ell$
+from $\ell=40$, and they, not the evaluation, set how precisely an extremum is placed. The
+comparators are read on their own spectra at every multipole.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[The temperature spectrum's features on Planck]{The temperature spectrum's features on Planck, unlensed unless named (\diag{D61}). The
+second and third columns are v1.8.0's two recorded steps: the neutrinos' density as a perfect
+fluid, then their free streaming, which is v1.8.0 itself. CAMB's columns are a check: photons only
+beside v1.6.0 and v1.7.0, and the neutrinos at $N_{\rm eff}=3.044$ beside v1.8.0. A dash marks a
+feature the column does not carry.}
+\label{tab:feature-ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+& v1.6.0, v1.7.0 & density & v1.8.0 & CAMB, photons & CAMB, $N_{\rm eff}=3.044$\\
+\midrule
+$\ell_A$ & 268.1 & 302.6 & 302.6 & --- & ---\\
+$\ell_{\rm eq}$ & 188.0 & 144.3 & 144.3 & --- & ---\\
+$\ell_D/\ell_A$ & 7.521 & 7.034 & 7.034 & --- & ---\\
+$P$ ($\mu$K$^2$) & 925.0 & 929.1 & 919.8 & 925.0 & 919.7\\
+$s$ & 0.065 & 0.093 & 0.072 & 0.065 & 0.073\\
+late share, $\ell=2$, $10$ & $0.20$, $0.06$ & --- & $0.10$, $-0.01$ & --- & ---\\
+$\ell_1$, $\ell_2$, $\ell_3$ & 205.9, 490.4, 728.7 & 226.2, 542.6, 823.9 & 220.6, 536.3, 814.3 &
+206.1, 491.2, 729.9 & 221.1, 537.3, 815.6\\
+$\ell_{3/2}$, $\ell_{5/2}$ & 373.2, --- & 412.1, 680.3 & 410.0, 671.4 & 374.4, --- & 411.7, 674.8\\
+$\varphi_1$, $\varphi_2$, $\varphi_3$ & 0.232, 0.171, 0.282 & 0.252, 0.207, 0.277 &
+0.271, 0.227, 0.309 & --- & ---\\
+$H_1$, $H_2$, $H_3$ & 6.10, 0.489, 1.252 & 7.96, 0.514, 1.011 & 7.22, 0.463, 1.022 &
+6.08, 0.481, 1.218 & 7.20, 0.454, 0.992\\
+$A_1$ ($\mu$K$^2$) & 5447 & 7212 & 6422 & 5430 & 6398\\
+$c_1$, lensed & 0.523, 0.517 & 0.505, --- & 0.538, 0.534 & 0.525, 0.520 & 0.541, 0.537\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{The neutrinos' effect on the features.} Every direction fixed in advance that both columns carry is the
+direction read: 21 of 21. The neutrinos' density speeds the early expansion, which shortens the sound
+horizon more than the distance to last scattering, so $\ell_A$ rises from $268.1$ to $302.6$.
+Equality moves from $z\simeq5756$ to $3403$, so $\ell_{\rm eq}$ falls from $188$ to $144$, and the
+diffusion length, which scales as $H^{-1/2}$ against the sound horizon's $H^{-1}$, grows against the
+acoustic scale, so $\ell_D/\ell_A$ falls. More radiation at horizon entry drives the oscillator
+harder and enlarges the early integrated term, so $H_1$ rises. The second step keeps the background,
+and the three scales are unchanged exactly. Its anisotropic stress travels ahead of the sound front
+and advances the oscillator's phase, moving the maxima to lower $\ell$ by $5.6$, $6.3$ and $9.6$, so
+every phase rises. At fixed curvature the same stress lowers the potentials at horizon entry, so the
+driving weakens: $H_1$ falls by a factor of $0.907$ and $A_1$ by $0.890$. The share of $C_2$ laid
+down late halves, from $0.20$ to $0.10$. The record does not separate the steps for it, and no
+direction was fixed for it in advance; its sign is that of the radiation still present after
+decoupling, whose potentials go on decaying on super-horizon scales against the Sachs--Wolfe term.
+One direction is not read: with
+the photons alone the trough between the second and third maxima lies less than the prominence
+rule's tenth of the first maximum below its neighbours, so it is not a trough of that series. The
+same holds in CAMB's photons-only spectrum.
+
+\paragraph{The distance from the matched comparator.} Against the matched comparator, v1.8.0's maxima stand $0.5$,
+$1.0$ and $1.3$ below in $\ell$, its first height within $0.4\%$, and its third height $3\%$ high,
+the residual above $\ell\simeq720$ that remains open. v1.6.0 and v1.7.0 share one unlensed spectrum
+to every printed digit, because the second order in the shear acts through the remapping, not on the
+unlensed transfer. The remapping lowers the first contrast by $0.006$ at v1.7.0 and $0.004$ at v1.8.0.

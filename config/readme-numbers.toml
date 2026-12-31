@@ -13,14 +13,7 @@
 # P1-T: the gate passes while exactly these are stale, so a new stale quote fails and so does
 # one put right and still listed. The README is P1-T's; this register and the gate are P1-B's.
 
-pending = [
-  # 2026-12-31: D52's readings regenerated at v1.7.0 and v1.8.0; the README carries v1.6.0's.
-  "d52-t1", "d52-t2", "d52-t3", "d52-v", "d52-w3", "f12-s", "f12-t3",
-  # 2026-12-31: D50's at v1.7.0's regeneration; the README carries v1.6.0's.
-  "d50-bound", "d50-four", "d50-eight",
-  # 2026-12-31: D54's control at v1.8.0's regeneration.
-  "d54-identity",
-]
+pending = []
 
 # ---- D8, criterion 5b's gate ------------------------------------------------------------------
 
@@ -76,7 +69,7 @@ comparison = "three_N,three_C"
 [[quote]]
 id = "d50-bound"
 row = "| **D50**"
-printed = '7.3\times10^{-6}'
+printed = '6.4\times10^{-6}'
 claims = ["16 late shells"]
 record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
 read = { pattern = 'source-distance bias: below ([0-9.e+-]+) of C_l at 16 late shells' }
@@ -85,7 +78,7 @@ comparison = "at 16 late shells"
 [[quote]]
 id = "d50-four"
 row = "| **D50**"
-printed = '2.3\times10^{-5}'
+printed = '2.0\times10^{-5}'
 claims = ["4 shells"]
 record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
 read = { pattern = 'falling with the split \(([0-9.e+-]+) at 4' }
@@ -94,7 +87,7 @@ comparison = "falling with the split"
 [[quote]]
 id = "d50-eight"
 row = "| **D50**"
-printed = '1.2\times10^{-5}'
+printed = '1.1\times10^{-5}'
 claims = ["at 8"]
 record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
 read = { pattern = 'at 4, ([0-9.e+-]+) at 8\)' }
@@ -105,7 +98,7 @@ comparison = "falling with the split"
 [[quote]]
 id = "d52-t1"
 row = "| **D52**"
-printed = '3.8\times10^{-2}'
+printed = '3.1\times10^{-2}'
 claims = ["(t1)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-31a \(t1\) quartic, in D_l: ([0-9.e+-]+) against' }
@@ -114,7 +107,7 @@ comparison = "(t1) quartic"
 [[quote]]
 id = "d52-t2"
 row = "| **D52**"
-printed = '6.3\times10^{-4}'
+printed = '3.7\times10^{-4}'
 claims = ["(t2)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-31b \(t2\) the variance is conserved: ([0-9.e+-]+) against' }
@@ -123,7 +116,7 @@ comparison = "(t2) the variance is conserved"
 [[quote]]
 id = "d52-t3"
 row = "| **D52**"
-printed = '3.8\times10^{-10}'
+printed = '2.8\times10^{-10}'
 claims = ["(t3)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-31c \(t3\) CAMB.s correlation-function method on the same inputs: ([0-9.e+-]+) against' }
@@ -141,7 +134,7 @@ comparison = "(u) the two settings' changes"
 [[quote]]
 id = "d52-v"
 row = "| **D52**"
-printed = '8.2\times10^{-5}'
+printed = '4.2\times10^{-5}'
 claims = ["(v)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-33 \(v\) the top raised by half: ([0-9.e+-]+) against' }
@@ -150,7 +143,7 @@ comparison = "(v) the top raised by half"
 [[quote]]
 id = "d52-w3"
 row = "| **D52**"
-printed = '1.1\times10^{-2}'
+printed = '7.1\times10^{-3}'
 claims = ["(w3)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'departs from twice the change by ([0-9.e+-]+) of C_l' }
@@ -179,7 +172,7 @@ comparison = "the Doppler factor at the centre"
 [[quote]]
 id = "d54-identity"
 row = "| **D54**"
-printed = '3.8\times10^{-10}'
+printed = '3.6\times10^{-10}'
 claims = ["identity"]
 record = "diagnostics/d54-the-observers-frame-v1.7.0.txt"
 read = { pattern = 'at beta = 0 the remapping is the identity, to ([0-9.e+-]+)' }
@@ -312,7 +305,7 @@ comparison = "three_N,three_C"
 [[quote]]
 id = "f12-s"
 row = "| **F12**"
-printed = '5.4\times10^{-15}'
+printed = '4.3\times10^{-15}'
 claims = ["(s)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-30 \(s\) production: the lensed spectrum in the two threadings: ([0-9.e+-]+) against' }
@@ -321,7 +314,7 @@ comparison = "the lensed spectrum in the two threadings"
 [[quote]]
 id = "f12-t3"
 row = "| **F12**"
-printed = '3.8\times10^{-10}'
+printed = '2.8\times10^{-10}'
 claims = ["(t3)"]
 record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
 read = { pattern = 'G-31c \(t3\) CAMB.s correlation-function method on the same inputs: ([0-9.e+-]+) against' }
