@@ -5,6 +5,38 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.9.0 in preparation
 
+### The TT feature ledger (D61, F14) and the README-numbers gate
+
+- **D61, the temperature spectrum's features, release by release**
+  (`scripts/diagnostic_d61_the_tt_features.py`), on P1-T's definitions and the signs registered
+  for v1.8.0 on 29 December, before its records existed. Each release's column is read from that
+  tag's own D52 and F11 records with git; the tree's join as a column of their own once they move;
+  v1.8.0's two recorded steps come from D60, and the matched CAMB and CLASS spectra are a check.
+  The scales come from the background and the transport ($\ell_A=\pi r_\theta/r_s$,
+  $\ell_{\rm eq}$, $\ell_D$ at T-21's loaded rate), the curve's features from every multipole of
+  the remapping's spline, extrema by `_peak`'s rule at their Lagrange vertices. Between v1.7.0 and
+  v1.8.0: $\ell_A$ 268.1 to 302.6, $\ell_{\rm eq}$ 188 to 144, $\ell_D/\ell_A$ 7.52 to 7.03, the
+  maxima 206, 490, 729 to 221, 536, 814 (the matched CAMB 221, 537, 816), $H_1$ 6.10 to 7.22.
+  **Every registered sign that both columns carry is the sign read, 21 of 21**; the trough between
+  the second and third maxima is not a trough of the photons-only series by the prominence rule,
+  in the bundle and in CAMB alike. Recorded, never gated. `--replot` refuses a stamp this tree did
+  not compute and inputs that have moved since the ledger read them.
+- **F14** (`scripts/figure_f14_the_tt_features.py`), the ledger's figure: the current spectrum with
+  its features marked, and each release over its predecessor with v1.8.0's two steps, drawn from
+  D61's record. Caption in `captions/F14-the-tt-features.md`.
+- **The README-numbers gate** (`scripts/check_readme_numbers.py`, `config/readme-numbers.toml`, in
+  `run_all.py`'s gates and the suite): each number the README quotes from a record is read from
+  it, the clause around it must name the comparison the record makes, the record must still state
+  it, and on each covered row every number in scientific notation is accounted for. 30 quotes on
+  nine rows to begin with; 11 quotes the README carries from earlier regenerations are listed as
+  pending for P1-T (D50's three, D52's five, D54's control, F12's (s) and (t3)), a ratchet: a new
+  stale quote fails, and so does one mended and still listed.
+- **F11's caption read again from v1.8.0's record**, which carries the neutrinos: the late share is
+  $+0.10$ at $\ell=2$ (it was $+0.20$ with the photons alone), negative at $\ell=7$ to 12, $+0.26$
+  at $\ell=80$, $+0.09$ at the first maximum, $\ell=220$; the series at decoupling is at 12% of
+  today's height; the $\eta_0$ column agrees to $2.0\times10^{-14}$ in v1.8.0's run. v1.7.0's
+  readings are kept beside them. Missed at v1.8.0's landing; D61 found it.
+
 ### Supplement v1.9.0 and the README: v1.9.0-dev opens
 
 - **v1.9.0-dev is open** on v1.8.0's tag: reionisation, planned, with $\tau=0.0544$ imported; its

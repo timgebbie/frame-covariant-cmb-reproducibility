@@ -21,7 +21,7 @@ being possible.
 | **derived** | 28 | computed from a physical scale by code that **raises** if the scale cannot be met. The only status that cannot silently degrade. |
 | **measured** | 14 | a chosen literal whose convergence has been measured, with the number stated. |
 | **described** | 24 | a chosen literal governed by a stated rule, with a guard elsewhere that can fail. |
-| **index** | 52 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
+| **index** | 55 | an exact integer or index array — not a discretisation. Listed so the exclusion is on the record rather than by nobody looking. |
 
 ## open — 1
 
@@ -691,7 +691,7 @@ Sets the half maximum the width is measured at. Read on ten times the points, th
 by at most 5.7e-10 of itself, on Einstein-de Sitter; the crossings are found by root-finding on the
 spline between the samples that bracket them, not on any grid.
 
-## index — 52
+## index — 55
 
 ### `phase` — the i^ell phase factor
 
@@ -925,6 +925,24 @@ Exact integers; the shares are interpolated linearly between the temperature sam
 `scripts/diagnostic_d60_the_neutrinos_on_planck.py:153`, `np.arange`
 
 Exact integers; the spline is the remapping's (`interface._every_multipole`).
+
+### `<inline:276>` — the multipoles 2 to 30, the tilt's least-squares fit of ln D_l on ln l
+
+`scripts/diagnostic_d61_the_tt_features.py:276`, `np.arange`
+
+Exact integers; the ledger's definition of the tilt (P1-T, 29 December 2026).
+
+### `ell` — a comparator's multipoles, every one CAMB or CLASS returns, for D_l
+
+`scripts/diagnostic_d61_the_tt_features.py:382`, `np.arange`
+
+Exact integers; the comparator's own sampling, read as stored.
+
+### `ells` — every multipole from 2 to 1000, the rows of the ledger's spectra for F14
+
+`scripts/diagnostic_d61_the_tt_features.py:392`, `np.arange`
+
+Exact integers; the remapping's spline evaluated there (`interface._every_multipole`).
 
 ### `ELLS` — the multipoles F10's surface is drawn over
 

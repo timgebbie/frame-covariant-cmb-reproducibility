@@ -1,0 +1,102 @@
+D61  the temperature spectrum's features, release by release (the TT feature ledger)
+     Planck at Planck's (A_s, n_s), unlensed unless named; recorded, never gated.
+
+     This tree's records are v1.8.0's, so it has no column of its own.
+     feature            v1.6.0      v1.7.0      v1.8.0     photons       fluid        free CAMB, N_eff CLASS, N_ef CAMB, N_eff CLASS, N_ef
+     ell_A               268.1       268.1       302.6       268.1       302.6       302.6           —           —           —           —
+     ell_eq              188.0       188.0       144.3       188.0       144.3       144.3           —           —           —           —
+     ell_D              2016.0      2016.0      2128.1      2016.0      2128.1      2128.1           —           —           —           —
+     ell_D/ell_A        7.5208      7.5208      7.0336      7.5208      7.0336      7.0336           —           —           —           —
+     P                   925.0       925.0       919.8       925.0       929.1       919.8       925.0       926.1       919.7       920.7
+     s                  0.0653      0.0653      0.0724      0.0653      0.0931      0.0724      0.0652      0.0654      0.0726      0.0726
+     late_2             0.1966      0.1966      0.1038           —           —           —           —           —           —           —
+     late_10            0.0598      0.0598     -0.0145           —           —           —           —           —           —           —
+     ell_1               205.9       205.9       220.6       205.9       226.2       220.6       206.1       206.1       221.1       220.8
+     ell_2               490.4       490.4       536.3       490.4       542.6       536.3       491.2       491.4       537.3       537.3
+     ell_3               728.7       728.7       814.3       728.7       823.9       814.3       729.9       730.1       815.6       815.5
+     ell_4              1012.2      1012.2      1129.4      1012.2      1139.9      1129.4      1013.9      1013.7      1131.1      1131.1  above 1000: the damping tail is v1.11.0's
+     ell_1.5             373.2       373.2       410.0       373.2       412.1       410.0       374.4       374.5       411.7       411.8
+     ell_2.5                 —           —       671.4           —       680.3       671.4           —           —       674.8       674.9
+     phi_1              0.2319      0.2319      0.2709      0.2319      0.2522      0.2709           —           —           —           —
+     phi_2              0.1706      0.1706      0.2274      0.1706      0.2065      0.2274           —           —           —           —
+     phi_3              0.2815      0.2815      0.3087      0.2815      0.2770      0.3087           —           —           —           —
+     phi_4              0.2240      0.2240      0.2672      0.2240      0.2325      0.2672           —           —           —           —
+     phi_1.5            0.1076      0.1076      0.1450      0.1076      0.1381      0.1450           —           —           —           —
+     phi_2.5                 —           —      0.2810           —      0.2516      0.2810           —           —           —           —
+     H_1                6.0984      6.0984      7.2243      6.0984      7.9649      7.2243      6.0789      6.0671      7.1974      7.1916
+     H_2                0.4885      0.4885      0.4632      0.4885      0.5141      0.4632      0.4812      0.4808      0.4541      0.4542
+     H_3                1.2516      1.2516      1.0220      1.2516      1.0112      1.0220      1.2177      1.2190      0.9922      0.9919
+     A_1                5447.1      5447.1      6421.7      5447.1      7211.5      6421.7      5430.0      5427.5      6398.3      6400.1
+     D_1                5447.1      5447.1      6421.7      5447.1      7211.5      6421.7      5430.0      5427.5      6398.3      6400.1
+     D_2                2661.2      2661.2      2974.4      2661.2      3707.1      2974.4      2613.1      2609.6      2905.6      2907.0
+     D_3                3330.8      3330.8      3040.0      3330.8      3748.8      3040.0      3181.9      3181.1      2882.9      2883.4
+     D_4                1734.3      1734.3      1549.8      1734.3      1971.8      1549.8      1595.8      1595.7      1410.3      1410.8
+     D_1.5              1707.2      1707.2      1927.5      1707.2      2372.6      1927.5      1689.9      1688.6      1904.4      1903.0
+     D_2.5                   —           —      2059.0           —      2563.5      2059.0           —           —      1992.2      1993.3
+     c_1                0.5228      0.5228      0.5383      0.5228      0.5049      0.5383      0.5253      0.5254      0.5413      0.5416
+     c_2                     —           —      0.1819           —      0.1824      0.1819           —           —      0.1865      0.1864
+     c_1 lensed         0.5170      0.5170      0.5343           —           —           —      0.5196           —      0.5372           —
+     c_2 lensed              —           —      0.1746           —           —           —           —           —      0.1793           —
+
+     LCDM, where the release's record has it:
+     feature            v1.7.0      v1.8.0
+     ell_A               264.9       298.6
+     ell_eq              190.2       146.0
+     ell_D              1974.9      2088.9
+     ell_D/ell_A        7.4562      6.9949
+     P                   936.1       930.2
+     s                  0.0574      0.0647
+     ell_1               203.9       218.3
+     ell_2               485.7       530.3
+     ell_3               720.6       804.2
+     ell_4              1001.4      1115.8
+     ell_1.5             369.6       405.3
+     ell_2.5                 —       662.4
+     phi_1              0.2301      0.2692
+     phi_2              0.1661      0.2243
+     phi_3              0.2796      0.3071
+     phi_4              0.2193      0.2636
+     phi_1.5            0.1046      0.1429
+     phi_2.5                 —      0.2819
+     H_1                5.9451      7.0543
+     H_2                0.4879      0.4634
+     H_3                1.2687      1.0357
+     A_1                5340.2      6302.0
+     D_1                5340.2      6302.0
+     D_2                2605.2      2920.7
+     D_3                3305.3      3025.0
+     D_4                1712.7      1537.4
+     D_1.5              1672.0      1892.3
+     D_2.5                   —      2045.6
+     c_1                0.5231      0.5381
+     c_2                     —      0.1762
+     c_1 lensed         0.5173      0.5341
+     c_2 lensed              —      0.1691
+
+     P1-T's registered signs (29 December 2026), read:
+     AGREES    step 1, the density: ell_eq down registered, down found (188 -> 144.289)
+     AGREES    step 1, the density: ell_A up registered, up found (268.058 -> 302.565)
+     AGREES    step 1, the density: ell_D/ell_A down registered, down found (7.52084 -> 7.03361)
+     AGREES    step 1, the density: H_1 up registered, up found (6.09836 -> 7.96489)
+     AGREES    step 2, the free streaming: ell_A unchanged registered, unchanged found (302.565 -> 302.565)
+     AGREES    step 2, the free streaming: ell_eq unchanged registered, unchanged found (144.289 -> 144.289)
+     AGREES    step 2, the free streaming: ell_D unchanged registered, unchanged found (2128.12 -> 2128.12)
+     AGREES    step 2, the free streaming: phi_1 up registered, up found (0.252244 -> 0.270911)
+     AGREES    step 2, the free streaming: phi_2 up registered, up found (0.206544 -> 0.22743)
+     AGREES    step 2, the free streaming: phi_3 up registered, up found (0.277021 -> 0.308651)
+     AGREES    step 2, the free streaming: phi_1.5 up registered, up found (0.138136 -> 0.144978)
+     AGREES    step 2, the free streaming: phi_2.5 up registered, up found (0.251631 -> 0.28095)
+     AGREES    step 2, the free streaming: H_1 down registered, down found (7.96489 -> 7.22431)
+     AGREES    step 2, the free streaming: A_1 down registered, down found (7211.51 -> 6421.72)
+     AGREES    v1.8.0 over v1.7.0: ell_eq down registered, down found (188 -> 144.289)
+     AGREES    v1.8.0 over v1.7.0: ell_A up registered, up found (268.058 -> 302.565)
+     AGREES    v1.8.0 over v1.7.0: ell_D/ell_A down registered, down found (7.52084 -> 7.03361)
+     AGREES    v1.8.0 over v1.7.0: phi_1 up registered, up found (0.231869 -> 0.270911)
+     AGREES    v1.8.0 over v1.7.0: phi_2 up registered, up found (0.170632 -> 0.22743)
+     AGREES    v1.8.0 over v1.7.0: phi_3 up registered, up found (0.281527 -> 0.308651)
+     AGREES    v1.8.0 over v1.7.0: phi_1.5 up registered, up found (0.10758 -> 0.144978)
+     —         v1.8.0 over v1.7.0: phi_2.5 not read in both columns
+
+     0 sign(s) the other way.
+
+     Read from: CAMB, N_eff = 0: camb-tt-v1.2.0.csv b4cc7d3d069ebea9ae5; CAMB, N_eff = 3.044: camb-tt-v1.8.0.csv 371214c6d5011d884a6; CLASS, N_eff = 0: class-tt-v1.2.0.csv 8c78aa5fd8651dc58b3; CLASS, N_eff = 3.044: class-tt-v1.8.0.csv d4d83892717ade8d59d; steps: d60-the-neutrinos-on-planck.csv c9bf75feed9290afbcf; v1.6.0: d52-the-lensed-spectrum.csv v1.6.0:00fcb1536878, f11-formation-surface.csv v1.6.0:ab66d39598b6; v1.7.0: d52-the-lensed-spectrum.csv v1.7.0:cc18a0882747, f11-formation-surface.csv v1.7.0:76e8139afe36; v1.7.0 LCDM: d52-the-lensed-spectrum-lcdm.csv v1.7.0:9e2cbedcc100; v1.8.0: d52-the-lensed-spectrum.csv v1.8.0:c1fdf8811b9f, f11-formation-surface.csv v1.8.0:ff7be559c60f; v1.8.0 LCDM: d52-the-lensed-spectrum-lcdm.csv v1.8.0:d22947d409db

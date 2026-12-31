@@ -1120,3 +1120,21 @@ key = "scripts/diagnostic_d60_the_neutrinos_on_planck.py::<inline:194>"
 what = "every multipole to 1000 and to 2000, the sum's own index for the accumulated delta chi^2"
 status = "index"
 note = """Exact integers."""
+
+[[grid]]
+key = "scripts/diagnostic_d61_the_tt_features.py::<inline:276>"
+what = "the multipoles 2 to 30, the tilt's least-squares fit of ln D_l on ln l"
+status = "index"
+note = """Exact integers; the ledger's definition of the tilt (P1-T, 29 December 2026)."""
+
+[[grid]]
+key = "scripts/diagnostic_d61_the_tt_features.py::ell"
+what = "a comparator's multipoles, every one CAMB or CLASS returns, for D_l"
+status = "index"
+note = """Exact integers; the comparator's own sampling, read as stored."""
+
+[[grid]]
+key = "scripts/diagnostic_d61_the_tt_features.py::ells"
+what = "every multipole from 2 to 1000, the rows of the ledger's spectra for F14"
+status = "index"
+note = """Exact integers; the remapping's spline evaluated there (`interface._every_multipole`)."""

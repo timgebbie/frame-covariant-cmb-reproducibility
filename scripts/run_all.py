@@ -79,6 +79,11 @@ STAGES: list[tuple[str, str]] = [
     # this tree's.
     ("F13 v1.7.0's finite map against its closed form",
      "scripts/figure_f13_closed_form.py"),
+    # F14 is the TT feature ledger's figure, redrawn each release from D61's record (the
+    # current spectrum with its features, each release over its predecessor); refused when
+    # D61's stamp is not this tree's or its inputs have moved since it read them.
+    ("F14 the temperature spectrum's features, release by release",
+     "scripts/figure_f14_the_tt_features.py"),
 ]
 
 #: Deferred to v1.1.0. A control is not evidence, so the diagnostics here are
@@ -475,6 +480,12 @@ DIAGNOSTICS: list[tuple[str, str]] = [
     ("D59 v1.8.0's exits of both species", "scripts/diagnostic_d59_the_neutrinos_exit.py --replot"),
     ("D60 v1.8.0's neutrinos on Planck: the closure and two steps",
      "scripts/diagnostic_d60_the_neutrinos_on_planck.py --replot"),
+    # D61 is the TT feature ledger (P1-T's definitions and registered signs): each release's
+    # features read from its tag's records with git, the tree's beside them once they move,
+    # v1.8.0's two steps from D60 and the matched comparators as a check. Recorded, never
+    # gated; `--replot` refuses a stamp this tree did not compute and moved inputs.
+    ("D61 the temperature spectrum's features, release by release",
+     "scripts/diagnostic_d61_the_tt_features.py --replot"),
 ]
 
 
@@ -507,6 +518,11 @@ GATES = [
      "tests/frame/gen_theory_audit.py"),
     ("portability", "scripts/check_portability.py"),
     ("release hygiene", "scripts/check_release_hygiene.py"),
+    # Every number the README quotes from a record, read from it, with the comparison the
+    # record makes named in the README's own clause (config/readme-numbers.toml). The quotes
+    # awaiting P1-T's README are listed there, so a new stale quote fails and a mended one
+    # still listed fails too.
+    ("README numbers", "scripts/check_readme_numbers.py"),
 ]
 
 

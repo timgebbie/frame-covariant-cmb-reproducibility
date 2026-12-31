@@ -1,0 +1,334 @@
+# The README's quoted numbers, each read from the record it quotes (scripts/check_readme_numbers.py).
+#
+# One [[quote]] per number the README prints from a record. `row` is the README line, named by
+# the text that opens it; `printed` is the number exactly as the line prints it; `claims` are the
+# phrases the clause around it must carry, so that a correct reading is not attached to a
+# comparison its instrument does not make; `record` and `read` say where the number is in the
+# record, and `comparison` is the record's own words for what it compares, which it must still
+# carry. A number on a covered row that is not a reading is listed under [[other]] with its kind:
+# a limit, a value at a named earlier release, an order of magnitude, an input, or a reading not
+# yet registered.
+#
+# `pending` names the quotes the README does not yet carry at the record's value, dated, for
+# P1-T: the gate passes while exactly these are stale, so a new stale quote fails and so does
+# one put right and still listed. The README is P1-T's; this register and the gate are P1-B's.
+
+pending = [
+  # 2026-12-31: D52's readings regenerated at v1.7.0 and v1.8.0; the README carries v1.6.0's.
+  "d52-t1", "d52-t2", "d52-t3", "d52-v", "d52-w3", "f12-s", "f12-t3",
+  # 2026-12-31: D50's at v1.7.0's regeneration; the README carries v1.6.0's.
+  "d50-bound", "d50-four", "d50-eight",
+  # 2026-12-31: D54's control at v1.8.0's regeneration.
+  "d54-identity",
+]
+
+# ---- D8, criterion 5b's gate ------------------------------------------------------------------
+
+[[quote]]
+id = "d8-worst"
+row = "| **D8**"
+printed = '2.453\times10^{-6}'
+claims = ["(102) against (177)–(179)"]
+record = "outputs/criterion-5b-gate.csv"
+read = { pattern = 'worst measured ([0-9.e+-]+)' }
+comparison = "|(102) - (177)-(179)| / |(177)-(179)|"
+
+[[other]]
+row = "| **D8**"
+printed = '10^{-3}'
+kind = "limit"
+[[other]]
+row = "| **D8**"
+printed = '9.544\times10^{-6}'
+kind = "earlier release"
+
+# ---- D44, the line of sight in frame-invariant slots ---------------------------------------
+
+[[quote]]
+id = "d44-conditions"
+row = "| **D44**"
+printed = '3.6\times10^{-13}'
+claims = ["frame conditions"]
+record = "diagnostics/d44-line-of-sight-invariant-slots-summary.csv"
+read = { quantity = "conditions, paper 1, rank zero" }
+comparison = "conditions, paper 1"
+
+[[quote]]
+id = "d44-isw"
+row = "| **D44**"
+printed = '4\times10^{-16}'
+claims = ["integrated source"]
+record = "diagnostics/d44-line-of-sight-invariant-slots-summary.csv"
+read = { quantity = "conditions, paper 1, integrated source vs ISW" }
+comparison = "integrated source vs ISW"
+
+[[quote]]
+id = "d44-frames"
+row = "| **D44**"
+printed = '2.3\times10^{-14}'
+claims = ["both frames"]
+record = "diagnostics/d44-line-of-sight-invariant-slots.csv"
+read = { columns = ["three_N", "three_C"] }
+comparison = "three_N,three_C"
+
+# ---- D50, the source distance ------------------------------------------------------------------
+
+[[quote]]
+id = "d50-bound"
+row = "| **D50**"
+printed = '7.3\times10^{-6}'
+claims = ["16 late shells"]
+record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
+read = { pattern = 'source-distance bias: below ([0-9.e+-]+) of C_l at 16 late shells' }
+comparison = "at 16 late shells"
+
+[[quote]]
+id = "d50-four"
+row = "| **D50**"
+printed = '2.3\times10^{-5}'
+claims = ["4 shells"]
+record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
+read = { pattern = 'falling with the split \(([0-9.e+-]+) at 4' }
+comparison = "falling with the split"
+
+[[quote]]
+id = "d50-eight"
+row = "| **D50**"
+printed = '1.2\times10^{-5}'
+claims = ["at 8"]
+record = "diagnostics/d50-the-source-distance-v1.6.0.txt"
+read = { pattern = 'at 4, ([0-9.e+-]+) at 8\)' }
+comparison = "falling with the split"
+
+# ---- D52, the lensed spectrum ------------------------------------------------------------------
+
+[[quote]]
+id = "d52-t1"
+row = "| **D52**"
+printed = '3.8\times10^{-2}'
+claims = ["(t1)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-31a \(t1\) quartic, in D_l: ([0-9.e+-]+) against' }
+comparison = "(t1) quartic"
+
+[[quote]]
+id = "d52-t2"
+row = "| **D52**"
+printed = '6.3\times10^{-4}'
+claims = ["(t2)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-31b \(t2\) the variance is conserved: ([0-9.e+-]+) against' }
+comparison = "(t2) the variance is conserved"
+
+[[quote]]
+id = "d52-t3"
+row = "| **D52**"
+printed = '3.8\times10^{-10}'
+claims = ["(t3)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-31c \(t3\) CAMB.s correlation-function method on the same inputs: ([0-9.e+-]+) against' }
+comparison = "(t3) CAMB's correlation-function method on the same inputs"
+
+[[quote]]
+id = "d52-u"
+row = "| **D52**"
+printed = '10^{-16}'
+claims = ["(u)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-32 \(u\) the two settings. changes, one C\^psi: ([0-9.e+-]+) against', order = true }
+comparison = "(u) the two settings' changes"
+
+[[quote]]
+id = "d52-v"
+row = "| **D52**"
+printed = '8.2\times10^{-5}'
+claims = ["(v)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-33 \(v\) the top raised by half: ([0-9.e+-]+) against' }
+comparison = "(v) the top raised by half"
+
+[[quote]]
+id = "d52-w3"
+row = "| **D52**"
+printed = '1.1\times10^{-2}'
+claims = ["(w3)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'departs from twice the change by ([0-9.e+-]+) of C_l' }
+comparison = "G-34c (w3) recorded"
+
+# ---- D54, the observer's frame --------------------------------------------------------------
+
+[[quote]]
+id = "d54-scale"
+row = "| **D54**"
+printed = '9.2\times10^{-7}'
+claims = ["angular scale"]
+record = "diagnostics/d54-the-observers-frame-v1.7.0.txt"
+read = { pattern = 'the local angular scale changes by beta cos\(theta\), to ([0-9.e+-]+)' }
+comparison = "the local angular scale changes by beta cos(theta)"
+
+[[quote]]
+id = "d54-doppler"
+row = "| **D54**"
+printed = '1.6\times10^{-6}'
+claims = ["Doppler factor"]
+record = "diagnostics/d54-the-observers-frame-v1.7.0.txt"
+read = { pattern = 'the Doppler factor at the centre is gamma\(1 \+ beta cos\), to ([0-9.e+-]+)' }
+comparison = "the Doppler factor at the centre"
+
+[[quote]]
+id = "d54-identity"
+row = "| **D54**"
+printed = '3.8\times10^{-10}'
+claims = ["identity"]
+record = "diagnostics/d54-the-observers-frame-v1.7.0.txt"
+read = { pattern = 'at beta = 0 the remapping is the identity, to ([0-9.e+-]+)' }
+comparison = "the remapping is the identity"
+
+[[other]]
+row = "| **D54**"
+printed = '1.2\times10^{-3}'
+kind = "input"
+
+# ---- D57, the neutrinos' start (two blocks: Planck, then LCDM) -------------------------------
+
+[[quote]]
+id = "d57-g39"
+row = "| **D57**"
+printed = '4.6\times10^{-11}'
+claims = ["G-39"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-39 the lowest mode from eta_i/2 and eta_i/4, at eta_\*, worst field \S+: ([0-9.e+-]+) against', reduce = "max" }
+comparison = "G-39 the lowest mode from eta_i/2 and eta_i/4"
+
+[[quote]]
+id = "d57-g40a"
+row = "| **D57**"
+printed = '1.1\times10^{-4}'
+claims = ["at every start"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = "G-40a every mode's start, worst at k = [0-9.]+, of 2/5 f_nu: ([0-9.e+-]+) against", reduce = "max" }
+comparison = "G-40a every mode's start"
+
+[[quote]]
+id = "d57-g40b"
+row = "| **D57**"
+printed = '3.6\times10^{-4}'
+claims = ["G-40"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-40b the lowest mode at a = 3a_i, of 2/5 f_nu: ([0-9.e+-]+) against', reduce = "max" }
+comparison = "G-40b the lowest mode at a = 3a_i"
+
+[[quote]]
+id = "d57-g40c"
+row = "| **D57**"
+printed = '4.0\times10^{-16}'
+claims = ["at the start"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = "G-40c every mode's start, R = -5/3, worst at k = [0-9.]+: ([0-9.e+-]+) against", reduce = "max" }
+comparison = "G-40c every mode's start, R = -5/3"
+
+[[quote]]
+id = "d57-g41"
+row = "| **D57**"
+printed = '1.4\times10^{-6}'
+claims = ["G-41"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-41 the lowest mode, R at 30 a_eq \([0-9.-]+\) against the start \([0-9.-]+\): ([0-9.e+-]+) against', reduce = "max" }
+comparison = "G-41 the lowest mode, R at 30 a_eq"
+
+[[quote]]
+id = "d57-g42-planck"
+row = "| **D57**"
+printed = '5.13\times10^{-10}'
+claims = ["energy constraint"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-42 the energy constraint .*?: ([0-9.e+-]+) on [0-9]+ modes against', index = 0 }
+comparison = "G-42 the energy constraint at eta_* on every production mode, with the neutrinos"
+
+[[quote]]
+id = "d57-g42-lcdm"
+row = "| **D57**"
+printed = '5.31\times10^{-10}'
+claims = ["energy constraint"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-42 the energy constraint .*?: ([0-9.e+-]+) on [0-9]+ modes against', index = 1 }
+comparison = "G-42 the energy constraint at eta_* on every production mode, with the neutrinos"
+
+[[quote]]
+id = "d57-g42-level-planck"
+row = "| **D57**"
+printed = '7.12\times10^{-10}'
+claims = ["v1.7.0's", "photons alone"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-42 the energy constraint .*? modes against ([0-9.e+-]+) on', index = 0 }
+comparison = "against v1.7.0's level (the photons alone, the same grid)"
+
+[[quote]]
+id = "d57-g42-level-lcdm"
+row = "| **D57**"
+printed = '7.65\times10^{-10}'
+claims = ["v1.7.0's", "photons alone"]
+record = "diagnostics/d57-the-neutrinos-start-v1.8.0.txt"
+read = { pattern = 'G-42 the energy constraint .*? modes against ([0-9.e+-]+) on', index = 1 }
+comparison = "against v1.7.0's level (the photons alone, the same grid)"
+
+# ---- D59 and D60 ----------------------------------------------------------------------------
+
+[[quote]]
+id = "d59-g44"
+row = "| **D59**"
+printed = '6.7\times10^{-5}'
+claims = ["G-44"]
+record = "diagnostics/d59-the-neutrinos-exit-v1.8.0.txt"
+read = { pattern = "G-44 the neutrinos' exit against them kept to eta_0, on [0-9]+ modes, both frames: ([0-9.e+-]+) against" }
+comparison = "the neutrinos' exit against them kept to eta_0"
+
+[[other]]
+row = "| **D59**"
+printed = '10^{-4}'
+kind = "limit"
+
+[[quote]]
+id = "d60-g43"
+row = "| **D60**"
+printed = '1.2\times10^{-8}'
+claims = ["G-43"]
+record = "diagnostics/d60-the-neutrinos-on-planck-v1.8.0.txt"
+read = { pattern = "G-43 l_max 32 -> 48 moves Planck's C_l at l <= 1000 by ([0-9.e+-]+) of C_l" }
+comparison = "l_max 32 -> 48"
+
+# ---- F12, the key figure ---------------------------------------------------------------------
+
+[[quote]]
+id = "f12-d44"
+row = "| **F12**"
+printed = '2.3\times10^{-14}'
+claims = ["D44"]
+record = "diagnostics/d44-line-of-sight-invariant-slots.csv"
+read = { columns = ["three_N", "three_C"] }
+comparison = "three_N,three_C"
+
+[[quote]]
+id = "f12-s"
+row = "| **F12**"
+printed = '5.4\times10^{-15}'
+claims = ["(s)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-30 \(s\) production: the lensed spectrum in the two threadings: ([0-9.e+-]+) against' }
+comparison = "the lensed spectrum in the two threadings"
+
+[[quote]]
+id = "f12-t3"
+row = "| **F12**"
+printed = '3.8\times10^{-10}'
+claims = ["(t3)"]
+record = "diagnostics/d52-the-lensed-spectrum-v1.6.0.txt"
+read = { pattern = 'G-31c \(t3\) CAMB.s correlation-function method on the same inputs: ([0-9.e+-]+) against' }
+comparison = "(t3) CAMB's correlation-function method on the same inputs"
+
+[[other]]
+row = "| **F12**"
+printed = '10^{-4}'
+kind = "not yet registered"
+note = "the two halves of the lensing potential agreeing: F12 prints it and no record stores it"

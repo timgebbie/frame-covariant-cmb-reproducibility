@@ -8,23 +8,28 @@ category = "acceptance"
 caption = """
 v1.4.0's lead figure: Figure~10 with the radiation era solved. The angular
 autocorrelation at a sequence of conformal times and the surface it sweeps,
-Planck~2018, CDM frame, 79 multipoles from $\\ell=2$ to $910$ and fourteen
+Planck~2018 with three massless neutrinos at $N_{\\rm eff}=3.044$ (since
+v1.8.0), CDM frame, 79 multipoles from $\\ell=2$ to $910$ and fourteen
 epochs from the start of recombination to today. Both slots of
 eq.~\\eqref{eq:assembly-invariant} read the potential solved with the CDM, the
 baryons and the photons from one start deep in the radiation era
 (\\S\\ref{sec:a3-construction}); each slot is accumulated to each epoch, and the
-$\\eta_0$ column is the full integral to $2.2\\times10^{-14}$.\\\\[2pt]
+$\\eta_0$ column is the full integral to $2.0\\times10^{-14}$.\\\\[2pt]
 \\textbf{(a)} $D_\\ell$ against $\\ell$, epoch by epoch, normalised once by the
 maximum of today's curve. The acoustic series is in place at decoupling, at
-$13\\%$ of today's height, and grows into today's first three maxima as the
+$12\\%$ of today's height, and grows into today's first three maxima as the
 visibility closes. \\textbf{(b)} $C_\\ell(\\eta)/C_\\ell(\\eta_0)$ over the
 $(\\ell,\\eta)$ plane.\\\\[2pt]
 Counting what is laid down after $(\\eta-\\eta_*)=0.01\\,(\\eta_0-\\eta_*)$, when
-the visibility has closed, the integrated Sachs--Wolfe term deposits a positive
-share at every multipole but $\\ell\\simeq520$--$620$, where it takes back at
-most $0.1\\%$: $20\\%$ of today's $C_2$, falling to $5\\%$ at $\\ell=16$; $19\\%$ at $\\ell=90$, where the potential is still decaying after
-decoupling, radiation being a fifth of the matter density at last scattering;
-$8\\%$ at the first maximum; and under $2\\%$ from $\\ell\\simeq330$. On the
+the visibility has closed, the integrated Sachs--Wolfe term deposits $10\\%$ of
+today's $C_2$ and takes back up to $1.5\\%$ at $\\ell=7$ to $12$; it deposits
+$26\\%$ at $\\ell=80$, where the potential is still decaying after decoupling,
+the radiation, photons and neutrinos, being a third of the matter density at last
+scattering; $9\\%$ at the first maximum, $\\ell=220$; under $3\\%$ from
+$\\ell\\simeq325$; and it takes back at most $0.09\\%$ at
+$\\ell\\simeq565$--$745$. With the photons alone (v1.7.0) the shares were
+$20\\%$ at $\\ell=2$ and $19\\%$ at $\\ell=90$, positive at every multipole but
+$\\ell\\simeq520$--$620$. On the
 released potential (Figure~10) the same count is negative from $\\ell=2$ to
 $25$, and $-33\\%$ at the quadrupole: that cancellation was the incomplete
 radiation era's, and with the era solved it is gone. Drawn by the F10 script
@@ -43,17 +48,25 @@ acoustic maxima are on it.
 
 | | |
 |---|---|
-| the acoustic series at decoupling | in place, at 13% of today's height |
-| late share at ℓ = 2, 16 | **+0.20, +0.05** |
-| late share at ℓ = 90, its largest above ℓ = 30 | **+0.19** |
-| late share at the first maximum, ℓ = 210 | **+0.08** |
-| late share from ℓ = 325 to 910 | **−0.001 to +0.022** |
-| η₀ column against the full integral | 2.2e-14 |
+| the acoustic series at decoupling | in place, at 12% of today's height |
+| late share at ℓ = 2, 16 | **+0.10, +0.003** |
+| late share at ℓ = 7 to 12 | **−0.003 to −0.015** |
+| late share at ℓ = 80, its largest above ℓ = 30 | **+0.26** |
+| late share at the first maximum, ℓ = 220 | **+0.09** |
+| late share from ℓ = 325 to 910 | **−0.0009 to +0.029** |
+| η₀ column against the full integral | 2.0e-14 (v1.8.0's run) |
+
+Read from v1.8.0's record, which carries the neutrinos at $N_{\rm eff}=3.044$.
+With the photons alone (v1.7.0's record) the readings were +0.20 and +0.05 at
+ℓ = 2 and 16, +0.19 at ℓ = 90, +0.08 at the first maximum (ℓ = 210), −0.001 to
++0.022 from ℓ = 325, the series at 13% at decoupling and the η₀ column at
+2.2e-14. D61 carries the late share at ℓ = 2 and 10 release by release.
 
 The late share is the fraction of today's C_ℓ laid down after
-(η − η\*) = 0.01 (η₀ − η\*), when the visibility has closed. It is positive at
-every multipole but ℓ ≈ 520–620, where it is −0.001 at most, and under v1.4.0's
-held pair it was positive there too. On the released potential (F10) it is
+(η − η\*) = 0.01 (η₀ − η\*), when the visibility has closed. With the neutrinos
+it is negative at ℓ = 7 to 12 and at ℓ ≈ 565–745, at most −0.0009 there; with the
+photons alone it was negative only at ℓ ≈ 520–620, −0.001 at most, and under
+v1.4.0's held pair it was positive there too. On the released potential (F10) it is
 negative from ℓ = 2 to 25.
 
 ## Provenance
