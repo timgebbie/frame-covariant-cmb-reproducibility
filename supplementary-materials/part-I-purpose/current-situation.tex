@@ -15,9 +15,9 @@ independent of where in an oscillation its threshold is met. Release
 \texttt{v1.7.0} carried v1.6.0's construction to the Einstein--de~Sitter and
 $\Lambda$CDM backgrounds: it was registered in \S\ref{sec:v170-construction},
 then built and scored in \S\ref{sec:v170-scored}, and every gate passes on all
-three backgrounds. The \texttt{v1.8.0-dev} line is open: it puts the neutrinos
-back, and its test is registered in \S\ref{sec:v180-construction} before any
-of it is built. Figure~\ref{fig:physics-map} shows where each part of the
+three backgrounds. Release \texttt{v1.8.0} puts the neutrinos back, massless
+at $N_{\rm eff}=3.044$: it was registered in \S\ref{sec:v180-construction},
+then built and scored in \S\ref{sec:v180-scored}, and every gate passes. Figure~\ref{fig:physics-map} shows where each part of the
 physics is developed and which release admitted it. The released Python reconstruction has progressed from
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
@@ -31,7 +31,8 @@ built (\S\ref{sec:a5-construction}) and scored in \S\ref{sec:a5-scored}. The
 second order in the shear followed in v1.6.0, the deflection taken as a
 remapping and the bounded remainder carried in the hierarchy
 (\S\ref{sec:v160-construction}, \S\ref{sec:v160-scored}), and v1.7.0 carried it
-to every background (\S\ref{sec:v170-scored}); the next release is v1.8.0
+to every background (\S\ref{sec:v170-scored}). v1.8.0 added the free-streaming
+neutrinos (\S\ref{sec:v180-scored}); the next release is v1.9.0
 (\S\ref{sec:future-situation}).
 At v1.3.0 oscillations had been recovered and the physical spectrum had
 \emph{not}: the primary peak placement, the low-$\ell$ plateau and the
@@ -46,10 +47,13 @@ on their own hierarchy, the first maximum lies at $206.0$ against CAMB's
 $206.1$, the curve below $\ell\simeq30$ within $0.07\%$ of CAMB's shape, the
 maxima and the first interior minimum where they were, and the heights within
 $4.8\%$ of CAMB's at the maxima and $3.67\%$ rms over $30\le\ell\le990$
-(\S\ref{sec:a5-scored}). The physical spectrum is still not claimed. The
-heights are recorded and not gated, the bundle's radiation is photons alone,
-and the quadrupole's Thomson feedback on the released path is unpolarised;
-the polarised configuration is recorded beside it, at $1.33\%$ rms. The
+(\S\ref{sec:a5-scored}). In v1.8.0, with the neutrinos, the first three
+maxima on Planck stand at $\ell\simeq221$, 536 and 814, against CAMB's 221,
+537 and 816 with the same neutrinos, and relative to $\ell=30$ the heights lie
+$0.5\%$, $2.4\%$ and $5.6\%$ above CAMB's there and $4.0$ to $5.8\%$ above it
+over $750\le\ell\le990$ (\S\ref{sec:v180-scored}). The physical spectrum is
+still not claimed. The heights are recorded and not gated, and the
+quadrupole's Thomson feedback on the released path is unpolarised. The
 existing Python files verify distinct
 algebraic and numerical steps, rather than certifying every assumption
 or the complete observed sky.

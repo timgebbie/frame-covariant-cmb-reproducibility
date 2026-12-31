@@ -1,12 +1,12 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.8.0-dev** — the neutrinos, planned: massless at
-$N_{\rm eff}=3.044$, where the baseline carries $N_{\rm eff}=0$, a second,
-collisionless species carried by the photons' own transport with Thomson
-scattering switched off. Its anisotropic stress enters the shear and the
-electric part of the Weyl tensor, and its density moves matter–radiation
-equality. Its test is registered in the supplement before any of it is
-built, as gates G-38 to G-45.
+Version: **v1.8.0-dev** — the neutrinos, built and scored: massless at
+$N_{\rm eff}=3.044$, a second, collisionless species carried by the photons'
+own transport with Thomson scattering switched off. Its anisotropic stress
+enters the shear and the electric part of the Weyl tensor, and its density
+moves matter–radiation equality. Every gate registered for it, G-38 to G-45,
+passes, and on Planck the first three maxima stand where CAMB's do with the
+same neutrinos.
 **Last release: v1.7.0** — 29 December 2026: the second order in the shear on
 every background. v1.6.0's construction, the deflection taken as a remapping
 and the bounded remainder carried in the hierarchy, through the full chain on
@@ -16,8 +16,8 @@ recorded. Every gate passes on all three backgrounds, and the finite map
 departs from the associated paper's closed form enough to matter above $\ell\simeq850$ on
 Planck and ΛCDM, where the production already lenses to all orders.
 
-Supplement: **v1.8.3** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.8.3.pdf`. The supplement has its own version line.
+Supplement: **v1.8.4** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.8.4.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -33,7 +33,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.8.3.pdf](SUPPLEMENTARY-MATERIAL-v1.8.3.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.8.4.pdf](SUPPLEMENTARY-MATERIAL-v1.8.4.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -57,8 +57,8 @@ and the change gravitational lensing makes to it: Planck 2018's parameters,
 without neutrinos or reionisation. Panel (a) is $D_\ell$, unlensed and lensed,
 beside CAMB's and CLASS's unlensed spectra. Its inset is frame equivalence:
 The associated paper's three slots at first order agree between the Newtonian and CDM
-threadings to $1.9\times10^{-14}$ ([D44](#d44)), and the lensed spectrum to
-$5.4\times10^{-15}$ (gate [(s)](#g-30)). Panel (b) is the unlensed spectrum against
+threadings to $2.3\times10^{-14}$ ([D44](#d44)), and the lensed spectrum to
+$4.7\times10^{-15}$ (gate [(s)](#g-30)). Panel (b) is the unlensed spectrum against
 CAMB at $\bar f_2=\tfrac1{10}$ and $\tfrac14$, inside the floor CLASS against
 CAMB sets; it is v1.5.1's spectrum, not v1.6.0's. To $\ell\simeq720$ the excess
 is the unpolarised return, Part A's stated limit, and above it the cause is
@@ -133,7 +133,7 @@ Panel (b) draws the same spectra in both frames. Both come from one solve: the
 coefficients are carried with a generic $u^a$ and the frame is chosen at the
 end, so the Newtonian and CDM curves are two projections of the same
 coefficients rather than two calculations. They coincide to
-$1.9\times10^{-14}$ at every multipole. A first-order change of frame moves
+$2.3\times10^{-14}$ at every multipole. A first-order change of frame moves
 only the dipole, and the figure shows it moving nothing at $\ell\ge2$. A
 gauge-fixed treatment cannot draw this panel, since it fixes the frame at the
 start of the derivation rather than choosing it at the end.
@@ -505,7 +505,7 @@ where its coefficients are built. [D44](#d44) scores the assembly
 on three backgrounds, on the solved potential since 18 November: its three
 conditions hold to $3.6\times10^{-13}$, the integrated source equals each
 mode's own $-(\Phi_A'-\Phi_H')$ to $4\times10^{-16}$, and the slots give one
-$C_\ell$ in the Newtonian and CDM frames to $1.9\times10^{-14}$. On Planck the
+$C_\ell$ in the Newtonian and CDM frames to $2.3\times10^{-14}$. On Planck the
 assembly now carries the series: maxima of $D_\ell$ by the shared prominence
 rule at $\ell=210$, 495, 720 and 1005, with the first trough at 375, where on the
 released potential it carried a single maximum. Since v1.5.0 ΛCDM, with its
@@ -593,7 +593,7 @@ Working and checked:
 - the recombination history from Peebles' three-level atom, the default
   since v1.1.0 (S22);
 - the frame conditions with the associated paper's source, to $3.6\times10^{-13}$, and one
-  $C_\ell$ in both frames, to $1.9\times10^{-14}$ ([D44](#d44), F9);
+  $C_\ell$ in both frames, to $2.3\times10^{-14}$ ([D44](#d44), F9);
 - the slots summed back to the integral they rearrange, with the residual
   in the direct integral's quadrature ([D45](#d45));
 - the late integrated Sachs–Wolfe effect (F10);
@@ -634,24 +634,30 @@ Working and checked:
   finite map departs from the associated paper's closed form enough to matter, by
   accumulated $\Delta\chi^2=0.1$, above $\ell\simeq850$ on Planck and ΛCDM and
   $\ell\simeq665$ on Einstein–de Sitter, where the production already lenses to
-  all orders ([D49](#d49)–[D56](#d56), F13, v1.7.0).
+  all orders ([D49](#d49)–D56, F13, v1.7.0);
+- the neutrinos' registered test: started on both constraints, the lowest
+  mode agrees from three starting times to $4.6\times10^{-11}$, the stress
+  outside the horizon holds to $3.6\times10^{-4}$ of $\tfrac25f_\nu$, the
+  curvature is conserved through equality to $1.4\times10^{-6}$, the energy
+  constraint stays below v1.7.0's level, raising their closure moves $C_\ell$
+  by $1.2\times10^{-8}$, their exit moves the transfer by $6.7\times10^{-5}$,
+  and with them off every record returns v1.7.0's; every earlier gate keeps its
+  verdict ([D57](#d57)–[D60](#d60), F9, v1.8.0).
 
 Not yet right:
 
-- on Planck the heights stand within 4.8% of CAMB's at the three maxima and
-  3.3% at $\ell=840$, 3.67% rms over $30\le\ell\le990$. The released
-  feedback on the quadrupole is unpolarised; with the polarised feedback,
-  recorded and not released, the heights come to 1.33% rms, so at the first
-  three maxima most of the remainder is the polarisation the release does
-  not carry. At $\ell=840$ the polarised feedback still leaves 3.1%, so above
-  $\ell\simeq720$ the cause is open. Both codes carry
-  photons as the only radiation, since CAMB is run with $N_{\rm eff}=0$;
-- the photons' exit at low $k$: on the modes below $k=30$, added to the sample
-  at v1.6.0's regeneration, the transfer either side of the exit fails its
-  $10^{-4}$ on two modes, $2.2\times10^{-4}$ at $k=3.063$ and
-  $1.6\times10^{-4}$ at $k=3.398$, where the exit's period runs past today.
-  It is v1.5.1's rule, which v1.6.0 carries unchanged, and its repair moves
-  numbers, so it waits for a later release ([D48](#d48), T-222).
+- on Planck, against CAMB and CLASS run with the same neutrinos, the heights
+  relative to $\ell=30$ lie 0.5%, 2.4% and 5.6% above CAMB's at the first three
+  maxima and 4.0 to 5.8% above it over $750\le\ell\le990$, though the maxima
+  stand where CAMB's do. Matching the neutrinos did not close the difference,
+  so above $\ell\simeq720$ its cause is open. The released feedback on the
+  quadrupole is unpolarised, and the polarised return's effective coefficient,
+  exact only while scattering dominates, is one candidate;
+- the two species' exit together: with the photons and the neutrinos leaving
+  at once, the transfer moves by up to $1.7\times10^{-4}$ at $k=5.072$ and
+  5.407, near $\ell\approx15$, above the $10^{-4}$ the photons' exit is held
+  to; the neutrinos' exit alone passes ([D59](#d59)). It lies orders below the
+  noise, and the band's edge for two species is set in v1.9.0 (N-229).
 
 Before v1.3.0 the released line of sight was (102). It integrates by parts
 onto coefficients that hold the scattering rate, which carried
@@ -812,7 +818,7 @@ backgrounds. v1.8.0, open as v1.8.0-dev, puts the neutrinos back.
 
 ### Artefacts
 
-Thirteen figures and forty-three diagnostics, each aimed at one physical
+Thirteen figures and forty-seven diagnostics, each aimed at one physical
 question.
 A figure's suffix is the release in which it was first drawn, so F1, F3 and F4
 read `v1.0.0`, and F9, first drawn at v1.2.0, was redrawn from the v1.3.0
@@ -825,9 +831,9 @@ assembly and v1.4.0's radiation era, and they close the table.
 
 | Figure | Evidence for | Version |
 |---|---|---|
-| **F12**<a id="f12"></a> the temperature spectrum and the change lensing makes, $1+3$ covariant | v1.6.0's key figure: $D_\ell$ unlensed and lensed against CAMB and CLASS; frame equivalence at first order ([D44](#d44), $1.9\times10^{-14}$) and for the lensed spectrum, gate [(s)](#g-30) ($5.4\times10^{-15}$); the change lensing makes against CAMB's, gate [(t3)](#g-31c) $3.8\times10^{-10}$ on identical inputs; the lensing potential's two halves in the Newtonian threading, agreeing to $10^{-4}$ | `v1.6.0` |
+| **F12**<a id="f12"></a> the temperature spectrum and the change lensing makes, $1+3$ covariant | v1.6.0's key figure: $D_\ell$ unlensed and lensed against CAMB and CLASS; frame equivalence at first order ([D44](#d44), $2.3\times10^{-14}$) and for the lensed spectrum, gate [(s)](#g-30) ($5.4\times10^{-15}$); the change lensing makes against CAMB's, gate [(t3)](#g-31c) $3.8\times10^{-10}$ on identical inputs; the lensing potential's two halves in the Newtonian threading, agreeing to $10^{-4}$ | `v1.6.0` |
 | **F13**<a id="f13"></a> the finite map against its closed form, on three backgrounds | v1.7.0's figure: the lensed spectrum to all orders in the deflection, less Paper 1's Eq. (78) at second order, as a fraction of $C_\ell$ on Planck, ΛCDM and Einstein–de Sitter, beside one multipole's cosmic variance and $\ell\sigma=1$ ($\sigma=2.80'$, $2.81'$, $3.39'$). Accumulated, the departure reaches $\Delta\chi^2=0.1$ at $\ell=858$, 849 and 665 | `v1.7.0` |
-| **F9**<a id="f9"></a> angular spectrum with the acoustic peaks | the release's deliverable: $D_\ell$ for CDM, ΛCDM and the Planck set, shape-normalised at $\ell=30$, from the frame-invariant assembly, against CAMB and CLASS as context (S4c). Every mode starts deep in the radiation era, and on Planck its potential is solved with the CDM, the baryons and the photons (steps 2 and 3). Since v1.5.0 the photons pass through the tight-coupling transition (A-5) and ΛCDM carries its radiation. First maxima at 153.4, 204.0 and 206.0, against CAMB's 206.1, and on Planck the maxima and the first minimum fall where CAMB's do; the two frames agree to $1.9\times10^{-14}$ | `v1.4.0` |
+| **F9**<a id="f9"></a> angular spectrum with the acoustic peaks | the release's deliverable: $D_\ell$ for CDM, ΛCDM and the Planck set, shape-normalised at $\ell=30$, from the frame-invariant assembly, against CAMB and CLASS as context (S4c). Every mode starts deep in the radiation era, and on Planck its potential is solved with the CDM, the baryons and the photons (steps 2 and 3). Since v1.5.0 the photons pass through the tight-coupling transition (A-5) and ΛCDM carries its radiation. First maxima at 153.4, 204.0 and 206.0, against CAMB's 206.1, and on Planck the maxima and the first minimum fall where CAMB's do; the two frames agree to $2.3\times10^{-14}$. Since v1.8.0 Planck and ΛCDM carry the neutrinos, and CAMB and CLASS are drawn with the same: on Planck the first three maxima at 221, 536 and 814 against CAMB's 221, 537 and 816 | `v1.4.0` |
 | **F11**<a id="f11"></a> formation surface, the radiation era solved | v1.4.0's lead figure: F10 on the potential solved through the radiation era, to $\ell=910$. The late integrated Sachs–Wolfe term deposits a positive share at every multipole but $\ell\simeq520$ to $620$, where it takes back at most 0.1%: 20% of $C_2$ and 19% at $\ell=90$, and the cancellation F10 shows at $\ell=2$ to $25$ is gone; the $\eta_0$ column reproduces the full integral to $2.2\times10^{-14}$ | `v1.4.0` |
 | **F10**<a id="f10"></a> formation surface | $C_\ell(\eta)/C_\ell(\eta_0)$ on Planck, CDM frame, from the three slots. The late integrated Sachs–Wolfe term deposits 1 to 14% of today's $C_\ell$ above $\ell\simeq30$ and cancels 4 to 49% of it from $\ell=2$ to $25$, 33% at the quadrupole; the $\eta_0$ column reproduces the full integral to $2.0\times10^{-14}$. Drawn from (102), it showed no late power (T-128) | `v1.3.0` |
 | **F1**<a id="f1"></a> Appendix F match | criterion 1: the free-streaming chain against four external hierarchies in four conventions, two normalisations and two phase conventions, residuals below $10^{-13}$ | `v1.0.0` |
@@ -871,7 +877,7 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D29**<a id="d29"></a> B-17's identity, at released $\kappa''$ | the identity itself, and the first instrument to implement it; `slot_weight_split` is a different claim, which splits $C_1'$ and leaves $\kappa''\tilde v_B$ where it was (T-125). Registered before it ran, and checkpointed row by row (T-127) | `v1.3.0` |
 | **D30**<a id="d30"></a> when the spectrum is laid down | the formation-surface instrument on (102): $C_\ell$ accumulated in conformal time inside the quadrature, one pass, with the $\eta_0$ slice required to equal the integral it decomposes. The late share is 0.0000 on all three backgrounds, where ΛCDM and Planck require $O(0.1)$ and Einstein–de Sitter requires exactly zero, and the Einstein–de Sitter null control is the falsifier (T-128) | `v1.3.0` |
 | **D42**<a id="d42"></a> the sources at the visibility peak, in $k$ | each slot's source at $\eta_\ast$ fitted in windows one acoustic period wide, each fit calibrated on known waves of the source's own shape (restated, T-199). The Sachs–Wolfe and Doppler sources oscillate through zero at the table's sound horizon, 0.992 and 0.991, in quadrature to 1.3% of $\pi/2$, and against the environment of 3 November the radiation era multiplies the Sachs–Wolfe wave by 8 at $k\sim200$ and 44 at $k\sim500$. It discharges D3 (S45), the sources against $k$: [D42](#d42) draws them linear in each mode for the line of sight the bundle releases, and criterion 5b evaluates the antecedent's printed split, (177)–(179), against (102) mode by mode | `v1.4.0` |
-| **D44**<a id="d44"></a> the line of sight in frame-invariant slots | the four registrations of the assembly with Paper 1's source: the three frame conditions to $3.6\times10^{-13}$, the integrated source against each mode's own $-(\Phi_A'-\Phi_H')$ to $4\times10^{-16}$, and one $C_\ell$ in both frames to $1.9\times10^{-14}$. On the solved potential the series holds on Planck, maxima at $\ell=210$, 495, 720 and 1005 and a trough at 375 on its $\Delta\ell=15$ grid, and on ΛCDM since v1.5.0; Einstein–de Sitter keeps two maxima, at 150 and 495, and since v1.5.0 no trough the rule counts, so (d) is not met there as scored, while (a) to (c) hold | `v1.4.0` |
+| **D44**<a id="d44"></a> the line of sight in frame-invariant slots | the four registrations of the assembly with Paper 1's source: the three frame conditions to $3.6\times10^{-13}$, the integrated source against each mode's own $-(\Phi_A'-\Phi_H')$ to $4\times10^{-16}$, and one $C_\ell$ in both frames to $2.3\times10^{-14}$. On the solved potential the series holds on Planck, maxima at $\ell=210$, 495, 720 and 1005 and a trough at 375 on its $\Delta\ell=15$ grid, and on ΛCDM since v1.5.0; Einstein–de Sitter keeps two maxima, at 150 and 495, and since v1.5.0 no trough the rule counts, so (d) is not met there as scored, while (a) to (c) hold | `v1.4.0` |
 | **D45**<a id="d45"></a> the slots summed back | the three slots against the direct integral they rearrange: the difference falls by four when the step halves, on ΛCDM and Planck in both frames, so it is the direct integral's quadrature and the slot weights stand. On Planck at $\ell=100$ to 400 twice the cross-spectrum of the integrated and Sachs–Wolfe slots adds up to 23%, in phase, and the maxima are the same without the integrated slot | `v1.4.0` |
 | **D46**<a id="d46"></a> the solved potential, scored as registered | the radiation era's construction: Kodama and Sasaki's super-horizon fall to $3\times10^{-10}$, the energy constraint, which the solve never integrates, to $3.5\times10^{-10}$ at every $k$, $D/a$ to $2.6\times10^{-11}$ on the backgrounds without radiation, and the photons' anisotropic stress, $(\Phi_A+\Phi_H)/\Phi_A=-0.0435$ at $1.63\thinspace\eta_\ast$ against the registered $-0.042$. With F9 it carries the registered test: the first maximum at 206.0 inside $206\pm6$, the first interior minimum at 360. With helium, $\Phi_A(\eta_\ast)/\Phi_i$ is 0.92553 and the Sachs–Wolfe source 0.37931, beside the registered 0.92539 and 0.37906 | `v1.4.0` |
 | **D47**<a id="d47"></a> the tight-coupling transition, scored as registered | v1.5.0's construction (A-5) step by step: the spectrum at each step, the photons carried through the end of tight coupling on their own hierarchy, and gate [(l)](#g-19), the spectrum converged to $3.2\times10^{-5}$ of its maximum with $\ell_{\max}$ doubled, the switch thresholds halved and the read end moved. Recorded and not gated, the Planck heights beside CAMB's and CLASS's: within 4.8% of CAMB's at $\ell=210$, 480 and 720 and 3.67% rms over $30\le\ell\le990$, and 1.33% rms with the polarised feedback, which the release does not carry | `v1.5.0` |
@@ -883,7 +889,10 @@ assembly and v1.4.0's radiation era, and they close the table.
 | **D53**<a id="d53"></a> the remainder | every product of two first-order quantities in Paper 1's second-order operator other than the drift, on the control's pairs, recorded and not gated. Summed over both orderings it is the gravitational time delay, up to 1.2 of the drift on the pairs at right angles, and the rest, up to $7.4\times10^{-2}$, which is indicative because it depends on the brightness variable at the level of the terms v1.6.0 excludes | `v1.6.0` |
 | **D54**<a id="d54"></a> the observer's own frame | the exact relabelling between two four-velocities at the receiver, $\Pi_C=\mathcal D^4\Pi_N$ with the exact aberration, applied to the key figure's $10^\circ$ patch at $\beta=1.2\times10^{-3}$: the local angular scale changes by $\beta\cos\theta$ to $9.2\times10^{-7}$ and the Doppler factor is $\gamma(1+\beta\cos\theta)$ to $1.6\times10^{-6}$; at $\beta=0$ it is the identity to $3.8\times10^{-10}$. Recorded and not gated | `v1.7.0` |
 | **D55**<a id="d55"></a> the seamless control's ladder | Step 1's control at $k_T=60$, 120 and 240 on each background: converged to rank 384 on Planck, 391 on ΛCDM and 240 on Einstein–de Sitter; at the top rung [(q)](#g-28) holds but the truncation cannot be doubled, since the PSTF normalisation overflows double precision beyond rank 1030 (T-226). Recorded and not gated | `v1.7.0` |
-| **D56**<a id="d56"></a> containment against v1.6.0 | gate [(x)](#g-35): Planck's production transfer recomputed with this tree and with v1.6.0's code on the same machine: 4466 modes agree bit for bit in both threadings and the lensing potential, and the 15 modes whose exit window runs past $\eta_0$ equal their own reference with the photons kept to the present, exactly. The record is kept as v1.7.0 wrote it, and its generator is retired | `v1.7.0` |
+| **D57**<a id="d57"></a> the neutrinos' start and constraints | on Planck and ΛCDM: the lowest mode from $\eta_i$, $\eta_i/2$ and $\eta_i/4$ agrees at $\eta_\ast$ to $4.6\times10^{-11}$, [G-39](#g-39); the stress outside the horizon to $1.1\times10^{-4}$ of $\tfrac25f_\nu$ at every start and $3.6\times10^{-4}$ at $a=3a_i$, [G-40](#g-40); $\mathcal R=-\tfrac53$ at the start to $4.0\times10^{-16}$; the curvature through equality to $1.4\times10^{-6}$, [G-41](#g-41); and the energy constraint at $5.13\times10^{-10}$ and $5.31\times10^{-10}$ against v1.7.0's $7.12\times10^{-10}$ and $7.65\times10^{-10}$ with the photons alone, [G-42](#g-42) | `v1.8.0` |
+| **D58**<a id="d58"></a> containment against v1.7.0 | with the neutrinos off, Planck's 4481 and ΛCDM's 4563 modes are v1.7.0's bit for bit against v1.7.0's code on one machine, in both threadings and the lensing potential, and the 18 records on a predecessor's route and on Einstein–de Sitter return v1.7.0's rows, [G-38](#g-38). It takes the place of D56, containment against v1.6.0, whose record is kept as v1.7.0 wrote it and whose generator is retired | `v1.8.0` |
+| **D59**<a id="d59"></a> the neutrinos' exit | on D48's 104 modes the neutrinos' exit moves the transfer by at most $6.7\times10^{-5}$ of its largest value against the neutrinos kept to $\eta_0$, [G-44](#g-44); both species leaving at once, recorded, exceed $10^{-4}$ only at $k=5.072$ and 5.407 (N-229) | `v1.8.0` |
+| **D60**<a id="d60"></a> the neutrinos' closure and their two steps | raising their $\ell_{\max}$ from 32 to 48 moves Planck's $C_\ell$ at $\ell\le1000$ by $1.2\times10^{-8}$, [G-43](#g-43); the two recorded steps on Planck, photons alone to the neutrinos as a fluid and fluid to free streaming, with the maxima read by one estimator: the free streaming lowers maxima two to five to 0.79–0.81 of the fluid's and moves the series to lower $\ell$ by 5 to 13 | `v1.8.0` |
 
 
 ### Gates
@@ -1285,7 +1294,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.3.pdf](SUPPLEMENTARY-MATERIAL-v1.8.3.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.8.4.pdf](SUPPLEMENTARY-MATERIAL-v1.8.4.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

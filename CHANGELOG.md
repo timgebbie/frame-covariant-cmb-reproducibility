@@ -100,6 +100,17 @@ v1.7.0. No job failed.
   `camb-lensing-v1.8.0.csv`, stamped in `REFERENCE-STAMP-v1.8.0.md` (CAMB 2.0.5, CLASS 3.4.5).
   F9, F12 and D44 read v1.8.0's set and name it.
 
+### Supplement v1.8.4 and the README: v1.8.0 scored
+
+- **v1.8.0 is scored from its records** (`sec:v180-scored`): G-38 to G-45 pass as registered, with
+  the four readings fixed before any record existed (what G-38 compares, T-226's repair beside
+  G-38 and G-45, G-42's level, G-45 on the released route). The two recorded steps carry the
+  registered signs at all five maxima, and the free streaming's height ratio, 0.79 to 0.81, meets
+  $(1+\tfrac4{15}f_\nu)^{-2}=0.813$. Against CAMB and CLASS with the same neutrinos the maxima on
+  Planck stand where theirs do; the difference above $\ell\simeq720$ stays open.
+- **The README and the situations at v1.8.0**: rows D57 to D60, the working and open items, D44's
+  current values, F9's comparison with the same neutrinos, and the abstract naming them.
+
 ### Supplement v1.8.3 and the README: references in scientific form
 
 - **Papers are cited by author and year** in the supplement and in the README's prose; a gate or
