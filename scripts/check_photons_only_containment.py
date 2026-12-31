@@ -32,6 +32,7 @@ import argparse
 import ast
 import csv
 import hashlib
+import io
 import os
 import subprocess
 import sys
@@ -57,27 +58,34 @@ COLUMNS = ("model", "k", "identical", "move_newtonian", "move_cdm", "move_lensin
 #: The records whose values the neutrinos must not reach, regenerated on the machine that made
 #: v1.7.0's: the predecessor's routes (the held path, the released potential and the older records)
 #: and Einstein-de Sitter's. Each with the SHA-256 (first 32 hex) of its rows below the stamp
-#: lines at the tag `v1.7.0` (9c87471). The frozen records are not listed: nothing remakes them.
+#: lines at the tag `v1.7.0` (9c87471), read as `table_digest` reads them: a column that says
+#: when a row was computed (`WHEN`) is left out, and v1.7.0's name for a background v1.8.0 renamed
+#: is taken as its new one (`RENAMED`). The frozen records are not listed: nothing remakes them,
+#: and nor is criterion 5b's table, which the harness leaves to `compare_criterion_5b.py`.
+#: Columns that record when a row was computed, not what it holds.
+WHEN = ("utc",)
+#: v1.7.0's names for a background v1.8.0 renamed: its `PLANCK_MODEL` was the photons alone.
+RENAMED = {"PLANCK_MODEL": "PLANCK_MODEL_PHOTONS"}
+
 V170_TABLES = {
-    "diagnostics/d32-isw-discriminator.csv": "7e0280c8cc33990c0225165b2dcd379a",
-    "diagnostics/d35-which-term-accumulates.csv": "320d9a677638df3b7a07391affb994b0",
-    "diagnostics/d42-does-the-source-oscillate-in-k.csv": "aeef443e791e3c04e2442986524ff61b",
-    "diagnostics/d46-the-solved-potential.csv": "7d24ae9115abfc2f675a9a0c9b9527a2",
-    "diagnostics/d47-the-transition.csv": "d38f79a4d83f55b1b5b466feab6f2bf2",
-    "diagnostics/d48-the-photons-exit.csv": "8e2bb5e9f40c6b23c4b1118820c83e13",
-    "diagnostics/d50-the-source-distance-eds.csv": "ca50c74def3e1af9160825173f70f364",
-    "diagnostics/d51-the-frame-control-eds.csv": "0c9f85ec032f1fd89935025aea7310c6",
-    "diagnostics/d52-the-lensed-spectrum-eds.csv": "f13cd3df295947ae5fe3bdac002e092f",
-    "outputs/criterion-5b-gate.csv": "ac87bb9656efd4f7dec3cd814b9e1960",
-    "outputs/criterion-5b.csv": "976afa14ae2169afbed4de9bf7dc24ec",
-    "outputs/f1-appendix-f-residuals.csv": "b4e22f7ebad4fc14aa4d52cd185a3f37",
-    "outputs/f2-truncation.csv": "47f098564cf01e6a5065d1ef48470d0c",
-    "outputs/f3-angular-spectrum.csv": "a963746aff3214dec48ddeab86894915",
-    "outputs/f4-correlation.csv": "069f5cdd224baee9da44206b1a87fbf4",
-    "outputs/f5-sources.csv": "f9d60f5d402bd0186760cead5ef6b955",
-    "outputs/f6-approximations.csv": "f6f9be3d84b679a0d2ebcae5fcd3ad12",
-    "outputs/f7-frames.csv": "e65b7c8f4e10df3a0e83c00adf89f042",
-    "outputs/f10-formation-surface.csv": "c81e95150bc9a954d65d3e5a33d101b5",
+    "diagnostics/d32-isw-discriminator.csv": "0fa4911821f4c3c95e590a2ba02f2863",
+    "diagnostics/d35-which-term-accumulates.csv": "85347f8844ec25e433f87840fa6546f3",
+    "diagnostics/d42-does-the-source-oscillate-in-k.csv": "f1fa6a8e2ad6177f0c8bc7108d3d5dc3",
+    "diagnostics/d46-the-solved-potential.csv": "413f120705e5a4e6b326bb8426547b2d",
+    "diagnostics/d47-the-transition.csv": "030470e59e52964cc79f9531d1f6ae4f",
+    "diagnostics/d48-the-photons-exit.csv": "2cb7decbbae72ccb78924a89b2abc7b3",
+    "diagnostics/d50-the-source-distance-eds.csv": "85d37324788b3c9fa14796fbc085afbc",
+    "diagnostics/d51-the-frame-control-eds.csv": "85cb4fb2165427727a03ca16107bd4e3",
+    "diagnostics/d52-the-lensed-spectrum-eds.csv": "0939ece6f6d1e1dc34bf0f42aee130bd",
+    "outputs/criterion-5b-gate.csv": "7c472eaf860003f98a58358a4ff4d325",
+    "outputs/f1-appendix-f-residuals.csv": "b4fe5ac7a7ac4219f701d31ded7c1710",
+    "outputs/f2-truncation.csv": "51bdc46f41cb816572a4b7438f45d14e",
+    "outputs/f3-angular-spectrum.csv": "df6be4369c67c80050305835509737a1",
+    "outputs/f4-correlation.csv": "c01f1022de47d082068e18b0054f6f3b",
+    "outputs/f5-sources.csv": "c57dce8353b3a1345a10917868f86643",
+    "outputs/f6-approximations.csv": "0855706b9a2587e4b188f59a3bcc1053",
+    "outputs/f7-frames.csv": "b9c9552e73675d6c9ebfd6097a92cb9a",
+    "outputs/f10-formation-surface.csv": "da4d0aa7179cc4f5d1d903c22609a357",
 }
 
 #: Run in a fresh process with the tree's `functions/` first on the path, so the two trees never
@@ -104,13 +112,23 @@ def _tree(name: str) -> Path:
     return ROOT if name == "this" else Path(name).resolve()
 
 
-def _chunk_path(label: str, model: str, chunk: int, chunks: int) -> Path:
-    return _cache() / f"d58-{_digest(__file__)}-{label}-{model}-{chunk}-of-{chunks}.npz"
+def _chunk_key(tree: str) -> str:
+    """What a chunk depends on: the driver and the tree's `functions/`, not this report."""
+    digest = hashlib.sha256(DRIVER.encode("utf-8"))
+    root = _tree(tree)
+    for path in sorted((root / "functions").rglob("*.py")):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+def _chunk_path(label: str, model: str, chunk: int, chunks: int, tree: str) -> Path:
+    return _cache() / f"d58-{_chunk_key(tree)}-{label}-{model}-{chunk}-of-{chunks}.npz"
 
 
 def run_chunk(tree: str, model: str, chunk: int, chunks: int) -> Path:
     label = "this" if tree == "this" else "reference"
-    path = _chunk_path(label, model, chunk, chunks)
+    path = _chunk_path(label, model, chunk, chunks, tree)
     if not path.exists():
         _cache().mkdir(parents=True, exist_ok=True)
         partial = path.with_name(path.name + ".partial.npz")
@@ -123,10 +141,10 @@ def run_chunk(tree: str, model: str, chunk: int, chunks: int) -> Path:
     return path
 
 
-def _merged(label: str, model: str, chunks: int) -> dict:
+def _merged(label: str, model: str, chunks: int, tree: str) -> dict:
     merged: dict = {}
     for chunk in range(chunks):
-        with np.load(_chunk_path(label, model, chunk, chunks)) as held:
+        with np.load(_chunk_path(label, model, chunk, chunks, tree)) as held:
             computed = held["computed"]
             if not merged:
                 merged = {name: np.zeros_like(held[name]) for name in BLOCKS}
@@ -139,23 +157,33 @@ def _merged(label: str, model: str, chunks: int) -> dict:
     return merged
 
 
-def table_digest(path: Path) -> str:
-    """A record's rows below its stamp lines, hashed as `V170_TABLES` registers them."""
-    rows = [line for line in path.read_text(encoding="utf-8").splitlines()
-            if not line.startswith("#")]
-    return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()[:32]
+def table_rows(text: str, renamed: dict | None = None) -> list[list[str]]:
+    """A record's rows below its stamp lines, without the columns in `WHEN`, names `renamed`."""
+    rows = [r for r in csv.reader(io.StringIO(text)) if r and not r[0].startswith("#")]
+    keep = [i for i, name in enumerate(rows[0]) if name not in WHEN] if rows else []
+    renamed = renamed or {}
+    return [[renamed.get(r[i], r[i]) if i < len(r) else "" for i in keep] for r in rows]
+
+
+def table_digest(text: str, renamed: dict | None = None) -> str:
+    """The rows as `table_rows` reads them, hashed as `V170_TABLES` registers them."""
+    buf = io.StringIO()
+    csv.writer(buf, lineterminator="\n").writerows(table_rows(text, renamed))
+    return hashlib.sha256(buf.getvalue().encode("utf-8")).hexdigest()[:32]
 
 
 def compare_records() -> dict[str, str]:
     return {rel: ("missing" if not (ROOT / rel).is_file()
-                  else "same" if table_digest(ROOT / rel) == digest else "differs")
+                  else "same" if table_digest((ROOT / rel).read_text(encoding="utf-8")) == digest
+                  else "differs")
             for rel, digest in V170_TABLES.items()}
 
 
-def compare(chunks: int) -> tuple[list[list], dict]:
+def compare(chunks: int, reference: str) -> tuple[list[list], dict]:
     rows, moved = [], {}
     for model in MODELS:
-        this, ref = _merged("this", model, chunks), _merged("reference", model, chunks)
+        this, ref = (_merged("this", model, chunks, "this"),
+                     _merged("reference", model, chunks, reference))
         if not np.array_equal(this["k"], ref["k"]):
             raise SystemExit(f"REFUSED: the two trees' grids of modes differ on {model}")
         moved[model] = []
@@ -256,7 +284,7 @@ def main() -> int:
             for chunk in range(args.chunks):
                 run_chunk("this", model, chunk, args.chunks)
                 run_chunk(args.reference, model, chunk, args.chunks)
-        _write(*compare(args.chunks), _digest(__file__))
+        _write(*compare(args.chunks, args.reference), _digest(__file__))
     loaded = _read()
     if loaded is None:
         return 1

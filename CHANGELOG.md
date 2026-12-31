@@ -39,7 +39,8 @@ All notable changes to this bundle are recorded here. The version policy is in
   with the stress ratio through equality beside the photons'.
 - **D58**, G-38: the released route with the neutrinos off against v1.7.0's code, every mode of
   Planck and ΛCDM, on one machine; and the predecessor's records and Einstein–de Sitter's against
-  v1.7.0's, their tables' digests at the tag registered in the script. Einstein–de Sitter's D49
+  v1.7.0's, their tables' digests at the tag registered in the script, the column that says when
+  a row was computed left out and v1.7.0's `PLANCK_MODEL` read as `PLANCK_MODEL_PHOTONS`. Einstein–de Sitter's D49
   is not among them: T-226's repair moves its arithmetic below $10^{-12}$.
 - **D59**, G-44 on D48's sample: the neutrinos' exit against them kept to $\eta_0$, as registered;
   both species' exits against both kept recorded beside it, the released route's check of the
