@@ -3,14 +3,23 @@
 All notable changes to this bundle are recorded here. The version policy is in
 `README.md` under *Version-control policy*.
 
-## [Unreleased] — v1.8.0 in preparation
+## [1.8.0] — 2026-12-31
+
+### The release commit
+
+- **Version stamps to v1.8.0**, dated 31 December 2026: the README's labels and its *Last
+  release* paragraph, `CITATION.cff`, and the supplement's computational version line.
+- **The release status's three v1.8.0 rows at S:** the neutrinos on the released route, the
+  background with them and its photons-only controls, and T-226's Legendre route.
+- **The release notes,** `RELEASE-NOTES-v1.8.0.md`, with P1-T's *v1.8.0 and Paper 1* section;
+  v1.7.0's move to `release-notes/`.
 
 ### v1.8.0's regeneration, landed
 
 Every stamped record is remade under v1.8.0's code, in five run packages (P1-B's audited plan).
 The packages ran on UCT and HOME from 30 to 31 December 2026, and each record was remade on the
-machine that made its v1.7.0 predecessor. About 270 core-hours in all, against about 180 at
-v1.7.0. No job failed.
+machine that made its v1.7.0 predecessor. 230 core-hours measured (UCT 147, HOME 83), 212
+without D58's rerun, against about 180 at v1.7.0. No job failed.
 
 - **G-38, containment (D58):** with the neutrinos off, the released route returns v1.7.0's code
   bit for bit on all 4481 Planck modes and 4563 ΛCDM modes, in both threadings and the lensing

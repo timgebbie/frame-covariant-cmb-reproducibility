@@ -1,20 +1,17 @@
 # 1+3 covariant CMB anisotropies reproducibility bundle
 
-Version: **v1.8.0-dev** — the neutrinos, built and scored: massless at
+Version: **v1.8.0** — the neutrinos, built and scored: massless at
 $N_{\rm eff}=3.044$, a second, collisionless species carried by the photons'
 own transport with Thomson scattering switched off. Its anisotropic stress
 enters the shear and the electric part of the Weyl tensor, and its density
 moves matter–radiation equality. Every gate registered for it, G-38 to G-45,
 passes, and on Planck the first three maxima stand where CAMB's do with the
 same neutrinos.
-**Last release: v1.7.0** — 29 December 2026: the second order in the shear on
-every background. v1.6.0's construction, the deflection taken as a remapping
-and the bounded remainder carried in the hierarchy, through the full chain on
-Einstein–de Sitter, ΛCDM and Planck, with each source lensed on its own path,
-each threading's attribution of the deflection and the observer's own frame
-recorded. Every gate passes on all three backgrounds, and the finite map
-departs from the associated paper's closed form enough to matter above $\ell\simeq850$ on
-Planck and ΛCDM, where the production already lenses to all orders.
+**Last release: v1.8.0** — 31 December 2026. The previous release, v1.7.0
+(tagged 2026-12-29), carried the second order in the shear to every background;
+every gate passed on all three, and the finite map departs from the associated
+paper's closed form enough to matter above $\ell\simeq850$ on Planck and ΛCDM,
+where the production already lenses to all orders.
 
 Supplement: **v1.8.4** — `supplementary-materials/main.tex`, rendered as
 `SUPPLEMENTARY-MATERIAL-v1.8.4.pdf`. The supplement has its own version line.
@@ -687,7 +684,7 @@ correction moves, and changes no gate's verdict.
 | **v1.5.1** | *Does the photons' exit depend on where in an oscillation it falls?* A patch: no term is put back | none. The photons' exit from the potential's constraints is made independent of the oscillation's phase (T-217): it does not depend on where an integrator step lands, and every $k$ at which it moves to a later crossing is listed, their count gated; the spectra are regenerated, every number they move is named and re-evidenced, and no gate's verdict may change, or the correction is not a patch | F9 · released |
 | **v1.6.0** | *What happens at second order in the shear?* The $\mathcal O(\varepsilon^2\ell)$ couplings that the antecedent's linearisation discards, kept | the kinematic couplings of Paper 1's exact hierarchy: the shear, the acceleration and the vorticity acting on the first-order multipoles, with coefficients that grow with $\ell$. The part that grows is the deflection, both halves of it, taken as a remapping; the bounded remainder is carried in the hierarchy; and the frame relabelling is carried at second order. The effect is measured as a difference against v1.5.1 at a fixed treatment of polarisation, at both $\bar f_2=\tfrac1{10}$ and $\tfrac14$ | F9 · released |
 | **v1.7.0** | *Is the second-order sky the same on every background?* v1.6.0's construction on the three models | v1.6.0's second order in the shear, the deflection taken as a remapping and the bounded remainder carried in the hierarchy, through the full chain on Einstein–de Sitter, ΛCDM and Planck; the quartic contribution measured against Paper 1's closed form; the seamless route's convergence in rank; each source lensed on its own path; each threading's attribution of the deflection; the observer's own frame. The photons' exit at low $k$ (T-222) comes first. Paper 1's source is its second frozen edition, v1.2.5 | F12 · released |
-| **v1.8.0** | *What do free-streaming neutrinos do?* The neutrinos, massless at $N_{\rm eff}=3.044$, where the baseline carries $N_{\rm eff}=0$ | a second, collisionless species with its own brightness hierarchy, the photons' transport with Thomson scattering switched off; its anisotropic stress enters the shear and the electric part of the Weyl tensor, and its density moves matter–radiation equality. A mass, if calibration needs one, is a later term of its own | F9 · **current** |
+| **v1.8.0** | *What do free-streaming neutrinos do?* The neutrinos, massless at $N_{\rm eff}=3.044$, where the baseline carries $N_{\rm eff}=0$ | a second, collisionless species with its own brightness hierarchy, the photons' transport with Thomson scattering switched off; its anisotropic stress enters the shear and the electric part of the Weyl tensor, and its density moves matter–radiation equality. A mass, if calibration needs one, is a later term of its own | F9 · released |
 
 v1.6.0 is the release the repository is named for. The antecedent's
 linearisation (§5.5) drops every product of two first-order quantities, and
@@ -772,7 +769,7 @@ The complete record, B-1 to B-18, is
 deliberate approximations, A-1 to A-5, are
 `provenance/SOURCE-APPROXIMATIONS-v1.md`.
 
-## Current situation: v1.8.0-dev
+## Current situation: v1.8.0
 
 This bundle is an independent Python reconstruction, from first $1+3$
 covariant principles, of the almost-Friedmann–Lemaître results of T. Gebbie,
@@ -814,7 +811,7 @@ registered before the build passes: the change in $C_\ell$ is standard
 lensing, the deflection is counted once, and the two threadings give one
 lensed sky at one receiver to $5.4\times10^{-15}$. v1.7.0 carries the same
 construction to Einstein–de Sitter and ΛCDM, and every gate passes on all three
-backgrounds. v1.8.0, open as v1.8.0-dev, puts the neutrinos back.
+backgrounds. v1.8.0, released on 31 December 2026, puts the neutrinos back.
 
 ### Artefacts
 
@@ -1056,7 +1053,7 @@ public, then each release public as it lands.
 
 v1.6.0, released on 24 December 2026, is the second order in the shear, the
 release this repository is named for, and v1.7.0 carried it to every
-background; v1.8.0, open as v1.8.0-dev, puts the neutrinos back. v1.6.0's terms are the associated paper's
+background; v1.8.0, released on 31 December 2026, puts the neutrinos back. v1.6.0's terms are the associated paper's
 $\mathcal O(\varepsilon^2\ell)$ couplings, and every identification it uses
 at second order is derived again at that order in $1+3$ variables and never
 carried from a first-order matching (the supplement's *Notation leakage*).
@@ -1232,7 +1229,7 @@ both from the repository root, where the path says which one is meant.
 
 ## Verification status
 
-**Released as v1.7.0; this tree is v1.8.0-dev.** Every artefact carries a
+**Released as v1.8.0; this tree is v1.8.0.** Every artefact carries a
 maturity rung, and a release gates on the rung (S27).
 `provenance/RELEASE-STATUS-v1.md` carries the rungs and is generated and
 verified: a claim whose module, object, test or harness entry is missing fails
@@ -1267,9 +1264,9 @@ This file does not assert where the released tag sits. The repository carries
 that, so this file carries the check (T-30):
 
 ```
-git tag --list v1.7.0                                  # does it exist
-git log --oneline -1 v1.7.0                            # where does it point
-git merge-base --is-ancestor v1.7.0 HEAD; echo $?      # 0 if it is behind the tip
+git tag --list v1.8.0                                  # does it exist
+git log --oneline -1 v1.8.0                            # where does it point
+git merge-base --is-ancestor v1.8.0 HEAD; echo $?      # 0 if it is behind the tip
 ```
 
 `PORTABLE-MANIFEST-SHA256.txt` is the manifest that binds: it excludes the

@@ -111,6 +111,14 @@ harness entry is missing fails the script instead of appearing here.
 | **S** | the source's own width in distance, recorded (D50's primary part) | `functions.spectra.source_distance`; `scripts/diagnostic_d50_the_source_distance.py`; `test_the_recombination_shell_splits_at_the_visibilitys_quantiles`; `test_every_part_lensed_at_chi_star_records_nothing`; 3.7e-5, 3.8e-5 and 1.3e-4 of C_l at 8 parts, its Delta chi^2 far below the 0.1 at which a term enters production; on Einstein-de Sitter converging in its steps, not yet in its value |
 | **S** | the observer's own frame on the key figure's patch, recorded (D54) | `functions.spectra.patch`; `scripts/diagnostic_d54_the_observers_frame.py`; `test_no_motion_is_the_identity`; `test_the_local_scale_and_the_doppler_factor_are_the_exact_aberrations`; beta = 1.2e-3 on a 10-degree patch: the local scale changes by beta cos theta to 9.2e-7, the Doppler factor to 1.6e-6, the control 3.8e-10 |
 
+## v1.8.0 — 3×S
+
+| | artefact | evidence |
+|---|---|---|
+| **S** | the massless neutrinos at N_eff = 3.044 on the released route (G-39 to G-44) | `functions.spectra.transition`; `scripts/diagnostic_d57_the_neutrinos_start.py`; `test_the_start_lies_on_both_constraints_with_the_stress`; `test_an_earlier_start_changes_nothing_at_eta_star`; `test_the_neutrinos_leave_no_earlier_than_the_photons`; G-39 3.6e-11, G-40a 1.1e-4 and G-40b 3.6e-4 of 2/5 f_nu, G-40c 4e-16, G-41 1.4e-6; G-42 5.13e-10 and 5.31e-10 against v1.7.0's 7.12e-10 and 7.65e-10; G-43 1.2e-8 (D60); G-44 6.7e-5 (D59), both species recorded (N-229) |
+| **S** | the background with the neutrinos, and v1.7.0's photons-only controls | `functions.background.flrw`; `scripts/check_photons_only_containment.py`; `test_the_released_backgrounds_carry_the_neutrinos`; `test_the_route_refuses_neutrinos_it_was_not_given`; `test_without_neutrinos_their_rows_are_absent`; z_eq 3402.9 on Planck, as CAMB and CLASS give it; G-38 (D58): 4481 Planck and 4563 LCDM modes bit for bit against v1.7.0's code with the neutrinos off, and 18 of 18 records on a predecessor's route and Einstein-de Sitter's |
+| **S** | the drift rows from Legendre coefficients (T-226) | `functions.spectra.drift_control`; `scripts/diagnostic_d55_the_seamless_ladder.py`; `test_the_legendre_route_is_the_pstf_route_and_holds_where_it_overflows`; D55's control converged at every rung, top rung tested, to rank 764, 779 and 480 on Planck, LCDM and Einstein-de Sitter |
+
 ## How to read this
 
 A release is ready when every artefact in its scope is at **R** and its

@@ -525,6 +525,39 @@ ARTEFACTS: list[Artefact] = [
                     "test_the_local_scale_and_the_doppler_factor_are_the_exact_aberrations"),
              note="beta = 1.2e-3 on a 10-degree patch: the local scale changes by beta cos "
                   "theta to 9.2e-7, the Doppler factor to 1.6e-6, the control 3.8e-10"),
+
+    # ---- v1.8.0: the massless neutrinos, sec:v180-construction ----
+    # Promoted to S by the release commit (31 December 2026): built in the tree before it,
+    # every stamped artefact regenerated under it (6063188), and scored as registered by
+    # supplement v1.8.4 (37d6ca9).
+    Artefact("the massless neutrinos at N_eff = 3.044 on the released route (G-39 to G-44)", "S",
+             "v1.8.0",
+             module="functions.spectra.transition",
+             objects=("solve_transition", "start_readings", "comoving_curvature"),
+             script="scripts/diagnostic_d57_the_neutrinos_start.py",
+             tests=("test_the_start_lies_on_both_constraints_with_the_stress",
+                    "test_an_earlier_start_changes_nothing_at_eta_star",
+                    "test_the_neutrinos_leave_no_earlier_than_the_photons"),
+             note="G-39 3.6e-11, G-40a 1.1e-4 and G-40b 3.6e-4 of 2/5 f_nu, G-40c 4e-16, G-41 "
+                  "1.4e-6; G-42 5.13e-10 and 5.31e-10 against v1.7.0's 7.12e-10 and 7.65e-10; "
+                  "G-43 1.2e-8 (D60); G-44 6.7e-5 (D59), both species recorded (N-229)"),
+    Artefact("the background with the neutrinos, and v1.7.0's photons-only controls", "S", "v1.8.0",
+             module="functions.background.flrw",
+             objects=("with_neutrinos", "N_EFF", "PLANCK_MODEL_PHOTONS", "LCDM_MODEL_PHOTONS"),
+             script="scripts/check_photons_only_containment.py",
+             tests=("test_the_released_backgrounds_carry_the_neutrinos",
+                    "test_the_route_refuses_neutrinos_it_was_not_given",
+                    "test_without_neutrinos_their_rows_are_absent"),
+             note="z_eq 3402.9 on Planck, as CAMB and CLASS give it; G-38 (D58): 4481 Planck and "
+                  "4563 LCDM modes bit for bit against v1.7.0's code with the neutrinos off, "
+                  "and 18 of 18 records on a predecessor's route and Einstein-de Sitter's"),
+    Artefact("the drift rows from Legendre coefficients (T-226)", "S", "v1.8.0",
+             module="functions.spectra.drift_control",
+             objects=("legendre_coefficients", "drift_rows"),
+             script="scripts/diagnostic_d55_the_seamless_ladder.py",
+             tests=("test_the_legendre_route_is_the_pstf_route_and_holds_where_it_overflows",),
+             note="D55's control converged at every rung, top rung tested, to rank 764, 779 "
+                  "and 480 on Planck, LCDM and Einstein-de Sitter"),
 ]
 
 #: What each release is waiting on, beyond its own artefacts.
