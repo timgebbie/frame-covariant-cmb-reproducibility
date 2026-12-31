@@ -8,7 +8,7 @@ antecedent is the general, almost-Friedmann--Lema\^itre integral solution
 of \citet{GebbieDunsbyEllis2000}, Eq.~(102), with the definitions and
 PSTF mode normalisation of \citet{GebbieEllis2000}. The description of
 frame covariance is that of \citet{Gebbie2026Paper1}, especially
-Secs.~II--III and V--VI. Paper~1 governs which published antecedent equation and correction is
+Secs.~II--III and V--VI. The associated paper governs which published antecedent equation and correction is
 used at each step. The journal pages test the fidelity of that assignment;
 where the mapping or derivation has not been independently checked, the
 attribution remains unverified instead of being silently substituted. The
@@ -105,10 +105,10 @@ twice-counted integrand unexplained.
 Frame agreement is a statement about the observed distribution at a fixed
 measured observer and emitter: it is independent of the intermediate choice
 of $u^a$. The small-tilt
-multipole rule used in \citet{GebbieDunsbyEllis2000}, and in Paper~1,
+multipole rule used in \citet{GebbieDunsbyEllis2000}, and in the associated paper,
 does not assert equality of \emph{raw} frame-labelled high-multipole
 coefficients when the direction bases and endpoints have not been
-identified. Paper~1, Eqs.~(62)--(64), supplies the
+identified. The associated paper, Eqs.~(62)--(64), supplies the
 Doppler--aberration relabelling; the exact statement is made for the
 photon distribution on phase space, while the displayed multipole law
 is an expansion at the stated order.
@@ -197,9 +197,9 @@ The default switches are the module constants of
 Since the inspection, v1.3.0 has discharged three of the checks owed. The
 $\ell=0$ row is settled by the frame conditions, C8h--C8k
 (\S\ref{sec:ell-zero-row}), and \texttt{covariant\_coefficient\_sets} sets
-\texttt{RANK\_ONE\_SOURCE} to Paper~1's source at run time, so $C_0$ carries
+\texttt{RANK\_ONE\_SOURCE} to the associated paper's source at run time, so $C_0$ carries
 $a\mathcal B_0$ on the released route while the module default stays the
-antecedent's. The end-to-end two-frame test exists: D44 draws one $C_\ell$
+antecedent's. The end-to-end two-frame test exists: \diag{D44} draws one $C_\ell$
 in both frames to $2\times10^{-14}$ from the assembly of
 \eqref{eq:assembly-invariant} in \texttt{line\_of\_sight.py}, which places
 the gravitational slots at $W$ and the scattering slot at $\mathcal V$ by
@@ -207,7 +207,7 @@ construction, so no weight switch selects them; and its registration
 \emph{(a)} measures the frame shift of the matched coefficients at
 $10^{-13}$, the check the \texttt{frame\_transform.py} row asked for. Three
 things are still owed. The late integrated term on the $\Lambda$ backgrounds
-is measured (F11, D45) and scored by no registration of \S\ref{sec:w-form}. The
+is measured (F11, \diag{D45}) and scored by no registration of \S\ref{sec:w-form}. The
 photon hierarchy past decoupling is built as the photons' source of gravity
 (\S\ref{sec:a3-construction}), and the line of sight read the held pair until
 v1.5.0, which carries the photons through the transition on their own
@@ -240,7 +240,7 @@ free-streaming continuation it ran on handed the pair over with its monopole
 and dipole in reversed relative phase (T-195), and they are re-measured at
 the next full regeneration. The mechanism does not rest on them. In
 the released assembly the $\tfrac k3\tau_1$ in $-C_1^{\rm grav\prime}$ is
-cancelled by the $a\mathcal B_0$ that Paper~1's source carries in $C_0$,
+cancelled by the $a\mathcal B_0$ that the associated paper's source carries in $C_0$,
 which registration \emph{(b)} of \S\ref{sec:w-form} measures to
 $4.0\times10^{-16}$, and no late-time limit of $\tau_1$ is involved. The
 freeze remains a defect in its own right: the \texttt{free\_stream} branch
@@ -315,7 +315,7 @@ $\beta=O(\varepsilon)$, the boosted anisotropy contains the usual
 first-order dipole $-\beta\mu$. The angular derivative of $\tau_N$
 and the Doppler modulation of $\tau_N$ are $O(\varepsilon^2)$.
 The first contains a direction derivative and hence generates the
-rank-dependent coupling of Paper~1, Eq.~(64); the second has no
+rank-dependent coupling of the associated paper, Eq.~(64); the second has no
 corresponding rank enhancement. Equality of the raw $\ell\ge2$
 multipoles at first order does not assert their equality at this
 higher order.
@@ -405,7 +405,7 @@ $\Lambda$CDM.
 \label{sec:v139-publication}
 
 The published antecedents are \citet{GebbieEllis2000} and
-\citet{GebbieDunsbyEllis2000}, read from the published pages. Paper~1
+\citet{GebbieDunsbyEllis2000}, read from the published pages. The associated paper
 supplies the provenance cross-reference and not an independent verification
 of each journal equation. The matching rows (89)--(90) and the source behind
 (102), which the first edition of this section could not check against the
@@ -414,14 +414,14 @@ page images, have since been derived in this document: the $\ell=0$ row in
 \S\ref{sec:assembly-rederived}, with the defects recorded as B-11, B-16 and
 B-17 in
 \texttt{provenance/\allowbreak{}ANNALS-II-\allowbreak{}ANTECEDENT-\allowbreak{}AND-\allowbreak{}CORRECTIONS-\allowbreak{}v1.md}.
-The Annals~I $\beta_\ell$ and recurrence equations (23)--(24), which Paper~1's
+The \citet{GebbieEllis2000} $\beta_\ell$ and recurrence equations (23)--(24), which the associated paper's
 Table~III uses, are confirmed against the published page.
 
 The pinned inspection is read-only at commit
 \nolinkurl{70f0f44ff8f71f0313a97c17df7fcf0b83d6b753}; the released spectrum
 and the frame-control branches were not run for it. Of the runs the first
 edition of this section asked for before a physical claim could close, the
-common-endpoint $C_\ell$ has been made: D44 gives one $C_\ell$ in both
+common-endpoint $C_\ell$ has been made: \diag{D44} gives one $C_\ell$ in both
 frames to $2\times10^{-14}$ on Einstein--de~Sitter, $\Lambda$CDM and the
 Planck set (\S\ref{sec:w-form}). The journal matching rows are derived
 above. The low-$\ell$ plateau and the peak heights are the radiation era's

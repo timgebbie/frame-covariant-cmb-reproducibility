@@ -1,5 +1,18 @@
 % Computational supplement to the associated paper.
 %
+% v1.8.3, 2026-12-31.  Content (P1-T): references in scientific form (the PI,
+%   31 Dec): papers cited author--year; a gate or diagnostic named by what it
+%   tests, its label beside it as a link to its row in the gate register (one
+%   row per gate) or the new diagnostics register; headings carry no paper
+%   shorthand or citation (check F); every criterion in the prose named, the
+%   two senses of criterion 5b separated.  The abstract shortened to what the
+%   bundle is and finds, its layout paragraph moved to Part I.  Figure 1: the
+%   transport column in dependency order, the last column stacked, v1.7.0
+%   released, Calibration I and II below the releases, the key in the
+%   caption.  New: the calibration against measured spectra (sec:calibration)
+%   and Appendix F, nucleosynthesis and recombination along the matter
+%   world-lines.  Appendix E's variances written Var.  The status table's
+%   criterion 5b row on its own comparison, at 2.5e-6.
 % v1.8.2, 2026-12-29.  Content (P1-T): v1.8.0 registered before any of it is
 %   built (sec:v180-construction, gates G-38 to G-45, with P1-B's build view);
 %   the gate register opened in Part III, earlier labels mapped to G-n.
@@ -939,9 +952,14 @@
 \author{Tim Gebbie\\[0.4ex]
   \normalsize Department of Statistical Sciences, University of Cape Town.\\
   \normalsize\texttt{tim.gebbie@uct.ac.za}}
-\date{Supplement v1.8.2 --- 29 December 2026\\
+\date{Supplement v1.8.3 --- 31 December 2026\\
   Paper~1 verification ledger and chapter layout; computational v1.7.0}
 
+% Links from the text to the registers (Part III): a gate or diagnostic is
+% named by what it tests, its label beside it as a link to its row.
+\newcommand{\gate}[2]{\hyperlink{gate:#1}{#2}}
+\newcommand{\diag}[1]{\hyperlink{diag:#1}{#1}}
+\newcommand{\citetpos}[1]{\citeauthor{#1}'s (\citeyear{#1})}
 \begin{document}
 \input{supplementary-materials/common/front-matter}
 
@@ -979,6 +997,7 @@
 \input{supplementary-materials/part-II-physics/a-temperature/neutrinos}
 \input{supplementary-materials/part-II-physics/discussion/discussion}
 \input{supplementary-materials/part-II-physics/discussion/implications}
+\input{supplementary-materials/part-II-physics/discussion/calibration}
 \input{supplementary-materials/part-II-physics/discussion/open-questions}
 
 % Part III: the evidence -- figures, parameters, resolution, limits, and
@@ -1007,4 +1026,5 @@
 \input{supplementary-materials/appendices/almost-egs-bounds}
 \input{supplementary-materials/appendices/source-distance-lensing}
 \input{supplementary-materials/appendices/local-expansion-rate}
+\input{supplementary-materials/appendices/matter-world-lines}
 \end{document}

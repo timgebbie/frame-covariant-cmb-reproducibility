@@ -22,7 +22,7 @@ physics is developed and which release admitted it. The released Python reconstr
 free-streaming and PSTF mode recursions in v1.0.0, through a finite-width
 scattering visibility in v1.1.0 and the full linear source and
 frame-specialised integral assembly in v1.2.0, to the line-of-sight integral
-in frame-invariant slots in v1.3.0, built from Paper~1's source and summed
+in frame-invariant slots in v1.3.0, built from the associated paper's source and summed
 back to the integral it rearranges, to the radiation era in v1.4.0, built
 in three registered steps (\S\ref{sec:a3-construction}), and to the
 tight-coupling transition in v1.5.0, A-5, with helium in the recombination
@@ -169,34 +169,34 @@ to \textbf{c12} since \texttt{v1.3.0}, \textbf{c13} to \textbf{c15} since
 \texttt{v1.4.0}.
 The inventory is distinct from software implementation tests. The
 status is what the source asserts or refutes, not independent
-certification of Paper~1 or of the observed spectrum.}\label{tab:dev-claim-tests}\\
+certification of the associated paper or of the observed spectrum.}\label{tab:dev-claim-tests}\\
 \toprule
-\textbf{Python file} & \textbf{Scope and Paper~1 connection}
+\textbf{Python file} & \textbf{Scope and connection to the associated paper}
 & \textbf{Critical qualification}\\\midrule
 \endfirsthead
-\multicolumn{3}{@{}l}{\emph{Table \thetable{} continued: Paper~1 verification}}\\
+\multicolumn{3}{@{}l}{\emph{Table \thetable{} continued: verification of the associated paper}}\\
 \toprule
-\textbf{Python file} & \textbf{Scope and Paper~1 connection}
+\textbf{Python file} & \textbf{Scope and connection to the associated paper}
 & \textbf{Critical qualification}\\\midrule
 \endhead
 \bottomrule\endfoot
 \texttt{c1\_identity.py} & First-order threading identity and
-Sachs--Wolfe combination; Paper~1's frame transformation (Secs.~II, VI)
+Sachs--Wolfe combination; the associated paper's frame transformation (Secs.~II, VI)
 & Synthetic Einstein--de Sitter potential model; does not establish the full-sky, all-rank nonlinear claim.\\[3pt]
 \texttt{c2\_weight.py} & Rank-two \(k^{-2}\) weight and
 integration-by-parts boundary pair; line-of-sight provenance
 & Analytic and quadrature control on the stated kernels; not a spectrum calculation.\\[3pt]
 \texttt{c3\_byparts.py} & Exact weighted bulk-source product rule and
-comparison with the printed \emph{Annals II} expression
+comparison with the expression printed by \citet{GebbieDunsbyEllis2000}
 & Detects and pins discrepancies in antecedent algebra; defects are not solver repairs.\\[3pt]
 \texttt{c4\_rank\_slot.py} & Conditional rank-two matching coefficients
-required under frame transformation; Paper~1's common-endpoint condition
+required under frame transformation; the associated paper's common-endpoint condition
 & A residual Thomson term is outside the simplified functional; no blanket invariance claim.\\[3pt]
 \texttt{c5\_monopole.py} & Monopole matching and dipole-shift comparison;
 $\gamma=0$ is the first frame condition
 & T-107 superseded its conclusion on 21 October; read with
 \eqref{eq:paper1-source} its original reading stands again, since the
-restored row is the one Paper~1's source requires once the rank-one sign is
+restored row is the one the associated paper's source requires once the rank-one sign is
 corrected (\S\ref{sec:ell-zero-row}). The measurements are retained
 throughout.\\[3pt]
 \texttt{c6\_thomson.py} & Thomson contribution carried with visibility;
@@ -230,7 +230,7 @@ a rate; it may not be differentiated while it does. The two pieces do
 \(\simeq8\) --- and the sum is bounded because it is a total derivative.\\[3pt]
 \texttt{c10\_\allowbreak{}oscillator\_\allowbreak{}phase.py} & Added 2026-10-26. The acceptance
 criterion for the acoustic step, scored against the driving it was meant to
-gate. Eliminating \(\tilde\tau_1\) between \emph{Annals~II} (152) and (153)
+gate. Eliminating \(\tilde\tau_1\) between Eqs.~(152) and (153) of \citet{GebbieDunsbyEllis2000}
 returns the oscillator with \(c_s^2=1/[3(1+R)]\) exactly and the standard
 baryon-drag coefficient. With \(\Phi\) constant the boundary value
 \((\delta\tilde T+\Phi_A)(\eta_*)\) is a pure cosine of amplitude \(\Phi/3\)
@@ -299,7 +299,7 @@ scattering window is seen by \(\mathcal V\)
 The temperature and the potential are chosen test functions, so the numbers
 state where the terms live in \(\eta\) and how two frames' raw multipoles
 differ, not any amplitude in this bundle. The frame comparison it supports
-is the one D44 makes, with both frames' coefficients from one solve.\\[3pt]
+is the one \diag{D44} makes, with both frames' coefficients from one solve.\\[3pt]
 \texttt{c14\_\allowbreak{}photon\_\allowbreak{}anisotropic\_\allowbreak{}stress.py} & Added 2026-11-11.
 The constraint \eqref{eq:stress-constraint} with which the radiation-era
 construction closes \(\Phi_A\), term by term: the moment
@@ -307,7 +307,7 @@ construction closes \(\Phi_A\), term by term: the moment
 \(\pi_{ab}=\tfrac8{15}\rho_\gamma\tau_{ab}\) by quadrature on the sphere; the
 mode rule \(\mathrm D_{\langle a}\mathrm D_{b\rangle}X=-(k/a)^2XQ_{ab}\), the
 phase of (F.1) and its monopole \(-\delta T\), and the harmonics
-\emph{Annals~II} puts the pair on, on which its multipoles are
+\citet{GebbieDunsbyEllis2000} puts the pair on, on which its multipoles are
 \((-1)^{\ell+1}\) times those of (F.1), symbolically on a plane wave;
 and the size of \(\Phi_A+\Phi_H\) outside the horizon after decoupling,
 \(-\tfrac4{15}\Omega_\gamma(\eta_*)\) at \(\sqrt2\,\eta_*\) in a matter era
@@ -356,7 +356,7 @@ document misstates it: a heading attached to the wrong body,
 a label absent so that every later reference to a section drifts to the
 subsection whose title happens to describe that content, a sentence that ends
 by telling the reader an independent derivation shares no step with itself. On
-2026-10-16 the submitted version of Paper~1 was found to carry all three, with
+2026-10-16 the submitted version of the associated paper was found to carry all three, with
 Sec.~V~C holding no label at all. A heading is not a
 \TeX{} error, a reference, a float or a box, so the build gate of the layer
 above was blind to every part of it; and re-reading does not catch it either,
@@ -365,8 +365,8 @@ heading above it.
 
 Each paper in this project therefore carries two standalone checks of its
 own, one for each failure, and their object is that paper and no other.
-Paper~1's are \path{paper/checks/independent_checks_v1.1.6.py} for the algebra
-and \path{paper/checks/coherence_gate.py} for the structure. Paper~2 is
+The associated paper's are \path{paper/checks/independent_checks_v1.1.6.py} for the algebra
+and \path{paper/checks/coherence_gate.py} for the structure. The calibration paper that follows is
 expected to carry its pair, written to the same scope rather than extended to
 cover both papers.
 
@@ -401,7 +401,7 @@ is what makes an immutable prefix safe. The edition of 2 November carried the
 two files in separate directories, \path{source-v1/} and \path{source-v2/};
 they were moved together on 3 November.
 
-\paragraph{The second frozen edition.} Paper~1 v1.2.5, arXiv v5, is frozen in
+\paragraph{The second frozen edition.} The associated paper's edition v1.2.5, arXiv v5, is frozen in
 \path{source/source-v1.2.5/} since 13 December 2026, with its own algebra
 check and the check's recorded results. It extends v1.1.6 by two results and
 corrects nothing: the source-distance lensing bias, whose subject is
@@ -414,7 +414,7 @@ v1.6.0 cites by its numbers. The ninety labelled equations the two editions shar
 notation, except the collision term, where v1.2.5 writes $\bar f_1=1$ and
 $\bar f_2=\tfrac1{10}$, the values \texttt{c16} derives. This is the one
 place this supplement states the editions. Since supplement v1.7.1 it cites
-Paper~1 by v1.2.5's numbers, and Table~\ref{tab:paper1-crosswalk} says where
+the associated paper by v1.2.5's numbers, and Table~\ref{tab:paper1-crosswalk} says where
 each of v1.1.6's numbered objects went. Three kinds of passage keep v1.1.6's
 numbers: the registrations and scorings of the releases v1.0.0 to v1.6.0,
 which cite the edition those tags compute from, as registered; passages that
@@ -424,7 +424,7 @@ v1.1.6 where they do.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Paper~1's two frozen editions: where each of v1.1.6's numbered
+\caption{the associated paper's two frozen editions: where each of v1.1.6's numbered
 objects is in v1.2.5. Equations by their labels; v1.2.5's new material in the
 last row.}
 \label{tab:paper1-crosswalk}
@@ -452,7 +452,7 @@ Tables~I to IV; Figs.~1 to 3 & the same \\
 \end{table}
 
 \paragraph{Contents of the algebra check.}
-\path{independent_checks_v1.1.6.py} takes Paper~1's coefficients and identities
+\path{independent_checks_v1.1.6.py} takes the associated paper's coefficients and identities
 and re-establishes them in sympy from constructions of its own, rather than
 reading them back from the paper. Most of what it does is angular algebra: the
 non-aligned Cartesian PSTF identities of Eqs.~(27)--(29) to rank six, evaluated
@@ -540,7 +540,7 @@ that legitimately does not repeat its own words is visible as a decision rather
 than as a gap.
 
 \paragraph{Qualification of the structure check.} The file was
-written on 2026-10-16 and then placed in a directory the Paper~1 repository's
+written on 2026-10-16 and then placed in a directory the associated paper's repository's
 \texttt{.gitignore} excludes, where it remained until 2026-10-26. It was never
 committed, never reached the public repository, and no stage of the build
 script called it. Run on placement against both frozen sources --- the arXiv
@@ -557,7 +557,7 @@ eighteen section labels are never referenced, both cosmetic. Two headings each
 carry two section labels --- \texttt{sec:hierarchy} with
 \texttt{sec:formulation}, and \texttt{sec:content} with \texttt{sec:physics}
 --- which is the ambiguity the 2026-10-16 defect exploited, is present in both
-frozen lines, and belongs in the Paper~1 revision queue rather than in any
+frozen lines, and belongs in the associated paper's revision queue rather than in any
 change to a frozen manuscript.
 
 
@@ -612,7 +612,7 @@ An accumulation fraction for a line-of-sight \emph{amplitude} is therefore
 not, without further definition, a fraction of $C_\ell$. Approximation A-1 is
 established as (102)'s missing late-time weight. The assembly of
 \eqref{eq:assembly-invariant} carries the gravitational content at $W$, and
-D45 measures its slots directly (\S\ref{sec:w-form}): on
+\diag{D45} measures its slots directly (\S\ref{sec:w-form}): on
 \texttt{LCDM\_MODEL}, until v1.5.0 gave its background radiation, the
 Sachs--Wolfe source at last scattering was $\Phi_A/3$ to three figures and
 the integrated slot carried the late $2\Delta\Phi$. On \texttt{PLANCK\_MODEL} the released
@@ -653,7 +653,7 @@ or measurement required to resolve them.
   (\S\ref{sec:a3-construction}) the first maximum is at
   $206.0=0.768\,\ell_A$ since v1.5.0 ($205.5$ at v1.4.0), inside the
   registered $206\pm6$, and the series is
-  in place, with maxima at $\ell=210$, $480$ and $720$ on D46's grid and the
+  in place, with maxima at $\ell=210$, $480$ and $720$ on \diag{D46}'s grid and the
   first interior minimum at $360$, where CAMB's maxima and CAMB's first
   interior minimum fall too. \emph{(f)} is scored on the first maximum and
   the interior minimum and on nothing else. The heights are recorded beside
@@ -665,7 +665,7 @@ or measurement required to resolve them.
   configuration and not of the project. On Einstein--de~Sitter the
   assembly of \eqref{eq:assembly-invariant} keeps its two maxima, and since
   v1.5.0 the minimum between them falls under the shared rule's threshold, so
-  registration \emph{(d)} is not met there as scored (D44,
+  registration \emph{(d)} is not met there as scored (\diag{D44},
   \S\ref{sec:w-form}).
 \item The overall low-$\ell$ plateau shape and the secondary peaks have no morphology gate. Two of the
   three morphology failures are presently diagnosed from the spectrum figure.

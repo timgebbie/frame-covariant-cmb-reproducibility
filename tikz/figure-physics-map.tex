@@ -9,7 +9,7 @@
 \begin{landscape}
 \begingroup
 \centering
-\hypersetup{linkcolor=black}% black and white throughout
+\hypersetup{linkcolor=black,citecolor=black}% black and white throughout
 \begin{tikzpicture}[
   x=1cm, y=1cm, font=\footnotesize, >={Stealth[length=5pt]},
   obj/.style={draw, thick, align=left, anchor=north west, inner sep=3.5pt,
@@ -54,12 +54,12 @@
  {PSTF multipoles $\tau_{A_\ell}$ about $u^a$, and their harmonic normalisation\\
   {\scriptsize\itshape \S\ref{sec:conventions}\quad v1.0.0}};
 \node[obj] (hier) at (\MapCb,\MapRb)
- {The exact brightness hierarchy (Paper~1, Eq.~(16)) and its reduced transport\\
+ {The exact brightness hierarchy (\citealt{Gebbie2026Paper1}, Eq.~(16)) and its reduced transport\\
   {\scriptsize\itshape \S\ref{sec:hierarchy}\quad v1.0.0}};
-\node[obj] (coll) at (\MapCb,\MapRc)
- {Thomson scattering: $\bar f_1=1$ and $\bar f_2=\tfrac1{10}$ from the phase function\\
+\node[obj] (coll) at (\MapCb,\MapRd)
+ {Thomson scattering: $\bar f_1=1$ and $\bar f_2=\tfrac1{10}$ from the phase function\quad
   {\scriptsize\itshape \S\ref{sec:a5-collision}\quad v1.5.0}};
-\node[obj] (thr) at (\MapCb,\MapRd)
+\node[obj] (thr) at (\MapCb,\MapRc)
  {Threadings, Newtonian and CDM, and the frame law between two observers\\
   {\scriptsize\itshape \S\ref{sec:frames-specialisation}\quad v1.3.0}};
 
@@ -89,49 +89,55 @@
 \node[obj] (coup) at (\MapCe,\MapRa)
  {The $\mathcal O(\varepsilon^2\ell)$ couplings: acceleration, shear, vorticity\\
   {\scriptsize\itshape \S\ref{sec:v160-operator}\quad v1.6.0}\quad{\scriptsize the transport's}};
-\node[obj] (remap) at (\MapCe,\MapRb)
+\node[obj, below=0.30cm of coup.south west, anchor=north west] (remap)
  {The deflection, taken as a remapping of the sky\\
   {\scriptsize\itshape \S\ref{sec:v160-steps}\quad v1.6.0}\quad{\scriptsize the map's}};
-\node[obj] (rem) at (\MapCe,\MapRc)
+\node[obj, below=0.30cm of remap.south west, anchor=north west] (rem)
  {The bounded remainder, carried in the hierarchy\\
   {\scriptsize\itshape \S\ref{sec:v160-steps}\quad v1.6.0}\quad{\scriptsize the transport's}};
-\node[obj] (null) at (\MapCe,\MapRd)
+\node[obj, below=0.30cm of rem.south west, anchor=north west] (null)
  {Relabelling at one receiver; the null, standard lensing\\
   {\scriptsize\itshape \S\ref{sec:v160-scored}\quad v1.6.0}};
-\node[todo] (every) at (\MapCe,\MapRe)
+\node[obj, below=0.30cm of null.south west, anchor=north west] (every)
  {Every background; the primary source-distance bias; each threading's attribution\\
-  {\scriptsize\itshape \S\ref{sec:v170-construction}\quad v1.7.0, registered}};
+  {\scriptsize\itshape \S\ref{sec:v170-scored}\quad v1.7.0}};
 
-% ---- planned, along the bottom ------------------------------------------------------
-\def\MapRf{-10.05}
-\node[todo] (nu)  at (\MapCa,\MapRf)  {Massless neutrinos\\{\scriptsize\itshape v1.8.0}};
-\node[todo] (re)  at (\MapCb,\MapRf) {Reionisation\\{\scriptsize\itshape v1.9.0}};
-\node[todo] (pol) at (\MapCc,\MapRf) {The polarised return to the temperature\\{\scriptsize\itshape v1.10.0}};
-\node[todo] (dt)  at (\MapCd,\MapRf) {The damping tail\\{\scriptsize\itshape v1.11.0}};
-\node[todo] (pb)  at (\MapCe,\MapRf) {Part~B: the coupled temperature and polarisation\\{\scriptsize\itshape v3.x}};
+% ---- the releases after v1.7.0, along the bottom, and the calibrations below --------
+\path (every.south) ++(0,-0.70) coordinate (rowf);
+\node[todo] (nu)  at (\MapCa,0 |- rowf) {Massless neutrinos\\{\scriptsize\itshape \S\ref{sec:v180-construction}\quad v1.8.0}};
+\node[todo] (re)  at (\MapCb,0 |- rowf) {Reionisation\\{\scriptsize\itshape v1.9.0}};
+\node[todo] (pol) at (\MapCc,0 |- rowf) {The polarised return to the temperature\\{\scriptsize\itshape v1.10.0}};
+\node[todo] (dt)  at (\MapCd,0 |- rowf) {The damping tail\\{\scriptsize\itshape v1.11.0}};
+\node[todo] (pb)  at (\MapCe,0 |- rowf) {Part~B: the coupled temperature and polarisation\\{\scriptsize\itshape v3.x}};
+\path (pb.south) ++(0,-0.55) coordinate (rowg);
+\node[todo] (cal1) at (\MapCd,0 |- rowg) {Calibration~I: TT against measured spectra\\{\scriptsize\itshape from v1.11.0's tag}};
+\node[todo] (cal2) at (\MapCe,0 |- rowg) {Calibration~II: TT, TE, EE and BB together\\{\scriptsize\itshape from Part~B's tag}};
 
 % ---- dependencies: within each column, and from each column to the next --------------
-\foreach \a/\b in {bg/vis, vis/src, src/rad, pstf/hier, hier/coll, osc/a5, a5/exit,
+\foreach \a/\b in {bg/vis, vis/src, src/rad, pstf/hier, hier/thr, thr/coll, osc/a5, a5/exit,
                    fs/los, los/cl, coup/remap, remap/rem, rem/null, null/every}
   \draw[dep] (\a.south) -- (\b.north);
-\foreach \x in {\MapCb, \MapCc, \MapCd, \MapCe}
+\foreach \x in {\MapCb, \MapCc, \MapCd}
   \draw[dep, very thick] ([xshift=-0.40cm]\x,-2.95) -- ([xshift=-0.04cm]\x,-2.95);
+\draw[dep, very thick] ([xshift=-0.40cm]remap.west) -- ([xshift=-0.04cm]remap.west);
 \draw[dep, dashed] (every.west) -| (nu.north);
 \foreach \a/\b in {nu/re, re/pol, pol/dt, dt/pb}
   \draw[dep, dashed] (\a.east) -- (\b.west);
+\draw[dep, dashed] (dt.south) -- (cal1.north);
+\draw[dep, dashed] (pb.south) -- (cal2.north);
+\draw[dep, dashed] (cal1.east) -- (cal2.west);
 
-% ---- legend -------------------------------------------------------------------------
-\node[anchor=north west, font=\scriptsize, align=left, text width=22.1cm] at (0,-11.55)
- {Each column needs those to its left. Solid boxes are released, dashed boxes registered or
-  planned. \emph{The transport's} and \emph{the map's} mark where those sources of nonlinearity
-  enter; the matter's enters only through the potentials.};
 \end{tikzpicture}
 \captionsetup{width=\linewidth,justification=raggedright,singlelinecheck=false}
 \captionof{figure}[Where the physics is]{Where the physics is. The $1+3$ calculation in the
 order its parts depend on one another: the background and the sources it drives, the transport
-and its collision term, tight coupling, the projection onto the sky, and Paper~1's second order
-in the shear, with the releases planned after it along the bottom. Each box names the physical
-object, the section that develops it and the release that admitted it.}
+and its collision term, tight coupling, the projection onto the sky, and the associated paper's
+second order in the shear. Along the bottom are the releases after it, and below them the two
+calibrations against measured spectra, each from the tag that completes its physics. Each box
+names the physical object, the section that develops it and the release that admitted it. Each
+column needs those to its left. Solid boxes are released, dashed boxes registered or planned.
+\emph{The transport's} and \emph{the map's} mark where those sources of nonlinearity enter; the
+matter's enters only through the potentials.}
 \label{fig:physics-map}
 \endgroup
 \end{landscape}

@@ -9,9 +9,9 @@ A local estimate of the expansion rate is read from the redshifts and
 distances of sources at low redshift, with a selection over directions and a
 range of depths. A forward model for it resolves structure down to some
 physical scale $L$ and must treat what lies below $L$ as unresolved, so its
-estimate $\hat H_0$ and its theoretical uncertainty $\sigma_{H_0}$ are
+estimate $\hat H_0$ and the variance of that estimate are
 functions of $L$, of the selection's angular content $\ell$ and of the depth
-$z$. This appendix writes that dependence in Paper~1's variables. It
+$z$. This appendix writes that dependence in the associated paper's variables. It
 registers nothing, computes nothing and gives no estimate of $H_0$, and
 nothing in the bundle's releases rests on it; its use here is that the
 redshift rate, the threading's change and the observer's own frame it needs
@@ -36,7 +36,7 @@ uses, and in which threading.
 
 \subsection{The redshift between two endpoints}
 
-Along a ray with $p^a=E(u^a+e^a)$, Paper~1's Eq.~(17)
+Along a ray with $p^a=E(u^a+e^a)$, Eq.~(17) of \citet{Gebbie2026Paper1}
 \citep{Gebbie2026Paper1} gives
 \begin{equation}
   \frac{\mathrm dE}{\mathrm d\lambda}=-E^2\,\mathcal Z_u(e),\qquad
@@ -53,7 +53,7 @@ d\lambda$, and with observers of their own at the emitter and the receiver,
   \mathcal D=\tilde E/E=1-v_ae^a ,
   \label{eq:local-redshift}
 \end{equation}
-the second by Paper~1's Eq.~(D1). The microwave background's temperature is
+the second by Eq.~(D1) of \citet{Gebbie2026Paper1}. The microwave background's temperature is
 this relation with the emitter on the last-scattering surface, and it is the
 rate the bundle's line of sight carries; a supernova host is the same
 relation with a nearer emitter.
@@ -70,7 +70,7 @@ trace-free,
   \label{eq:local-selection}
 \end{equation}
 
-Under a change of threading, $\tilde u^a=u^a+v^a$ with $w=v_ae^a$, Paper~1's
+Under a change of threading, $\tilde u^a=u^a+v^a$ with $w=v_ae^a$, the associated paper's
 Eq.~(I9) gives
 \begin{equation}
   \Delta\mathcal Z=\frac{\mathrm dw}{\mathrm dt}+Hw ,
@@ -145,16 +145,16 @@ the observer's endpoint: one velocity enters every source, weighted by $1/r$
 and by the selection's dipole $m^a$, and it is removed by taking the
 microwave background's dipole to be the observer's motion relative to the
 threading in which the hosts are at rest. That identification is the content
-of the test of \citet{EllisBaldwin1984}, and it is Paper~1's frame question
+of the test of \citet{EllisBaldwin1984}, and it is the associated paper's frame question
 asked at the observer; the exact relabelling it needs at the receiver,
 $\Pi_C(e_C)=\mathcal D^4\Pi_N(e_N)$, is the one v1.7.0 records on a patch
-(D54).
+(\diag{D54}).
 
 A calculation at resolution $L$ carries four terms that the first-order
 budget omits, and they are left open here. Coarse-grained matter carries a
 velocity dispersion, so its energy frame is accelerated and the dipole
 channel $A_am^a$ reopens in the matter's threading. Vorticity does not enter
-the rate \eqref{eq:local-rate} but moves the rays' directions (Paper~1's
+the rate \eqref{eq:local-rate} but moves the rays' directions (the associated paper's
 Eqs.~(18) and (19)), and the CDM threading is single-valued only above shell
 crossing. Coarse-graining commutes neither with the evolution nor with the
 ray integral, and the residue moves the mean rather than adding scatter. And
@@ -170,8 +170,8 @@ the unresolved budget must sum to a result that does not either:
 \begin{equation}
   \frac{\partial}{\partial\ln L}\Big[\hat H_0^{\rm res}+b^{\rm unres}\Big]=0,
   \qquad
-  \frac{\partial}{\partial\ln L}\Big[\sigma^2_{\rm res}+\sigma^2_{\rm unres}
-    +2\,\mathrm{cov}\Big]=0 ,
+  \frac{\partial}{\partial\ln L}\Big[\mathrm{Var}_{\rm res}+\mathrm{Var}_{\rm unres}
+    +2\,\mathrm{Cov}\Big]=0 ,
   \label{eq:local-independence}
 \end{equation}
 at each $\ell$ and $z$. A total that varies with $L$ measures what the

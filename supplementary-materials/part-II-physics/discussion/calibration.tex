@@ -1,0 +1,46 @@
+% ---------------------------------------------------------------------------
+% Calibration against measured spectra: what the computation separates, what
+% the temperature alone cannot fix, and the two stages.  No gate, no record.
+% ---------------------------------------------------------------------------
+\section{Calibration against measured spectra}
+\label{sec:calibration}
+
+The bundle computes spectra from parameters and fits nothing. Calibration
+runs the other way, from measured spectra to the parameters, and three
+properties of the computation developed above decide how it can be done.
+
+\paragraph{The amplitude and the transfers.} The transfers of the
+temperature and of the lensing potential are first order in the initial
+curvature, and the remapping acts on the spectrum after the primordial
+amplitude $A_s$ and tilt $n_s$ are applied, so the lensed spectrum is
+quadratic in $A_s$ at fixed physics. The bundle therefore stores the
+first-order transfers and varies $A_s$ and $n_s$ without solving the
+hierarchy again; the factorisation is tested by
+\gate{G-34a}{\emph{(w1)}} (\S\ref{sec:v160-test}). The background
+parameters --- the baryon and matter densities, the expansion rate today,
+$N_{\rm eff}$ and the helium fraction --- change the transfers themselves and
+need new solutions, which is why a calibration is trained on the bundle's
+own solutions as an emulator rather than sampling the solver.
+
+\paragraph{The limits of the temperature alone.} Reionisation scatters the
+photons a second time and suppresses the spectrum below the horizon scale of
+that epoch by $e^{-2\tau}$, which the temperature cannot tell from the
+amplitude: the spectrum constrains $A_se^{-2\tau}$, and a fit to it carries an
+outside value of $\tau$ as a labelled sensitivity. The polarised return's
+effective coefficient, $\bar f_2=\tfrac14$, is exact only while scattering
+dominates; until the coupled hierarchy measures its error, the gap between it
+and the unpolarised $\tfrac1{10}$ is a stated limit at each $\ell$, never
+absorbed into a fitted parameter. Terms below the noise of the observables
+are bounded and not fitted (\S\ref{sec:v170-principles}).
+
+\paragraph{Calibration~I and Calibration~II.} \emph{Calibration~I} fits the temperature
+spectrum to measured spectra, from the tag at which the temperature carries
+every term above the noise through the damping tail, v1.11.0.
+\emph{Calibration~II} fits TT, TE, EE and BB together, from the tag that
+completes the coupled temperature and polarisation. The polarisation at low
+$\ell$ measures $\tau$ directly, which removes Calibration~I's outside value,
+and the coupled hierarchy measures the effective coefficient's error; where
+that error is large, the temperature fit is redone on the coupled spectrum.
+Both run in a repository of their own, nothing returns from either to this
+one except through a registration here, and CAMB and CLASS remain
+comparators.

@@ -22,7 +22,7 @@ its phase is not verified by any gate below.
 % ===========================================================================
 \subsection{The acoustic pair}
 
-\emph{Annals~II}~\S6.2 prints three equations. Two are the system:
+\S6.2 of \citet{GebbieDunsbyEllis2000} prints three equations. Two are the system:
 \begin{align}
   \dot\tau_1 &\simeq -\frac{\dot R}{1+R}\,\tau_1
                -\frac{1}{1+R}\frac ka\,\delta T-\frac ka\Phi_A,
@@ -30,7 +30,7 @@ its phase is not verified by any gate below.
   \dot{\delta T} &\simeq -H\Phi_A-\dot\Phi_H+\frac ka\frac{\tau_1}{3},
                \tag{153}\label{eq:153}
 \end{align}
-with $R=3\rho_M/4\rho_R$ and $c_s^2=\tfrac13(1+R)^{-1}$. \emph{Annals~II}'s
+with $R=3\rho_M/4\rho_R$ and $c_s^2=\tfrac13(1+R)^{-1}$. \citetpos{GebbieDunsbyEllis2000}
 $\rho_M$ and $\rho_R$ are the tightly coupled baryons and the photons, not all
 non-relativistic matter and all radiation. Cold dark matter does not scatter
 and carries no inertia in the acoustic fluid, so reading $\rho_M$ as the total
@@ -115,7 +115,7 @@ decaying as $x^{-2}$ while oscillating. Because it decays on the same
 timescale the mode oscillates, it drives the oscillator \emph{resonantly}, and
 that amplification is missing from every peak \emph{height} v1.3.0 produces.
 \eqref{eq:radiation-potential} is a diagnostic and a check, and it is not
-wired into the pipeline. D24 found A-3 unconnected to the peak
+wired into the pipeline. \diag{D24} found A-3 unconnected to the peak
 \emph{position} while the line of sight carried the coefficients as built.
 v1.4.0 solves the potential through the radiation era instead
 (\S\ref{sec:a3-construction}), and the test of it, registered in
@@ -124,7 +124,7 @@ v1.4.0 solves the potential through the radiation era instead
 % ===========================================================================
 \subsection{Corrections to the antecedent}
 
-\paragraph{The constant term of the acoustic solution.} \emph{Annals~II}'s (181) carries
+\paragraph{The constant term of the acoustic solution.} Eq.~(181) of \citet{GebbieDunsbyEllis2000} carries
 the wrong sign on its constant term (B-8). The closed-form solution at last scattering is
 \begin{equation}
   \delta T(\eta,k)+\Phi_A(\eta_*,k)
@@ -148,7 +148,7 @@ literally it costs a factor of twenty in $C_\ell$, and the printed form is kept
 as a second function so that the difference is demonstrable rather than
 asserted.
 
-\paragraph{The exponent of the transfer function.} \emph{Annals~II}'s (J.5) is printed with
+\paragraph{The exponent of the transfer function.} \citetpos{GebbieDunsbyEllis2000} (J.5) is printed with
 the exponent of the wrong sign (B-10). The Bond--Efstathiou transfer function
 $T(k)=[1+((ak)+(bk)^{3/2}+(ck)^2)^\nu]^{-1/\nu}$ is printed with $+1/\nu$. As
 printed it \emph{grows} without bound --- $6.7\times10^3$ at
@@ -160,8 +160,8 @@ why the text's own check, \emph{``$T(k)\sim+1$ on large scales''}, passes on the
 wrong form. Only the $k^{-2}$ falloff distinguishes them, and that is what the
 fit is a fit to.
 
-\paragraph{The expansion term in the monopole equation.} \emph{Annals~II}'s (153) carries
-$-H\Phi_A$, and the $1+3$ equations do not (B-18). \emph{Annals~II} writes the Newtonian-frame monopole
+\paragraph{The expansion term in the monopole equation.} Eq.~(153) of \citet{GebbieDunsbyEllis2000} carries
+$-H\Phi_A$, and the $1+3$ equations do not (B-18). \citet{GebbieDunsbyEllis2000} writes the Newtonian-frame monopole
 twice. Its (147),
 $(\tilde{\mathrm D}_a\ln T)\dot{}+H(\tilde{\mathrm D}_a\ln T+\tilde A_a)
 +\tfrac13\tilde{\mathrm D}_a\tilde\Theta=-\tfrac13\mathrm D_a(\mathrm D_c\tilde\tau^c)$,
@@ -209,7 +209,7 @@ antecedent means in its own peak formula $\ell_j\simeq|r_\theta/r_s|\,j\pi$.
 Finding T-51 is that it was not. The sound horizon was accumulated
 from the first point of the line-of-sight grid, at $z=3000$, returning between
 $36\%$ and $49\%$ of $r_s$, so $\cos(kr_s)$ carried roughly half the phase it
-should. And criterion~5b could not see it, because the closed-form
+should. And the assembly-order test (\gate{G-5b}{criterion~5b}) could not see it, because the closed-form
 route inherited the same truncation independently of the ODE route: the two
 agreed, and they agreed about what they shared. That is T-3's
 rule on a third quantity: two agreeing routes agree about what they share,
@@ -235,7 +235,7 @@ One number in this section is a modelling choice and is now stated
 once. Tight coupling is held to end at
 $\eta_{\rm couple}=\min(\eta_0,\,6\,\eta_*)$. Six is not derived and is not
 claimed to be. T-58 is what happened while it was not stated once: the
-factor lived in three places and the route criterion~5b gates integrated the
+factor lived in three places and the route the assembly-order test (\gate{G-5b}{criterion~5b}) gates integrated the
 oscillator all the way to $\eta_0$, keeping the photon--baryon fluid ringing for
 seven times the span over which it is a fluid. The mismatched window alone
 costs $1.5\times10^{-1}$ at $k=3$ and $1.6$ at $k=10$, against 5b's own
@@ -282,11 +282,11 @@ difference of consecutive extrema and phase is the position of the first, so a
 period right to $0.5\%$ says nothing about the oscillator's own phase, and the
 inference ruled the oscillator out with a test blind to the thing that would
 convict it. Two of its premises were this document's own errors. It placed the
-released first peak at $0.635\,\ell_A$, which is $\ell=172.75$, D24 with
+released first peak at $0.635\,\ell_A$, which is $\ell=172.75$, \diag{D24} with
 $\kappa''$ suppressed, where the released configuration is at $\ell=266.6$ on
-the other side of the matched value; and it excluded the projection on D25's
+the other side of the matched value; and it excluded the projection on \diag{D25}'s
 fidelity of $3\%$ at $\ell=173$, which says nothing at $\ell\simeq267$, where
-D25 has not been run. Both ratios also divided by the superseded
+\diag{D25} has not been run. Both ratios also divided by the superseded
 $\ell_A=272.177$; against $266.750$ they are $0.6476$ and $0.9994$, with the
 matched spectrum at $0.7723$.
 

@@ -11,7 +11,7 @@ Secs.~V--VI, must be included with the endpoint conditions.}
 \noindent
 This section is the record of the frame discrepancy of (102) as built, and of
 how its site was localised before the v1.3.0 assembly removed it
-(\S\ref{sec:w-form}; D44 gives one $C_\ell$ in both frames to
+(\S\ref{sec:w-form}; \diag{D44} gives one $C_\ell$ in both frames to
 $2\times10^{-14}$). Every exclusion below carries the instrument that licenses
 it and a grade. The measurements are recorded in
 \texttt{provenance/BUNDLE-DEFECTS-v1.md}, which is authoritative; numbers
@@ -73,14 +73,14 @@ $\Lambda\mathrm{CDM}$ while the CDM-frame peak moves by $60.0$\%. A feature
 that does not track the acoustic scale is not an acoustic peak, so the two
 frames are not carrying the same object, and a fractional residual near unity
 follows from dividing one by the other. That measurement is recorded in
-\texttt{diagnostics/d36-frame-invariance-by-weighting.csv} (D36). The feature
-survives a finer multipole grid. On \texttt{PLANCK\_MODEL}, where D36 places
-the Newtonian maximum at $\ell=60.65$, D41 computes the same spectrum at a
+\texttt{diagnostics/d36-frame-invariance-by-weighting.csv} (\diag{D36}). The feature
+survives a finer multipole grid. On \texttt{PLANCK\_MODEL}, where \diag{D36} places
+the Newtonian maximum at $\ell=60.65$, \diag{D41} computes the same spectrum at a
 step of one multipole instead of fifteen and finds it at $59.81$, inside the
 finder's resolution of $2.5$ multipoles, while the CDM-frame peak stays at
 $183.417$ to six figures (T-179). The maximum is broad: normalised to its
 peak, $D_\ell$ reads $0.9972$, $1.0000$ and $0.9969$ at $\ell=56$, $60$ and
-$64$. D41's record is
+$64$. \diag{D41}'s record is
 \texttt{diagnostics/d41-newtonian-maximum-fine-grid.csv}. Both records
 measured the (102) assembly that v1.3.0 replaced, and both are kept as
 frozen records.
@@ -99,7 +99,7 @@ load-bearing.
 \textbf{site} & \textbf{instrument} & \textbf{grade} \\
 \midrule
 Free streaming and transport & GDE99~(37) & \textsc{theorem} \\
-The observer endpoint: a pure dipole & GDE99~(37); Paper~1, Sec.~VI\,B, Eq.~(63) & \textsc{theorem} \\
+The observer endpoint: a pure dipole & GDE99~(37); the associated paper, Sec.~VI\,B, Eq.~(63) & \textsc{theorem} \\
 The Bessel projection & T-71, synthetic control & \textsc{measured} \\
 The $C_1$--$C_2$ boost relation & T-77, $3.3\times10^{-16}$ & \textsc{machine zero} \\
 The by-parts identity itself & \texttt{c3\_byparts.py} and two derivations & \textsc{machine zero} \\
@@ -119,7 +119,7 @@ row stays out of this table for a sharper reason than the one given then. As
 built, $C_0$ is \eqref{eq:c0-solved} and $\Delta C_0=+\tfrac{kv}{3}$, which
 fails the first frame condition, so $C_0$ is a site the discrepancy does come
 from. The configuration graded machine zero is \eqref{eq:c0-ruled}, the row
-Paper~1's source requires with the rank-one sign corrected: a repair, not a
+the associated paper's source requires with the rank-one sign corrected: a repair, not a
 site of the released calculation. \S\ref{sec:ell-zero-row} records why T-107
 withdrew it with the sign as built.
 
@@ -227,7 +227,7 @@ the coefficients ($\{C_0-C_1'+C_2''\}$ is (102)'s printed bracket, the
 $W$-weighted by-parts form of $\int W\bigl[C_0K+C_1K'+C_2K''\bigr]$), and
 that decomposition is then evaluated at $g$ weight, where it is not
 available. The boundary meanwhile is
-\emph{Annals~II}'s own \texttt{visibe} collapse: under $\int\mathcal V=1$ the
+\citetpos{GebbieDunsbyEllis2000} own \texttt{visibe} collapse: under $\int\mathcal V=1$ the
 $-\mathcal V C_1$ term becomes $C_1(\eta_*)$. So the bundle carries one
 term from each of two incompatible decompositions, and then applies a third
 weight, $\mathcal D$, to one of them.
@@ -381,7 +381,7 @@ $0.56\,\ell_A$, is withdrawn with it and is retained in
 not as evidence.
 
 What the five failures leave standing is the review flag of
-\S\ref{sec:kappa-ledger}, and D24 supplies the size the flag cannot:
+\S\ref{sec:kappa-ledger}, and \diag{D24} supplies the size the flag cannot:
 $\kappa''\tilde v_B$ is $99.8\%$ of $|C_1'|$ in the Newtonian frame and
 $109.8\%$ in CDM (T-121).
 
@@ -425,5 +425,5 @@ assignment is where the remaining disagreement lives. It does not
 establish that repairing the assignment closes the gap, and the acceptance
 condition in \S\ref{sec:b-slot} is written so that the repair can fail
 visibly. The assembly of \S\ref{sec:w-form} makes the repair in the form the
-frame conditions select, and D44 measures the gap closed.
+frame conditions select, and \diag{D44} measures the gap closed.
 

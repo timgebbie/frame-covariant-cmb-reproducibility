@@ -283,6 +283,11 @@ def title_failures(title):
     *Finding T-17*) and no equation number (*The operation in (102)*) in a
     heading, since the reader would have to look either up. Labels and
     equation numbers are cited in the text.
+
+    And his of 31 December: no shorthand for a paper (*Paper 1's source*,
+    *Annals II*) and no citation in a heading. In the text a paper is cited
+    author--year, and a gate or diagnostic is named by what it tests, its
+    label beside it as a link to the register.
     """
     ws = _words(title)
     bad = []
@@ -313,6 +318,9 @@ def title_failures(title):
     if (re.match(r'(Criterion|Criteria|Finding|Approximation|Gate|Score)\b', plain)
             or re.search(r'\b[ABDGNT]-\d+[a-z]?\b', plain)):
         bad.append('a label: name the physics, and cite the label in the text')
+    if re.search(r'\bPapers?\s*~?\s*\d|\bAnnals\b|\bMGE\d*\b|associated paper|\\cite',
+                 title):
+        bad.append('a paper by shorthand or citation: name the physics, and cite in the text')
     if re.search(r'\(\d+[a-z]?\)|\([A-J]\.?\d+\)|\bEqs?\.', plain):
         bad.append('an equation number: name the physics, and cite the equation in the text')
     return bad
@@ -332,6 +340,9 @@ TITLE_EXEMPLARS = (
     ('The scope of this statement, which is the kernels and not any solver.', False),
     ('This is a statement about the kernels and not about any solver.', False),
     ('Criterion 5b compares against CAMB and CLASS. It does not port them.', False),
+    ("The repair with Paper~1's source.", False),
+    ('Annals II and the source.', False),
+    ("The rank-one source's sign and the monopole term.", True),
     ('A note on the damping coefficient.', False),
     ('Why the peak moves.', False),
     ('What gates this, and what each gate can and cannot see', False),

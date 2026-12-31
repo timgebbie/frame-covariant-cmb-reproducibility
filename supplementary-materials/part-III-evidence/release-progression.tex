@@ -3,7 +3,7 @@
 The release sequence is governed by the \emph{physics}, as specified in
 the repository README. Two forms of testing must be distinguished. First, the v1.0.0 work established a
 reproducible mathematical and computational verification basis for
-the derivations and claims used by Paper~1, with the free-streaming,
+the derivations and claims used by the associated paper, with the free-streaming,
 normalisation, frame and Sachs--Wolfe checks providing specifically
 identified evidence. A test of a source identity is evidence about
 that identity; it is not a claim that the complete lensing and
@@ -11,15 +11,15 @@ aberration system has been implemented or independently certified.
 Second, the subsequent v1.1.0--v1.6.0 physics releases successively
 introduce physical terms into the software. Their acceptance tests
 measure the \emph{implementation} and cannot replace verification
-of the claims of Paper~1.
+of the claims of the associated paper.
 
 The release record is retained below, one physical milestone at a
 time, separating what was achieved from what was learned. v1.0.0
 established the independent verification baseline and a first
 free-streaming reconstruction; it did not implement the full physics of
-Paper~1. Paper~1's equations, especially its corrections of its
+the associated paper. The associated paper's equations, especially its corrections of its
 antecedents, remain the pivot for interpreting both classes of tests.
-A later solver regression test becomes evidence for a Paper~1 claim
+A later solver regression test becomes evidence for a claim of the associated paper
 only when its derivation, assumptions and independence have also been
 checked.
 The claim-facing instruments of \texttt{tests/frame/} are inventoried
@@ -37,7 +37,7 @@ with the superseded C5 result specifically identified.
   \item v1.3.0: the frame discrepancy traced to the slot-and-weight
         assignment of $C_1$ (\S\ref{sec:frame-discrepancy}), and the assembly
         rebuilt in frame-invariant slots (\S\ref{sec:w-form}), which gives one
-        $C_\ell$ in both frames, to $4\times10^{-14}$ at that release (D44). Its
+        $C_\ell$ in both frames, to $4\times10^{-14}$ at that release (\diag{D44}). Its
         acoustic peaks were the undriven oscillator's, the odd present and the
         even absent.
   \item v1.4.0: the radiation era. The potential is solved with the CDM, the
@@ -51,7 +51,7 @@ with the superseded C5 result specifically identified.
         (\S\ref{sec:a5-scored}).
   \item v1.5.1: the photon exit made independent of where in an oscillation
         its threshold is met (\S\ref{sec:release-v151}).
-  \item v1.6.0: Paper~1's $\mathcal O(\varepsilon^2\ell)$ couplings, the
+  \item v1.6.0: the associated paper's $\mathcal O(\varepsilon^2\ell)$ couplings, the
         deflection taken as a remapping and the bounded remainder carried in
         the hierarchy (\S\ref{sec:v160-construction}); every gate passes, and
         the change to $C_\ell$ is standard lensing (\S\ref{sec:v160-scored}).
@@ -65,7 +65,7 @@ with the superseded C5 result specifically identified.
 \paragraph{Claim-facing Python verification files.}
 Table~\ref{tab:paper1-claim-python} identifies key test files present
 at the \texttt{v1.0.0} repository tag whose \emph{mathematical content}
-can be related to conventions or supporting claims in Paper~1.
+can be related to conventions or supporting claims in the associated paper.
 This inventory is deliberately separate from test cases for the
 software implementation. Each row states what was checked, not an
 unrestricted claim of proof, and a mixture of symbolic assertions
@@ -74,12 +74,12 @@ The independent status of an individual assertion is determined by
 what that assertion actually imports or derives, not by its
 directory name or a passing test report. This is an extensible
 ledger: additional claim-facing files from v1.1.0 or subsequent
-releases must be added only with their exact Paper~1 reference,
+releases must be added only with their exact reference in the associated paper,
 scope, source revision and verification status.
 
 \begin{table}[H]
 \centering\footnotesize
-\caption{Python tests relevant to claims or conventions in Paper~1,
+\caption{Python tests relevant to claims or conventions in the associated paper,
 distinguished from solver implementation tests. Files in this table
 were checked at the stated repository tag. The last column
 limits the claim supported; it does not rate the physical accuracy of
@@ -88,7 +88,7 @@ blob hashes.}
 \label{tab:paper1-claim-python}
 \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}p{0.31\linewidth}X@{}}
 \toprule
-\textbf{Python file and release} & \textbf{Paper~1 link and check} &
+\textbf{Python file and release} & \textbf{Link to the associated paper, and check} &
 \textbf{Evidence boundary}\\
 \midrule
 \texttt{tests/}\newline\texttt{test\_appendix\_f\_chain.py}\newline(v1.0.0)
@@ -97,17 +97,17 @@ $\beta_\ell$ recurrence, reality and relative sign;
 free-streaming against four antecedent forms
 & Exact symbolic/rational checks and external-form
 comparisons; some assertions also compare against
-bundle harmonics. This does not verify Paper~1's
+bundle harmonics. This does not verify the associated paper's
 nonlinear lensing operator.\\[3pt]
 \texttt{tests/}\newline\texttt{test\_frames.py}\newline(v1.0.0)
-& Paper~1 Eqs.~(8)--(10): frame transformation
+& Eqs.~(8)--(10) of \citet{Gebbie2026Paper1}: frame transformation
 and first-order kinematic relations
 & Symbolic $Hv$ cancellation and negative controls;
 tests import \texttt{functions/frames.py}. A
 first-order frame identity is not the full
 second-order, common-endpoint sky test.\\[3pt]
 \texttt{tests/}\newline\texttt{test\_frames.py}\newline(v1.1.0 extension)
-& Paper~1 Table~III C2.5 and Secs.~II~E, VI:
+& Table~III of \citet{Gebbie2026Paper1} C2.5 and Secs.~II~E, VI:
 additional checks on the Weyl combination, the
 geodesic-frame condition and the first-order dipole shift
 & The later test revision adds exact-algebra assertions,
@@ -115,14 +115,14 @@ but uses the bundle's \texttt{functions/frames.py}.
 These are claim-related controls, not an independent
 nonlinear sky or spectrum certificate.\\[3pt]
 \texttt{tests/}\newline\texttt{test\_angular.py}\newline(v1.0.0)
-& Paper~1 Table~III C5.2--C5.3: harmonic
+& Table~III of \citet{Gebbie2026Paper1}, rows C5.2--C5.3: harmonic
 normalisation and the mode--covariant spectrum relation
 & Exact-rational normalisation checks plus bundle
 comparison; \emph{linear} $C_\ell$ algebra, not
-Paper~1 Sec.~VII's quartic lensing-power cancellation.\\[3pt]
+Sec.~VII's of \citet{Gebbie2026Paper1} quartic lensing-power cancellation.\\[3pt]
 \texttt{tests/}\newline\texttt{test\_sachs\_wolfe.py}\newline(v1.0.0)
 & Ordinary Sachs--Wolfe limit used as the linear
-primary-sky input to Paper~1 Sec.~V
+primary-sky input to Sec.~V of \citet{Gebbie2026Paper1}
 & Direct quadrature checks the antecedent's
 printed Bessel relation; does not test the late
 nonlinear aberration or curvature contribution.\\
@@ -134,15 +134,15 @@ nonlinear aberration or curvature contribution.\\
 Implementation acceptance tests are a separate inventory. The v1.1.0
 Peebles and frame-transformation tests (\texttt{test\_peebles.py} and
 \texttt{test\_frame\_transform.py}) check recombination and implemented
-frame transformations, and do not expand the independent Paper~1 v1.0.0
+frame transformations, and do not expand the independent the associated paper v1.0.0
 certificate. Likewise tests for
 \texttt{coefficients.py}, the line-of-sight pipeline, and the
 spectrum's morphology address the later \emph{physics
 implementation}; they are not entered in
 Table~\ref{tab:paper1-claim-python} merely because they pass.
-New independent Paper~1 checks may be appended to this table in
+New independent checks of the associated paper may be appended to this table in
 v1.1.0 and later as their actual evidence is established.
-The table is not an assertion that every major Paper~1
+The table is not an assertion that every major the associated paper
 theorem has a completed standalone Python proof.
 The original v1.0.0 tests and later extensions are recorded
 at their actual Git tags; importing software-under-test
@@ -166,7 +166,7 @@ rather than adopted.
 Learned. A coarsened $\eta$ grid returned a smooth, plausible spectrum that
 was $575\%$ wrong while the two routes agreed to $10^{-16}$ (T-3). Two
 agreeing routes agree about what they share. That is why
-\texttt{required\_n\_eta} exists, why criterion~5b's gate states its shared
+\texttt{required\_n\_eta} exists, why the assembly-order test (\gate{G-5b}{criterion~5b}) states its shared
 inputs, and why the grid register exists.
 
 \subsection{v1.1.0: recombination}
@@ -188,8 +188,8 @@ appears as the negative control in every criterion that claims one.
 \subsection{v1.2.0: the spectrum with structure}
 Achieved. The full linear $C_\ell$: acoustic peaks, a Silk damping tail, the
 complete source assembly, and the integral solution~(102) carried with a
-generic $u^a$ and specialised back. Criterion~5b closed at
-$9.5\times10^{-6}$ against a gate of $10^{-3}$: \emph{Annals~II}'s two
+generic $u^a$ and specialised back. The assembly-order test (\gate{G-5b}{criterion~5b}) closed at
+$9.5\times10^{-6}$ against a gate of $10^{-3}$: \citetpos{GebbieDunsbyEllis2000} two
 writings of its own integral solution, (102) specialised and (177)--(179)
 assembled, are the same calculation when evaluated, which the paper recovers
 symbolically and which had not been computed.
@@ -222,7 +222,7 @@ the peak question and admitted a cleaner instrument. Two defects were
 separated that had been one symptom. The frame gap was localised to the
 slot-and-weight assignment of $C_1$ and then removed by the assembly of
 \S\ref{sec:w-form}, which gives one $C_\ell$ in both frames to
-$4\times10^{-14}$ (D44) and sums back to the integral it rearranges (D45).
+$4\times10^{-14}$ (\diag{D44}) and sums back to the integral it rearranges (\diag{D45}).
 At v1.3.0 the peak heights were the undriven oscillator's, odd peaks present
 and even peaks absent, with the first maximum at $0.71\,\ell_A$ on the Planck
 set against the matched $0.7723$, and the plateau on that background was not
@@ -239,7 +239,7 @@ v1.4.0 builds the radiation era, A-3 (\S\ref{sec:release-v140}), and v1.5.0
 A-5 and the damping inputs (\S\ref{sec:release-v150}). No release has
 bounded the accuracy of the source as distinct from the consistency of its
 assembly. The recombination grid moved the primary term by $1.2\%$ and both
-routes of criterion~5b share it, so the criterion cannot see it; that is
+assembly orders of \gate{G-5b}{criterion~5b} share it, so the test cannot see it; that is
 recorded as a stated limit of v1.2.0, and the grid was derived from the
 visibility's own width immediately after the tag (S33).
 
@@ -278,7 +278,7 @@ v1.5.0. The diffusion scale is still evaluated at $R=0$
 radiation is photons alone, as in the CAMB and CLASS runs it is compared
 with, which set $N_{\rm eff}=0$. The late integrated term on the $\Lambda$
 backgrounds is measured, $21\%$ of today's $C_2$ on \texttt{PLANCK\_MODEL}
-(F11) and $0.25$ of it on \texttt{LCDM\_MODEL} (D45), and no registration
+(F11) and $0.25$ of it on \texttt{LCDM\_MODEL} (\diag{D45}), and no registration
 scores it.
 
 \subsection{v1.5.0: the tight-coupling transition}
@@ -361,7 +361,7 @@ v1.5.0's defect, an exit that depended on where an integrator step landed;
 (i-a) scores that directly, and (i-b) keeps the places in view. The scale as
 first written stays on the record, failed.
 
-\emph{Scored on v1.5.1's tree.} D48 scores (i) and (ii) on F9's grid of $4481$
+\emph{Scored on v1.5.1's tree.} \diag{D48} scores (i) and (ii) on F9's grid of $4481$
 modes, on the predecessor's path, which \emph{(k)} holds, and on A-5's, F9's
 own; its record is \path{diagnostics/d48-the-photons-exit-v1.5.1.txt}. A step
 in the exit between neighbouring modes is a place when it stands off the
@@ -373,7 +373,7 @@ machines, and A-5 has $3$, the number registered, all below $k=330$.
 $146$ modes on the predecessor's path and $51$ under A-5, the exit moves by at
 most $5.0\times10^{-11}$ and $5.9\times10^{-12}$ when the tolerances are
 tightened and by $1.4\times10^{-11}$ and $9.3\times10^{-14}$ when the steps
-change, against the $10^{-6}$ D48 states, and by $1.7\times10^{-5}$ and
+change, against the $10^{-6}$ \diag{D48} states, and by $1.7\times10^{-5}$ and
 $7.4\times10^{-6}$ when the quadrature doubles to $128$ samples a period,
 against $2\times10^{-5}$. Under the quadrature ten place modes, nine on the
 predecessor's path and one under A-5, cross at another minimum; they are
@@ -392,9 +392,9 @@ the predecessor returns the transfer identity's record, made again on step
 quotes move with the regeneration, and each is restated where it stands: gate
 \emph{(l)}'s doubled $\ell_{\max}$, from $1.74\times10^{-8}$ to
 $1.79\times10^{-8}$, quoted as $1.8\times10^{-8}$ (\S\ref{sec:a5-scored});
-D44's rank-zero frame shift on $\Lambda$CDM, from $1.8\times10^{-14}$ to
-$1.9\times10^{-14}$; D44's \emph{(b)}, from $4.1\times10^{-16}$ to
-$4.3\times10^{-16}$; and D45's five slots against three in the band $k=2$ to
+\diag{D44}'s rank-zero frame shift on $\Lambda$CDM, from $1.8\times10^{-14}$ to
+$1.9\times10^{-14}$; \diag{D44}'s \emph{(b)}, from $4.1\times10^{-16}$ to
+$4.3\times10^{-16}$; and \diag{D45}'s five slots against three in the band $k=2$ to
 $100$, from $4.02$ to $4.05$ on $\Lambda$CDM and from $4.00$ to $4.02$ on
 \texttt{PLANCK\_MODEL}. F9, F10 and F11 move at no printed figure. v1.5.1
 passes the test registered for it.
@@ -423,7 +423,7 @@ $\ell_{\max}$, the closure returns part of it down the ladder, and the return
 reaches a multipole $\ell$ after $2(\ell_{\max}-\ell)/k$, modulating the low
 multipoles the criterion reads. The test set for this reading was a sweep of
 $\ell_{\max}$ read on the exit epoch: if the places move and their count
-changes, the modulation is the closure's. D48 records it on bands about the
+changes, the modulation is the closure's. \diag{D48} records it on bands about the
 six places first measured. On the predecessor's path the bands hold $7$, $3$
 and $7$ places at $\ell_{\max}=32$, $48$ and $64$, at other $k$ each time:
 those places are the closure's. Under A-5 they hold $3$, $0$ and $3$, but at
@@ -443,7 +443,7 @@ released over the visibility's width.
 
 \subsection{v1.6.0: the second order in the shear}
 \label{sec:release-v160}
-v1.6.0 puts back Paper~1's $\mathcal O(\varepsilon^2\ell)$ couplings: the
+v1.6.0 puts back the associated paper's $\mathcal O(\varepsilon^2\ell)$ couplings: the
 acceleration, the shear and the vorticity acting on the first-order
 multipoles, with coefficients that grow with $\ell$. Its test was registered
 in \S\ref{sec:v160-construction} before any of it was built, and every gate

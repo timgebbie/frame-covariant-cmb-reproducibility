@@ -21,7 +21,7 @@ ruled that the physics is gated and the heights recorded;
 oscillator through the quadrupole that tight coupling suppresses, and A-5
 moves the heights against which the shear terms are to be scored. The
 quadrupole's Thomson feedback is unpolarised on the released path, since
-Paper~1 computes no polarisation, and the polarised feedback is measured
+the associated paper computes no polarisation, and the polarised feedback is measured
 beside it as a registered sensitivity. Carried through the transition, the
 hierarchy diffuses the photons itself, so A-5 removes the diffusion factor
 from the released path; T-21's scale survives as the envelope the hierarchy
@@ -31,11 +31,11 @@ the constraints independent of where in an oscillation it falls (T-217), so
 that v1.6.0, with its new terms switched off, returns a tagged release.
 
 \texttt{v1.6.0} restores the kinematic couplings retained in the exact $1+3$
-hierarchy and absent from the linearised one: Paper~1's
+hierarchy and absent from the linearised one: the associated paper's
 $\mathcal O(\varepsilon^2\ell)$ terms, the acceleration, the shear and the
 vorticity acting on the first-order multipoles, with the intended endpoint
 being an implementation of the full \emph{in-scope} physics introduced in
-Paper~1, using antecedent equations subject to the corrections documented
+the associated paper, using antecedent equations subject to the corrections documented
 here. The $\mathcal O(t_c\varepsilon)$ term the antecedent's oscillator
 drops, $\tfrac25\mathrm D^c\tau_{ac}$ through the tight-coupling quadrupole,
 is first order and is v1.5.0's (\S\ref{sec:v160-discards}). v1.6.0's test was
@@ -57,7 +57,7 @@ intensity hierarchy is that operator's trace. The route the PI accepted on
 9 December therefore divides the computation. The deflection is taken as a
 remapping, the bounded remainder is carried in the hierarchy, and the
 seamless route, everything in the hierarchy, is kept as a control on a
-reduced range of $\ell$, where it converges. That keeps Paper~1's claim, one
+reduced range of $\ell$, where it converges. That keeps the associated paper's claim, one
 derivation with its frame covariance exhibited, without making the
 production computation depend on the hierarchy's convergence at high $\ell$.
 That the hierarchy and the remapping do not count the deflection twice is a
@@ -67,12 +67,12 @@ After v1.6.0 the sequence divides by scope, as the PI accepted it on
 9 December. Part~A is the temperature spectrum, Part~B the coupled
 temperature and polarisation. \texttt{v1.7.0} asks whether the second-order
 sky is the same on every background: v1.6.0 through the full chain on the three models, the quartic
-contribution measured against Paper~1's closed form, and the seamless route's
+contribution measured against the associated paper's closed form, and the seamless route's
 convergence in rank. Its test was registered in \S\ref{sec:v170-construction}
 before any of it was built, with the photon exit at low $k$ first and, beside
 it, each source lensed on its own path, each threading's attribution of the
 deflection and the observer's own frame, and every gate passes on all three
-backgrounds (\S\ref{sec:v170-scored}). From this line Paper~1's source is its
+backgrounds (\S\ref{sec:v170-scored}). From this line the associated paper's source is its
 second frozen edition, v1.2.5 (\S\ref{sec:current-situation}). Neutrinos and
 reionisation then enter as Part~A physics before any calibration, since the
 temperature baseline carries $N_{\rm eff}=0$ and no reionisation.
@@ -158,7 +158,7 @@ adiabatic growing mode; $A_s$, $n_s$ & v1.6.0's interface & above \\
 lensing to all orders, linear lensing potential & v1.6.0; on every background, v1.7.0 & above, from $\ell$ of a few hundred \\
 massless neutrinos, $N_{\rm eff}=3.044$ & v1.8.0 & above: $f_\nu\simeq0.41$ of the radiation \\
 reionisation & v1.9.0 & above: $e^{-2\tau}$ for $\ell\gtrsim10$ \\
-polarisation's return to the temperature & v1.10.0, the effective coefficient & above: 0.3 to 4\% at $\ell=210$ to 720 (D47) \\
+polarisation's return to the temperature & v1.10.0, the effective coefficient & above: 0.3 to 4\% at $\ell=210$ to 720 (\diag{D47}) \\
 one massive neutrino & a later term, if calibration needs it & to be stated at its registration \\
 nonlinear lensing potential & the matter's, through the potentials' sourcing (\S\ref{sec:v170-principles}); the damping tail & above at high $\ell$; to be stated \\
 polarisation's hierarchy: TE, EE, BB & Part~B, the \texttt{v3} line & above \\
@@ -201,17 +201,17 @@ be zero, and that a calculation carried along a single physical threading,
 with the order of operations declared, is what would settle it.
 
 \paragraph{Lean certification.} The machine-checked certification of
-Paper~1 is a separate public repository,
+the associated paper is a separate public repository,
 \href{https://github.com/timgebbie/frame-covariant-cmb-lean}{\texttt{timgebbie/frame-covariant-cmb-lean}},
 a repository in its own right and not a directory of this bundle, written
 against the frozen editions of \S\ref{sec:current-situation}. No claim here
 rests on it, and none of its certificates is recorded here as checked. Editions before v1.3.19 described a \texttt{lean/}
 directory inside the v1.3.0 workstream; the sources are not there. The
 certification supplements, and does not replace, the Python instruments or the
-Paper~1-to-antecedent provenance network. Lean is not a separate physics
+provenance network from the associated paper to its antecedents. Lean is not a separate physics
 milestone and cannot change the repository's version sequence. A claim is
 recorded as machine-certified only after its exact theorem statement,
-hypotheses, compilation and correspondence to Paper~1 have been checked.
+hypotheses, compilation and correspondence to the associated paper have been checked.
 Proposed certificates and unverified pilot accounts confer no
 certification.
 
@@ -222,7 +222,7 @@ terminology and flow, then examine each section for directness and
 avoidable repetition. The review will identify proposed stylistic
 adjustments and their precise locations for approval before any changes
 are made. It will not shorten, compress, rederive or silently alter the
-mathematics, physical assumptions, tables, figures or Paper~1 provenance
+mathematics, physical assumptions, tables, figures or the associated paper's provenance
 network. This is editorial assurance, not a new physics release.
 
 \paragraph{Final deliverables.} After editorial acceptance, the final
@@ -254,12 +254,12 @@ an item closes by a derivation, by a measurement, or by both.
 carry the late-time sources to the observer under $W$ rather than
   $\mathcal V\mathcal D$ & the late share at $\ell=2$ becomes $O(0.1)$ on
   \texttt{PLANCK\_MODEL} and stays exactly $0$ on Einstein--de~Sitter. The
-  assembly of \eqref{eq:assembly-invariant} carries them at $W$, and D44
+  assembly of \eqref{eq:assembly-invariant} carries them at $W$, and \diag{D44}
   finds $2.3\times10^{-23}$ on Einstein--de~Sitter. On \texttt{PLANCK\_MODEL},
   with the potential solved, F11 counts $20\%$ of today's $C_2$ laid down
   after the visibility has closed & --- & measurement \\
 a peak repair that holds the two frames together & CDM and Newtonian peaks
-  within the gap (102) already had, not $3.1\times$ apart. Closed by D44: the
+  within the gap (102) already had, not $3.1\times$ apart. Closed by \diag{D44}: the
   three slots give one spectrum in both frames, to $2\times10^{-14}$ & --- &
   measurement \\
 whether A-3 is the remainder once such a repair exists & wire A-3 in: it must
@@ -269,7 +269,7 @@ whether A-3 is the remainder once such a repair exists & wire A-3 in: it must
   \texttt{PLANCK\_MODEL} maximum moving from $0.71\,\ell_A$ to
   $0.770\,\ell_A$, short of $0.7723\,\ell_A$, and since v1.5.0 to
   $0.768\,\ell_A$ with $\ell_A=268.058$, with the first interior minimum
-  at $360$ (D46) & --- & both \\
+  at $360$ (\diag{D46}) & --- & both \\
 whether the $j_\ell'$ counterpart moves the peak & restore that slot alone; it
   must move the peak down or not at all. The assembly of
   \eqref{eq:assembly-invariant} carries it, in the Doppler slot & --- &

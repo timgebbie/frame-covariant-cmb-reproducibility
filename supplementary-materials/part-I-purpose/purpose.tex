@@ -20,7 +20,7 @@
 % ---------------------------------------------------------------------------
 
 This supplement documents and independently verifies the mathematical and
-computational provenance of \emph{Paper~1},
+computational provenance of the associated paper,
 \emph{Frame covariance of CMBR lensing in the exact $1+3$ covariant
 radiation hierarchy} \citep{Gebbie2026Paper1}, specifically
 \texttt{astro-ph/9912072v5}, the manuscript
@@ -28,18 +28,31 @@ radiation hierarchy} \citep{Gebbie2026Paper1}, specifically
 from since v1.7.0. The releases v1.0.0 to v1.6.0 computed from v1.1.6
 (\texttt{astro-ph/9912072v4}), which v1.2.5 extends; the two editions are
 stated once, in \S\ref{sec:current-situation}.
-Paper~1 is the \emph{provenance pivot}:
+
+Part~I sets out this purpose and the current and future situation. Part~II
+develops the physics, from the hierarchy and its source through the acoustic
+oscillator, free streaming, the matching and the line-of-sight solution to
+the angular spectrum, and then the terms each later release adds. Part~III
+records the figures, the numerical resolution, the parameter choices, the
+interpretive limits, the release record and the registers of gates and
+diagnostics. The appendices, after the references, carry the
+scattering-strength expansion, the CDM-frame division of Eq.~(102) of
+\citet{GebbieDunsbyEllis2000}, the almost-EGS bounds, the source-distance
+lensing biases and the local expansion rate. Findings are recorded against
+the antecedent and against the implementation, and an inventory of findings
+is not a certification of the physical calculation.
+The associated paper is the \emph{provenance pivot}:
 its equation references, Table~III conventions, source corrections and
 claims determine the sequence of verification. The published antecedents
 of Gebbie and Ellis, Gebbie--Dunsby--Ellis, and
 Maartens--Gebbie--Ellis are checked as evidence for those mappings,
-not used to silently replace them. A discrepancy in Paper~1 itself
-is recorded as a Paper~1 finding. Mathematical identities, independently
+not used to silently replace them. A discrepancy in the associated paper itself
+is recorded as a finding about the associated paper. Mathematical identities, independently
 verified claims, numerical implementation choices and unresolved physics
 remain distinguished throughout.
 
 The repository's Python scripts and tests provide the existing independent
-verification of key derivations and claims of Paper~1. An implemented check,
+verification of key derivations and claims of the associated paper. An implemented check,
 a passing isolated test, and a physically correct end-to-end spectrum are
 not interchangeable statements. Where the implementation does not yet
 meet an acceptance criterion, this document states the limitation at the

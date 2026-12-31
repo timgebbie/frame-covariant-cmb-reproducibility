@@ -29,11 +29,11 @@ the four frame-table entries cannot be reproduced without them.
 \label{sec:frame-division-conventions}
 
 Every relation below is in one convention, and this subsection fixes it: a
-check made in Paper~1's normalisation could not reproduce two of the four
+check made in the associated paper's normalisation could not reproduce two of the four
 frame-table entries, which are in the bundle's.
 
 \paragraph{Wavenumber.} The bundle carries $k\equiv k_{\rm com}$ throughout and
-converts at the point of use, $k_{\rm phys}=k_{\rm com}/a$. Paper~1's C3.1
+converts at the point of use, $k_{\rm phys}=k_{\rm com}/a$. The associated paper's C3.1
 declares $k$ \emph{physical}. So a relation printed there as $X=k\,Y$ is
 carried here as $aX=k_{\rm com}Y$, and the scale factor is the conversion, not
 a transcription error.
@@ -57,10 +57,10 @@ corrects at $k=300$.
 
 \paragraph{The entries n-t1 to n-t4.} Two of the four reconcile and one does not.
 $a\sigma=-k_{\rm com}v$ is $\sigma=-k_{\rm phys}v$, so n-t1 agrees with
-Paper~1's $\sigma=-kv$. $\tilde\tau_1\to\tilde\tau_1-v/k$ is
+the associated paper's $\sigma=-kv$. $\tilde\tau_1\to\tilde\tau_1-v/k$ is
 $\tau_a\to\tau_a-v_a$ in the reduced normalisation, so n-t4 agrees. What does
 not reconcile from outside the bundle is the reduced normalisation
-itself: Paper~1 carries no $C_1$, so it cannot adjudicate
+itself: the associated paper carries no $C_1$, so it cannot adjudicate
 $\tilde\tau_1=v_B/k$, and $\Delta C_1$ below rests on it.
 
 \subsection{The boost law}
@@ -75,7 +75,7 @@ brightness by $\tau\to\tau-v_ae^a$: a pure dipole. In PSTF multipoles,
 \end{equation}
 These relations are shorthand at first order in the frame tilt $v^a$.
 They do not assert exact equality of the raw multipoles at finite boost:
-Paper~1, Secs.~II~E and VI~B, distinguishes the small-tilt multipole law
+the associated paper, Secs.~II~E and VI~B, distinguishes the small-tilt multipole law
 from the exact transformation of the photon distribution. At the specified
 order the predicted $\ell\ge2$ observable must agree after both
 results have been expressed in the same emitter and observer frames. The
@@ -86,7 +86,7 @@ displayed equalities are the first-order law; the exact map is
 
 The coefficients displayed next are (90)'s printed form, kept so that the
 calculation and its correction are traceable; the corrected rank-zero row is
-\eqref{eq:c0-solved}, and the row of Paper~1's source is \eqref{eq:c0-ruled}.
+\eqref{eq:c0-solved}, and the row of the associated paper's source is \eqref{eq:c0-ruled}.
 
 The printed form is
 \begin{equation}
@@ -132,7 +132,7 @@ $C_0=-\tfrac13a\mathcal B_2$, whence
   \Delta C_0=+\tfrac{kv}{3}\qquad\text{for \eqref{eq:c0-solved}},
   \label{eq:dc0-corrected}
 \end{equation}
-smaller by $\tfrac{15}2$, and $\Delta C_0=0$ for the row of Paper~1's source,
+smaller by $\tfrac{15}2$, and $\Delta C_0=0$ for the row of the associated paper's source,
 \eqref{eq:c0-ruled}. Every scaling below survives with its
 prefactor divided by $\tfrac{15}2$: \eqref{eq:no-partner} becomes
 $\tfrac16(k/\mathcal H)^2$ in place of $\tfrac54(k/\mathcal H)^2$, and the
@@ -216,11 +216,11 @@ corrected matching. They do not by themselves prove the assembled observable
 frame invariant: that needs the frame transformation of all sources,
 weights, projected boundary terms and the integration variable in one
 expression, which is the slot-by-slot test of \eqref{eq:frame-conditions}.
-With Paper~1's source all three conditions hold, and the frame equality of
+With the associated paper's source all three conditions hold, and the frame equality of
 the assembled observable is registration \emph{(c)} of \S\ref{sec:w-form},
-scored with D44. The frame relations are Paper~1's, Secs.~II~E and VI~B,
+scored with \diag{D44}. The frame relations are the associated paper's, Secs.~II~E and VI~B,
 with the first-order limitation of its Eq.~(63); the matching equations are
-\emph{Annals~II}'s (89)--(90), derived in \S\ref{sec:ell-zero-row}.
+Eqs.~(89)--(90) of \citet{GebbieDunsbyEllis2000}, derived in \S\ref{sec:ell-zero-row}.
 
 \subsection{The $k^2$ between $\Delta C_0$ and $\Delta C_2$}
 
@@ -257,7 +257,7 @@ What this does not exclude is $\Delta C_1$, the one shift that depends on
 the reduced normalisation $\tilde\tau_1=v_B/k$ of
 \S\ref{sec:frame-division-conventions}. If that reading is wrong,
 $\Delta C_1$ is wrong by $k^2$, and the bundle made that error once, as
-T-27. Paper~1 cannot adjudicate it, since it carries no $C_1$; T-66 settled
+T-27. The associated paper cannot adjudicate it, since it carries no $C_1$; T-66 settled
 it in the code: \texttt{solve\_acoustic} returns the dipole in the velocity
 normalisation, which shifts by $-v$, while the reduced $\tilde v_B=v_B/k$
 shifts by $-v/k$, and the released code had applied the reduced boost to the
@@ -312,7 +312,7 @@ out of the equation the integral solution solves and restored in the
 open-case extension, which looks like a dropped source. This appendix read it
 as no dropped source: the ansatz must give $\tau_0=0$, and differentiating
 $\int A_0\,d\eta'=0$ yields (89)'s $\ell=0$ line with zero on the right. The
-first frame condition reads it the other way. With Paper~1's rank-one sign
+first frame condition reads it the other way. With the associated paper's rank-one sign
 the line carries $-a\mathcal B_0$ on the right, \eqref{eq:c0-ruled}, so the
 term commented out of the flat case is the one the open-case extension
 restores, and the frame condition requires it in the flat case too. Where the

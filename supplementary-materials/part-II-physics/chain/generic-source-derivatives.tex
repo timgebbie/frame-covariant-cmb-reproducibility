@@ -7,7 +7,7 @@ $$-C_0\simeq+\tfrac52 a\mathcal B_2,\qquad
   -C_1\simeq\tfrac1k\big(a\mathcal B_1+\kappa'v_B\big),\qquad
   -C_2\simeq\tfrac1{k^2}a\mathcal B_2,$$
 so the solution needs $(a\mathcal B_1)'$, $(a\mathcal B_2)'$ and
-$(a\mathcal B_2)''$ for arbitrary $u^a$. \emph{Annals~II} prints these
+$(a\mathcal B_2)''$ for arbitrary $u^a$. \citet{GebbieDunsbyEllis2000} prints these
 only after the Newtonian specialisation has removed the shear, which is the
 specialisation this bundle declines to make early, so the derivations are
 assembled here; \texttt{provenance/GENERIC-SOURCE-DERIVATIVES-v1.md} checks
@@ -22,14 +22,14 @@ for consistent integration by parts and scattering weight;
 \S\ref{sec:kappa-ledger} describes the structural test.
 
 \paragraph{The sources by rank.} With no frame chosen,
-\emph{Annals~II}'s integrated Boltzmann equation, its Eq.~(67), is
+\citetpos{GebbieDunsbyEllis2000} integrated Boltzmann equation, its Eq.~(67), is
 $\dot\tau+e^a\mathrm D_a\tau+\mathcal B\simeq C[\tau]$, with the source of
 its Eq.~(68),
 $$\mathcal B=-\tfrac13\mathrm D^a\tau_a
   +\big(\mathrm D_a\ln T+A_a\big)e^a+\sigma_{ab}e^ae^b,$$
 giving $\mathcal B_0=-\tfrac13\mathrm D^a\tau_a$,
 $\mathcal B_1=\mathrm D_a\ln T+A_a$ and $\mathcal B_2=\sigma_{ab}$. With the
-mode coefficients \emph{Annals~II} defines after its Eq.~(7),
+mode coefficients \citet{GebbieDunsbyEllis2000} defines after its Eq.~(7),
 $\mathrm D^a\tau_a=(k/a)\tau_1Q$ and
 $\mathrm D_a\ln T+A_a=[(k/a)\delta T+A]Q_a$, where $A=(k/a)\Phi_A$ since
 $\tilde A_a=\mathrm D_a\Phi_A$ in the Newtonian frame and $\Phi_A$ shifts with
@@ -37,16 +37,16 @@ the frame (\S\ref{sec:frames-specialisation}), they are
 $$a\mathcal B_0=-\tfrac k3\tau_1,\qquad a\mathcal B_1=k(\delta T+\Phi_A),\qquad
   a\mathcal B_2=a\sigma .$$
 This is the $\mathcal B$ of every equation in this supplement,
-\eqref{eq:transport-exact} included. Paper~1, Eq.~(37), writes the same
+\eqref{eq:transport-exact} included. The associated paper, Eq.~(37), writes the same
 source on the right-hand side, $\mathcal B^{\rm P1}=-\mathcal B$, and
 \S\ref{sec:w-form} records how the matching (89) has to carry it
 (\eqref{eq:paper1-source}).
 The rank-two closure refers to this reduced gravitational source. It does
 not remove the acceleration, shear and vorticity couplings between
-anisotropy multipoles in the exact brightness hierarchy (Paper~1,
+anisotropy multipoles in the exact brightness hierarchy (the associated paper,
 Eq.~(16); \citet{MaartensGebbieEllis1999}).
 All three vanish in the background, so all three are gauge-invariant at
-first order by Stewart--Walker; \emph{Annals~II} records the same of the
+first order by Stewart--Walker; \citet{GebbieDunsbyEllis2000} records the same of the
 coefficients built from them, after its Eq.~(90): \emph{``these are CGI with
 respect to $u^a$''}. Gauge invariance here is a consequence of the objects
 chosen, not a construction imposed on them, which distinguishes a covariant
@@ -112,8 +112,8 @@ The numerical prefactors in \eqref{eq:v135-coefficient-triple} may be
 checked without importing the conclusion. Let
 $h_\ell(x)=\alpha_\ell j_\ell(x)$, with
 $\alpha_\ell=(2\ell+1)/\beta_\ell$ and
-$\beta_\ell=\ell!/(2\ell-1)!!$ (Paper~1, Table~III,
-C5.2--C5.3, citing the published \emph{Annals~I}). The ascending
+$\beta_\ell=\ell!/(2\ell-1)!!$ (the associated paper, Table~III,
+C5.2--C5.3, citing the published text of \citet{GebbieEllis2000}). The ascending
 Bessel series gives
 \begin{align}
  j_0(x)&=1-\tfrac{x^2}{6}+O(x^4),&
@@ -162,7 +162,7 @@ alternative. None of these alternatives is equivalent to adjusting an
 output normalisation of $C_\ell$.
 The rank-zero forcing is not zero: the first frame condition of
 \eqref{eq:frame-conditions} requires $\mathsf G_0=-a\mathcal B_0=\tfrac k3\tau_1$,
-the row of Paper~1's source, \eqref{eq:c0-ruled}, and \S\ref{sec:ell-zero-row}
+the row of the associated paper's source, \eqref{eq:c0-ruled}, and \S\ref{sec:ell-zero-row}
 derives it.\footnote{The matrix reconstructs the implementation's matching.
 Against (89) as the accepted manuscript prints it, its rank-zero row carries
 $\alpha_0$ in place of $\alpha_2$ (T-104) and $j_0''(0)=-\tfrac13$ where
@@ -173,7 +173,7 @@ matchings are scored against one another by
 \texttt{tests/\allowbreak{}frame/\allowbreak{}c8\_rank0\_partner.py}.
 
 \paragraph{The scale-factor rule.} The footnote to (105) carries $2H$ because a
-rank-$n$ PSTF source's natural variable carries $a^n$: \emph{Annals~II} writes
+rank-$n$ PSTF source's natural variable carries $a^n$: \citet{GebbieDunsbyEllis2000} writes
 $(a\tilde{\mathcal B}_1)'$ at (106) and $(a^2\sigma_{ab})^{\textstyle\cdot}$ in
 its Appendix~G. So
 $$\dot{\mathcal B}_1+2H\mathcal B_1=\frac1{a^2}\big(a^2\mathcal B_1\big)^{\textstyle\cdot},$$
@@ -189,7 +189,7 @@ amplitude, is wrong by a median of 100\%: finding T-23, and the reason
 differentiating one.
 
 \paragraph{Rank two.} $\dot{\mathcal B}_2$ closes. It \emph{is} in
-\emph{Annals~II} generically, in its Appendix~G, and closes to second order with
+\citet{GebbieDunsbyEllis2000} generically, in its Appendix~G, and closes to second order with
 an exact symbolic control that fails when the rank-two term is removed, so the
 check can fail; finding T-24 records an earlier check that could not.
 
@@ -197,7 +197,7 @@ check can fail; finding T-24 records an earlier check that could not.
 equations, and it carries one term more than (105) prints. Three of its four
 terms close exactly against (105)/(106) --- $\mathcal B_0$, $\dot\Phi_A$ and
 $-2H\Phi_A$, the last only because both of its contributions are present ---
-and substituting the expansion--potential relation of \emph{Annals~II}'s
+and substituting the expansion--potential relation of \citetpos{GebbieDunsbyEllis2000}
 \S2.4.1, the Newtonian frame's link to the Bardeen variables,
 reproduces every term (105) prints. The generic form then carries one
 extra:
@@ -205,15 +205,15 @@ $$(\star)\qquad -H\,\mathrm D_{\langle a}\tilde{\mathrm D}_{b\rangle}\ln T .$$
 This is the temperature-gradient half of $-H\tilde{\mathcal B}_a$, whose
 acceleration half \emph{does} survive into (105). There are two readings, and
 this bundle chooses neither. It may be the small-scale approximation ---
-\emph{Annals~II}'s \S6 drops
+\S6 of \citet{GebbieDunsbyEllis2000} drops
 all terms of $O(\epsilon\epsilon_H)$ and $(\star)$ has that shape --- except
 that so does $-2H\mathrm D_{\langle a}\mathrm D_{b\rangle}\Phi_A$, which is
 kept. Or it may be an omission, in which case (105), (106) and what descends
 from them are short a term of the same order as ones they keep. It is first
 order and it does not obviously vanish, which is enough to make the question
-real; settling it needs \emph{Annals~II}'s \S2.5 $O(\epsilon\epsilon_H)$
+real; settling it needs \S2.5 of \citet{GebbieDunsbyEllis2000} $O(\epsilon\epsilon_H)$
 bookkeeping read against each term of (105), not a judgement about which is
-negligible. It is recorded as open, not as a finding against \emph{Annals~II}.
+negligible. It is recorded as open, not as a finding against \citet{GebbieDunsbyEllis2000}.
 
 \paragraph{Rank zero.} (102) does not differentiate $C_0$, so
 $\dot{\mathcal B}_0$ is not required. $\mathcal B_0$ itself is. With
@@ -222,8 +222,8 @@ row gives $C_0=-\tfrac13a\mathcal B_2$ when its right-hand side is zero, and
 the factor against (90)'s printed $-\tfrac52a\mathcal B_2$ is
 $\alpha_2/\alpha_0=\tfrac{15}{2}$ exactly (T-104). The first frame condition
 of \eqref{eq:frame-conditions} puts $-a\mathcal B_0$ on the right instead,
-which is the row of Paper~1's source, \eqref{eq:c0-ruled}, and it works only
-together with Paper~1's rank-one sign. \S\ref{sec:ell-zero-row} derives both
+which is the row of the associated paper's source, \eqref{eq:c0-ruled}, and it works only
+together with the associated paper's rank-one sign. \S\ref{sec:ell-zero-row} derives both
 rows and records once how this paragraph's claim was withdrawn, restored and
 qualified between 21 October and 3 November (T-105, T-107). The
 frame-invariant assembly that F9 draws, and that v1.3.0 releases, is built with

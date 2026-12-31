@@ -9,31 +9,143 @@ running sequence across every release line, and a number is never reused.
 It is taken when the gate is registered. Gates registered before v1.8.0
 carried the labels printed in their sections, and those labels stay there
 and in the tagged releases' records; this table maps each to its number, in
-the order the gates were registered. v1.8.0's gates are the first to be
+the order the gates were registered, and names what each tests. The text
+introduces a gate by what it tests, with its label beside it as a link to
+its row here. v1.8.0's gates are the first to be
 registered with their numbers.
 
 \begin{center}\small
-\begin{longtable}{@{}lll@{}}
+\begin{longtable}{@{}llp{0.50\textwidth}l@{}}
 \toprule
-gate & label as printed & registered in\\
+gate & label as printed & what it tests & registered in\\
 \midrule
 \endhead
-G-1 to G-4 & criteria 1 to 4 & \S\ref{sec:acceptance-spine} and the scope\\
-G-5, G-5a, G-5b & criteria 5, 5a and 5b & \S\ref{sec:acceptance-spine} and the scope\\
-G-6, G-7 & G-a, G-b & the search for a repair of (102), D27 and D26\\
-G-8 to G-11 & (a) to (d) & \S\ref{sec:transport-assembly}\\
-G-12, G-13 & (e), (f) & \S\ref{sec:a3-construction}\\
-G-14, G-14a, G-14b & (g), (g1), (g2) & \S\ref{sec:a3-construction}\\
-G-15 to G-20 & (h) to (m) & \S\ref{sec:a5-construction}\\
-G-21, G-21a, G-21b & score (i), (i-a), (i-b) & \S\ref{sec:release-v151}\\
-G-22 to G-24 & scores (ii) to (iv) & \S\ref{sec:release-v151}\\
-G-25 to G-30 & (n) to (s) & \S\ref{sec:v160-test}\\
-G-31, G-31a to G-31c & (t), (t1) to (t3) & \S\ref{sec:v160-test}\\
-G-32, G-33 & (u), (v) & \S\ref{sec:v160-test}\\
-G-34, G-34a to G-34c & (w), (w1) to (w3) & \S\ref{sec:v160-test}\\
-G-35, G-36 & (x), (y) & \S\ref{sec:v170-test}\\
-G-37a, G-37b & (z1), (z2) & \S\ref{sec:v170-test}\\
-G-38 to G-45 & as numbered & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-1}{G-1} & criterion~1 & the free-streaming recursion against external hierarchies & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-2}{G-2} & criterion~2 & symbolic covariance under a change of frame, and the covariant-to-mode round trip & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-3}{G-3} & criterion~3 & the harmonic phase convention & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-4}{G-4} & criterion~4 & a known-wrong control that fails in a known shape & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-5}{G-5} & criterion~5 & the claimed range in $\ell$ & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-5a}{G-5a} & criterion~5a & the Sachs--Wolfe limit over $2\le\ell\le20$ & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-5b}{G-5b} & criterion~5b & the assembly-order test: (102) against (177)--(179) & \S\ref{sec:acceptance-spine}\\
+\hypertarget{gate:G-6}{G-6} & G-a & the peak position against the acoustic scale & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-7}{G-7} & G-b & the bulk-source screen & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-8}{G-8} & \emph{(a)} & the three frame conditions with the source as printed & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-9}{G-9} & \emph{(b)} & the gravitational content carried at the visibility & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-10}{G-10} & \emph{(c)} & one spectrum in two frames from the exact identity & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-11}{G-11} & \emph{(d)} & the peak series in both frames & \S\ref{sec:transport-assembly}\\
+\hypertarget{gate:G-12}{G-12} & \emph{(e)} & one spectrum in two frames on Planck & \S\ref{sec:a3-construction}\\
+\hypertarget{gate:G-13}{G-13} & \emph{(f)} & the first maximum at $206\pm6$ & \S\ref{sec:a3-construction}\\
+\hypertarget{gate:G-14}{G-14} & \emph{(g)} & no radiation era, no change & \S\ref{sec:a3-construction}\\
+\hypertarget{gate:G-14a}{G-14a} & \emph{(g1)} & the radiation-era start, halved & \S\ref{sec:a3-construction}\\
+\hypertarget{gate:G-14b}{G-14b} & \emph{(g2)} & the released potential where it is kept & \S\ref{sec:a3-construction}\\
+\hypertarget{gate:G-15}{G-15} & \emph{(h)} & helium in the recombination & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-16}{G-16} & \emph{(i)} & the damping against the diffusion scale & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-17}{G-17} & \emph{(j)} & the stress constraint before decoupling & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-18}{G-18} & \emph{(k)} & containment against the radiation era & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-19}{G-19} & \emph{(l)} & convergence of the transition & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-20}{G-20} & \emph{(m)} & the energy constraint through the transition & \S\ref{sec:a5-construction}\\
+\hypertarget{gate:G-21}{G-21} & score~(i) & the photon exit independent of the integration & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-21a}{G-21a} & score~(i-a) & the exit unchanged by the integrator & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-21b}{G-21b} & score~(i-b) & the places where the exit moves, counted & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-22}{G-22} & score~(ii) & the transfer against the photons kept to today & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-23}{G-23} & score~(iii) & the grazing mode beside its neighbour & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-24}{G-24} & score~(iv) & every earlier verdict kept & \S\ref{sec:release-v151}\\
+\hypertarget{gate:G-25}{G-25} & \emph{(n)} & the second-order coefficients in closed form & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-26}{G-26} & \emph{(o)} & containment against v1.5.1 & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-27}{G-27} & \emph{(p)} & bilinearity and the null on the background & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-28}{G-28} & \emph{(q)} & the deflection counted once & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-29}{G-29} & \emph{(r)} & both halves of the bending & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-30}{G-30} & \emph{(s)} & one sky in two threadings & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-31}{G-31} & \emph{(t)} & the lensing correction as a null & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-31a}{G-31a} & \emph{(t1)} & the quartic scaling & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-31b}{G-31b} & \emph{(t2)} & the one-point variance conserved & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-31c}{G-31c} & \emph{(t3)} & agreement with the correlation-function method & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-32}{G-32} & \emph{(u)} & linearity at fixed quadrupole coupling & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-33}{G-33} & \emph{(v)} & the input range of the remapping & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-34}{G-34} & \emph{(w)} & the amplitude scaling & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-34a}{G-34a} & \emph{(w1)} & lensing after the amplitude, factorised & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-34b}{G-34b} & \emph{(w2)} & the quadratic scaling at second order & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-34c}{G-34c} & \emph{(w3)} & the higher orders of the whole-sky remapping & \S\ref{sec:v160-test}\\
+\hypertarget{gate:G-35}{G-35} & \emph{(x)} & containment against v1.6.0 & \S\ref{sec:v170-test}\\
+\hypertarget{gate:G-36}{G-36} & \emph{(y)} & the null on every background & \S\ref{sec:v170-test}\\
+\hypertarget{gate:G-37a}{G-37a} & \emph{(z1)} & the two halves equal on Einstein--de~Sitter & \S\ref{sec:v170-test}\\
+\hypertarget{gate:G-37b}{G-37b} & \emph{(z2)} & the lensing potential against its geometric integral & \S\ref{sec:v170-test}\\
+\hypertarget{gate:G-38}{G-38} & G-38 & containment against v1.7.0 & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-39}{G-39} & G-39 & the start, halved twice & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-40}{G-40} & G-40 & the neutrinos' stress outside the horizon & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-40a}{G-40a} & G-40a & \quad at every mode's start & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-40b}{G-40b} & G-40b & \quad on the lowest mode at $a=3a_i$ & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-40c}{G-40c} & G-40c & \quad the curvature at the start & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-41}{G-41} & G-41 & the curvature conserved through equality & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-42}{G-42} & G-42 & the energy constraint with the neutrinos & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-43}{G-43} & G-43 & the neutrinos' closure & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-44}{G-44} & G-44 & the neutrinos' exit & \S\ref{sec:v180-test}\\
+\hypertarget{gate:G-45}{G-45} & G-45 & every v1.7.0 verdict kept with the neutrinos & \S\ref{sec:v180-test}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{The diagnostics register}
+\label{sec:diagnostics-register}
+
+A diagnostic is a record the bundle computes and stamps, numbered D$n$ and never
+reused. The text names a diagnostic by what it records, with its label beside
+it as a link to its row here; the records themselves are in
+\texttt{diagnostics/}, and the README's artefact table carries each one's
+reading.
+
+\begin{center}\small
+\begin{longtable}{@{}lp{0.62\textwidth}l@{}}
+\toprule
+diagnostic & what it records & from\\
+\midrule
+\endhead
+\hypertarget{diag:D0}{D0} & the range in $\ell$ & v1.0.0\\
+\hypertarget{diag:D1}{D1} & the relative-sign control & v1.0.0\\
+\hypertarget{diag:D2}{D2} & the round-trip residual & v1.0.0\\
+\hypertarget{diag:D4}{D4} & the monopole, and which rank carries $C_\ell$ & v1.3.0\\
+\hypertarget{diag:D5}{D5} & the Sachs--Wolfe limit & v1.0.0\\
+\hypertarget{diag:D6}{D6} & the integral solution in two frames & v1.2.0\\
+\hypertarget{diag:D7}{D7} & the CDM frame against the energy frame & v1.2.0\\
+\hypertarget{diag:D8}{D8} & the assembly-order test & v1.2.0\\
+\hypertarget{diag:D9}{D9} & the acoustic scale & v1.3.0\\
+\hypertarget{diag:D10}{D10} & the cost of omitting the radiation era & v1.3.0\\
+\hypertarget{diag:D11}{D11} & the $\ell=0$ driving terms & v1.3.0\\
+\hypertarget{diag:D12}{D12} & $v_B+\sigma$ at the source & v1.3.0\\
+\hypertarget{diag:D13}{D13} & the integration by parts, rank by rank & v1.3.0\\
+\hypertarget{diag:D14}{D14} & the slot repair lattice & v1.3.0\\
+\hypertarget{diag:D16}{D16} & the $\kappa'^2$ in the integrand & v1.3.0\\
+\hypertarget{diag:D17}{D17} & the W-form against the integral solution & v1.3.0\\
+\hypertarget{diag:D18}{D18} & the $\kappa'$ ledger & v1.3.0\\
+\hypertarget{diag:D19}{D19} & the $\ell=0$ row control & v1.3.0\\
+\hypertarget{diag:D20}{D20} & the two $h$ defects in the scattering rate & v1.3.0\\
+\hypertarget{diag:D21}{D21} & the Sachs--Wolfe scalar & v1.3.0\\
+\hypertarget{diag:D22}{D22} & the transport identity on live histories & v1.3.0\\
+\hypertarget{diag:D23}{D23} & the transfer against Sachs--Wolfe as $k\to0$ & v1.3.0\\
+\hypertarget{diag:D24}{D24} & the $\Phi'$ sweep & v1.3.0\\
+\hypertarget{diag:D25}{D25} & the $k$-decomposition of the low-$\ell$ spectrum & v1.3.0\\
+\hypertarget{diag:D26}{D26} & the bulk-source lattice & v1.3.0\\
+\hypertarget{diag:D27}{D27} & the peak position against the acoustic scale & v1.3.0\\
+\hypertarget{diag:D28}{D28} & the restoration crosses at the released $\kappa''$ & v1.3.0\\
+\hypertarget{diag:D29}{D29} & an antecedent identity at the released $\kappa''$ & v1.3.0\\
+\hypertarget{diag:D30}{D30} & when the spectrum is laid down & v1.3.0\\
+\hypertarget{diag:D32}{D32} & the late integrated Sachs--Wolfe discriminator & v1.3.0\\
+\hypertarget{diag:D36}{D36} & frame invariance by weighting, frozen & v1.3.0\\
+\hypertarget{diag:D41}{D41} & the Newtonian maximum on a fine grid, frozen & v1.3.0\\
+\hypertarget{diag:D42}{D42} & the sources at the visibility peak, in $k$ & v1.4.0\\
+\hypertarget{diag:D44}{D44} & the line of sight in frame-invariant slots & v1.4.0\\
+\hypertarget{diag:D45}{D45} & the slots summed back & v1.4.0\\
+\hypertarget{diag:D46}{D46} & the solved potential & v1.4.0\\
+\hypertarget{diag:D47}{D47} & the tight-coupling transition & v1.5.0\\
+\hypertarget{diag:D48}{D48} & the photon exit, decided over a period & v1.5.1\\
+\hypertarget{diag:D49}{D49} & the drift control & v1.6.0\\
+\hypertarget{diag:D50}{D50} & the source-distance bias & v1.6.0\\
+\hypertarget{diag:D51}{D51} & the frame control & v1.6.0\\
+\hypertarget{diag:D52}{D52} & the lensed spectrum & v1.6.0\\
+\hypertarget{diag:D53}{D53} & the remainder & v1.6.0\\
+\hypertarget{diag:D54}{D54} & the observer's own frame & v1.7.0\\
+\hypertarget{diag:D55}{D55} & the seamless control's ladder & v1.7.0\\
+\hypertarget{diag:D56}{D56} & containment against v1.6.0 & v1.7.0\\
 \bottomrule
 \end{longtable}
 \end{center}

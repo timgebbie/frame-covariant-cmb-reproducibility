@@ -5,6 +5,21 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.8.0 in preparation
 
+### Supplement v1.8.3 and the README: references in scientific form
+
+- **Papers are cited by author and year** in the supplement and in the README's prose; a gate or
+  diagnostic is named by what it tests, with its label beside it as a link to its row. The gate
+  register has one row per gate and says what each tests; a diagnostics register sits beside it;
+  the README gains row anchors on its artefacts and a gate table. Tables keep their labels, and no
+  heading carries a label, a paper's shorthand or a citation.
+- **Criterion 5b's figure is read again from its record**, $2.5\times10^{-6}$ at five sites, and
+  kept on its own comparison, the assembly order of the integral solution; the two routes to
+  $C_\ell$ agree to the last bit and carry no tolerance.
+- **The abstract** says what the bundle is and finds; its layout paragraph moves to Part I.
+  **Figure 1** shows the transport column in dependency order and the two calibrations below the
+  releases. **New:** the calibration against measured spectra, Calibration I and II, and
+  Appendix F, nucleosynthesis and recombination along the matter world-lines.
+
 ### Supplement v1.8.2: v1.8.0 registered; the gate register
 
 - **v1.8.0 is registered before any of it is built** (`sec:v180-construction`): the neutrinos,
