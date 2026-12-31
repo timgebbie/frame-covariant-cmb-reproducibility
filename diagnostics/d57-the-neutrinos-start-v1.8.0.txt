@@ -1,0 +1,85 @@
+D57: the neutrinos' start and the constraints they enter, G-39 to G-42 (sec:v180-test).
+
+On the released route (the solved potential through A-5) of Planck and $\Lambda$CDM, with the
+neutrinos free-streaming at $N_{\rm eff}=3.044$:
+
+- **G-39**, the start. The lowest mode started at $\eta_i$, $\eta_i/2$ and $\eta_i/4$ agrees at
+  $\eta_*$ to $10^{-5}$, field by field ($\Phi_A$, $\Phi_H$, $\delta_c$, $v_c$, $\delta_b$, $v_b$,
+  $\delta T$, $\tau_1$), each against its own value from $\eta_i$.
+- **G-40a**, every mode's start: $(\Phi_A+\Phi_H)/\Phi_A=-\tfrac25f_\nu$ to $10^{-2}$ of
+  $\tfrac25f_\nu$. **G-40b**, the lowest mode at $a=3a_i$, to the same. **G-40c**, every mode's
+  start: $\mathcal R=-\tfrac53$ to $10^{-6}$. The start is read from the solve's own fields
+  (`transition.start_readings`), not constructed again.
+- **G-41**, the lowest mode: $\mathcal R$ at $a=30a_{\rm eq}$ equals $\mathcal R$ at the start to
+  $10^{-3}$ of itself; the reading is recorded, with $\Phi_A$ across equality beside
+  $\tfrac9{10}(1+\tfrac4{15}f_\nu)$.
+- **G-42**, the energy constraint with the neutrinos' monopole and dipole in it, at $\eta_*$ on
+  every mode, "to the level it holds at v1.7.0", as registered: no tolerance of its own. The
+  constraint is $E=k^2\Phi_H-\sum_iW_i\Delta_i$ over the sum of its terms' magnitudes
+  (`transition._Mode.energy_residual`), the neutrinos' terms in both. With the neutrinos its
+  largest over the production's modes is D52's certificate, so the production's own solve. The
+  level at v1.7.0 is the same quantity over the same grid of modes on v1.7.0's photons-only
+  backgrounds, computed here (`--chunk`). G-38 shows these solves are v1.7.0's code bit for bit.
+  On Planck it is checked against D60's photons-only certificate, the same quantity from
+  another record. G-42 passes where the neutrinos' largest is at or below v1.7.0's. Beside it,
+  on a sample of modes, both, mode by mode.
+
+Recorded beside them: $(\Phi_A+\Phi_H)/\Phi_A$ at the start, $a_{\rm eq}$, $\eta_*$ and
+$30a_{\rm eq}$ on three modes, with the neutrinos and with the photons alone.
+
+sources: e1c62ac75f2d4179
+
+PLANCK: f_nu = 0.408744, 4472 modes, the lowest at k = 0.050
+PASS  G-39 the lowest mode from eta_i/2 and eta_i/4, at eta_*, worst field tau_1: 3.6e-11 against 1e-05
+PASS  G-40a every mode's start, worst at k = 6.424, of 2/5 f_nu: 1.1e-04 against 1e-02
+PASS  G-40b the lowest mode at a = 3a_i, of 2/5 f_nu: 3.6e-04 against 1e-02
+PASS  G-40c every mode's start, R = -5/3, worst at k = 0.050: 1.3e-16 against 1e-06
+PASS  G-41 the lowest mode, R at 30 a_eq (-1.66666437) against the start (-1.66666667): 1.4e-06 against 1e-03
+PASS  G-42 the energy constraint at eta_* on every production mode, with the neutrinos (D52's certificate) against v1.7.0's level (the photons alone, the same grid): 5.13e-10 on 4472 modes against 7.12e-10 on 4481 (worst at k = 33.866)
+  the level against D60's photons-only certificate, the same quantity: 7.12e-10 on 4481 modes, equal
+  beside it, the sample, |E(eta_*)| with the neutrinos and with the photons alone:
+    k =     0.050   3.7e-12   5.0e-12
+    k =    29.908   2.5e-10   3.5e-10
+    k =   100.024   1.3e-11   9.1e-11
+    k =   299.973   8.5e-12   3.3e-11
+    k =   599.896   7.3e-12   1.9e-11
+    k =  1000.128   6.5e-12   1.5e-11
+    k =  1500.000   5.6e-12   1.2e-11
+  recorded: Phi_A across equality 0.992092, against 9/10 (1 + 4/15 f_nu) = 0.998099 in the matter era's limit
+  recorded: (Phi_A + Phi_H)/Phi_A, with the neutrinos | with the photons alone:
+  (the photons alone start without stress: their quadrupole is zero in tight coupling)
+        k        start      a_eq       eta_*      30 a_eq
+      0.050  -1.63e-01  -1.08e-01  -7.25e-02  -2.86e-02   neutrinos
+      0.050      --     -6.66e-04  -2.58e-03  -1.84e-02   photons
+     29.908  -1.63e-01  -1.04e-01  -5.49e-02  +1.85e-03   neutrinos
+     29.908      --     -6.43e-04  -2.17e-03  +1.66e-03   photons
+    299.973  -1.63e-01  +7.11e-02  +3.85e-03  +1.90e-05   neutrinos
+    299.973      --     +1.27e-03  +1.47e-03  -5.93e-06   photons
+
+LCDM: f_nu = 0.408744, 4554 modes, the lowest at k = 0.050
+PASS  G-39 the lowest mode from eta_i/2 and eta_i/4, at eta_*, worst field delta_t: 4.6e-11 against 1e-05
+PASS  G-40a every mode's start, worst at k = 1221.951, of 2/5 f_nu: 1.1e-04 against 1e-02
+PASS  G-40b the lowest mode at a = 3a_i, of 2/5 f_nu: 3.6e-04 against 1e-02
+PASS  G-40c every mode's start, R = -5/3, worst at k = 4.662: 4.0e-16 against 1e-06
+PASS  G-41 the lowest mode, R at 30 a_eq (-1.66666434) against the start (-1.66666667): 1.4e-06 against 1e-03
+PASS  G-42 the energy constraint at eta_* on every production mode, with the neutrinos (D52's certificate) against v1.7.0's level (the photons alone, the same grid): 5.31e-10 on 4554 modes against 7.65e-10 on 4563 (worst at k = 24.052)
+  beside it, the sample, |E(eta_*)| with the neutrinos and with the photons alone:
+    k =     0.050   2.0e-12   1.1e-11
+    k =    30.029   1.8e-10   3.5e-10
+    k =    99.871   1.2e-11   8.8e-11
+    k =   299.842   8.5e-12   3.2e-11
+    k =   599.964   6.5e-12   1.9e-11
+    k =   999.907   6.0e-12   1.4e-11
+    k =  1500.000   5.6e-12   1.1e-11
+  recorded: Phi_A across equality 0.992076, against 9/10 (1 + 4/15 f_nu) = 0.998099 in the matter era's limit
+  recorded: (Phi_A + Phi_H)/Phi_A, with the neutrinos | with the photons alone:
+  (the photons alone start without stress: their quadrupole is zero in tight coupling)
+        k        start      a_eq       eta_*      30 a_eq
+      0.050  -1.63e-01  -1.08e-01  -7.12e-02  -2.86e-02   neutrinos
+      0.050      --     -6.45e-04  -2.58e-03  -1.84e-02   photons
+     30.029  -1.63e-01  -1.04e-01  -5.27e-02  +1.73e-03   neutrinos
+     30.029      --     -6.22e-04  -2.14e-03  +1.60e-03   photons
+    299.842  -1.63e-01  +7.05e-02  +5.66e-03  +1.54e-05   neutrinos
+    299.842      --     +1.23e-03  +1.84e-03  -9.20e-06   photons
+
+PASS  G-39 to G-42 on Planck and LCDM

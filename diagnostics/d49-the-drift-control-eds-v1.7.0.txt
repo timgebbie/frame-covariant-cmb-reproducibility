@@ -23,7 +23,7 @@ Every pair is scored in both orderings: as named, and with the roles swapped
 (q) and (r) are registered on the first; the second is recommended, and is the drift's second
 ordering the remainder is compared with.
 
-sources: 65de88d23683192e
+sources: 5c0372301d3f9845
 background: Einstein-de Sitter (v1.7.0: the 18 pairs in one role order, as registered)
 
 ord  k_T  k_L  angle  l top    (q)      second   withdrawn twice    (r) A    (r) H    A+H      (v)      rows B
@@ -49,10 +49,10 @@ ord  k_T  k_L  angle  l top    (q)      second   withdrawn twice    (r) A    (r)
 recorded: the registered second form, the whole sky's gradient with -(De_perp - alpha_s), scores as the first to 1.8e-16
 recorded: the whole-sky gradient with -De_perp, withdrawn, misses by up to 5.8e-02
 recorded, each threading's attribution: the Newtonian halves' skies as shares of the drift, Phi_A's 0.500 to 0.500, -Phi_H's 0.500 to 0.500
-PASS  (q) the drift is its target, the gradient through position
+PASS  G-28 (q) the drift is its target, the gradient through position
 PASS  the negative control, counted twice, misses by the drift's size
-PASS  (r) each half is its own target, and the halves sum
-PASS  (q) and (r) on the second ordering, the roles swapped (recommended)
-PASS  (p) zero when a factor is zero; bilinear under scaling
-PASS  (v) the rows' truncation doubled
+PASS  G-29 (r) each half is its own target, and the halves sum
+PASS  G-28 and G-29, (q) and (r), on the second ordering, the roles swapped (recommended)
+PASS  G-27 (p) zero when a factor is zero; bilinear under scaling
+PASS  G-33 (v) the rows' truncation doubled
 PASS  the rows: (G.e) part zero, transverse part dF/dmu

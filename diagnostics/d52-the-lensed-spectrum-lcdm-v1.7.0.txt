@@ -39,20 +39,20 @@ The record carries $\Delta C_\ell$ itself, the whole-sky change at Planck's $(A_
 released setting, at every $\ell$ to the production's top (rows `delta`), so its zeros and its
 size are read from the bundle. CAMB enters only (t3), as a check run on the bundle's own inputs.
 
-sources: 28515a8a2c0514ba
+sources: a8bc0243f2df5625
 background: LCDM, at Planck's (A_s, n_s)
-modes: 4563 to k = 1500; production top 2000, raised to 3000
-the k grid: dropping its top tenth moves C_l by 1.3e-04 and C^psi_L by 1.3e-01; the samples' interpolation 3.6e-05
-the lensing change, largest: 4.29e-02 of C_l over l = 2 to 1000; Delta C_l at every l to 2000 is in the record (rows 'delta')
-(w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the change by 1.16e-02 of C_l; in (t1)'s measure 9.29e-02, 2.47 times (t1) (8/3 with one next order alone): (t1) bounds it
-(u) recorded: C^psi_L moves by 2.7e-04 between the settings; the lensed spectrum's change moves by 5.3e-03 of C_l
-the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by 1.4e-04 at most, L = 2 to 2000
+modes: 4554 to k = 1500; production top 2000, raised to 3000
+the k grid: dropping its top tenth moves C_l by 1.4e-04 and C^psi_L by 1.3e-01; the samples' interpolation 2.3e-05
+the lensing change, largest: 3.49e-02 of C_l over l = 2 to 1000; Delta C_l at every l to 2000 is in the record (rows 'delta')
+G-34c (w3) recorded: the whole-sky remapping at 2 A_s less twice at A_s departs from twice the change by 7.25e-03 of C_l; in (t1)'s measure 7.83e-02, 2.51 times (t1) (8/3 with one next order alone): (t1) bounds it
+G-32 (u) recorded: C^psi_L moves by 4.2e-04 between the settings; the lensed spectrum's change moves by 3.8e-03 of C_l
+the deflection's halves, Phi_A alone and -Phi_H alone: their spectra differ by 2.6e-04 at most, L = 2 to 2000
 
-PASS  (t1) quartic, in D_l: 3.77e-02 against 5e-02
-PASS  (t2) the variance is conserved: 6.24e-04 against 1e-03
-PASS  (t3) CAMB's correlation-function method on the same inputs: 3.87e-10 against 1e-03
-PASS  (u) the two settings' changes, one C^psi: 1.65e-16 against 1e-10
-PASS  (v) the top raised by half: 8.98e-05 against 5e-04
-PASS  (w1) the interface against the direct route: 0.00e+00 against 1e-10
-PASS  (w2) Eq. (78) quadratic in A_s: 2.77e-16 against 1e-10
-PASS  (s) production: the lensed spectrum in the two threadings: 5.47e-15 against 1e-12
+PASS  G-31a (t1) quartic, in D_l: 3.12e-02 against 5e-02
+PASS  G-31b (t2) the variance is conserved: 3.76e-04 against 1e-03
+PASS  G-31c (t3) CAMB's correlation-function method on the same inputs: 2.94e-10 against 1e-03
+PASS  G-32 (u) the two settings' changes, one C^psi: 1.67e-16 against 1e-10
+PASS  G-33 (v) the top raised by half: 4.71e-05 against 5e-04
+PASS  G-34a (w1) the interface against the direct route: 0.00e+00 against 1e-10
+PASS  G-34b (w2) Eq. (78) quadratic in A_s: 3.06e-16 against 1e-10
+PASS  G-30 (s) production: the lensed spectrum in the two threadings: 4.68e-15 against 1e-12

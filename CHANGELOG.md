@@ -5,6 +5,41 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.8.0 in preparation
 
+### v1.8.0's regeneration, landed
+
+Every stamped record is remade under v1.8.0's code, in five run packages (P1-B's audited plan).
+The packages ran on UCT and HOME from 30 to 31 December 2026, and each record was remade on the
+machine that made its v1.7.0 predecessor. About 270 core-hours in all, against about 180 at
+v1.7.0. No job failed.
+
+- **G-38, containment (D58):** with the neutrinos off, the released route returns v1.7.0's code
+  bit for bit on all 4481 Planck modes and 4563 ΛCDM modes, in both threadings and the lensing
+  potential. All 18 records on a predecessor's route, and Einstein–de Sitter's, are v1.7.0's,
+  row for row.
+- **G-39 to G-42 (D57):** the start, halved twice, agrees to 3.6e-11 and 4.6e-11, against 1e-5.
+  The stress at every mode's start is within 1.1e-4 of $\tfrac25f_\nu$, and 3.6e-4 at $3a_i$,
+  against 1e-2. $\mathcal R=-\tfrac53$ holds to 4e-16, and holds through equality to 1.4e-6. The
+  energy constraint's largest over every production mode is 5.13e-10 on Planck and 5.31e-10 on
+  ΛCDM, below v1.7.0's level on the same grids, 7.12e-10 and 7.65e-10.
+- **G-43 (D60):** the neutrinos' closure from $\ell_{\max}=32$ to 48 moves Planck's $C_\ell$ at
+  $\ell\le1000$ by 1.2e-8 of itself.
+- **G-44 (D59):** the neutrinos' exit moves the transfer by 6.7e-5 of its largest, against 1e-4,
+  on 104 modes. Both species leaving together is recorded: it passes $10^{-4}$ at two low-$k$
+  modes, which is N-229.
+- **The two recorded steps on Planck (D60).** From the photons alone to the neutrinos as a fluid,
+  the maxima move up by 20 to 166 in $\ell$ and the first rises by 32%. From the fluid to free
+  streaming, all five fall, by 11–21%, and move to lower $\ell$, as registered.
+- **v1.7.0's gates on the released route keep their verdicts** with the neutrinos: D44 to D53 on
+  Planck and ΛCDM, gate (o) on three backgrounds, and D52's (t1) to (w2) and (s), with (t3)
+  against CAMB at 2.8e-10 and 2.9e-10.
+- **D55's ladder, with T-226 repaired:** the control is shown converged at every rung, top rung
+  included, to rank 764 on Planck, 779 on ΛCDM and 480 on Einstein–de Sitter.
+- **Against the matched comparators,** F9's Planck maxima are at $\ell\simeq221$, 536 and 814,
+  against CAMB's 221, 537 and 816. Relative to $\ell=30$ the heights are 0.5%, 2.4% and 5.6% above
+  CAMB's. Over $750\le\ell\le990$ the curve is 4.0–5.8% above CAMB's, where v1.7.0 against the
+  photons-only set read 3.3–8.9%. The residual above $\ell\simeq720$ stays open. F9's and F12's
+  captions are brought to these numbers and name the set.
+
 ### The neutrinos built, held for the regeneration
 
 - **The background carries them** (`functions/background/flrw.py`): `with_neutrinos` adds massless

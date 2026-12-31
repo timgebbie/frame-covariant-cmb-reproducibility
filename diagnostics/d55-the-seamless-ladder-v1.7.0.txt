@@ -13,20 +13,20 @@ $k_L=15$ at 60 degrees, ranks near $k_T\eta_0$, on each background. Each rung is
 
 The physical edge, where the map's higher orders matter, is the closed-form comparison's (F13).
 
-sources: 5ec3eca882683450
+sources: 2f69a6a5f39ae8ac
 
 background            k_T   rank   l top    (q)       (v)       twice   converged
-Planck                  60    192    225   1.7e-13   2.0e-12   1.00    yes
-Planck                 120    384    415   4.8e-13   4.9e-12   1.00    yes
-Planck                 240    768    794   2.6e-12   nan   1.00    NO
-LCDM                    60    195    229   2.2e-13   3.3e-12   1.00    yes
-LCDM                   120    391    422   1.5e-12   6.4e-12   1.00    yes
-LCDM                   240    782    809   2.8e-12   nan   1.00    NO
+Planck                  60    191    224   1.4e-13   1.9e-12   1.00    yes
+Planck                 120    382    416   1.6e-12   8.6e-12   1.00    yes
+Planck                 240    764    787   1.6e-12   2.6e-11   1.00    yes
+LCDM                    60    195    228   2.7e-13   2.9e-12   1.00    yes
+LCDM                   120    389    423   4.2e-13   1.0e-11   1.00    yes
+LCDM                   240    779    805   3.7e-12   2.7e-11   1.00    yes
 Einstein-de Sitter      60    120    140   5.6e-13   7.3e-12   1.00    yes
 Einstein-de Sitter     120    240    261   7.8e-13   7.5e-12   1.00    yes
-Einstein-de Sitter     240    480    496   1.2e-12   nan   1.00    NO
+Einstein-de Sitter     240    480    496   1.2e-12   1.4e-11   1.00    yes
 
-RECORDED  Planck: the control shown converged to rank 384; not at rank 768
-RECORDED  LCDM: the control shown converged to rank 391; not at rank 782
-RECORDED  Einstein-de Sitter: the control shown converged to rank 240; not at rank 480
+RECORDED  Planck: the control shown converged to rank 764, every rung of the ladder
+RECORDED  LCDM: the control shown converged to rank 779, every rung of the ladder
+RECORDED  Einstein-de Sitter: the control shown converged to rank 480, every rung of the ladder
 PASS  the negative control, counted twice, misses by the drift's size on every rung

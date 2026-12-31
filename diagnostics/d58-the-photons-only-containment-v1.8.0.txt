@@ -1,0 +1,45 @@
+D58: G-38, containment with the neutrinos switched off, against v1.7.0 recomputed on this machine.
+
+With $N_{\rm eff}=0$ the neutrinos' rows are absent from the state, not zero, and every record of
+v1.7.0 is returned bit for bit on one machine (sec:v180-test). Two readings make it:
+
+1. **The released route on Planck and LCDM, every mode.** The production transfer (S24's
+   released configuration, the temperature and the lensing potential at the production's
+   samples, every mode of F9's grid to k = 1500) is computed once with this tree's `functions/` on
+   v1.7.0's photons-only backgrounds (`interface.PHOTONS_ONLY`) and once with v1.7.0's, each in
+   its own process on the same machine, and compared mode by mode in both threadings and the
+   lensing potential, bit for bit, with nothing excepted. No record of v1.7.0 holds these
+   backgrounds any more, so this is where their containment is read.
+2. **The records on a predecessor's route, and Einstein-de Sitter's.** Their tables, every row
+   below the stamp lines, against v1.7.0's: each table's SHA-256 at the tag `v1.7.0` is
+   registered below, so the check needs no copy of v1.7.0 and is read whenever the report is.
+   The regeneration remakes them with this tree's code on the machine that made v1.7.0's, and
+   the stamp is the only line that may differ. Einstein-de Sitter is read here, through its
+   D50, D51 and D52 records, and not through a third pair of transfers. Its D49 record is not:
+   T-226's repair forms the drift rows from Legendre coefficients, equal to the PSTF route to
+   1e-12 (`tests/test_drift_control.py`) and not bit for bit.
+
+sources: 11930ac0773cbe70
+
+PASS  G-38 PLANCK: 4481 modes to k = 1500, this tree's PLANCK_PHOTONS against v1.7.0's PLANCK, bit for bit in both threadings and the lensing potential
+PASS  G-38 LCDM: 4563 modes to k = 1500, this tree's LCDM_PHOTONS against v1.7.0's LCDM, bit for bit in both threadings and the lensing potential
+
+  same     diagnostics/d32-isw-discriminator.csv
+  same     diagnostics/d35-which-term-accumulates.csv
+  same     diagnostics/d42-does-the-source-oscillate-in-k.csv
+  same     diagnostics/d46-the-solved-potential.csv
+  same     diagnostics/d47-the-transition.csv
+  same     diagnostics/d48-the-photons-exit.csv
+  same     diagnostics/d50-the-source-distance-eds.csv
+  same     diagnostics/d51-the-frame-control-eds.csv
+  same     diagnostics/d52-the-lensed-spectrum-eds.csv
+  same     outputs/criterion-5b-gate.csv
+  same     outputs/f1-appendix-f-residuals.csv
+  same     outputs/f2-truncation.csv
+  same     outputs/f3-angular-spectrum.csv
+  same     outputs/f4-correlation.csv
+  same     outputs/f5-sources.csv
+  same     outputs/f6-approximations.csv
+  same     outputs/f7-frames.csv
+  same     outputs/f10-formation-surface.csv
+PASS  G-38 the 18 records on a predecessor's route and Einstein-de Sitter's: every row below the stamp lines is v1.7.0's

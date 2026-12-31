@@ -42,9 +42,9 @@ configuration that gate (k) holds, and A-5's, F9's own.
    1e-4 share, so a factor of two in the share is compatible with what doubling
    ell_max moves the transfer by, gate (l), read from D47's record below.
 
-D47's record is stale: its sources have moved since it was made
+gate (l), from D47's record: doubling ell_max moves the transfer by 1.8e-08 of its maximum
 
-sources: 0714ec3f19c98126
+sources: c6dc302ce4c65181
 
 1. THE PLACES, score (i-b): neighbouring modes of F9's grid on different crossings
    held  4481 modes, exit 0.2551 to 3.1987: 51 places, registered 51   PASS

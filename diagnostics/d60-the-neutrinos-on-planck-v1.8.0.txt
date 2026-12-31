@@ -1,0 +1,49 @@
+D60: the neutrinos' closure (G-43) and what they do, in two recorded steps on Planck (sec:v180-test).
+
+Four production transfers of Planck's temperature (S24's released route, every mode of F9's grid
+to $k=1500$, the temperature and lensing samples to $\ell=2000$), in the same chunks and code:
+
+- `photons`: v1.7.0's background, the photons alone (`PLANCK_PHOTONS`; G-38 shows it is v1.7.0's);
+- `fluid`: the neutrinos at $N_{\rm eff}=3.044$ as a perfect fluid, their rows for $\ell\ge2$ absent;
+- `free`: the neutrinos free-streaming, the release, their hierarchy closed at $\ell_{\max}=32$;
+- `free48`: the same closed at $\ell_{\max}=48$.
+
+**G-43**: from `free` to `free48`, $|\Delta C_\ell|/C_\ell$ below $10^{-4}$ at every sampled
+$\ell\le1000$, on the production's grid, which includes its highest $k$.
+
+**Recorded, not gated**: the two steps, `photons` to `fluid` (the density: equality later, the
+sound horizon and the damping scale moved) and `fluid` to `free` (one background, so the
+acoustic scale does not move and the step isolates the free streaming). Each step's
+$\Delta C_\ell/C_\ell$, its accumulated $\Delta\chi^2=\sum\tfrac12(2\ell+1)(\Delta C_\ell/C_\ell)^2$ to
+$\ell=1000$ and 2000, and the acoustic maxima of $D_\ell$ read by one estimator (`_peak.acoustic_maxima`
+on the spectrum splined to every $\ell$ as the remapping splines it), positions and heights. The
+registered signs for the second step: the maxima fall, and move to lower $\ell$.
+
+sources: cd3b8d3dd6c27622
+
+G-43, the closure from l_max 32 to 48: |dC_l|/C_l up to 1.2e-08 at l = 940 (to l = 1000); beyond, up to 8.7e-07
+
+STEP the density: the photons alone to the neutrinos as a fluid
+  dC_l/C_l at l = 2: -2.705e-03, 10: +1.366e-02, 100: +1.777e-01, 220: +3.392e-01, 1000: -7.332e-02, 2000: +6.446e-01
+  accumulated delta chi^2 to l = 1000: 1.791e+05
+  accumulated delta chi^2 to l = 2000: 5.285e+05
+  maxima of D_l:  l before -> after (shift)    height before -> after (ratio)
+       206 ->    226 ( +20)      7.3329e-10 -> 9.7081e-10 (1.3239)
+       490 ->    543 ( +53)      3.5824e-10 -> 4.9905e-10 (1.3930)
+       729 ->    824 ( +95)      4.4839e-10 -> 5.0465e-10 (1.1255)
+      1012 ->   1140 (+128)      2.3347e-10 -> 2.6545e-10 (1.1370)
+      1275 ->   1441 (+166)      1.8499e-10 -> 1.8147e-10 (0.9810)
+
+STEP the free streaming: the fluid to the release
+  dC_l/C_l at l = 2: -3.314e-03, 10: -1.823e-02, 100: -5.892e-02, 220: -1.076e-01, 1000: -2.346e-01, 2000: -1.837e-01
+  accumulated delta chi^2 to l = 1000: 2.023e+04
+  accumulated delta chi^2 to l = 2000: 9.708e+04
+  maxima of D_l:  l before -> after (shift)    height before -> after (ratio)
+       226 ->    221 (  -5)      9.7081e-10 -> 8.6448e-10 (0.8905)
+       543 ->    536 (  -7)      4.9905e-10 -> 4.0041e-10 (0.8024)
+       824 ->    814 ( -10)      5.0465e-10 -> 4.0924e-10 (0.8109)
+      1140 ->   1129 ( -11)      2.6545e-10 -> 2.0864e-10 (0.7860)
+      1441 ->   1428 ( -13)      1.8147e-10 -> 1.4479e-10 (0.7979)
+
+recorded: the second step's registered signs, maxima falling 5 of 5, moving to lower l 5 of 5
+PASS  G-43 l_max 32 -> 48 moves Planck's C_l at l <= 1000 by 1.2e-08 of C_l against 1e-04, on the production's grid to k = 1500

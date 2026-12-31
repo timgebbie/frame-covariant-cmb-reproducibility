@@ -25,33 +25,34 @@ Measured beside it, so the record states its own accuracy:
 - the split at three levels, 4, 8 and 16 late shells;
 - the top tenth of the modes left out, and the late shells' spectra cut at $\ell=600$.
 
-sources: b64ce8c3bf86a360
+sources: a31d1d1d54e3d8e7
 background: LCDM
 
-split: the recombination shell to eta = 0.1210 (chi = 3.1372, chi_* = 3.1850); late shells equal in chi
-the shells summed against the released transfer: 1.6e-14 of its largest
-their cross spectra summed against C_l: 1.5e-15 of C_l
+split: the recombination shell to eta = 0.1115 (chi = 3.1327, chi_* = 3.1793); late shells equal in chi
+the shells summed against the released transfer: 3.3e-14 of its largest
+their cross spectra summed against C_l: 2.2e-15 of C_l
 
 the record, (each part by its own kernel - the production) / C_l, l = 2 to 1000:
-   4 late shells: worst 2.28e-05, at l = 356
-   8 late shells: worst 1.22e-05, at l = 357
-  16 late shells: worst 7.32e-06, at l = 357
-  l = 2 to 30: worst 1.22e-06
-  l = 31 to 300: worst 5.01e-06
-  l = 301 to 1000: worst 7.32e-06
-  of it, the recombination shell with a late one 5.71e-06, two late shells 1.61e-06
+   4 late shells: worst 2.05e-05, at l = 389
+   8 late shells: worst 1.09e-05, at l = 390
+  16 late shells: worst 6.42e-06, at l = 390
+  l = 2 to 30: worst 1.54e-06
+  l = 31 to 300: worst 4.66e-06
+  l = 301 to 1000: worst 6.42e-06
+  of it, the recombination shell with a late one 4.85e-06, two late shells 1.77e-06
 
 its accuracy:
-  the split, 8 against 16 late shells: 4.9e-06; 4 against 16: 1.6e-05
-  the top tenth of the modes left out: 8.8e-09
-  the late shells' spectra cut at l = 600: 1.2e-06
-  the late shells' own share of C_l: l = 2: 1.27e-01, l = 10: 5.45e-02, l = 30: 2.45e-02, l = 100: 1.99e-02
+  the split, 8 against 16 late shells: 4.4e-06; 4 against 16: 1.4e-05
+  the top tenth of the modes left out: 7.8e-09
+  the late shells' spectra cut at l = 600: 1.0e-06
+  the late shells' own share of C_l: l = 2: 1.24e-01, l = 10: 5.62e-02, l = 30: 5.00e-02, l = 100: 4.07e-02
 
 the recombination shell is lensed at chi_* in both the secondary record and the production; the visibility's own width is the primary part, below
-RECORDED  the primary source-distance bias: the recombination shell at the visibility's quantiles, worst 3.8e-05 of C_l at 8 parts (l = 851), 4.4e-05 at 2, 3.4e-05 at 4; the parts sum to the shell to 1.6e-17
-  between levels: 2 to 4 parts 2.0e-05, 4 to 8 parts 9.9e-06; converging
-  each part's share of W at the shell's edge, against 1/n: 2: 0.506, 0.494; 4: 0.264, 0.243, 0.249, 0.245; 8: 0.127, 0.137, 0.113, 0.129, 0.128, 0.120, 0.123, 0.123
-  the parts' lensing distances, far to near: 2: 3.1865, 3.1803; 4: 3.1881, 3.1851, 3.1822, 3.1770; 8: 3.1893, 3.1872, 3.1858, 3.1845, 3.1830, 3.1813, 3.1789, 3.1731 (chi_* = 3.1850)
-RECORDED  the source-distance bias: below 7.3e-06 of C_l at 16 late shells, an upper bound falling with the split (2.3e-05 at 4, 1.2e-05 at 8); below the expected 1e-03
-the noise over l = 2 to 1000, the accumulated Delta chi^2 = sum (2l+1)/2 (Delta C_l/C_l)^2 (enters the production path at 0.1): the secondary 4.7e-05 at 4 shells, 1.4e-05 at 8 shells, 5.1e-06 at 16 shells; the primary 1.6e-04 at 2 parts, 1.5e-04 at 4 parts, 1.5e-04 at 8 parts
+RECORDED  the primary source-distance bias: the recombination shell at the visibility's quantiles, worst 2.4e-05 of C_l at 8 parts (l = 938), 3.2e-05 at 2, 2.3e-05 at 4; the parts sum to the shell to 1.6e-17
+  between levels, each the largest difference over l between two successive levels' records, as a share of C_l: the steps converge where they shrink, which the value at the finest level need not yet show
+  between levels: 2 to 4 parts 9.7e-06, 4 to 8 parts 5.3e-06; converging
+  each part's share of W at the shell's edge, against 1/n: 2: 0.510, 0.490; 4: 0.257, 0.253, 0.246, 0.244; 8: 0.128, 0.128, 0.135, 0.118, 0.119, 0.126, 0.121, 0.123
+  the parts' lensing distances, far to near: 2: 3.1805, 3.1746; 4: 3.1821, 3.1792, 3.1764, 3.1714; 8: 3.1832, 3.1812, 3.1798, 3.1785, 3.1772, 3.1756, 3.1733, 3.1677 (chi_* = 3.1793)
+RECORDED  the source-distance bias: below 6.4e-06 of C_l at 16 late shells, an upper bound falling with the split (2.0e-05 at 4, 1.1e-05 at 8); below the expected 1e-03
+the noise over l = 2 to 1000, the accumulated Delta chi^2 = sum (2l+1)/2 (Delta C_l/C_l)^2 (enters the production path at 0.1): the secondary 4.0e-05 at 4 shells, 1.2e-05 at 8 shells, 4.2e-06 at 16 shells; the primary 4.5e-05 at 2 parts, 5.9e-05 at 4 parts, 7.0e-05 at 8 parts
 PASS  the split sums back to the released transfer and spectrum, below 1e-12

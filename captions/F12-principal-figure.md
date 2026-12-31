@@ -8,8 +8,9 @@ category = "acceptance"
 caption = """
 v1.6.0's principal figure. (a) The temperature spectrum, 1+3 covariant, against
 CAMB and CLASS: the unlensed and the lensed spectrum at Planck's $(A_s,n_s)$, with
-CAMB's and CLASS's unlensed spectra for the same cosmology, without neutrinos or
-reionisation. The inset is frame equivalence,
+CAMB's and CLASS's unlensed spectra for the same cosmology: three massless
+neutrinos, $N_{\\rm eff}=3.044$, as the bundle carries them since v1.8.0 (their
+v1.8.0 set), and no reionisation. The inset is frame equivalence,
 $|C_\\ell^{\\rm Newtonian}-C_\\ell^{\\rm CDM}|/C_\\ell$: Paper~1's three slots at
 first order (D44), equal to rounding, and the lensed spectrum in both threadings,
 gate (s)'s production clause and the one place the figure shows v1.6.0's own
@@ -35,9 +36,9 @@ Newtonian threading, each drawn as the spectrum of twice the half so that it lie
 on the total, beside both together and CAMB's. The split is the threading's: in
 the CDM threading the observers are geodesic, the aberration is the shear's
 (Paper~1's Eq.~(22)), and the same $\\psi$ divides differently; only the sum is
-invariant, which gate (s) tests. The strip is the halves' ratio; without
-neutrinos the only anisotropic stress is the photons', and the ratio's distance
-from one is recorded, not gated.
+invariant, which gate (s) tests. The strip is the halves' ratio. The anisotropic
+stress is the photons' and, since v1.8.0, the neutrinos', and the ratio's
+distance from one is recorded, not gated.
 """
 +++
 

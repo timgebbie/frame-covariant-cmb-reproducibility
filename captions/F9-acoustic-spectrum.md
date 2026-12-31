@@ -25,15 +25,17 @@ are carried through the tight-coupling transition by their own hierarchy
 (A-5, \\S\\ref{sec:a5-construction}): the Doppler term reads the baryons'
 velocity, the quadrupole's source stands as a fourth slot, and the diffusion is
 the hierarchy's own, with no factor applied.\\\\[2pt]
-\\textbf{(a)} The spectrum in the CDM frame. On Planck the first peak is at
-$\\ell\\simeq206$ ($0.77\\,\\ell_A$), as for CAMB and CLASS, and by the shared
-prominence rule the maxima stand at $\\ell=210$, 480 and 720 and the first
-interior minimum at 360, where CAMB's do. Relative to $\\ell=30$ the heights
-are within 4.8\\% of CAMB's at the three maxima and 8.9\\% at most in the
-damping tail; below $\\ell\\simeq30$ the \\texttt{PLANCK\\_MODEL} curve lies
-within 0.07\\% of CAMB's shape. $\\Lambda$CDM, solved the same way, has its
-first peak at $\\ell\\simeq204$ and its maxima and minimum where Planck's
-stand. Einstein--de~Sitter has no radiation era and keeps the released
+\\textbf{(a)} The spectrum in the CDM frame. Since v1.8.0, Planck and $\\Lambda$CDM
+carry three massless neutrinos, $N_{\\rm eff}=3.044$, and CAMB and CLASS are drawn
+with the same (their v1.8.0 set). On Planck the first three maxima are at
+$\\ell\\simeq221$, 536 and 814, against CAMB's 221, 537 and 816 and CLASS's
+221, 537 and 815. By the shared prominence rule on this grid they stand at
+$\\ell=210$, 540 and 810, with the interior minima at 420 and 660, where CAMB's
+do. Relative to $\\ell=30$ the heights are 0.5\\%, 2.4\\% and 5.6\\% above
+CAMB's at the three maxima, and 4.0 to 5.8\\% above it over $750\\le\\ell\\le990$.
+Below $\\ell\\simeq30$ the Planck curve lies within 0.13\\% of CAMB's shape.
+$\\Lambda$CDM, solved the same way, has its first peak at $\\ell\\simeq218$, and
+its maxima and minima stand where Planck's do. Einstein--de~Sitter has no radiation era and keeps the released
 potential: its first peak is at $\\ell\\simeq153$, and an undriven,
 baryon-loaded oscillator gives it odd peaks alone (\\textbf{A-3}). CAMB and CLASS are context, not a target
 (decision~\\textbf{S4c}).\\\\[2pt]
@@ -52,17 +54,19 @@ covariant line of sight, for three backgrounds, in two frames.
 
 | | EdS | ΛCDM | Planck |
 |---|---:|---:|---:|
-| first peak, ℓ | 153 | 204 | 206 |
-| largest frame gap, any ℓ | 1.9e-14 | 6.1e-15 | 9.5e-15 |
+| first peak, ℓ | 153 | 218 | 221 |
+| largest frame gap, any ℓ | 1.9e-14 | 3.6e-15 | 4.7e-15 |
 
 On Planck, and since v1.5.0 on ΛCDM, the potential is solved with the CDM,
 the baryons and the photons from one start deep in the radiation era (the
 radiation era's construction, steps 1 to 3), the photons pass through the
 tight-coupling transition on their own hierarchy (A-5), and the even peaks
-stand beside the odd ones: by the shared prominence rule Planck's maxima are at
-ℓ = 210, 480 and 720 and the first interior minimum at 360, CAMB's on the same
-grid, with the first maximum at 206.0 against CAMB's 206.1. Below ℓ ≈ 30 the
-curve lies within 0.07 per cent of CAMB's shape. On Einstein–de Sitter, which
+stand beside the odd ones. Since v1.8.0 the neutrinos are carried, and CAMB and
+CLASS are matched to them. By the shared prominence rule Planck's maxima are at
+ℓ = 210, 540 and 810 and its interior minima at 420 and 660, CAMB's on the same
+grid. On every multipole the first three maxima are at 221, 536 and 814, against
+CAMB's 221, 537 and 816. Below ℓ ≈ 30 the curve lies within 0.13 per cent of
+CAMB's shape. On Einstein–de Sitter, which
 has no radiation era, the even peaks are absent: with no radiation-era driving the oscillation's zero point is set by
 baryon loading, which suppresses the rarefaction peaks to a few per cent of the
 compression peaks. That is approximation **A-3**, and it is upstream of the
@@ -70,12 +74,13 @@ line of sight.
 
 ## What it does not say
 
-* **It does not say the heights are right.** On Planck they are within 4.8
-  per cent of CAMB's at the three maxima and 8.9 per cent at most in the
-  damping tail; the bundle's radiation is photons alone, and its photons are
-  unpolarised ($f_2=9/10$).
-* **CAMB and CLASS are context and not a target** (**S4c**): they share a first
-  peak at ℓ ≈ 206 and agree with each other to 0.3 per cent.
+* **It does not say the heights are right.** On Planck they are 0.5, 2.4 and
+  5.6 per cent above CAMB's at the three maxima, and 4.0 to 5.8 per cent above
+  over 750 ≤ ℓ ≤ 990, against CAMB with the same neutrinos. The bundle's photons
+  are unpolarised ($f_2=9/10$), and the residual above ℓ ≈ 720 is open.
+* **CAMB and CLASS are context and not a target** (**S4c**): matched to the
+  neutrinos (their v1.8.0 set), they share a first peak at ℓ ≈ 221 and agree with
+  each other to 0.3 per cent.
 
 ## Provenance
 

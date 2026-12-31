@@ -18,7 +18,7 @@ $10^{-3}$ of its largest, as a share of the Newtonian drift's largest:
   (61)'s rows against their direction-space form; Eq. (64)'s rows against theirs;
 - **the quadrature**: one pair with the time grid halved, where the residual must fall.
 
-sources: d315513db85695b6
+sources: 4e51a7f643315f53
 background: Einstein-de Sitter (v1.7.0: the 18 pairs in one role order, as registered)
 
 ord  k_T  k_L  angle  l top    (s)      no E     control  R_obs    E_emit   no tilt  N sect.  dipole   CDM eq.
@@ -48,8 +48,8 @@ recorded: the CDM drift on the temperature mode's CDM dipole, up to 71.06 of the
 pre-check: the solve's v_c against the CDM's equation, up to 6.8e-07 of |k Phi_A|: second-order central differences on the ray's interior, eta > 2 eta_* and the last point left out
 the control, each pair's unrelabelled miss beside its R_obs: in the table's 'control' and 'R_obs' columns
 quadrature: (s) on pair 16, 1.5e-06 on 8000 times, 3.8e-07 on 16000
-PASS  (s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit
-PASS  (s) on the second ordering, the roles swapped
+PASS  G-30 (s) the CDM drift, relabelled at the receiver, is the Newtonian one less E_emit
+PASS  G-30 (s) on the second ordering, the roles swapped
 PASS  the control: unrelabelled, it misses by the relabelling
 PASS  the rows: Eq. (61)'s and Eq. (64)'s against direction space
 PASS  the quadrature: the residual falls with the time grid halved

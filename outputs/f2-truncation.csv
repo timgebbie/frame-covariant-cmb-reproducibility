@@ -1,4 +1,4 @@
-# sources: 263ac0f24656211a
+# sources: f2f61ba5ea372821
 # truncation: the discarded tail, and the cost of sigma -> 0
 quantity,k_com,ell,value
 tail_above,20.0000,2,1.000000000000e+00

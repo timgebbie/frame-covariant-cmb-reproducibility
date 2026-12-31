@@ -25,7 +25,7 @@ Measured beside it, so the record states its own accuracy:
 - the split at three levels, 4, 8 and 16 late shells;
 - the top tenth of the modes left out, and the late shells' spectra cut at $\ell=600$.
 
-sources: b64ce8c3bf86a360
+sources: a31d1d1d54e3d8e7
 background: Einstein-de Sitter
 
 split: the recombination shell to eta = 0.0880 (chi = 1.9120, chi_* = 1.9394); late shells equal in chi
@@ -49,6 +49,7 @@ its accuracy:
 
 the recombination shell is lensed at chi_* in both the secondary record and the production; the visibility's own width is the primary part, below
 RECORDED  the primary source-distance bias: the recombination shell at the visibility's quantiles, worst 1.3e-04 of C_l at 8 parts (l = 1000), 6.6e-05 at 2, 1.0e-04 at 4; the parts sum to the shell to 8.6e-18
+  between levels, each the largest difference over l between two successive levels' records, as a share of C_l: the steps converge where they shrink, which the value at the finest level need not yet show
   between levels: 2 to 4 parts 5.1e-05, 4 to 8 parts 3.1e-05; converging
   each part's share of W at the shell's edge, against 1/n: 2: 0.511, 0.489; 4: 0.271, 0.240, 0.247, 0.241; 8: 0.134, 0.137, 0.107, 0.133, 0.119, 0.128, 0.119, 0.122
   the parts' lensing distances, far to near: 2: 1.9404, 1.9366; 4: 1.9413, 1.9395, 1.9378, 1.9346; 8: 1.9421, 1.9408, 1.9399, 1.9391, 1.9383, 1.9373, 1.9358, 1.9324 (chi_* = 1.9394)
