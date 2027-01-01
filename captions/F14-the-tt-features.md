@@ -18,7 +18,7 @@ a perfect fluid over the photons alone, then their free streaming over the fluid
 axis is logarithmic to $\\ell=30$ and linear above it, so a curve's slope breaks at $\\ell=30$ with
 the axis. Between v1.7.0 and v1.8.0 the acoustic scale moves from $268.1$ to $302.6$ and equality's
 multipole from $188$ to $144$, and the maxima from $206$, $490$ and $729$ to $221$, $536$ and
-$814$, against the matched CAMB's $221$, $537$ and $816$; every sign P1-T registered for v1.8.0
+$814$, against the matched CAMB's $221$, $537$ and $816$; every sign registered for v1.8.0
 before its records existed, where both columns carry the feature, is the sign D61 reads. Script:
 \\texttt{scripts/figure\\_f14\\_the\\_tt\\_features.py}; record D61.
 """

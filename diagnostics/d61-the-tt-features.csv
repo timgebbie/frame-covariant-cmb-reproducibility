@@ -1,4 +1,4 @@
-# sources: 0ddf01b7e88dc8e7
+# sources: 5904c36efae61b60
 # inputs: {"CAMB, N_eff = 0": {"reference/camb-tt-v1.2.0.csv": "b4cc7d3d069ebea9ae54744e02353a23a3f2c2ed8186a4a2e8bbd0c72f8ed420"}, "CAMB, N_eff = 3.044": {"reference/camb-tt-v1.8.0.csv": "371214c6d5011d884a65e1e66c08131a2d11c77ea5c9b968483186a57788e15a"}, "CLASS, N_eff = 0": {"reference/class-tt-v1.2.0.csv": "8c78aa5fd8651dc58b35ee84d3472001d6a1c86a5979a81432b69e06455f4418"}, "CLASS, N_eff = 3.044": {"reference/class-tt-v1.8.0.csv": "d4d83892717ade8d59ddfa05f81350c8e41f6713b0ad7960109e6eb4381c2947"}, "steps": {"diagnostics/d60-the-neutrinos-on-planck.csv": "c9bf75feed9290afbcfb21ee736948b4e2789f3b5528b2beec71862e27b5bd85"}, "v1.6.0": {"diagnostics/d52-the-lensed-spectrum.csv": "v1.6.0:00fcb15368789d073062dd3c643767bf7f5ca801", "outputs/f11-formation-surface.csv": "v1.6.0:ab66d39598b6c586cc8aacf2fb5608043434f52b"}, "v1.7.0": {"diagnostics/d52-the-lensed-spectrum.csv": "v1.7.0:cc18a0882747695d54731d0a9631dc9b0366a383", "outputs/f11-formation-surface.csv": "v1.7.0:76e8139afe36d5b9ba6964049818db7075f92e95"}, "v1.7.0 LCDM": {"diagnostics/d52-the-lensed-spectrum-lcdm.csv": "v1.7.0:9e2cbedcc100eb2cfe3232cbbe2b43c971989119"}, "v1.8.0": {"diagnostics/d52-the-lensed-spectrum.csv": "v1.8.0:c1fdf8811b9f990f0ac566806890cc3e42d93646", "outputs/f11-formation-surface.csv": "v1.8.0:ff7be559c60f8da01e0496d87cdae654a790c1c9"}, "v1.8.0 LCDM": {"diagnostics/d52-the-lensed-spectrum-lcdm.csv": "v1.8.0:d22947d409db1a07bf0fec0d4b35f4cf93547446"}}
 column,background,feature,value
 v1.6.0,Planck,ell_A,268.0577691953145
@@ -30,6 +30,12 @@ v1.6.0,Planck,D_4,1734.3102376452152
 v1.6.0,Planck,D_1.5,1707.1883877411346
 v1.6.0,Planck,c_1,0.5227522879550168
 v1.6.0,Planck,c_1 lensed,0.5170322988403155
+v1.6.0,Planck,knots,15.0
+v1.6.0,Planck,dell_1,0.02254846967235835
+v1.6.0,Planck,dell_2,0.002783555723055997
+v1.6.0,Planck,dell_3,0.031095196673277314
+v1.6.0,Planck,dell_4,0.08857858300450516
+v1.6.0,Planck,dell_1.5,0.05293047969041709
 v1.7.0,Planck,ell_A,268.0577691953145
 v1.7.0,Planck,ell_eq,188.00009882982044
 v1.7.0,Planck,ell_D,2016.0187244806011
@@ -59,6 +65,12 @@ v1.7.0,Planck,D_4,1734.3102376452152
 v1.7.0,Planck,D_1.5,1707.1883877411346
 v1.7.0,Planck,c_1,0.5227522879550168
 v1.7.0,Planck,c_1 lensed,0.5170322988393969
+v1.7.0,Planck,knots,15.0
+v1.7.0,Planck,dell_1,0.022548472764754024
+v1.7.0,Planck,dell_2,0.0027835557173148118
+v1.7.0,Planck,dell_3,0.031095196673277314
+v1.7.0,Planck,dell_4,0.08857858300450516
+v1.7.0,Planck,dell_1.5,0.05293047969041709
 v1.7.0,LCDM,ell_A,264.8726385797572
 v1.7.0,LCDM,ell_eq,190.21298561454867
 v1.7.0,LCDM,ell_D,1974.9411581160916
@@ -86,6 +98,12 @@ v1.7.0,LCDM,D_4,1712.6705734209536
 v1.7.0,LCDM,D_1.5,1672.007888242264
 v1.7.0,LCDM,c_1,0.5231151855238761
 v1.7.0,LCDM,c_1 lensed,0.517324142902765
+v1.7.0,LCDM,knots,15.0
+v1.7.0,LCDM,dell_1,0.02640035421680409
+v1.7.0,LCDM,dell_2,0.14091892961869235
+v1.7.0,LCDM,dell_3,0.10372687031087935
+v1.7.0,LCDM,dell_4,0.0447561968366017
+v1.7.0,LCDM,dell_1.5,0.03176379676625629
 v1.8.0,Planck,ell_A,302.5646724639633
 v1.8.0,Planck,ell_eq,144.28873075765497
 v1.8.0,Planck,ell_D,2128.1221518870652
@@ -120,6 +138,13 @@ v1.8.0,Planck,c_1,0.5382862588038949
 v1.8.0,Planck,c_2,0.18188003117936571
 v1.8.0,Planck,c_1 lensed,0.5342978233933426
 v1.8.0,Planck,c_2 lensed,0.17464565531231865
+v1.8.0,Planck,knots,15.0
+v1.8.0,Planck,dell_1,0.012024575899602041
+v1.8.0,Planck,dell_2,0.01804377297003157
+v1.8.0,Planck,dell_3,0.08286969800815314
+v1.8.0,Planck,dell_4,0.10151255598429998
+v1.8.0,Planck,dell_1.5,0.08498678415401173
+v1.8.0,Planck,dell_2.5,0.035217806705531984
 v1.8.0,LCDM,ell_A,298.6363434358783
 v1.8.0,LCDM,ell_eq,145.99565324498732
 v1.8.0,LCDM,ell_D,2088.927780470143
@@ -152,6 +177,13 @@ v1.8.0,LCDM,c_1,0.5381491458709305
 v1.8.0,LCDM,c_2,0.1761978320131724
 v1.8.0,LCDM,c_1 lensed,0.5341191313048059
 v1.8.0,LCDM,c_2 lensed,0.16907348943517034
+v1.8.0,LCDM,knots,15.0
+v1.8.0,LCDM,dell_1,0.03327664276926612
+v1.8.0,LCDM,dell_2,0.11428923197354379
+v1.8.0,LCDM,dell_3,0.015262262973124052
+v1.8.0,LCDM,dell_4,0.0886743909170491
+v1.8.0,LCDM,dell_1.5,0.06829058532787258
+v1.8.0,LCDM,dell_2.5,0.1112575146570407
 step: photons,Planck,ell_A,268.0577691953145
 step: photons,Planck,ell_eq,188.00009882982044
 step: photons,Planck,ell_D,2016.0187244806011
@@ -178,6 +210,12 @@ step: photons,Planck,D_3,3330.8248142706725
 step: photons,Planck,D_4,1734.3102376452152
 step: photons,Planck,D_1.5,1707.1883877411346
 step: photons,Planck,c_1,0.5227522879550168
+step: photons,Planck,knots,15.0
+step: photons,Planck,dell_1,0.022548472764754024
+step: photons,Planck,dell_2,0.0027835557173148118
+step: photons,Planck,dell_3,0.031095196673277314
+step: photons,Planck,dell_4,0.08857858300450516
+step: photons,Planck,dell_1.5,0.05293047969041709
 step: fluid,Planck,ell_A,302.5646724639633
 step: fluid,Planck,ell_eq,144.28873075765497
 step: fluid,Planck,ell_D,2128.1221518870652
@@ -208,6 +246,13 @@ step: fluid,Planck,D_1.5,2372.6453965437177
 step: fluid,Planck,D_2.5,2563.5300555697104
 step: fluid,Planck,c_1,0.5048815616495076
 step: fluid,Planck,c_2,0.18237248728176178
+step: fluid,Planck,knots,15.0
+step: fluid,Planck,dell_1,0.07782563605883297
+step: fluid,Planck,dell_2,0.1072510280583856
+step: fluid,Planck,dell_3,0.0670851962645429
+step: fluid,Planck,dell_4,0.08760952545253531
+step: fluid,Planck,dell_1.5,0.07103532128047618
+step: fluid,Planck,dell_2.5,0.09378817542665274
 step: free,Planck,ell_A,302.5646724639633
 step: free,Planck,ell_eq,144.28873075765497
 step: free,Planck,ell_D,2128.1221518870652
@@ -238,6 +283,13 @@ step: free,Planck,D_1.5,1927.46716150055
 step: free,Planck,D_2.5,2058.959245732214
 step: free,Planck,c_1,0.5382862588038949
 step: free,Planck,c_2,0.18188003117936571
+step: free,Planck,knots,15.0
+step: free,Planck,dell_1,0.012024575899602041
+step: free,Planck,dell_2,0.01804377297003157
+step: free,Planck,dell_3,0.08286969800815314
+step: free,Planck,dell_4,0.10151255598429998
+step: free,Planck,dell_1.5,0.08498678415401173
+step: free,Planck,dell_2.5,0.035217806705531984
 "CAMB, N_eff = 0",Planck,P,924.9779644905421
 "CAMB, N_eff = 0",Planck,s,0.0652421670561484
 "CAMB, N_eff = 0",Planck,ell_1,206.0783662680205

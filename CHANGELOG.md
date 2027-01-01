@@ -5,6 +5,16 @@ All notable changes to this bundle are recorded here. The version policy is in
 
 ## [Unreleased] — v1.9.0 in preparation
 
+### D61's knots and each extremum read again on half of them
+
+- **D61 states the knots its spline runs through** (every 15 in $40\le\ell\le1000$, read from the
+  record's samples) **and reads each extremum again with every second knot dropped**, the measure
+  `_interpolation_error` takes for $C_\ell$ (P1-T's ask). At the first three maxima the position moves
+  by at most 0.107 (v1.8.0's density step, $\ell_2$), about eight times the full sampling's error, so
+  the positions the ledger prints to a tenth stand on it. Recorded, not gated.
+- **F10's caption** reads its $\eta_0$ column at $2.2\times10^{-14}$, v1.8.0's run, as the README now
+  does; **F14's caption** names no role in its physics, as the supplement splices it.
+
 ### The TT feature ledger (D61, F14) and the README-numbers gate
 
 - **D61, the temperature spectrum's features, release by release**

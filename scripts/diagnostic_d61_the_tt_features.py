@@ -126,7 +126,10 @@ FEATURES = (
     "H_1", "H_2", "H_3", "A_1",
     *[f"D_{m}" for m in MAXIMA], *[f"D_{t}" for t in TROUGHS],
     "c_1", "c_2", "c_3", "c_1 lensed", "c_2 lensed", "c_3 lensed",
+    "knots", *[f"dell_{m}" for m in MAXIMA], *[f"dell_{t}" for t in TROUGHS],
 )
+#: Where the knot spacing is read: the acoustic range the extrema sit in.
+KNOTS_IN = (40, RECOVERED)
 
 
 # ---- reading ------------------------------------------------------------------------------
@@ -265,7 +268,8 @@ def vertex(ell: np.ndarray, d: np.ndarray, at: float) -> tuple[float, float]:
     return float(x), float(a * x * x + b * x + c)
 
 
-def curve_features(d: np.ndarray, lensed: np.ndarray | None, ell_a: float | None) -> dict:
+def curve_features(d: np.ndarray, lensed: np.ndarray | None, ell_a: float | None,
+                   halved: np.ndarray | None = None) -> dict:
     """The curve's features of D_l at every multipole (index = ell), lensed beside it if given."""
     ell = np.arange(2, d.size, dtype=float)
     dd = d[2:]
@@ -273,7 +277,8 @@ def curve_features(d: np.ndarray, lensed: np.ndarray | None, ell_a: float | None
     lo, hi = PLATEAU
     out["P"] = float(np.mean(d[lo:hi + 1]))
     lo, hi = TILT
-    out["s"] = float(np.polyfit(np.log(np.arange(lo, hi + 1.0)), np.log(d[lo:hi + 1]), 1)[0])
+    tilt_ells = np.arange(lo, hi + 1.0)
+    out["s"] = float(np.polyfit(np.log(tilt_ells), np.log(d[lo:hi + 1]), 1)[0])
 
     def extrema(values):
         found = {}
@@ -300,6 +305,14 @@ def curve_features(d: np.ndarray, lensed: np.ndarray | None, ell_a: float | None
                 out[f"c_{m}{suffix}"] = (top - low) / (top + low)
 
     contrasts(ext, "")
+    # Each extremum read again on the spline through every second knot (P1-T, P1T#134): an upper
+    # bound on the full sampling's error in its position, the measure `_interpolation_error`
+    # takes for C_l.
+    if halved is not None:
+        again = extrema(halved[2:])
+        for key, (pos, _) in ext.items():
+            if key in again:
+                out[f"dell_{key}"] = abs(again[key][0] - pos)
     if lensed is not None:
         contrasts(extrema(lensed[2:]), " lensed")
     return out
@@ -310,10 +323,14 @@ def column(cl_samples: tuple[np.ndarray, np.ndarray], change: np.ndarray | None,
     """One bundle column: features, and its unlensed and lensed D_l at every multipole."""
     ell, cl = cl_samples
     every = s24._every_multipole(ell, cl, 1, 1, TOP)
+    halved = d_ell(s24._every_multipole(ell, cl, 1, 2, TOP))
     d = d_ell(every)
     lensed = d_ell(every + change) if change is not None else None
     sc = scales(model) if model else {}
-    feats = curve_features(d, lensed, sc.get("ell_A"))
+    feats = curve_features(d, lensed, sc.get("ell_A"), halved)
+    inside = ell[(ell >= KNOTS_IN[0]) & (ell <= KNOTS_IN[1])]
+    spacing = np.unique(np.diff(inside))
+    feats["knots"] = float(spacing[0]) if spacing.size == 1 else math.nan
     feats.update({k: v for k, v in sc.items() if k in FEATURES})
     return feats, d, lensed
 
@@ -455,6 +472,10 @@ def report(found: dict, inputs: dict) -> list[str]:
     def fmt(feat, v):
         if v is None or not np.isfinite(v):
             return "—"
+        if feat == "knots":
+            return f"{v:.0f}"
+        if feat.startswith("dell_"):
+            return f"{v:.3f}"
         if feat.startswith(("ell_",)) and "/" not in feat:
             return f"{v:.1f}"
         if feat.startswith(("D_", "A_", "P")):
@@ -484,6 +505,18 @@ def report(found: dict, inputs: dict) -> list[str]:
                 continue
             lines.append("     " + feat.ljust(13) + "".join(fmt(feat, v).rjust(width + 1)
                                                             for v in vals))
+    halved = [found[c].get(f"dell_{m}") for c in cols for m in (1, 2, 3)
+              if found.get(c, {}).get(f"dell_{m}") is not None]
+    spacing = {found[c].get("knots") for c in cols if found.get(c, {}).get("knots") is not None}
+    if halved:
+        worst = max(halved)
+        lines += ["", f"     The knots: every {', '.join(f'{s:.0f}' for s in sorted(spacing))} "
+                  f"in {KNOTS_IN[0]} <= l <= {KNOTS_IN[1]}, the record's samples the spline runs "
+                  "through. dell_m is each extremum's position read again with every second knot "
+                  "dropped,", f"     an upper bound on the full sampling's error: at the first three "
+                  f"maxima at most {worst:.3f}, so a position printed to a tenth "
+                  f"{'stands on' if worst / 8.0 < 0.05 else 'is finer than'} it (the error is about "
+                  "an eighth of the bound, the vertex reading the spline's derivative, h^3)."]
     lines += ["", "     P1-T's registered signs (29 December 2026), read:"]
     other_way = 0
     for (label, a, b), signs in SIGNS.items():

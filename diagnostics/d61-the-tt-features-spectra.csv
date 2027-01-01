@@ -1,4 +1,4 @@
-# sources: 0ddf01b7e88dc8e7
+# sources: 5904c36efae61b60
 # D_l in muK^2 at every multipole, unlensed unless named lensed; each column's samples splined as the remapping splines them.
 ell,v1.6.0 unlensed,v1.6.0 lensed,v1.7.0 unlensed,v1.7.0 lensed,v1.8.0 unlensed,v1.8.0 lensed,step: photons,step: fluid,step: free,"CAMB, N_eff = 0","CLASS, N_eff = 0","CAMB, N_eff = 3.044","CLASS, N_eff = 3.044"
 2,1.0122123144e+03,1.0122173691e+03,1.0122243310e+03,1.0122293856e+03,1.0061411395e+03,1.0061450732e+03,1.0122243310e+03,1.0094861889e+03,1.0061411395e+03,1.0118349915e+03,1.0125226526e+03,1.0056870806e+03,1.0063525345e+03

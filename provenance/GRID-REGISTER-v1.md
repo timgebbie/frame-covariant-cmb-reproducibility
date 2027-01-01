@@ -926,23 +926,23 @@ Exact integers; the shares are interpolated linearly between the temperature sam
 
 Exact integers; the spline is the remapping's (`interface._every_multipole`).
 
-### `<inline:276>` — the multipoles 2 to 30, the tilt's least-squares fit of ln D_l on ln l
-
-`scripts/diagnostic_d61_the_tt_features.py:276`, `np.arange`
-
-Exact integers; the ledger's definition of the tilt (P1-T, 29 December 2026).
-
 ### `ell` — a comparator's multipoles, every one CAMB or CLASS returns, for D_l
 
-`scripts/diagnostic_d61_the_tt_features.py:382`, `np.arange`
+`scripts/diagnostic_d61_the_tt_features.py:399`, `np.arange`
 
 Exact integers; the comparator's own sampling, read as stored.
 
 ### `ells` — every multipole from 2 to 1000, the rows of the ledger's spectra for F14
 
-`scripts/diagnostic_d61_the_tt_features.py:392`, `np.arange`
+`scripts/diagnostic_d61_the_tt_features.py:409`, `np.arange`
 
 Exact integers; the remapping's spline evaluated there (`interface._every_multipole`).
+
+### `tilt_ells` — the multipoles 2 to 30, the tilt's least-squares fit of ln D_l on ln l
+
+`scripts/diagnostic_d61_the_tt_features.py:280`, `np.arange`
+
+Exact integers; the ledger's definition of the tilt (P1-T, 29 December 2026).
 
 ### `ELLS` — the multipoles F10's surface is drawn over
 

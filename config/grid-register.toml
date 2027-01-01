@@ -1122,7 +1122,7 @@ status = "index"
 note = """Exact integers."""
 
 [[grid]]
-key = "scripts/diagnostic_d61_the_tt_features.py::<inline:276>"
+key = "scripts/diagnostic_d61_the_tt_features.py::tilt_ells"
 what = "the multipoles 2 to 30, the tilt's least-squares fit of ln D_l on ln l"
 status = "index"
 note = """Exact integers; the ledger's definition of the tilt (P1-T, 29 December 2026)."""
