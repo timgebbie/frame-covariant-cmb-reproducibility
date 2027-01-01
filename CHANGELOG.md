@@ -37,6 +37,16 @@ All notable changes to this bundle are recorded here. The version policy is in
   today's height; the $\eta_0$ column agrees to $2.0\times10^{-14}$ in v1.8.0's run. v1.7.0's
   readings are kept beside them. Missed at v1.8.0's landing; D61 found it.
 
+### Supplement v1.9.2 and the README: v1.9.0 registered
+
+- **Reionisation registered before any of it is built** (`sec:v190-construction`, gates G-46 to
+  G-52): the band kept to the present set for two species first, its edge placed by measurement;
+  the opacity's second epoch as an imported, labelled history at $\tau_{\rm re}=0.0544$, zero when
+  off; the photons' local state at the second epoch from the transport's own integral solution; the
+  reading rule on the first epoch's opacity, so every earlier exit is unchanged; each gate's route
+  and comparator set stated; the ledger's expected directions fixed. The README's gate table gains
+  G-46 to G-52.
+
 ### Supplement v1.9.1 and the README: the temperature spectrum's features
 
 - **The features of the temperature spectrum, release by release** (`sec:feature-ledger`): one fixed

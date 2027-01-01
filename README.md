@@ -11,8 +11,8 @@ $N_{\rm eff}=3.044$, carried by the photons' own transport with Thomson
 scattering switched off. Every gate registered for them passes, and on Planck
 the first three maxima stand where CAMB's do with the same neutrinos.
 
-Supplement: **v1.9.1** — `supplementary-materials/main.tex`, rendered as
-`SUPPLEMENTARY-MATERIAL-v1.9.1.pdf`. The supplement has its own version line.
+Supplement: **v1.9.2** — `supplementary-materials/main.tex`, rendered as
+`SUPPLEMENTARY-MATERIAL-v1.9.2.pdf`. The supplement has its own version line.
 An edition records the state of the documentation and does not assert that
 the computational release above has advanced.
 
@@ -28,7 +28,7 @@ University of Cape Town, 2026, arXiv:astro-ph/9912072v4
 
 The supplementary-materials document is included here:
 
-> [SUPPLEMENTARY-MATERIAL-v1.9.1.pdf](SUPPLEMENTARY-MATERIAL-v1.9.1.pdf)
+> [SUPPLEMENTARY-MATERIAL-v1.9.2.pdf](SUPPLEMENTARY-MATERIAL-v1.9.2.pdf)
 
 Its source is `supplementary-materials/main.tex`, which inputs the document's
 pieces in reading order from `supplementary-materials/`. It carries the scope,
@@ -968,6 +968,15 @@ register states where each was registered.
 | <a id="g-43"></a>G-43 | G-43 | the neutrinos' closure |
 | <a id="g-44"></a>G-44 | G-44 | the neutrinos' exit |
 | <a id="g-45"></a>G-45 | G-45 | every v1.7.0 verdict kept with the neutrinos |
+| <a id="g-46"></a>G-46 | G-46 | the band's new edge for two species |
+| <a id="g-47"></a>G-47 | G-47 | containment of the second epoch |
+| <a id="g-48"></a>G-48 | G-48 | the optical depth's integral |
+| <a id="g-49"></a>G-49 | G-49 | frame covariance at the second epoch |
+| <a id="g-50"></a>G-50 | G-50 | the photons' local state at the second epoch |
+| <a id="g-50a"></a>G-50a | G-50a | the local state on the band's modes |
+| <a id="g-50b"></a>G-50b | G-50b | the local state with $\ell_{\max}$ raised |
+| <a id="g-51"></a>G-51 | G-51 | the exit with the second epoch |
+| <a id="g-52"></a>G-52 | G-52 | every v1.8.0 verdict kept with the second epoch |
 
 ### Compute cost
 
@@ -1298,7 +1307,7 @@ decisions behind it are in `provenance/DECISIONS-v1.0.0.md`.
 | Item | Value |
 |---|---|
 | **Associated paper** | Gebbie, Tim (2026). *Frame covariance of CMBR lensing in the exact 1+3 covariant radiation hierarchy*, Paper 1, University of Cape Town. arXiv:astro-ph/9912072v4, [doi:10.48550/arXiv.astro-ph/9912072](https://doi.org/10.48550/arXiv.astro-ph/9912072). Submitted 2026-10-16. CC BY 4.0. Cite it with its version suffix, as the note at the top says |
-| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.9.1.pdf](SUPPLEMENTARY-MATERIAL-v1.9.1.pdf) |
+| **Supplementary PDF** | [SUPPLEMENTARY-MATERIAL-v1.9.2.pdf](SUPPLEMENTARY-MATERIAL-v1.9.2.pdf) |
 | **GitHub repository** | [timgebbie/frame-covariant-cmb-reproducibility](https://github.com/timgebbie/frame-covariant-cmb-reproducibility) |
 | **ZivaHub/Figshare DOI** | [10.25375/uct.34069509](https://doi.org/10.25375/uct.34069509), live. The concept DOI always resolves to the latest version, so it is the one to cite |
 | **Lean certification** | [timgebbie/frame-covariant-cmb-lean](https://github.com/timgebbie/frame-covariant-cmb-lean), a separate public repository: the machine-checked certification of Paper 1 |

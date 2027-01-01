@@ -1,0 +1,192 @@
+% --------------------------------------------------------------------------
+% v1.9.0: reionisation.  Registered before any of it is built.  Paper 1's
+% equation numbers are v1.2.5's.  Gates take G-numbers from the gate register
+% (sec:gate-register); each names the route it reads and the comparator set
+% it uses.
+\section{Reionisation}
+\label{sec:reionisation}
+
+\subsection{The construction}
+\label{sec:v190-construction}
+
+The temperature baseline carries no reionisation: after recombination the opacity is its residual.
+v1.9.0 adds a second epoch of the visibility through the Thomson term the hierarchy already
+carries. For the temperature spectrum it is mostly a suppression, degenerate with the amplitude.
+One fact sets its scale. The bundle's amplitude, $A_s=2.1\times10^{-9}$, is Planck's, inferred
+jointly with an optical depth $\tau=0.0544$, so until v1.9.0 the bundle's $C_\ell$ above $\ell$ of a
+few tens stands high by $e^{2\tau}=1.115$ against the model whose amplitude it carries. v1.9.0
+removes that inconsistency, as v1.8.0 removed the missing radiation.
+
+\paragraph{The two-species band edge.} The first step repairs the photon exit
+with two species present (N-229; \diag{D59}). Just above the band of modes kept in the constraints to
+$\eta_0$, both species leave and the transfer moves by $1.3$ and $1.7\times10^{-4}$ of its largest
+value, at $k=5.072$ and $5.407$. One decision now serves the pair: the later species decides, so both
+leave together or both stay to $\eta_0$. The band's edge is placed by measurement, as the exit
+fraction was. Both leaving is compared with both kept on $2\le k\le10$ at $\Delta k=0.02$, and the
+edge is set above the largest $k$ that moves the transfer by more than half of $10^{-4}$ of its
+largest value. Below the edge the reference is the run itself, so the exit is exact there. The edge
+and its measurement are registered in the record before any other gate of v1.9.0 is read, and this
+step lands on its own.
+
+\paragraph{The opacity's second epoch.} Reionisation is astrophysics along the matter world-lines,
+outside the bundle and outside the smallness parameters, so it is imported and labelled. It reaches
+the null cone through the coefficient of the Thomson term, $\kappa'=an_e\sigma_{\rm T}$, as
+recombination does, and not through the potentials; a smooth history adds no nonlinearity of any of
+the three kinds (\S\ref{sec:v170-principles}). The history is an additive component of the
+ionisation fraction, exactly zero when it is off. Hydrogen and helium's first ionisation rise
+together in one smooth step, $(1+f_{\rm He})\tfrac12\{1+\tanh[(y_{\rm re}-y)/\Delta_y]\}$ with
+$y=(1+z)^{3/2}$, $\Delta_y=\tfrac32(1+z_{\rm re})^{1/2}\Delta_z$, $\Delta_z=0.5$ and
+$f_{\rm He}=Y_P/[4(1-Y_P)]$. Helium's second ionisation is a second step,
+$f_{\rm He}\tfrac12\{1+\tanh[(3.5-z)/0.5]\}$. This shape is the one the comparators share. It is
+chosen so that they can be matched, not because the temperature can see it, and the record shows
+what the temperature sees of it. The optical depth the second epoch adds, $\tau_{\rm re}$, is
+Planck's $0.0544$. It is an observational bound from the large-scale polarisation, which the
+temperature alone cannot measure, and it enters as the almost-EGS reading enters every smallness
+parameter: observed, not fitted. $z_{\rm re}$ is the root of $\tau_{\rm re}(z_{\rm re})=0.0544$,
+with $\tau_{\rm re}$ the bundle's own integral of the added opacity, helium included.
+Recombination's residual below $z=10$ stays as tagged and is not part of $\tau_{\rm re}$.
+$\Lambda$CDM and Planck carry the second epoch; Einstein--de~Sitter stays the control without it.
+
+\paragraph{The transport and its collision term.} \eqref{eq:transport-exact} and the collision term of
+\citet{Gebbie2026Paper1}, Eq.~(38), already carry Thomson scattering, with $\bar f_1=1$ and the
+in-scattered quadrupole at $\bar f_2=\tfrac1{10}$. The scattering electrons move with the baryons,
+whose velocity the solve carries to $\eta_0$. Only $\kappa'(\eta)$ changes. The visibility
+$\mathcal V=\kappa'e^{-\kappa}$ gains its second epoch, and the weight $W=e^{-\kappa}$ of everything
+before it falls by $e^{-\tau_{\rm re}}$.
+
+\paragraph{The photons' local state at the second epoch.} The line of sight reads the photons'
+local monopole and quadrupole, and the baryons' velocity in the Doppler slot, wherever the visibility
+is not zero. At the second epoch the photons have free-streamed since the first, and the
+hierarchy's closure at $\ell_{\max}=32$ serves that field only while $k(\eta-\eta_*)<\ell_{\max}$,
+which at the second epoch is $k\lesssim30$. So the local field is taken from the transport's own
+integral solution: the same three slots that give today's $C_\ell$, integrated from the first epoch
+to the time $\eta$ in the second epoch, with the projection kernels $j_\ell$, $j_\ell'$ and
+$\tfrac12(3j_\ell''+j_\ell)$ at $k(\eta-\eta')$ in closed form for $\ell\le2$ and the opacity
+measured from $\eta$, $e^{-[\kappa(\eta')-\kappa(\eta)]}$. It is exact, with no truncation, to first
+order in the second epoch's own optical depth. That epoch's own scattering changes its local field
+at order $\tau_{\rm re}$, and therefore today's spectrum at order $\tau_{\rm re}^2$ of the second
+epoch's contribution; a second pass, which feeds the first pass's sources back in, measures it. The
+solution is built in both threadings from the same slots.
+
+\paragraph{The photons' exit and their line-of-sight reading.} The rule that carries the photons in the hierarchy
+until the visibility still to come falls below $10^{-4}$ reads the first epoch's opacity alone,
+$W_1=e^{-\kappa_1}$. Read on the whole opacity it would never release them, since
+$1-W\ge1-e^{-\tau_{\rm re}}=0.053$ before the second epoch. Because the history carries the two
+epochs as separate components, $W_1$ is today's $W$ on every route, and every earlier exit is
+unchanged bit for bit. As a source of gravity the photons leave the constraints by the momentum
+share's rule after the first epoch. As sources in the line of sight they are read through the
+integral solution wherever the visibility is not zero. Their return to the constraints during the
+second epoch, where scattering drags a fraction $\tau_{\rm re}$ of them toward the baryons' velocity,
+is of order $\tau_{\rm re}\tfrac43\rho_\gamma/\rho_m\simeq10^{-4}$ of the momentum budget at
+$z\simeq8$, the exit rule's own tolerance. It is bounded by the exit gate below and recorded.
+
+\paragraph{The background and the lensing.} The background, and with it the sound horizon, the damping scale
+and the acoustic scale, are unchanged exactly. So are the potentials' solve, the lensing potential
+and the frame transformation. Lensing remaps the damped unlensed spectrum.
+
+\paragraph{Placement.} The second epoch is first order in the smallness parameters as far as the
+photons are concerned; its history is the matter's and is imported. The damping,
+$e^{-2\tau_{\rm re}}$, changes $C_\ell$ by $10.3\%$ above $\ell$ of order a hundred and is above the
+noise by every measure, so it enters. The parts that break its degeneracy with the amplitude, and
+the history's shape, are expected below the noise and are recorded to say where the noise is.
+Patchy reionisation and the second-order kinematic term are the matter's nonlinearity reaching the
+null cone through scattering, outside the linear temperature.
+
+\subsection{The test}
+\label{sec:v190-test}
+
+\emph{G-46}~The band's new edge. With the edge moved, every production mode is returned bit for bit
+against v1.8.0 except the modes below the new edge that left the constraints before, which the
+record names; on those the transfer is the kept-to-$\eta_0$ run, exactly.
+
+\emph{G-47}~Containment. With the second epoch off, its component is exactly zero and every record
+of the first step is returned bit for bit on one machine, the exits read on $W_1$ included.
+
+\emph{G-48}~The optical depth. $\tau_{\rm re}$ on the production grid agrees with an independent
+quadrature in redshift of $n_e\sigma_{\rm T}c\,\mathrm dt$ over the added electrons, helium's
+two ionisations included, to $10^{-4}$ of itself. The inversion targets $0.0544$, so this gate reads
+the integral, not the target.
+
+\emph{G-49}~Frame covariance at the second epoch. One $C_\ell$ in the two threadings, with the second
+epoch present, agrees to $10^{-12}$ of $C_\ell$ over $2\le\ell\le1000$. The electrons' velocity enters
+the Thomson term relative to each threading, and the exact transformation must carry it at the late
+epoch as at the first.
+
+\emph{G-50}~The local state. The integral solution's local monopole and quadrupole at the second
+epoch equal the hierarchy's to $10^{-3}$ of each multipole's largest magnitude over the second
+epoch's window, in one convention with the map stated, with the hierarchy carrying the first epoch's
+opacity only so that both compute the field that free-streamed from the first epoch.
+\emph{G-50a} reads it on the modes of the band kept to the present, where the photons are in the
+hierarchy at the second epoch; \emph{G-50b} on a few modes up to $k\simeq30$ with $\ell_{\max}$ raised
+so that $k(\eta_{\rm re}-\eta_*)<\ell_{\max}$.
+
+\emph{G-51}~The exit with the second epoch. Both species' exits, against both kept in the constraints
+to $\eta_0$ with the second epoch present, move the transfer by less than $10^{-4}$ of its largest
+value on \diag{D48}'s sample, and not at all below the band's edge.
+
+\emph{G-52}~Every earlier gate keeps its verdict: on the released route on $\Lambda$CDM and Planck
+with the second epoch; on every earlier route on the configuration it was tagged with, returning that
+tag's values bit for bit; and Einstein--de~Sitter, without the second epoch, bit for bit.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Each v1.9.0 gate's route and comparator set]{Each gate's route and the comparator set it
+uses. The released route is the one that carries the second epoch; every earlier route keeps the
+configuration its release was tagged with.}
+\label{tab:v190-routes}
+\begin{tabular}{lll}
+\toprule
+gate & route & comparator set\\
+\midrule
+G-46, the band's new edge & released & none: bit for bit against v1.8.0\\
+G-47, containment & released, second epoch off & none: bit for bit against the first step\\
+G-48, the optical depth & released & none\\
+G-49, frame covariance & released & none\\
+G-50, the local state & released & none\\
+G-51, the exit & released & none\\
+G-52, every earlier verdict & released; each earlier route as tagged & as each gate named\\
+recorded comparisons & released & v1.9.0's: $N_{\rm eff}=3.044$ massless, $\tau=0.0544$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Recorded and not gated.} The ratio of v1.9.0's spectrum to v1.8.0's against $1$ and
+$e^{-2\tau_{\rm re}}=0.8969$, multipole by multipole. It should rise toward 1 at the lowest $\ell$,
+where a mode near or outside the horizon at reionisation sees a nearly isotropic field and scattering
+returns the temperature it removes; lie near $e^{-2\tau_{\rm re}}$ above $\ell$ of order a hundred;
+and depart from it at high $\ell$ by the second epoch's own sources. Beside it: what the temperature
+alone can tell $\tau$ from $A_s$, v1.9.0 against v1.8.0 at the same $A_se^{-2\tau_{\rm re}}$, as the
+accumulated $\Delta\chi^2$ \eqref{eq:v170-delta-chi2} over $\ell\le1000$, expected small and from low
+$\ell$; the history's shape at fixed $\tau_{\rm re}$, at two widths, with the $\Delta\chi^2$ between
+them, expected far below 0.1; helium's second ionisation and its share of $\tau_{\rm re}$; the second
+epoch's own sources switched off with the damping kept; the second pass; the baryons' drag by the
+photons at the second epoch, switched off and on on the band's modes; and the photons' momentum share
+through the second epoch on those modes. On Planck only, except the first-order chain, which runs on
+$\Lambda$CDM as well.
+
+\emph{The features' expected directions,} for the ledger (\S\ref{sec:feature-ledger}), v1.9.0 over
+v1.8.0 on Planck. The acoustic, equality and damping scales are unchanged exactly, since the
+background is. The amplitude $A_1$ falls, close to $e^{-2\tau_{\rm re}}$. The plateau $P$ falls by
+less than $A_1$, since its modes are near the horizon at reionisation, so the height $H_1$ falls and
+the tilt $s$ falls. The share of $C_{10}$ laid down late rises, because the earlier contributions are
+damped and the late integrated term, laid down after reionisation, is not. No direction is fixed for
+the share of $C_2$, whose modes are outside the horizon at reionisation. The positions, phases,
+$H_2$, $H_3$ and the contrasts are expected unchanged, the damping being nearly uniform in $\ell$
+above a hundred. Against v1.8.0 rescaled to the same $A_se^{-2\tau_{\rm re}}$, the plateau stands
+higher.
+
+\emph{Each failure's reading.} If \gate{G-46}{G-46} fails, the edge moved a mode it should not, or the
+pair's decision is not one decision. If \gate{G-47}{G-47} fails, the second epoch leaks into the baseline
+when switched off, or the reading rule is not on the first epoch's opacity. If \gate{G-48}{G-48}
+fails, the history's placement or its electrons are wrong: helium's fraction, the hydrogen count or
+the integral's grid. If \gate{G-49}{G-49} fails, the electrons' velocity or the late slots are not
+carried by the frame transformation. If \gate{G-50}{G-50} fails, the second epoch reads something other
+than the photons' local state: the integral solution's assembly, its kernels or its opacity's
+origin. If \gate{G-51}{G-51} fails, the photons' return to the constraints during the second epoch is
+larger than its estimate, or the pair's exit is wrong. If \gate{G-52}{G-52} fails, it is a finding
+about the construction with a second epoch, adjudicated before it is a result.
+
+\emph{The comparators,} as checks: CAMB with an optical depth of $0.0544$ in its default shape,
+CLASS with \texttt{reio\_camb} and $\tau_{\rm reio}=0.0544$, both with v1.8.0's massless neutrinos
+and $Y_P=0.245$, stamped as a new set beside v1.8.0's and the photons-only set.
